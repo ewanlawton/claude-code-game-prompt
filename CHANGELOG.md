@@ -1,5 +1,37 @@
 # Changelog
 
+## stage1-e
+Made after watching about 38 minutes of real play, from the tutorial to the last quests.
+
+**Look**
+- Night is a bright moonlit blue and passes in under three minutes. Caves are lighter.
+- The grey void round the islands is now blue sky with heaps of cloud.
+- Roofs melt away whole when they hide you, or when your target is inside. Settings can hide them always.
+- People and creatures are bigger and the camera sits closer. Rocks show their ore. Barley grows in rows.
+- New interface: dark blue slate in bronze frames, and parchment for talk, quests and rewards. Bigger icons and text. Nothing sits on top of anything else.
+- Overhead speech is yellow and stays behind the interface. A message box sits in the corner and can be hidden.
+- Quest givers have a gold mark over their heads. The thing your quest needs is outlined.
+
+**Feel**
+- Blows are shown when the weapon lands: a white flash, a shove, a burst of light, bigger numbers, and a gold one for your best hit.
+- Spells and arrows fly in an arc and burst on landing. Chips fly as each axe or pick stroke lands. Trees fall over.
+- Level-ups have fireworks and a banner saying what is new. Quest rewards and defeat have proper screens.
+- Drop button in the bag: each tap drops one thing. Holding an item offers every one of its kind.
+
+**Sound**
+- Music has a new second voice, strings, bass and lute, and takes turns between them. Crickets at night.
+- New sounds for hits, blocks, tools, falling trees. Every skill has its own level-up call. Loud moments no longer crackle.
+
+**Fairer**
+- Food is not eaten if you are not hurt. Stonebacks do not attack first. Old Tatter's fight is shorter. You hit a little more often.
+- Things you cannot use yet say which level they need when you hold a finger on them.
+
+**Faults fixed**
+- On low graphics, roofs and the far view stopped updating.
+- A quest target under a roof glowed but could not be tapped.
+- Opening a bank or shop left the bag open afterwards, even in the tutorial where its button was locked.
+- The open bag covered the run gauge. Labels such as "Climb down ladder down".
+
 ## stage1-d
 Made after watching a recording of the whole tutorial and the first minutes in Stillwind on an iPhone.
 

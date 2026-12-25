@@ -40,11 +40,11 @@ function cradle(): MapPlan {
   const w = 122, h = 64, k = kit(w, h, 5), {put, deco, fill, road, g, set, R, house, against, fence, scatter} = k, under = {x: 78, z: 0, w: 43, d: 63};
   k.oval(37, 32, 35, 29.5, GRASS, .025); k.oval(14, 49, 13, 11, GRASS, .02); k.oval(14, 15, 13, 12, GRASS, .02); k.oval(60, 48, 13, 11, MEADOW, .02); k.oval(56, 17, 13, 11, GRASS, .02); k.oval(56, 32, 11, 6, MEADOW, .04, true);
   k.oval(38, 53, 6, 3.6, WATER, .05, true); k.oval(66, 32, 3.4, 2.2, WATER, .05, true);
-  house('landing', 'The Landing House', 5, 43, 13, 11, [17, 48], '#c9bda6', '#7a5a48', {style: 'stone', floor: FLAG, trim: '#7a5233'}); fill(7, 45, 3, 3, STRAW);
+  house('landing', 'The Landing House', 5, 43, 13, 11, [17, 48], '#d0c5b0', '#9a6a50', {style: 'stone', floor: FLAG, trim: '#7a5233'}); fill(7, 45, 3, 3, STRAW);
   house('kitchen', 'Marl’s kitchen', 31, 26, 11, 8, [36, 33], '#efe2c6', '#b0552f', {style: 'plaster', floor: TILE, trim: '#4f7f86'});
-  house('records', 'The Records House', 12, 26, 13, 10, [24, 31], '#e3cfa2', '#5f6f4a', {style: 'timber', floor: FLOOR, trim: '#8a3f4c'});
+  house('records', 'The Records House', 12, 26, 13, 10, [24, 31], '#ead8b0', '#7a9458', {style: 'timber', floor: FLOOR, trim: '#8a3f4c'});
   house('vault', 'The Vault', 6, 6, 13, 11, [12, 16], '#b9b3a6', '#4f6a78', {style: 'keep', floor: CHEQUER, banner: '#3f5f78'});
-  house('tower', 'The Bird Tower', 30, 6, 8, 8, [34, 13], '#a79fb0', '#5a4a86', {style: 'tower', floor: FLOOR, trim: '#5a4a86'});
+  house('tower', 'The Bird Tower', 30, 6, 8, 8, [34, 13], '#b4acbe', '#6f62a8', {style: 'tower', floor: FLOOR, trim: '#5a4a86'});
   house('cot1', 'Newcomers’ cottage', 52, 41, 7, 6, [55, 46], '#e9d9b0', '#c09a4e', {style: 'thatch'}); house('cot2', 'Newcomers’ cottage', 62, 44, 6, 6, [62, 47], '#dcc8a0', '#b08c48', {style: 'thatch'}); house('cot3', 'The Second Pillow', 54, 51, 8, 6, [54, 53], '#c98d62', '#7a4a38', {style: 'plank', floor: PLANK});
   // the road
   road([[18, 48], [25, 48], [31, 48], [35, 45], [36, 40], [36, 34]], 1.1, PATH); road([[36, 35], [31, 36], [28, 33], [25, 31]], 1.1, PATH); road([[31, 48], [40, 47], [47, 49], [51, 48], [60, 48]], 1, PATH); road([[55, 47], [52, 53]], .9, PATH); road([[41, 36], [50, 34], [58, 32]], .8, PATH);
@@ -113,10 +113,10 @@ function windreach(): MapPlan {
   road([[50,38],[50,30],[56,23],[58,18]], 1.4, PATH); road([[57,44],[60,45],[70,42],[74,40]], 1.4, PATH); road([[70,42],[71,32],[72,25]], 1.2, PATH); road([[73,41],[72,52],[78,57],[82,62]], 1.2, PATH);
   road([[36,43],[33,34],[30,27],[25,24],[24,16],[17,14]], 1.2, PATH);
   // ---- buildings
-  house('inn','The Last Landing',40,30,9,7,[44,36],'#f1dfbc','#a4522c',{style:'timber',floor:PLANK,trim:'#8a3a2c'}); house('general','Hask’s Honest Goods',52,31,7,6,[55,36],'#c49a6c','#5f5088',{style:'plank',floor:FLOOR,trim:'#5f5088'}); house('bank','Stillwind Bank',60,37,7,7,[60,41],'#c6c2b4','#4a6573',{style:'keep',floor:CHEQUER,banner:'#2f5f6f'});
-  house('smithy','Tuck’s Smithy',60,46,7,7,[60,49],'#a89c8c','#5a4a42',{style:'stone',floor:FLAG,trim:'#5a4632'}); house('tools','Tooke’s Tools',35,38,6,6,[40,41],'#ecd3a4','#7a5c34',{style:'timber',floor:FLOOR,trim:'#5f7a4a'}); house('clothes','Stitch and Sons',35,46,6,6,[40,48],'#f3e4c6','#a85a34',{style:'plaster',floor:TILE,trim:'#4f7fa8'});
-  house('guard','Guardhouse',53,54,6,5,[55,54],'#bfb6a4','#8a3a32',{style:'stone',floor:FLAG,trim:'#a43b32',banner:'#a43b32'}); house('hut','Sorrel’s hut',22,57,6,5,[25,61],'#e2d2a4','#a99050',{style:'thatch',floor:FLOOR,trim:'#6d8a4a'}); house('barn','Stook’s barn',75,31,7,6,[78,36],'#a8562f','#5f5248',{style:'plank',floor:STRAW,trim:'#7a3a22'});
-  house('chapel','The Still Chapel',62,24,9,12,[66,35],'#cfc8b8','#4f5a72',{style:'chapel',floor:FLAG,trim:'#5a4a86',y:.5}); house('cottage','Crumb cottage',40,55,7,5,[43,55],'#efdcb4','#bd974a',{style:'thatch',trim:'#d9793f'}); house('cottage2','Fenn cottage',36,24,7,6,[39,29],'#f0e4cc','#b0603a',{style:'plaster',trim:'#5f7a4a'});
+  house('inn','The Last Landing',40,30,9,7,[44,36],'#f5e4c2','#c0622f',{style:'timber',floor:PLANK,trim:'#8a3a2c'}); house('general','Hask’s Honest Goods',52,31,7,6,[55,36],'#d0a878','#4f8a86',{style:'plank',floor:FLOOR,trim:'#3f7f86'}); house('bank','Stillwind Bank',60,37,7,7,[60,41],'#c6c2b4','#4a6573',{style:'keep',floor:CHEQUER,banner:'#2f5f6f'});
+  house('smithy','Tuck’s Smithy',60,46,7,7,[60,49],'#b0a494','#77685c',{style:'stone',floor:FLAG,trim:'#5a4632'}); house('tools','Tooke’s Tools',35,38,6,6,[40,41],'#f0dab0','#8a9a4e',{style:'timber',floor:FLOOR,trim:'#5f7a4a'}); house('clothes','Stitch and Sons',35,46,6,6,[40,48],'#f6e8cc','#cc7644',{style:'plaster',floor:TILE,trim:'#4f7fa8'});
+  house('guard','Guardhouse',53,54,6,5,[55,54],'#c4bba8','#b0503c',{style:'stone',floor:FLAG,trim:'#a43b32',banner:'#a43b32'}); house('hut','Sorrel’s hut',22,57,6,5,[25,61],'#e2d2a4','#a99050',{style:'thatch',floor:FLOOR,trim:'#6d8a4a'}); house('barn','Stook’s barn',75,31,7,6,[78,36],'#b8623a','#8a7464',{style:'plank',floor:STRAW,trim:'#7a3a22'});
+  house('chapel','The Still Chapel',62,24,9,12,[66,35],'#d8d2c2','#6a82a8',{style:'chapel',floor:FLAG,trim:'#5a4a86',y:.5}); house('cottage','Crumb cottage',40,55,7,5,[43,55],'#efdcb4','#bd974a',{style:'thatch',trim:'#d9793f'}); house('cottage2','Fenn cottage',36,24,7,6,[39,29],'#f0e4cc','#b0603a',{style:'plaster',trim:'#5f7a4a'});
   road([[66,36],[66,41]], 1.1, PATH); road([[43,54],[45,51]], .9, PATH); road([[39,30],[34,33]], .9, PATH);
   [[55,37],[59,41],[59,49],[41,41],[41,48],[55,53],[25,62],[78,37],[44,37],[78,38],[77,39]].forEach(([x, z]) => set(x, z, g(x, z) === COB ? COB : PATH));
   // town square

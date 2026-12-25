@@ -25,7 +25,12 @@
 - The look is modern and stylised, not retro. The play is still old-school.
 - A trail of light on the ground leads to the next step. It can be turned off in settings. The arrow and trail lead to missing materials first, or to whoever sells them.
 - When a quest asks you to look something over, a plain tap does it.
-- Messages in the corner fade after seven seconds. The chat button still shows them all.
+- The message box dims after nine seconds of quiet. The chat button hides it; Settings, Messages shows them all.
+- Dark blue slate in bronze frames for tools, parchment for anything you read.
+- The rules decide a hit at once; the screen waits until the weapon lands to show it.
+- Nights run three times faster than days.
+- Creatures stronger than a newcomer in shared places do not attack first.
+- A shop or bank opens your bag and shuts it again.
 - The Water Gate shows its requirements but stays shut in Stage 1.
 - Paths are lists of small goals, not quests: the quest count stays at seven.
 - The tutorial hides buttons until they are taught, except map and settings. Skipping a step also unlocks its button.

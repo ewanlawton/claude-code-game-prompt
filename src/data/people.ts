@@ -43,7 +43,7 @@ export const PEOPLE: Person[] = [
 {id:'dorrit',name:'Dorrit Slate',role:'quarrywoman',map:'windreach',look:L('#a86f48','#3a322e','short','#8a8378','#4f473f',{hat:'helm'}),day:[[6,57,17]],roam:2,
  hello:['dorrit: WHAT? Oh. Hello. Sorry. Forty years of hammers.'],
  star:['dorrit: STARFALLEN? Never trust a thing that comes down. Rocks taught me that.'],
- chat:['dorrit: HOLD YOUR FINGER ON A ROCK to look it over before you swing. Saves tears.','dorrit: A BETTER PICK finds ore more often. A worn one mostly finds your shin.'],
+ chat:['dorrit: EVERY ROCK HAS ITS OWN COLOUR. Orange is ruddle. Purple is trouble. Grey is just being a rock.','dorrit: A BETTER PICK finds ore more often. A worn one mostly finds your shin.'],
  after:{stones:['dorrit: IT STOPPED HUMMING. Now I cannot sleep. Forty years I complained about that noise.']},mutter:['WHAT?','LOVELY ROCK, THAT.']},
 {id:'wick',name:'Wick Marrow',role:'cloud fisher',map:'windreach',look:L('#c98d62','#d8d2c6','bald','#3f7f86','#4b4436',{hat:'straw',beard:true}),day:[[5,13,46]],roam:1,
  hello:['wick: Shh. They can hear you being impatient.'],
@@ -142,7 +142,7 @@ export const PERSON: Record<string, Person> = Object.fromEntries(PEOPLE.map(p =>
 export const SIGNS: Record<string, string[]> = {
   sign_town:['note: STILLWIND. Population: enough. Wind: none. Questions about the wind: also none.'],
   sign_woods:['note: THE WHISPER WOODS. Deeper trees need better axes. Deeper shadows need arrows.'],
-  sign_quarry:['note: QUARRY. Hold your finger on a rock to look it over. If a rock looks YOU over, leave.'],
+  sign_quarry:['note: QUARRY. Orange is ruddle, amber is kitestone, blue is greyvane. If a rock looks YOU over, leave.'],
   sign_cliff:['note: CLOUD’S EDGE. Fishing permitted. Falling not permitted. Someone has scratched out “not”.'],
   sign_meadow:['note: SORREL’S MEADOW. Not everything with leaves is lunch.'],
   sign_field:['note: BARLEY FIELDS. Beware of the crop.'],

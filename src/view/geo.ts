@@ -96,12 +96,13 @@ export const WRAP = T.ShaderChunk.lights_lambert_pars_fragment.replace('saturate
 /** the light on blades of grass does not depend on which side of them you see */
 export const FLAT = T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
 const THIN = `{ vec3 d = pFoc - pEye, w = vWP - pEye; float t = dot(w, d) / dot(d, d); if (t < .86) { float r = length(w - d * clamp(t, 0., 1.)) / (1.1 + 1.1 * max(t, 0.)); keep = smoothstep(.72, 1.06, r); keep = min(keep, smoothstep(.47, .6, length(w) / length(d))); } }`;
-const surface = (peek: boolean) => (s: any) => {
+const surface = (peek: boolean, roof?: {value: number}) => (s: any) => { if (roof) s.uniforms.roofK = roof;
   s.uniforms.surf = {value: surfaces()}; s.uniforms.pEye = PEEK.eye; s.uniforms.pFoc = PEEK.foc; s.uniforms.pOn = PEEK.on; s.uniforms.pA = PEEK.fine; s.uniforms.rim = AIR.rim; s.uniforms.cloud = AIR.cloud; s.uniforms.time = time;
   s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float lay; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform float cloud, time; ${NOISE}`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = lay; vOP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz; vSun = mix(1., drift(vWP.xz, time), cloud);');
   s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', WRAP).replace('#include <common>', `#include <common>
-precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')}); const float DEEP[17] = float[17](${DEEP.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
+precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; ${roof ? 'uniform float roofK;' : ''} const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')}); const float DEEP[17] = float[17](${DEEP.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
 int L = int(vLay + .5);
+${roof ? `if (roofK < .995) { float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); float ke = roofK + (th - .5) * .2; if (pA > .5) { if (ke < .04) discard; diffuseColor.a = clamp(ke, 0., 1.); } else if (th > roofK) discard; }` : ''}
 ${peek ? `if (pOn > .5) { float keep = 1.; ${THIN} float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { keep += (th - .5) * .24 * step(keep, .99); if (keep < .05) discard; diffuseColor.a = keep; } else if (th > keep) discard; }` : ''}
 { vec3 dx = dFdx(vOP), dy = dFdy(vOP), n = cross(dx, dy); vec3 a = abs(n); vec2 uv, gx, gy;
 if (L == 7 || L == 8 || L == 15) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
@@ -114,7 +115,9 @@ if (L == 10 || L == 12) { float h = saturate(dot(normal, normalize(directionalLi
 }
 #include <opaque_fragment>`);
 };
-MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = surface(false); BODY.customProgramCacheKey = () => 'body';
+MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n#include <opaque_fragment>'); }; BODY.customProgramCacheKey = () => 'body';
+/** one for each roof, because a roof melts away as a whole when it would hide you */
+export const roofMat = (k: {value: number}) => { const m = new T.MeshLambertMaterial({vertexColors: true, alphaToCoverage: true}); m.onBeforeCompile = surface(false, k); m.customProgramCacheKey = () => 'roof'; return m; };
 /** cave walls: cut low between you and the camera, so the near side of a cave never hides anything */
 export const CAVE = new T.MeshLambertMaterial({vertexColors: true, side: T.DoubleSide}); CAVE.customProgramCacheKey = () => 'cave';
 CAVE.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace(/void main\(\) \{/, `void main() {

@@ -16,10 +16,11 @@ Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. T
 - Saves must survive updates: raise `SAVE_VERSION` and add a step to `MIGRATE` in `src/sim/state.ts`.
 - Speech: under 142 letters, always skippable. Hint at the mystery, never explain it fully.
 - No quests beyond the seven without asking. Do not start Stage 2 without a go-ahead.
-- The look: modern, bright, stylised 3D (soft light, glow, leafy trees, big expressive heads, dark blue glass panels with gold headings) with old-school play. The owner called the earlier brown, blocky look outdated and boring. Never copy any game's art, icons, names, map or text.
+- The look: modern, bright, stylised 3D (soft light, glow, leafy trees, big expressive heads, dark blue slate panels in bronze frames, gold headings, parchment for reading) with old-school play. The owner called the earlier brown, blocky look outdated and boring. Never copy any game's art, icons, names, map or text.
 - Keep it light: `Land.thin` in `ground.ts` thins far grass, shadows redraw every other frame. Aim under about 600,000 triangles in town at the normal zoom, counting shadows.
-- Look at iPhone-sized screenshots before calling a visual change done.
+- Look at iPhone-sized screenshots before calling a visual change done. The owner's real game window is about 809 by 335.
+- Test low graphics too: Auto can switch to it.
 
 ## Checks
 - `npm test` rules, content, saving, every quest. `npm run playthrough 1 2 3` robot runs. `npm run xp` levelling speed.
-- `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps; `UNTIL=14` and `FROM=14` split it in two) and `node tools/desktop.cjs` (mouse, keys, dragging, opening a real save from the last version, `tools/old-save.json`).
+- `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps; `FROM` and `UNTIL` split it: use 6, 10, 14, 20, three at a time, as each run stops after 72 seconds) and `node tools/desktop.cjs` (mouse, keys, dragging, opening a real save from the last version, `tools/old-save.json`).

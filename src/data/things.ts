@@ -15,12 +15,12 @@ tree('copperleaf','Copperleaf',15,'copper_log','#d5843a #6d4426',0,'Copperleaf. 
 tree('thunderoak','Thunder oak',20,'thunder_log','#6b7a4a #3a3430',3,'Thunder oak. Level 20. Stand somewhere else in a storm.');
 tree('skyroot','Skyroot',24,'sky_log','#6fc0b8 #4f7f86',2,'Skyroot. Level 24. The whole tree is trying to leave.');
 const rock = (id: string, name: string, level: number, item: string, c: string, respawn: number, look: string) => O({id, name, kind:'rock', verb:'Mine', model:'rock', c: c.split(' '), skill:'mining', level, item, xp: Math.round(unitXp(level) * 1.15), lasts: 1, respawn, look});
-rock('ruddle_rock','Ruddle rock',1,'ruddle_ore','#d98244',7,'Rust-red veins: ruddle. Level 1. Smelts into a good first metal.');
+rock('ruddle_rock','Ruddle rock',1,'ruddle_ore','#e0662c',7,'Rust-red veins: ruddle. Level 1. Smelts into a good first metal.');
 rock('kite_rock','Kitestone rock',4,'kitestone','#ffb84a',9,'Amber specks: kitestone. Level 4. Used in charms.');
-rock('grey_rock','Greyvane rock',8,'greyvane_ore','#a9c0ca',12,'Pale blue lines, all pointing one way: greyvane. Level 8.');
+rock('grey_rock','Greyvane rock',8,'greyvane_ore','#8fc4dc',12,'Pale blue lines, all pointing one way: greyvane. Level 8.');
 rock('hum_rock','Hum quartz rock',12,'hum_quartz','#b48ae0',18,'Purple crystal: hum quartz. Level 12. It is humming a tune you nearly know.');
 rock('salt_rock','Cloudsalt rock',16,'cloudsalt','#e6f6fa',18,'White crust: cloudsalt. Level 16.');
-rock('hush_rock','Hushmetal rock',20,'hush_ore','#7c86b8',24,'Dull violet: hushmetal. Level 20. You cannot hear yourself inspect it.');
+rock('hush_rock','Hushmetal rock',20,'hush_ore','#5a5fb0',24,'Dull violet: hushmetal. Level 20. You cannot hear yourself inspect it.');
 rock('sky_rock','Skyglass rock',24,'skyglass','#6fd0e0',50,'A slab of trapped sky: skyglass. Level 24.');
 const plant = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, respawn = 22) => O({id, name, kind:'plant', verb:'Pick', model:'plant', c: c.split(' '), shape, skill:'foraging', level, item, xp: Math.round(unitXp(level) * .82), lasts: 1, respawn, look, solid: false});
 plant('bellmint_p','Bellmint',1,'bellmint','#77ab4c #e9d4f5',0,'Bellmint. Level 1. Little lilac bells. Safe.');
@@ -75,8 +75,8 @@ S('altar','Altar','altar','Look','“For whoever is up there.” Someone has cro
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
 S('hoard','River chest','hoard','Open','Whatever the river was saving up for.');
 S('gate','Gate','gate','Look','It opens when you are ready. It is a very judgemental gate.',{gate:true});
-S('ladder_down','Ladder down','ladderdown','Climb down','Dark, and smelling of hot metal.');
-S('ladder_up','Ladder up','ladderup','Climb up','Daylight, at the top.');
+S('ladder_down','Ladder','ladderdown','Climb down','Dark, and smelling of hot metal.');
+S('ladder_up','Ladder','ladderup','Climb up','Daylight, at the top.');
 S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose one.',{station:'cook',w:2});
 S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
@@ -95,8 +95,8 @@ M({id:'chaffling',name:'Chaffling',level:4,hp:15,style:'melee',weak:'magic',max:
 M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. Weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'gloamling',name:'Gloamling',level:9,hp:20,style:'magic',weak:'ranged',max:4,acc:7,def:4,speed:5,range:5,respawn:28,look:'A shadow with nobody attached. Weak to ranged.',coins:[5,18],drops:[['gloam',1,2,'common'],['mote',8,24,'common'],['wind_staff',1,1,'uncommon'],['duskweave_head',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'bramblehog',name:'Bramble hog',level:13,hp:34,style:'melee',weak:'magic',max:6,acc:10,def:9,speed:5,range:1,aggro:3,respawn:34,look:'Eighty kilos of hedge. Weak to magic.',coins:[8,26],drops:[['hide',1,2,'always'],['honeybulb',1,2,'common'],['greyvane_bar',1,1,'uncommon'],['greyvane_mace',1,1,'rare'],['harrier_head',1,1,'rare'],['starglass',1,1,'very rare']]});
-M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max:8,acc:15,def:15,speed:6,range:1,aggro:2,respawn:40,look:'You nearly sat on it. Weak to magic.',coins:[14,44],drops:[['greyvane_ore',1,3,'common'],['hum_quartz',1,1,'uncommon'],['cloudsalt',1,2,'uncommon'],['hush_ore',1,2,'uncommon'],['hush_sword',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
-M({id:'tatter',name:'Old Tatter',level:15,hp:100,style:'melee',weak:'magic',max:5,acc:9,def:7,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
+M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max:8,acc:15,def:15,speed:6,range:1,respawn:40,look:'You nearly sat on it. Weak to magic.',coins:[14,44],drops:[['greyvane_ore',1,3,'common'],['hum_quartz',1,1,'uncommon'],['cloudsalt',1,2,'uncommon'],['hush_ore',1,2,'uncommon'],['hush_sword',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'tatter',name:'Old Tatter',level:15,hp:78,style:'melee',weak:'magic',max:5,acc:9,def:5,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
 M({id:'doorkeeper',name:'The Doorkeeper',level:16,hp:72,style:'magic',weak:'ranged',max:4,acc:8,def:6,speed:5,range:5,respawn:60,look:'A lock that learned to stand up. It has no face, only a keyhole.',coins:[80,160],drops:[],boss:true});
 
 // ------------------------------------------------------------------ making things

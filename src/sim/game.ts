@@ -94,12 +94,14 @@ export class Game {
   }
   unequip(sl: Slot) { const s = this.s, g = s.gear[sl]; if (!g) return; if (this.add(g.id, g.n)) return this.say('Your bag is full.', 'warn'); delete s.gear[sl]; this.emit('gear'); this.emit('sound', {s: 'equip'}); }
   eat(slot: number) {
-    const b = this.s.bag[slot]; if (!b || this.me.combo > this.s.ticks) return; const it = item(b.id); b.n--; if (!b.n) this.s.bag[slot] = null;
+    const b = this.s.bag[slot]; if (!b || this.me.combo > this.s.ticks) return; const it = item(b.id); if (!it.poison && this.s.map !== 'cradle' && this.s.hp >= this.maxHp()) return this.say(`You are not hurt. Save the ${it.name.toLowerCase()} for later.`); b.n--; if (!b.n) this.s.bag[slot] = null;
     this.me.combo = this.s.ticks + 2; this.me.cd = Math.max(this.me.cd, 0) + 2; this.emit('sound', {s: 'eat'}); this.emit('eat', {id: it.id});
     if (it.poison) { this.s.hp = Math.max(1, this.s.hp - it.poison); this.say('Your tongue goes purple. That was a mistake.', 'warn'); }
     else { const h = Math.min(it.food!, this.maxHp() - this.s.hp); this.s.hp += h; this.say(`You eat the ${it.name.toLowerCase()}. +${Math.round(h)} health.`); } this.sig('eat');
   }
   drop(slot: number) { const b = this.s.bag[slot]; if (!b) return; this.s.bag[slot] = null; this.spill(b.id, b.n, this.me.x, this.me.z); this.emit('sound', {s: 'drop'}); }
+  /** drops every one of a kind */
+  dropAll(id: string) { let any = false; this.s.bag.forEach((b, i) => { if (b?.id === id) { this.s.bag[i] = null; this.spill(id, b.n, this.me.x, this.me.z); any = true; } }); if (any) this.emit('sound', {s: 'drop'}); }
   spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
   // shops
   sellPrice(id: string) { return Math.floor(item(id).value * SELL_RATE); }
@@ -139,7 +141,7 @@ export class Game {
 
   // ---------------------------------------------------------------- the heartbeat
   tick() {
-    const s = this.s, m = this.me; s.ticks++; s.time++; m.trail = []; const wasAt = m.x + ',' + m.z;
+    const s = this.s, m = this.me; s.ticks++; s.time += this.hour() >= 20.5 || this.hour() < 5 ? 3 : 1; /* nights pass quickly: under three minutes */ m.trail = []; const wasAt = m.x + ',' + m.z;
     if (m.cd > 0) m.cd--;
     m.act = 'idle';
     if (!this.dlg) this.doIntent();
@@ -243,7 +245,7 @@ export class Game {
   // ---------------------------------------------------------------- fighting
   setStance(v: Save['stance']) { this.s.stance = v; }
   private spell() { const sp = SPELLS.find(p => p.id === this.s.spell)!; return sp.kind === 'attack' && this.lvl('spellcraft') >= sp.level ? sp : SPELLS[0]; }
-  chance(style: Style, target: MobDef, stunned = false) { if (stunned) return 1; const st = this.stats(), lv = this.lvl(WEAPON_SKILL[style]); let c = .62 + (lv + st.acc - target.def - target.level * .5) * .02; if (target.weak === style) c += .15; if (ORDER[target.style] === style) c -= .12; return Math.max(.12, Math.min(.96, c)); }
+  chance(style: Style, target: MobDef, stunned = false) { if (stunned) return 1; const st = this.stats(), lv = this.lvl(WEAPON_SKILL[style]); let c = .68 + (lv + st.acc - target.def - target.level * .5) * .02; if (target.weak === style) c += .15; if (ORDER[target.style] === style) c -= .12; return Math.max(.12, Math.min(.96, c)); }
   maxHit(style: Style) { const st = this.stats(), lv = this.lvl(WEAPON_SKILL[style]); return style === 'magic' ? this.spell().max! + Math.floor(lv * .25 + st.pow * .5) : 2 + Math.floor(lv * .3 + st.pow * .4); }
   private fightStep(id: number) {
     const m = this.me, s = this.s, b = this.mobs.find(b => b.uid === id); if (!b || b.dead || b.hidden) { m.fight = null; return this.done(); }
@@ -258,7 +260,7 @@ export class Game {
     if (style === 'magic') { if (s.map !== 'cradle') this.take('mote', sp.cost); this.emit('shot', {kind: sp.id, from: [m.x, m.z], to: [b.x, b.z], uid: b.uid, c: sp.c}); }
     this.emit('sound', {s: m.act}); let dmg = 0;
     if (this.rnd() < this.chance(style, b.def, b.stun > 0)) { const mul = b.def.weak === style ? 1.25 : ORDER[b.def.style] === style ? .8 : 1; dmg = Math.max(1, Math.round((1 + Math.floor(this.rnd() * this.maxHit(style))) * mul * (b.stun > 0 ? 1.6 : 1))); }
-    dmg = Math.min(dmg, b.hp); b.hp -= dmg; this.emit('hit', {uid: b.uid, n: dmg, me: true}); if (style === 'magic') this.addXp('spellcraft', sp.xp);
+    dmg = Math.min(dmg, b.hp); b.hp -= dmg; this.emit('hit', {uid: b.uid, n: dmg, style, top: dmg > 2 && dmg >= this.maxHit(style)}); if (style === 'magic') this.addXp('spellcraft', sp.xp);
     if (dmg) { const k = WEAPON_SKILL[style], x = dmg * 4.5; if (s.stance === 'guard') this.addXp('guard', x); else if (s.stance === 'even') { this.addXp(k, x / 2); this.addXp('guard', x / 2); } else this.addXp(k, x); this.addXp('vigour', dmg * 1.5); }
     if (b.hp <= 0) this.kill(b, style);
   }
@@ -268,7 +270,7 @@ export class Game {
     for (const [id, a, z, tier] of d.drops) if (this.rnd() < TIER[tier]) { this.spill(id, a + Math.floor(this.rnd() * (z - a + 1)), b.x, b.z); if (tier === 'rare' || tier === 'very rare') { this.say(`${tier === 'rare' ? 'Rare' : 'VERY RARE'} drop: ${item(id).name}!`, 'rare'); this.emit('rare', {id, tier}); } }
     this.done(); this.sig(`kill:${d.id}:${style}`);
   }
-  private hurt(n: number, by: string) { const s = this.s; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n}); if (s.hp <= 0) this.die(by); }
+  private hurt(n: number, by: string) { const s = this.s; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n, by}); if (s.hp <= 0) this.die(by); }
   die(by: string) {
     const s = this.s, loss = Math.min(DEATH_COIN_CAP, Math.floor(s.coins * DEATH_COIN_LOSS)); s.coins -= loss; s.deaths++; s.hp = this.maxHp(); s.energy = 100; this.stop(); this.making = null;
     const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.mobs.forEach(b => { b.on = false; b.tele = undefined; if (!b.dead) { b.hp = b.def.hp; b.x = b.home[0]; b.z = b.home[1]; b.trail = []; } });
