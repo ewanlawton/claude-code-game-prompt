@@ -46,7 +46,7 @@ soft('larkhide','Larkhide','#a9764a #e0b57e',1,'aim',18,[1,1.4,2],['cap','jerkin
 soft('harrier','Harrier','#5f7a4a #c8d08a',12,'aim',95,[2.4,3,4],['cap','jerkin','legs'],['cap','jerkin','trousers'],'Stitched for people who prefer to be elsewhere.');
 soft('kiteweave','Kiteweave','#4f7fa8 #e8d9a8',1,'spellcraft',18,[.6,1.6,2],['wizhat','robe','legs'],['hat','robe','skirts'],'Made of old kites. Flaps when excited.');
 soft('duskweave','Duskweave','#5a4a86 #d7a9e8',12,'spellcraft',95,[1.4,3.4,4],['wizhat','robe','legs'],['hat','robe','skirts'],'Dyed with duskberry. Do not lick it.');
-I('newcomer_tunic','Newcomer’s tunic','jerkin','#b9a988 #8f7f60',2,'One size fits nobody.',{eq:{slot:'body',vm:1,vr:1,vg:1}});
+I('newcomer_tunic','Newcomer’s tunic','jerkin','#b9a988 #8f7f60',2,'Cut just as you drew it in the arrivals book.',{eq:{slot:'body',vm:1,vr:1,vg:1}});
 I('landing_boots','Landing boots','boots','#7a5233 #c79a5c',14,'Thick soles, for people who arrive from above.',{eq:{slot:'feet',vm:1,vr:1,vg:1}});
 I('strider_boots','Strider boots','boots','#4f6b3a #e0c070',140,'Your feet argue less.',{eq:{slot:'feet',vm:3,vr:3,vg:3}});
 I('wool_cape','Wool cape','cape','#a4532f #e8a93a',22,'Dramatic in a breeze. There is no breeze.',{eq:{slot:'cape',vm:1,vr:1,vg:1}});

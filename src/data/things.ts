@@ -53,6 +53,7 @@ S('millstone','Millstone','millstone','Grind','Turns barley into flour, when the
 S('bankbox','Bank chest','chest','Bank','Deep enough to lose a cousin in.',{station:'bank'});
 S('counter','Counter','counter','Trade','Polished by elbows.',{w:2});
 S('lantern','Lantern Stone','lantern','Touch','Warm. When you lose a fight, you wake up here. Nobody remembers lighting it.',{w:3,d:3});
+S('mirror','Tall mirror','mirror','Change your look','Perrin says it adds nothing. Perrin is being kind.');
 S('sign','Signpost','sign','Read','A signpost.');
 S('windarm','Windmill arm','windarm','Examine','One great arm has snapped clean through.',{w:5,d:5});
 S('vice','Bending post','vice','Test wood','Clamp a log in and lean on it. That is the whole test.');

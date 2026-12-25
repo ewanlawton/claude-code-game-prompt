@@ -1,29 +1,10 @@
 /** Clothes, hats, armour and things you hold. The same shapes are worn, dropped on the ground and shown as icons. */
 import {Geo, shade} from './geo';
-import {ITEMS} from '../data/items';
+export {hatGeo, held} from './forge';
 export const G = () => new Geo();
 /** clothes and limbs: rounder and smoother than scenery */
 const P = () => new Geo().soft(.2);
-const WOODY = '#7a5534', GRIP = '#4a3020', BRASS = '#b98d3e';
-/** what an item looks like in the hand: +y is away from the hand */
-export function held(id: string): Geo | null {
-  const it = ITEMS[id]; if (!it) return null; const [a, b = a] = it.c, g = G();
-  switch (it.shape) {
-    case 'sword': { g.as('cloth').loft([[-.13, .024, .024], [.1, .02, .02]], GRIP, 6).as('metal').ico(.036, BRASS, 0, -.16, 0, 0); const w = id.includes('hush') ? .055 : .046; g.loft([[.1, .15, .022], [.125, .15, .026], [.15, .12, .02]], BRASS, 4, [.125, 1.125]).tri([0, 0, 0], [0, 0, 0], [0, 0, 0], a);
-      const blade = (y0: number, y1: number, w0: number, w1: number) => { for (const s of [1, -1]) { const e = (y: number, q: number): number[] => [q * w * s, y, 0], m = (y: number, k: number) => [0, y, .016 * k * s]; g.quad(e(y0, -w0), m(y0, w0), m(y1, w1), e(y1, -w1), a).quad(m(y0, w0), e(y0, w0), e(y1, w1), m(y1, w1), b); } }; blade(.14, .72, 1, .86); blade(.72, .92, .86, .02); return g; }
-    case 'mace': g.as('wood').loft([[-.14, .024, .024], [.55, .021, .021]], WOODY, 6).as('metal').loft([[.5, .03, .03], [.55, .075, .075], [.66, .092, .092], [.77, .06, .06], [.81, .015, .015]], a, 8); for (let i = 0; i < 6; i++) { const r = i * 1.047; g.cone(.032, .1, b, Math.sin(r) * .115, .66, Math.cos(r) * .115, 1.57, r, 0, 4); } return g.cone(.03, .1, b, 0, .85, 0, 0, 0, 0, 4);
-    case 'axe': g.as('wood').tube([[0, -.16, 0, .024], [0, .1, .012, .022], [0, .4, 0, .021], [0, .68, .02, .024]], WOODY, 6).as('metal').box(.052, .12, .1, a, 0, .58, .02); for (const s of [1, -1]) { const o = .024 * s; const A = [o, .53, .05], B = [o, .64, .05], C = [0, .72, .24], D = [0, .43, .23], E = [0, .58, .27]; s > 0 ? g.quad(A, B, C, E, a).tri(A, E, D, b) : g.quad(B, A, E, C, a).tri(E, A, D, b); } return g;
-    case 'pick': g.as('wood').tube([[0, -.16, 0, .024], [0, .3, .01, .021], [0, .68, 0, .025]], WOODY, 6).as('metal').box(.055, .09, .09, a, 0, .62, 0); g.tube([[0, .63, .03, .034], [0, .62, .16, .03], [0, .56, .28, .02], [0, .48, .36, .003]], [a, a, b], 5).tube([[0, .63, -.03, .034], [0, .62, -.16, .03], [0, .56, -.27, .022], [0, .5, -.34, .008]], [a, a, b], 5); return g;
-    case 'rod': g.as('wood').tube([[0, -.2, 0, .024], [0, .5, .02, .017], [0, 1.1, .1, .011], [0, 1.5, .26, .005]], a, 6).as('metal').cyl(.045, .045, .05, BRASS, 0, .06, -.045, 0, 0, 1.57, 8).as('cloth').box(.005, .75, .005, '#d9d2c0', 0, 1.13, .28).box(.13, .13, .012, b, 0, .73, .29, 0, 0, .78); return g;
-    case 'bow': g.as('wood').tube([[0, -.62, -.12, .008], [0, -.42, .02, .017], [0, -.12, .09, .024], [0, 0, .075, .026], [0, .12, .09, .024], [0, .42, .02, .017], [0, .62, -.12, .008]], a, 6).as('cloth').cyl(.03, .03, .13, GRIP, 0, 0, .075).box(.006, 1.24, .006, b, 0, 0, -.12); return g;
-    case 'staff': g.as('wood').tube([[0, -.75, 0, .022], [.012, -.2, .01, .027], [-.01, .4, 0, .026], [.02, .7, .01, .03], [.1, .82, 0, .028], [.1, .98, 0, .022], [.02, 1.03, 0, .01]], a, 6).tube([[0, .68, 0, .026], [-.08, .8, 0, .022], [-.07, .92, 0, .008]], a, 5); g.glow.ico(.062, b, .015, .87, 0, 1).ico(.03, '#ffffff', .03, .89, .035, 0); return g;
-    case 'shield': return shield(a, b);
-    case 'arrow': return g.as('wood').cyl(.011, .011, .62, '#a97f4e', 0, .3).as('metal').cone(.035, .11, a, 0, .66, 0, 0, 0, 0, 4).as('cloth').box(.075, .13, .006, b, 0, .06, 0).box(.006, .13, .075, b, 0, .06, 0);
-  } return null;
-}
-/** a curved shield, facing -x when worn on the left arm */
-function shield(a: string, b: string) { const g = G().as('metal'), ys = [-.36, -.28, -.12, .08, .24, .3], w = [.02, .13, .22, .25, .24, .19]; const P = (i: number, u: number, o = 0) => [Math.cos(u) * -.09 - o, ys[i], Math.sin(u) * w[i] / .84], T = [-1, -.5, 0, .5, 1]; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { const c = i === 0 || i === 4 || j === 0 || j === 3 ? a : b; g.quad(P(i, T[j]), P(i, T[j + 1]), P(i + 1, T[j + 1]), P(i + 1, T[j]), c); g.quad(P(i, T[j + 1], -.03), P(i, T[j], -.03), P(i + 1, T[j], -.03), P(i + 1, T[j + 1], -.03), '#4a3525'); } return g.ico(.055, BRASS, -.1, .05, 0, 1); }
-
+const BRASS = '#b98d3e';
 /** shirts, armour and robes. The origin is the hip, the shoulders are at y .53 */
 export function torso(kind: string, top: string, trim: string, skin = '#c98d62', leg = '#5b4a3c'): Geo {
   const g = P(), dark = shade(top, .72), N = 18;
@@ -48,12 +29,5 @@ export const forearm = (kind: string, top: string, trim: string, skin: string, b
 export const thigh = (kind: string, c: string, trim: string) => kind === 'plate' ? P().as('metal').loft([[-.44, .072, .078], [-.36, .07, .078], [-.05, .094, .1], [.03, .09, .095]], [trim, c, c], 12) : P().as('cloth').loft([[-.45, .064, .07], [-.2, .08, .088], [.03, .092, .1]], c, 12);
 export const shin = (kind: string, c: string, trim: string, boot: string, cuff: string, soles = true) => { const g = P(); if (kind === 'plate') g.as('metal').loft([[-.38, .056, .06], [-.15, .072, .08], [0, .066, .072]], c, 12).ico(.062, trim, 0, .005, .045, 1); else g.as('cloth').loft([[-.36, .054, .058], [-.14, .068, .074, 0, -.008], [.02, .065, .071]], c, 12); if (soles) g.add(bootGeo(boot, cuff)); return g; };
 export function bootGeo(c: string, cuff: string) { const g = P().as('cloth').loft([[-.41, .06, .07], [-.3, .062, .068], [-.17, .076, .084]], c, 8).loft([[-.21, .08, .088], [-.15, .084, .092]], cuff, 8); const f = P().as('cloth').loft([[-.09, .05, .045, 0, .045], [0, .062, .06, 0, .035], [.1, .066, .05, 0, .045], [.19, .05, .034, 0, .06], [.215, .02, .015, 0, .07]], c, 8).turn(1.5708); g.add(f, 0, -.42, .02); return g.box(.118, .03, .27, shade(c, .5), 0, -.485, .055); }
-export function hatGeo(kind: string, a: string, b: string, id = ''): Geo {
-  const g = G(), N = 12;
-  if (kind === 'straw') return g.as('straw').loft([[.2, .3, .31], [.225, .31, .32], [.25, .13, .145]], a, 14).loft([[.24, .135, .148], [.33, .12, .13], [.375, .07, .08], [.385, .0, .0]], a, N).as('cloth').loft([[.245, .14, .153], [.285, .133, .146]], b, N);
-  if (kind === 'helm') { g.as('metal').loft([[.215, .142, .158], [.3, .137, .152], [.37, .1, .112], [.41, .04, .045], [.42, 0, 0]], a, N).loft([[.205, .148, .165], [.245, .148, .165]], b, N).loft([[-.01, .112, .12, 0, .01], [.1, .135, .15], [.22, .142, .158]], a, 12, [.1, .9], true).box(.026, .14, .02, b, 0, .155, .162).loft([[.24, .014, .16], [.35, .014, .15], [.44, .014, .1], [.455, .01, .02]], b, 8); if (id === 'miner_lamp') { g.as('metal').cyl(.04, .05, .05, '#6b5330', 0, .28, .16, 1.57); g.glow.ico(.035, '#ffe08a', 0, .28, .19, 1); } return g; }
-  if (kind === 'cap') return g.as('cloth').loft([[-.06, .1, .06, 0, -.09], [.06, .138, .11, 0, -.045], [.21, .14, .125, 0, -.03]], a, 12, [.2, .8], true).loft([[.2, .142, .158, 0, -.006], [.3, .136, .148, 0, -.012], [.37, .09, .1, 0, -.04], [.39, .03, .04, 0, -.07], [.395, 0, 0, 0, -.07]], a, N).loft([[.195, .147, .164, 0, -.004], [.235, .146, .162, 0, -.004]], b, N);
-  g.as(id === 'tatter_hat' ? 'straw' : 'cloth').loft([[.195, .27, .28, 0, 0], [.215, .28, .29], [.245, .14, .153]], a, 14).loft([[.24, .142, .155], [.36, .105, .115, 0, -.01], [.5, .062, .068, .012, -.04], [.6, .03, .032, .035, -.1], [.63, .0, .0, .06, -.15]], a, N).as('cloth').loft([[.245, .147, .16], [.295, .134, .147]], b, N); return g;
-}
 export const capeGeo = (a: string, b: string) => G().as('cloth').loft([[-1.12, .25, .2, 0, -.05], [-1.06, .248, .198, 0, -.05], [-.5, .22, .165, 0, -.02], [-.08, .2, .13], [.02, .165, .1]], [b, a, a, a], 10, [.27, .73], true).loft([[-.05, .185, .15], [.02, .16, .125], [.045, .11, .1]], b, 12);
 export const charmGeo = (a: string, b: string, cord = true) => { const g = G(); if (cord) g.as('cloth').tube([[-.075, .1, -.03, .006], [-.05, .02, .012, .006], [0, -.03, .022, .006], [.05, .02, .012, .006], [.075, .1, -.03, .006]], '#5b3d26', 5); g.as('metal').loft([[-.11, 0, 0, 0, .025], [-.07, .03, .014, 0, .025], [-.035, .012, .008, 0, .025]], a, 6); g.glow.ico(.014, b, 0, -.07, .041, 0); return g; };

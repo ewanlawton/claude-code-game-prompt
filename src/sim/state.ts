@@ -2,17 +2,18 @@ import {SAVE_VERSION, BAG_SLOTS, BUILD} from '../config';
 import {SKILLS, type Skill} from './xp';
 import type {Slot} from '../data/items';
 import {BADGE_IDS} from '../data/badges';
+import {PLAIN, type Style} from '../data/wardrobe';
 export interface Stack { id: string; n: number }
 export interface QState { s: number; c: Record<string, string[] | number>; t: number; done?: boolean }
 export interface Save {
-  v: number; build: string; name: string; look: {skin: string; hair: string; style: string; top: string; leg?: string; beard?: boolean; k?: number; sex?: 'm'|'f'; eye?: string; nose?: number};
+  v: number; build: string; name: string; look: Style;
   map: 'cradle'|'windreach'; x: number; z: number; xp: Record<Skill, number>; hp: number; energy: number; running: boolean;
   bag: (Stack|null)[]; gear: Partial<Record<Slot, Stack>>; bank: Stack[]; keys: string[]; coins: number;
   quests: Record<string, QState>; flags: Record<string, boolean>; time: number; ticks: number; deaths: number; kills: Record<string, number>;
   stance: 'power'|'even'|'guard'; spell: string; retaliate: boolean; talked: Record<string, number>; made: boolean; tested?: boolean;
   /** given by the tutors of the Cradle, in the order you earned them */ badges: string[]; /** how often each thing has been gathered or made */ tally: Record<string, number>; /** how many goals of each Path have been collected */ paths: Record<string, number>;
 }
-export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {skin: '#d99c6c', hair: '#5a2f1b', style: 'short', top: '#3f7f86'}, map: 'cradle', x: 8, z: 46,
+export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {...PLAIN}, map: 'cradle', x: 8, z: 46,
   xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, energy: 100, running: false, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
   quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}});
 
@@ -22,6 +23,8 @@ const MIGRATE: Record<number, (s: any) => void> = {
   1: s => { if (s.map === 'cradle') { s.x = 8; s.z = 46; } if (s.quests?.cradle && !s.quests.cradle.done) { delete s.quests.cradle; s.redo = true; } },
   // 2 to 3: Foraging became Thieving (what you learned carries over), and the Cradle teaches running first and hands out badges
   2: s => { s.xp.thieving = s.xp.foraging || 0; delete s.xp.foraging; const c = s.quests?.cradle; s.badges = c?.done ? [...BADGE_IDS] : []; if (c && !c.done) { delete s.quests.cradle; s.redo = true; if (s.map === 'cradle') { s.x = 8; s.z = 46; } } if (c?.done) s.flags = {...s.flags, dressed: true}; const q = s.quests?.soup; if (q && !q.done) q.c = {}; },
+  // 3 to 4: many more ways to look. What you chose is kept, and the arrivals book opens once so you can use the new pages
+  3: s => { const l = s.look || {}; s.look = {...PLAIN, ...l, fuzz: l.beard ? 'short' : 'none'}; delete s.look.beard; delete s.look.nose; if (s.made) s.flags = {...s.flags, remake: true}; },
 };
 export function fixSave(raw: any): Save {
   if (!raw || typeof raw !== 'object' || !raw.xp || !raw.bag) throw Error('That is not a save.');

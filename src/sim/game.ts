@@ -1,4 +1,5 @@
 /** The rules of the game. No graphics in here: screens listen to `events` and call the public methods. */
+import {HAIRS, LEGS, SKINS, TOPS} from '../data/wardrobe';
 import {DAY_TICKS, DEATH_COIN_CAP, DEATH_COIN_LOSS} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
 import {MARKS, MOBS, OBJ, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, type MobDef, type Recipe} from '../data/things';
@@ -21,11 +22,7 @@ export interface Dialogue { lines: {who: string; name: string; text: string}[]; 
 const ORDER: Record<Style, Style> = {melee: 'ranged', ranged: 'magic', magic: 'melee'}; // each style beats the next
 export const WEAPON_SKILL: Record<Style, Skill> = {melee: 'might', ranged: 'aim', magic: 'spellcraft'};
 const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
-export const HAIRS: [string, string][] = [['#2e2622','black'],['#5a2f1b','brown'],['#8a4a22','chestnut'],['#d8743a','red'],['#d9a441','golden'],['#d8d2c6','silver'],['#8fae9a','moss green'],['#7a5aa8','violet']];
-/** trouser colours */
-export const LEGS: [string, string][] = [['#5b4a3c','brown'],['#3d342e','dark'],['#4b5b72','blue'],['#5f6f4a','moss'],['#7a3f34','rust'],['#8f7f60','sand']];
-export const TOPS: [string, string][] = [['#3f7f86','teal'],['#a4532f','rust'],['#5f7a4a','green'],['#4f5fa8','blue'],['#8a3f4c','plum'],['#c99a3e','gold'],['#4b4b55','charcoal'],['#c46a8a','pink']];
-export const SKINS = ['#f3cfae','#e6b48a','#d99c6c','#c98d62','#a86f48','#8a5a3c','#6b4430','#4f3223'];
+export {HAIRS, SKINS, TOPS, LEGS};
 HAIRS.forEach(([c, n]) => HAIR[c] = n); TOPS.forEach(([c, n]) => TOP[c] = n);
 
 export class Game {
@@ -263,6 +260,7 @@ export class Game {
     if (d.station) return this.emit('open', {panel: 'make', id: d.station});
     if (d.shop || o.id === 'c_general') return this.emit('open', {panel: 'shop', id: d.shop || 'general'});
     if (d.id === 'lantern') { this.say(d.look); this.s.hp = this.maxHp(); this.s.energy = 100; this.emit('sound', {s: 'glint'}); this.say('Its light mends you.', 'good'); return; }
+    if (d.id === 'mirror') return this.emit('mirror');
     if (d.id === 'watergate') return this.openLines(['note: ' + this.gateText()]);
     this.emit('look', {text: d.look, name: d.name}); this.say(d.look, 'look');
   }

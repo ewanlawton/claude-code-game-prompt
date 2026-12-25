@@ -20,14 +20,14 @@ What matters most to the owner: choosing your character, models, animation, grap
 | # | What | Before | Now | Weakest thing about it | What would make it a 9 |
 |---|---|---|---|---|---|
 | 1 | Choosing your character | 4 | | 5 lists, one shirt shape, 11 hairs that look alike, a bare blue background | 20 hairs, 8+ of every garment, faces, builds, a big turning figure in a place from the story |
-| 2 | Creatures | 3 | | Tubes and balls stuck together. The Gloamling is a purple peg | Sculpted bodies with weight, faces and moods |
+| 2 | Creatures | 3 | 5 | Tubes and balls stuck together. The Gloamling is a purple peg | Sculpted bodies with weight, faces and moods |
 | 3 | Townspeople | 5 | | Same height, same shoulders, same boots, same long neck and face. Three wear the same robe | You know each one from their outline |
-| 4 | Buildings | 4 | | One box with one roof, recoloured | Crooked, chunky, each shaped by who lives there |
+| 4 | Buildings | 4 | 7 | One box with one roof, recoloured | Crooked, chunky, each shaped by who lives there |
 | 5 | Gear you wear | 4 | | Three metals, one shape, three colours | Each tier has its own outline. The best looks heroic |
 | 6 | Fighting moves | 4 | | One swing for sword, mace, axe and fists. No flinch, block or fall | Each weapon has its own wind-up, hit and settle. Bodies react |
 | 7 | Interface frames | 5 | | Flat blue boxes with a thin line. Looks like a website | Carved, riveted, layered, with real depth and small ornaments |
 | 8 | Item icons | 5 | | Thin things vanish. Bars, logs, crystals and bundles are one shape recoloured | One set with bold shapes, thick outlines and the same light |
-| 9 | Ground and light | 5 | | One flat green everywhere, weak shadows, no sense of height | Colour changes as you walk, warm light, cool shade, wind and drifting cloud shadow |
+| 9 | Ground and light | 5 | 6.5 | One flat green everywhere, weak shadows, no sense of height | Colour changes as you walk, warm light, cool shade, wind and drifting cloud shadow |
 | 10 | Skill panel, spells, style | 5 | | Rows of boxes with small print | Medallions you want to fill |
 | 11 | Walk, run, idle | 6 | | Smooth but everybody moves alike | Posture and stride suit the person |
 | 12 | Level-up, quest done, defeat | 6 | | Same box each time, plain defeat screen | Each has its own ceremony |
@@ -35,7 +35,7 @@ What matters most to the owner: choosing your character, models, animation, grap
 | 14 | Trees, rocks, plants | 6 | | Trees good. All ore rocks share one shape. Two flowers share one | Type and tier clear from the outline |
 | 15 | Fish and fishing spots | 7 | | Good badges, dull water | Leaping fish, rings and light |
 | 16 | Map | 5 | | Square pixels, plain | Inked on parchment, readable |
-| 17 | Insides of houses | 5 | | Furniture along the walls | Clutter that says who lives there |
+| 17 | Insides of houses | 5 | 5 | Furniture along the walls | Clutter that says who lives there |
 | 18 | Title, fall, landing, farewell | 7 | | Good. The island on the title looks thin | The new light and shapes |
 | 19 | Reasons to keep playing | 5 | | No record of what you have found, no trophies, no pets | A collection log, feats, rare followers |
 | 20 | Skill choices | 5 | | Glints only | A relaxed way and a fast way in every skill |
@@ -56,6 +56,20 @@ What matters most to the owner: choosing your character, models, animation, grap
 - Names and signs must stay clear of each other in a crowd.
 - The tutorial hides the panel buttons as eight empty boxes, which looks broken.
 - The place name stays on screen when you arrive somewhere by magic (seen in test pictures).
+
+## What fresh eyes said
+**After round 1 (a helper that had not seen the game before).** Overall look 6.5, light 6.5 (night 5), ground 6.5, buildings 7.5 outside and 5 with the roof off, people 5.5, Nibbler 7, other creatures 5, interface 6.5, icons 6. "Big, obvious improvement?" Not yet: most players would need the two pictures side by side. To do:
+- [ ] A roof beam hangs in the air when a roof hides (windreach 24,50); a neighbour's roof fills the screen at distance 14.
+- [ ] Cut-away houses look like white trays: keep back walls tall, thin dark top edge, more clutter.
+- [ ] One long stern face for everyone, a child with an adult's face, carved lumps of hair (round 2).
+- [ ] The hero is beige: needs one strong colour (round 2).
+- [ ] Stoneback looks like the ore round it. Gloamling is a cone, hogs are black blobs, cage rats are the old ones (round 4).
+- [ ] Barley looks like spikes in a doormat (round 4).
+- [ ] Midnight from above is a dim brown day: bluer, darker, warm pools at lamps and windows.
+- [ ] Grass swings from acid yellow to green in big soft blotches: halve it, break it up.
+- [ ] Caves are flat pale beige: dark violet walls, pools of crystal and torch light.
+- [ ] Three skill icons are dark mud on navy; item icons are thin (round 3).
+- [ ] Bugs: black spikes in the grass at the cliff (43,13 and 46,14), a dark slab at the top of the view (49,9 and 43,13), chimney smoke is a big polygon, place name covers the hero's face, name labels overlap, shirt colours in the character maker come out wrong, ghost figure drawn over people close up, dotted fades look like noise.
 
 ## Needs the owner's decision
 (ideas for new quests and story go here, not into the game)
