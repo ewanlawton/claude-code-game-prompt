@@ -67,9 +67,9 @@ export function frame(k: {female: boolean; build: string}) { const J = JOINT(k.f
   N.hd = hd; for (const n of ['jw', 'ey', 'hr'] as Bone[]) N[n] = J[n].map((v, i) => hd[i] + (v - J.hd[i]) * H) as V3; for (const n of ['hd', 'jw', 'ey', 'hr'] as Bone[]) s[n] = [H, H, H]; for (const n of ['cp', 'c2'] as Bone[]) { s[n] = [b.ch, 1, 1]; N[n][2] = J[n][2] * b.cz; } return {J, N, s, neck: b.neck}; }
 const HY = 1.56; // the chin
 /** face shapes: how much wider the jaw, cheeks and temples are, how much longer the chin, how far it juts */
-const SHAPE: Record<string, [number, number, number, number, number]> = {oval: [-.05, 0, 0, 0, 0], square: [.36, -.03, .03, .01, .7], round: [.2, .31, .02, -.09, -.7], long: [-.08, -.1, -.03, .16, .4], heart: [-.36, .14, .17, .02, 0], broad: [.36, .3, .17, -.02, .3], narrow: [-.26, -.2, -.12, .06, -.3], craggy: [.17, .22, -.08, .07, 1.6]};
+const SHAPE: Record<string, [number, number, number, number, number]> = {oval: [-.05, 0, 0, 0, 0], square: [.46, -.05, .03, .02, 1], round: [.26, .38, .03, -.11, -.8], long: [-.1, -.13, -.04, .22, .6], heart: [-.44, .19, .2, .03, 0], broad: [.46, .36, .17, -.02, .4], narrow: [-.32, -.23, -.13, .08, -.3], craggy: [.22, .27, -.1, .1, 2.1]};
 /** noses: length, width, a bump half way, and how far the tip lifts */
-const NOSE: Record<string, [number, number, number, number]> = {straight: [1, 1, 0, 0], small: [.62, .92, 0, .5], long: [1.42, .95, 0, -.4], hooked: [1.32, 1, 1, -.9], button: [.8, 1.3, -.4, 1.3], broad: [1, 1.6, 0, 0], sharp: [1.3, .78, 0, .5]};
+const NOSE: Record<string, [number, number, number, number]> = {straight: [1, 1, 0, 0], small: [.5, .84, 0, .7], long: [1.62, .95, .2, -.7], hooked: [1.46, 1.04, 1.7, -1.3], button: [.8, 1.55, -.5, 1.9], broad: [1.05, 1.95, .2, -.1], sharp: [1.48, .66, 0, .8]};
 export interface Kit extends Spec { hatKind: string; hatA: string; hatB: string; hatId: string; cape?: string; capeB?: string; charm?: string[]; quiver?: string; fat: number; long: number; build: string; face: string; snout: string }
 
 /** what each kind of top is usually worn with */
