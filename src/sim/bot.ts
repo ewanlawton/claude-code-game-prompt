@@ -60,7 +60,7 @@ export class Bot {
     }
     if (!done()) throw Error('Could not defeat ' + mob);
   }
-  *food(n: number): Run { const g = this.g; const have = () => g.s.bag.reduce((a, b) => a + (b && ITEMS[b.id].food || 0), 0); let i = 0; while (have() < n && i++ < 60) { yield* this.roomy(2); if (g.s.coins >= 60) { yield* this.shop('food'); g.buy('food', g.s.coins > 100 ? 'herring' : 'bread', 3); yield; } else yield* this.craft('minnow', 1); } }
+  *food(n: number): Run { const g = this.g; const have = () => g.s.bag.reduce((a, b) => a + (b && ITEMS[b.id].food || 0), 0); let i = 0; while (have() < n && i++ < 14) { yield* this.roomy(2); if (g.s.coins >= 60) { yield* this.shop('food'); g.buy('food', g.s.coins > 100 ? 'herring' : 'bread', 3); yield; } else yield* this.craft('minnow', 1); } }
   *solve(q: any, goal: Goal): Run {
     const g = this.g, met = () => g.s.quests[q.id].done || !g.stepOf(q).goals.includes(goal) || g.goalMet(q, goal);
     if ('talk' in goal) { const st = g.stepOf(q); if (st.take) for (const i in st.take) if (!item(i).key) yield* this.get(i, st.take[i]); return yield* this.talk(goal.talk); }
