@@ -81,6 +81,8 @@ const DEEP = [.5, .62, .7, .4, .62, .7, .5, .8, .7, .45, .4, .55, .3, .62, .72, 
 /** anything between the camera and this spot thins out, so trees and roofs never hide the player */
 export const PEEK = {eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}, /** 1 when the screen can blend see-through things smoothly, 0 when it has to use dots */ fine: {value: 1}};
 export const time = {value: 0};
+/** 0 while the world is drawn, so that people and creatures can be told apart and inked; 1 for pictures */
+export const TAG = {value: 0};
 /** light that every surface shares: the bright rim from the sky, and the shadows of passing clouds */
 export const AIR = {rim: {value: new T.Color('#9fc4e8')}, cloud: {value: 0}, sun: {value: new T.Color('#fff1d2')}};
 export const NOISE = `float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -108,14 +110,14 @@ ${peek ? `if (pOn > .5) { float keep = 1.; ${THIN} float th = fract(52.9829189 *
 if (L == 7 || L == 8 || L == 15) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
 else if (a.y > a.x && a.y > a.z) { uv = vOP.xz; gx = dx.xz; gy = dy.xz; } else if (a.x > a.z) { uv = vOP.zy; gx = dx.zy; gy = dy.zy; } else { uv = vOP.xy; gx = dx.xy; gy = dy.xy; }
 float k = SC[L]; diffuseColor.rgb *= mix(1., textureGrad(surf, vec3(uv * k, float(L)), gx * k, gy * k).r * 2., DEEP[L]); }`).replace('#include <opaque_fragment>', `outgoingLight -= reflectedLight.directDiffuse * (1. - vSun) * .42;
-{ vec3 V = normalize(vViewPosition), U = (viewMatrix * vec4(0., 1., 0., 0.)).xyz; float f = 1. - saturate(dot(normal, V)); outgoingLight += rim * f * f * f * (dot(normal, U) * .5 + .5) * (.12 + diffuseColor.rgb * .9);
+{ vec3 V = normalize(vViewPosition), U = (viewMatrix * vec4(0., 1., 0., 0.)).xyz; float f = 1. - saturate(dot(normal, V)), up = dot(normal, U); outgoingLight *= mix(vec3(.74, .78, 1.0), vec3(1.1, 1.05, .95), smoothstep(-.7, .9, up)); outgoingLight += rim * f * f * f * (up * .5 + .5) * (.12 + diffuseColor.rgb * .9);
 #if NUM_DIR_LIGHTS > 0
 if (L == 10 || L == 12) { float h = saturate(dot(normal, normalize(directionalLights[0].direction + V))); outgoingLight += directionalLights[0].color * (L == 10 ? diffuseColor.rgb * (pow(h, 26.) * 1.3 + pow(h, 5.) * .16) : vec3(pow(h, 22.) * .05)); }
 #endif
 }
 #include <opaque_fragment>`);
 };
-MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n#include <opaque_fragment>'); }; BODY.customProgramCacheKey = () => 'body';
+MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n#include <opaque_fragment>\n gl_FragColor.a = tagged;').replace('void main() {', 'uniform float tagged; void main() {'); s.uniforms.tagged = TAG; }; BODY.customProgramCacheKey = () => 'body';
 /** people: the same surface with a painted picture on it */
 export const folk = (map: T.Texture) => { const m = new T.MeshLambertMaterial({vertexColors: true, map}); m.onBeforeCompile = BODY.onBeforeCompile; m.customProgramCacheKey = () => 'folk'; m.userData.folk = true; return m; };
 /** one for each roof, because a roof melts away as a whole when it would hide you */

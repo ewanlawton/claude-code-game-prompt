@@ -46,3 +46,25 @@
 - Children cannot be pickpocketed.
 - Skill guide: entries from the game's own data first, then `src/data/ahead.ts`, clearly marked as not open yet. The level 100 reward is a small star that follows you.
 - Compare calls a weapon better by damage over time, and anything else by the sum of its numbers.
+
+## Style rules (settled in evolve round 1)
+**The look in one line:** a hand-painted story world. Bold shapes, warm low sun, cool violet shade, ink round everything alive.
+
+Three ways were weighed for the world:
+1. *Flat, sharp, few colours.* Easy to read, but it threw away the painted faces and clothes the owner chose.
+2. *Keep the surfaces, only change the light.* Safe, but side by side it looked like the same game.
+3. **Hand-painted (chosen).** Every object fades from cool at its foot to warm at its top, shapes are thicker and crooked, and living things have an ink line. It changed every picture at once and keeps the detailed people.
+
+Three ways for creatures: more balls and tubes; ready-made model files; **clay (chosen)**: lumps melted together in code when the game starts (`src/view/sculpt.ts`). Clay gives smooth, solid bodies, needs no downloads and is all our own.
+
+- **Shape first.** Every person, creature, tool and house must be known by its outline alone. Thicken handles, blades, posts and frames past real life. One big shape, two medium, a few small.
+- **Nothing is perfectly straight.** Roofs sag, chimneys lean, kerb stones wobble. Machines and castles are the straightest things here.
+- **Light:** sun low and warm from one side, sky light cool. Shade goes blue-violet, never grey or black. Deep shade only where things meet.
+- **Ground:** colour changes as you walk: deep green, yellow-green, dry gold, teal. Paths are pale in the middle and damp at the sides. Grass dries beside a path and turns to leaf litter under trees.
+- **Colour jobs:** gold is for reward and headings. Red with white is for danger. Bright stripes mean a shop. Blue names are the law. Pure white and pure black are never painted on a surface.
+- **Ink line:** only on people, creatures and what they hold, so the eye finds them first.
+- **People:** real proportions with a slightly large head, hands and feet. Six builds. Faces painted, eyes large enough to read from the game's own camera.
+- **Creatures:** a mood first ("grumpy", "vain", "tired"), then a body to carry it. Big eyes or none. A fight move has a wind-up you can see, the hit lands .22 seconds in.
+- **Houses:** no two alike. Shape says who lives there: height, roof, awning, sign, chimney, ivy.
+- **Camera:** a little lower than the old game (`pitch` .66), so fronts, faces and sky show. A roof beside the camera melts away.
+- **Low graphics** keeps shapes, colours and the ink line. It loses sharpness, shadows and glow.

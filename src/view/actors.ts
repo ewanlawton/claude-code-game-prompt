@@ -3,31 +3,33 @@ import * as T from 'three';
 import {BODY, Geo, GLOW, MAT, mesh as solid, shade} from './geo';
 const mesh = (g: Geo) => { const m = solid(g); m.traverse((o: any) => { if (o.material === MAT) o.material = BODY; }); return m; };
 import {bootGeo, G, hatGeo, held} from './wear';
-import {bodyMesh, BONES, JOINT, kitOf, skeleton, type Bone, type GearLook} from './body';
+import {bodyMesh, BONES, frame, kitOf, skeleton, type Bone, type GearLook} from './body';
 import {move, Mover} from './motion';
 import {ITEMS} from '../data/items';
+import {BEASTS, build as beast, drive} from './beasts';
 import type {Look} from '../data/people';
 export {held};
 export type {GearLook};
 /** how tall people are drawn, against the metres they are built in */
-const TALL = 1.27;
+const TALL = 1.24;
 export class Actor {
   root = new T.Group(); body = new T.Group(); limbs: Record<string, T.Object3D> = {}; hand = new T.Group(); off = new T.Group(); t = Math.random() * 9; tool = ''; label?: string; flash = 0; hgt = 1.95; kind = 'person'; spin = 0; robe = false;
   /** the walk still to be shown, how fast, how far walked, and how long the current action has run */
   way: number[][] = []; pace = 0; dist = 0; act = ''; at = 0; moving = 0; seen = false; /** a blow that has not landed yet: seconds to go */ late = 0; lit = false; /** how far a blow has pushed it back */ kick = 0; kz = 0;
   /** people only: joints, how they are moving, the skin itself, and the left hand */
   bones: Record<Bone, T.Bone> | null = null; mv!: Mover; big = 1; skin: T.SkinnedMesh | null = null; left = new T.Group(); free: (() => void) | null = null; /** full detail close to, fewer corners further off */ near: ((on: boolean) => void) | null = null;
+  /** creatures made of clay: where each joint rests */ beast = false; rest: Record<string, T.Vector3> = {}; seed = Math.random() * 6; stride = 0; ow = 0; /** 0 alive, up to 1 fallen */ dead = 0;
   constructor() { this.root.add(this.body); }
   part(name: string, g: Geo, x: number, y: number, z: number, on: T.Object3D = this.body) { const p = new T.Group(); p.position.set(x, y, z); if (g.p.length || g.g) p.add(mesh(g)); this.limbs[name] = p; on.add(p); return p; }
   hold(id: string, off = '') { const k = id + '|' + off; if (k === this.tool) return; this.tool = k; for (const h of [this.hand, this.off, this.left]) { h.traverse(o => (o as T.Mesh).geometry?.dispose()); h.clear(); } const h = held(id); if (h) (ITEMS[id]?.shape === 'bow' && this.bones ? this.left : this.hand).add(mesh(h)); const o = off && held(off); if (o) this.off.add(mesh(o)); }
-  dispose() { this.root.traverse(o => { const m = o as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.dispose(); else if (m.isMesh) m.geometry.dispose(); }); this.free?.(); this.root.removeFromParent(); }
+  dispose() { this.root.traverse(o => { const m = o as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.dispose(); if (m.isMesh && !m.geometry.userData.keep) m.geometry.dispose(); }); this.free?.(); this.root.removeFromParent(); }
 }
 const STAFF = /staff|rod/;
 export function person(l: Look, gear: GearLook = {}, size = 512) {
-  const a = new Actor(), k = kitOf(l, gear), body = bodyMesh(k, size), J = JOINT(k.female), bones = skeleton(k.female), m = new T.SkinnedMesh(body.g, body.m), list = BONES.map(n => bones[n]);
+  const a = new Actor(), k = kitOf(l, gear), body = bodyMesh(k, size), J = frame(k).N, bones = skeleton(k), m = new T.SkinnedMesh(body.g, body.m), list = BONES.map(n => bones[n]);
   a.bones = bones; a.mv = new Mover(); a.mv.stand = l.stand || (k.id % 5 === 0 ? 'hips' : k.id % 5 === 1 ? 'hold' : 'rest'); a.robe = k.fit === 'robe'; a.body.add(bones.hp); a.body.add(m); bones.hp.updateMatrixWorld(true); m.bind(new T.Skeleton(list, list.map((_, i) => new T.Matrix4().makeTranslation(...J[BONES[i]].map(v => -v) as [number, number, number]))), new T.Matrix4()); m.castShadow = m.receiveShadow = true; m.boundingSphere = new T.Sphere(new T.Vector3(0, 1, 0), 1.7); a.skin = m; a.free = body.free; a.near = on => { const g = on ? body.g : body.lite(); if (m.geometry !== g) m.geometry = g; };
   if (body.glow) { const q = new T.SkinnedMesh(body.glow, GLOW); q.bind(m.skeleton, m.bindMatrix); q.boundingSphere = m.boundingSphere; a.body.add(q); }
-  for (const n of ['to', 'ch', 'hd', 'la', 'ra', 'lf', 'rf', 'll', 'rl', 'ls', 'rs'] as const) a.limbs[n] = bones[n]; a.hand.position.set(.012, -.075, .004); a.off.position.set(.05, -.12, 0); bones.rh.add(a.hand); a.left.position.set(-.012, -.075, .004); a.left.rotation.x = Math.PI / 2; bones.lh.add(a.left); bones.lf.add(a.off); a.off.rotation.y = Math.PI;
+  for (const n of ['to', 'ch', 'hd', 'la', 'ra', 'lf', 'rf', 'll', 'rl', 'ls', 'rs'] as const) a.limbs[n] = bones[n]; a.hand.position.set(.014, -.092, .005); a.hand.scale.setScalar(1.12); a.left.scale.setScalar(1.12); a.off.scale.setScalar(1.12); a.off.position.set(.05, -.12, 0); bones.rh.add(a.hand); a.left.position.set(-.014, -.092, .005); a.left.rotation.x = Math.PI / 2; bones.lh.add(a.left); bones.lf.add(a.off); a.off.rotation.y = Math.PI;
   a.big = (l.k || 1) * TALL; a.body.scale.setScalar(a.big); if ((l.k || 1) < .8) bones.hd.scale.setScalar(1.22); a.hgt = 1.86 * a.big; a.mv.now.set(a.mv.to); animate(a, 'idle', 0, .001); return a;
 }
 const eyes = (g: Geo, x: number, y: number, z: number, r = .05, c = '#16100b') => { const l = g.lay; g.as('plain'); for (const s of [-1, 1]) g.ico(r, c, s * x, y, z, 1).ico(r * .35, '#fffaf0', s * x + r * .3, y + r * .45, z + r * .7, 0); g.lay = l; return g; };
@@ -35,7 +37,7 @@ const eyes = (g: Geo, x: number, y: number, z: number, r = .05, c = '#16100b') =
 const along = (r: number[][], c: string | string[], n = 10, s: 'fur'|'stone'|'cloth'|'bark'|'leaf' = 'fur') => G().as(s).soft(s === 'stone' ? .8 : .2).loft(r.map(([z, w, h, x = 0, y = 0]) => [z, w, h, x, -y]), c, n).turn(1.5708);
 const paws = (a: Actor, c: string, x: number, y: number, z0: number, z1: number, r: number) => { for (const [n, s, z] of [['ll', -1, z0], ['rl', 1, z0], ['l2', -1, z1], ['r2', 1, z1]] as [string, number, number][]) a.part(n, G().as('fur').soft(.2).loft([[-y, r * .8, r * 1.1, 0, r * .4], [-y + r * .7, r * .75, r, 0, r * .25], [-y * .5, r * .7, r * .75], [y * .25, r * 1.25, r * 1.5]], [shade(c, .6), c, c], 7), s * x, y, z); };
 export function creature(id: string): Actor {
-  const a = new Actor(); a.kind = id; const b = G().soft(.25);
+  const a = new Actor(); a.kind = id; const B = BEASTS[id]; if (B) { const k = beast(id); a.beast = true; a.limbs = k.by; for (const j in k.by) a.rest[j] = k.by[j].position.clone(); a.body.add(...k.tops, k.mesh); if (k.glow) a.body.add(k.glow); a.near = k.near; a.body.scale.setScalar(B.size); a.hgt = B.hgt * B.size; animate(a, 'idle', 0, .5); return a; } const b = G().soft(.25);
   if (id === 'nibbler' || id === 'cagerat') {
     const c = id === 'nibbler' ? '#9a7348' : '#6f6a66', belly = shade(c, 1.35); b.add(along([[-.42, .05, .05, 0, .28], [-.34, .17, .17, 0, .3], [-.12, .235, .23, 0, .33], [.12, .19, .19, 0, .31], [.26, .12, .13, 0, .33]], [c, c, c, c], 10)).as('fur').ico(.17, belly, 0, .22, -.08, 1, 0, .7, .95, 1.4); a.body.add(mesh(b));
     const h = G().add(along([[-.08, .1, .1], [.04, .125, .125, 0, .01], [.15, .095, .09, 0, -.01], [.27, .045, .042, 0, -.045], [.31, 0, 0, 0, -.05]], c, 10)); h.as('skin').ico(.026, '#c97a76', 0, -.045, .305, 0); for (const s of [-1, 1]) { h.as('skin').cyl(.085, .085, .018, '#b98a78', s * .1, .12, .0, 1.35, 0, s * -.35, 9).as('fur').cyl(.095, .095, .016, shade(c, .85), s * .1, .12, -.012, 1.35, 0, s * -.35, 9).as('plain').box(.016, .05, .01, '#e8dfc4', s * .012, -.09, .28); for (let i = 0; i < 3; i++) h.box(.13, .004, .004, '#d8cbb0', s * .09, -.04 - i * .014, .24, 0, s * (.3 + i * .15), s * (.15 - i * .15)); } eyes(h, .07, .035, .165, .026); a.part('hd', h, 0, .37, .3);
@@ -90,6 +92,7 @@ const L = (a: number, b: number, k: number) => a + (b - a) * k;
 export function animate(a: Actor, act: string, _beat: number, dt: number) {
   a.body.position.z += a.kz; a.kz = 0; a.t += dt; if (act !== a.act) { a.act = act; a.at = 0; } else a.at += dt; const t = a.t, m = a.limbs, S = Math.sin, C = Math.cos, go = act === 'walk' || act === 'run', run = act === 'run'; const k = Math.min(1, dt * (go ? 18 : 12));
   if (a.bones) { const sh = ITEMS[a.tool.split('|')[0]]?.shape || '', of = a.tool.split('|')[1]; move(a as any, act, dt, {staff: STAFF.test(sh), bow: sh === 'bow', tool: !!sh && sh !== 'bow', shield: !!of}); a.body.position.y = 0; }
+  else if (a.beast) { const hitting = act === 'attack', w = act === 'windup' ? Math.min(1, a.at * 3) : hitting ? Math.max(0, 1 - Math.abs(a.at - .08) / .12) : 0, h = act === 'slam' ? Math.max(0, 1 - a.at * 1.2) : hitting ? Math.max(0, a.at < .22 ? (a.at - .12) / .1 : 1 - (a.at - .22) / .3) : 0; if (go) a.stride += (1 - a.stride) * k; else a.stride *= 1 - k; drive(a.kind, m, a.rest, {t, at: a.at, act, go: go ? 1 : 0, f: a.dist * 5.6, wind: w, hit: Math.min(1, h), ow: Math.max(0, a.flash > 0 ? 1 : a.ow), die: a.dead, seed: a.seed}, dt); a.ow = a.flash > 0 ? 1 : Math.max(0, a.ow - dt * 4); a.body.position.set(0, 0, 0); a.body.rotation.x = a.body.rotation.y = 0; const br = 1 + S(t * 2.1) * (BEASTS[a.kind].breath || .012), z = BEASTS[a.kind].size; a.body.scale.set(z / Math.sqrt(br), z * br, z / Math.sqrt(br)); }
   else if (a.kind === 'tatter') {
     let p: Pose; const big = true; { const o = act === 'windup' ? {rax: -2.9, raz: .2, rfx: -.3, lax: -2.7, laz: -.2, lfx: -.3, ln: -.2, hx: -.2} : act === 'slam' ? {rax: -.8, rfx: -.1, lax: -.9, lfx: -.1, ln: .55} : act === 'stun' ? {rax: -.7, rfx: -.5, lax: -.7, lfx: -.5, ln: .5, hx: .5, hy: S(t * 9) * .5} : act === 'attack' ? {rax: -1.7, rfx: -.2, lax: -.4, laz: -.6, tw: .5, ln: .25} : {rax: -.35 + S(t * 1.7) * .06, raz: .35, rfx: -.45, lax: -.1 + S(t * 1.3) * .08, laz: -.55, lfx: -.5, hy: S(t * .7) * .3, tw: S(t * 1.1) * .05}; p = {...o, by: go ? Math.abs(S(a.dist * 3)) * .22 : 0}; }
     const r = (n: string, x = 0, z = 0) => { const l = m[n]; if (l) { l.rotation.x = L(l.rotation.x, x, k); l.rotation.z = L(l.rotation.z, z, k); } }; r('ra', p.rax, p.raz); r('la', p.lax, p.laz); r('rf', p.rfx); r('lf', p.lfx); r('ll', p.llx); r('rl', p.rlx); r('ls', p.lsx); r('rs', p.rsx); r('hd', p.hx); if (m.hd) m.hd.rotation.y = L(m.hd.rotation.y, p.hy || 0, k * .7);

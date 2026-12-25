@@ -1,6 +1,6 @@
 /** Item models, and the little pictures of them used all over the interface. Every icon is a photo of a real 3D model. */
 import * as T from 'three';
-import {Geo, GLOW, mesh, rand, reseed, shade} from './geo';
+import {TAG, Geo, GLOW, mesh, rand, reseed, shade} from './geo';
 import {bootGeo, capeGeo, charmGeo, forearm, G, hatGeo, held, shin, sleeve, thigh, torso} from './wear';
 import {bodyMesh, kitOf, skeleton} from './body';
 import {MODEL} from './models';
@@ -57,7 +57,7 @@ function setup(n: number) { if (!R) { R = new T.WebGLRenderer({alpha: true, anti
 const page = typeof document === 'undefined' ? null : document, pad = page?.createElement('canvas')!, out = page?.createElement('canvas')!;
 /** takes a photo of a model and gives it a dark outline and a soft shadow */
 function snap(o: T.Object3D, n: number, line: number) {
-  const r = setup(n); S.add(o); r.render(S, cam); S.remove(o); pad.width = pad.height = out.width = out.height = n; const p = pad.getContext('2d')!, x = out.getContext('2d')!; p.clearRect(0, 0, n, n); p.drawImage(r.domElement, 0, 0); p.globalCompositeOperation = 'source-in'; p.fillStyle = '#0d0906'; p.fillRect(0, 0, n, n); p.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, n, n);
+  const r = setup(n); S.add(o); TAG.value = 1; r.render(S, cam); TAG.value = 0; S.remove(o); pad.width = pad.height = out.width = out.height = n; const p = pad.getContext('2d')!, x = out.getContext('2d')!; p.clearRect(0, 0, n, n); p.drawImage(r.domElement, 0, 0); p.globalCompositeOperation = 'source-in'; p.fillStyle = '#0d0906'; p.fillRect(0, 0, n, n); p.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, n, n);
   if (line) { // a thin dark line with a pale edge outside it, so every picture stands out on dark and light buttons alike
     const ring = (c: string, r: number, a: number) => { p.globalCompositeOperation = 'source-in'; p.fillStyle = c; p.fillRect(0, 0, n, n); p.globalCompositeOperation = 'source-over'; x.globalAlpha = a; for (let i = 0; i < 16; i++) x.drawImage(pad, Math.sin(i * .3927) * r, Math.cos(i * .3927) * r); x.globalAlpha = 1; }; ring('#fff4d8', line * 1.9, .22); ring('#141c2a', line * .95, 1); } x.drawImage(r.domElement, 0, 0); return out.toDataURL();
 }

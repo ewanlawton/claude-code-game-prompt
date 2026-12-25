@@ -19,7 +19,7 @@ export function landing(v: Scene, sound: (s: string) => void, done: () => void):
     if (t < L1 + 1.2 && t > HIT && (dust -= dt) < 0) { dust = .03; v.burst(p.x, p.y + .7, p.z, ['#ffd24a', '#ff8a2a', '#ff5a1a'], 1, .9); }
     MID.set(0, .85, 0).applyEuler(R); fire.position.copy(p).add(MID); fire.material.opacity = burn; fire.scale.setScalar(2.4 * (.85 + Math.sin(t * 40) * .1) * (.5 + burn * .5));
     if (hay) { const q = t - HIT, w = q > 0 ? Math.exp(-q * 3.4) * Math.cos(q * 17) : 0; hay.scale.set(1 + w * .12, 1 - w * .3, 1 + w * .12); }
-    const u = ease((t - .5) / 3), z = ease((t - L2 - 1.9) / 1.3), T0 = Math.min(1, dt * 7); s.at.x += (mix(p.x, ex, z) - s.at.x) * T0; s.at.z += (mix(p.z, ez, z) - s.at.z) * T0; s.at.y += (mix(G + .35 + Math.max(0, p.y - G) * .36, G, Math.max(z, cl(t - L1))) - s.at.y) * T0; v.yaw = mix(mix(.85, .5, u), 0, z); v.pitch = mix(mix(.2, .34, u), .78, z); v.dist = mix(mix(8.6, 5.4, u), 10.6, z);
+    const u = ease((t - .5) / 3), z = ease((t - L2 - 1.9) / 1.3), T0 = Math.min(1, dt * 7); s.at.x += (mix(p.x, ex, z) - s.at.x) * T0; s.at.z += (mix(p.z, ez, z) - s.at.z) * T0; s.at.y += (mix(G + .35 + Math.max(0, p.y - G) * .36, G, Math.max(z, cl(t - L1))) - s.at.y) * T0; v.yaw = mix(mix(.85, .5, u), 0, z); v.pitch = mix(mix(.2, .34, u), .66, z); v.dist = mix(mix(8.6, 5.4, u), 11, z);
     if (t > L2 + 3.25) { if (hay) hay.scale.setScalar(1); fire.removeFromParent(); fire.material.dispose(); v.show = null; v.g.me.face = 0; R.set(0, 0, 0); done(); }
   }}; return s;
 }
@@ -41,5 +41,5 @@ export function farewell(v: Scene, C: {x: number; z: number}, beat: {badge(i: nu
 }
 /** the other end: the light lets go of you in the middle of a strange town */
 export function arrival(v: Scene, done: () => void): Show {
-  const {x, z} = v.g.me, y = v.h(x, z), beam = halo('#fff0c0', 5); v.s.add(beam); v.cheer(x, z, '#ffe9b0'); const s: Show = {t: 0, me: 'float', at: new T.Vector3(x, y + .4, z), frame(dt) { s.t += dt; const t = s.t, k = ease(t / 1.5), z2 = ease((t - .8) / 2.3), p = v.me.root.position; p.set(x, y + (1 - k) * .75, z); s.me = t < 1.35 ? 'float' : 'idle'; beam.position.set(x, y + 1, z); beam.material.opacity = 1 - k; v.yaw = mix(-.5, 0, z2); v.pitch = mix(.4, .78, z2); v.dist = mix(5.2, 10.6, z2); s.at.y = y + .4 * (1 - z2); if (t < 1.2 && Math.random() < .3) v.aura(x, z, '#ffe08a', 2); if (t > 3.2) { beam.removeFromParent(); v.show = null; done(); } }}; return s;
+  const {x, z} = v.g.me, y = v.h(x, z), beam = halo('#fff0c0', 5); v.s.add(beam); v.cheer(x, z, '#ffe9b0'); const s: Show = {t: 0, me: 'float', at: new T.Vector3(x, y + .4, z), frame(dt) { s.t += dt; const t = s.t, k = ease(t / 1.5), z2 = ease((t - .8) / 2.3), p = v.me.root.position; p.set(x, y + (1 - k) * .75, z); s.me = t < 1.35 ? 'float' : 'idle'; beam.position.set(x, y + 1, z); beam.material.opacity = 1 - k; v.yaw = mix(-.5, 0, z2); v.pitch = mix(.4, .66, z2); v.dist = mix(5.2, 11, z2); s.at.y = y + .4 * (1 - z2); if (t < 1.2 && Math.random() < .3) v.aura(x, z, '#ffe08a', 2); if (t > 3.2) { beam.removeFromParent(); v.show = null; done(); } }}; return s;
 }
