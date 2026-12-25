@@ -4,7 +4,7 @@ export const GAME_NAME = 'Thornwake';
 export const TICK_MS = 600;
 /** Change this for every test build sent out: a new build opens as a first launch. */
 export const BUILD = 'stage1-f';
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 export const MAX_LEVEL = 100;
 export const BAG_SLOTS = 28;
 /** One in-game day, in ticks (24 real minutes). */

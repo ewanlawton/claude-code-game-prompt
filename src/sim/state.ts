@@ -12,10 +12,11 @@ export interface Save {
   quests: Record<string, QState>; flags: Record<string, boolean>; time: number; ticks: number; deaths: number; kills: Record<string, number>;
   stance: 'power'|'even'|'guard'; spell: string; retaliate: boolean; talked: Record<string, number>; made: boolean; tested?: boolean;
   /** given by the tutors of the Cradle, in the order you earned them */ badges: string[]; /** how often each thing has been gathered or made */ tally: Record<string, number>; /** how many goals of each Path have been collected */ paths: Record<string, number>;
+  /** the Book of Finds: what you have ever had, and on which beat you first did */ found: Record<string, number>; feats: string[]; /** small creatures that follow you, and which one is out */ pals: string[]; pal: string; /** what your last good meal is doing for you, and until when */ perk: {id: string; until: number} | null;
 }
 export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {...PLAIN}, map: 'cradle', x: 8, z: 46,
   xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, energy: 100, running: false, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
-  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}});
+  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}, found: {}, feats: [], pals: [], pal: '', perk: null});
 
 /** Old saves are brought up to date here. Add a step for each new SAVE_VERSION; never remove one. */
 const MIGRATE: Record<number, (s: any) => void> = {
@@ -25,6 +26,8 @@ const MIGRATE: Record<number, (s: any) => void> = {
   2: s => { s.xp.thieving = s.xp.foraging || 0; delete s.xp.foraging; const c = s.quests?.cradle; s.badges = c?.done ? [...BADGE_IDS] : []; if (c && !c.done) { delete s.quests.cradle; s.redo = true; if (s.map === 'cradle') { s.x = 8; s.z = 46; } } if (c?.done) s.flags = {...s.flags, dressed: true}; const q = s.quests?.soup; if (q && !q.done) q.c = {}; },
   // 3 to 4: many more ways to look. What you chose is kept, and the arrivals book opens once so you can use the new pages
   3: s => { const l = s.look || {}; s.look = {...PLAIN, ...l, fuzz: l.beard ? 'short' : 'none'}; delete s.look.beard; delete s.look.nose; if (s.made) s.flags = {...s.flags, remake: true}; },
+  // 4 to 5: the Book of Finds. Everything you own or have ever made goes in it at once
+  4: s => { s.found = {}; const put = (id?: string) => { if (id) s.found[id] = 1; }; for (const b of [...(s.bag || []), ...(s.bank || []), ...Object.values(s.gear || {})] as any[]) put(b?.id); for (const k in s.tally || {}) { const m = /^(?:gather|make):(.+)$/.exec(k); if (m) put(m[1]); } s.feats = []; s.pals = []; s.pal = ''; s.perk = null; },
 };
 export function fixSave(raw: any): Save {
   if (!raw || typeof raw !== 'object' || !raw.xp || !raw.bag) throw Error('That is not a save.');

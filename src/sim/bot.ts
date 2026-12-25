@@ -34,7 +34,7 @@ export class Bot {
     while (g.carries(id) < n && guard++ < 400) {
       const bk = g.s.bank.find(b => b.id === id); if (bk && g.s.map === 'windreach') { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.withdraw(id, n); continue; }
       const def = Object.values(OBJ).find(o => o.item === id && (!o.skill || o.level! <= g.lvl(o.skill))); if (def && g.world.objs.some(o => o.def.id === def.id)) { yield* this.gatherOnce(def.id); continue; }
-      const r = RECIPES.find(r => r.out === id && r.level <= g.lvl(r.skill)), shop = Object.keys(SHOPS).find(k => SHOPS[k].stock.includes(id)), cost = item(id).value * (n - g.carries(id));
+      const r = RECIPES.find(r => r.out === id && r.level <= g.lvl(r.skill)), shop = Object.keys(SHOPS).find(k => k !== 'cart' && SHOPS[k].stock.includes(id)), cost = item(id).value * (n - g.carries(id));
       if (shop && g.s.coins >= cost && (!r || /axe|pick/.test(id) || id === 'dough')) { yield* this.roomy(1); yield* this.shop(shop); g.buy(shop, id, n - g.carries(id)); yield; continue; }
       if (r) { yield* this.craft(r.id, 1); continue; }
       if (shop) { yield* this.earn(cost); continue; }
@@ -69,7 +69,7 @@ export class Bot {
     if ('talk' in goal) { const st = g.stepOf(q); if (st.take) for (const i in st.take) if (!item(i).key) yield* this.get(i, st.take[i]); return yield* this.talk(goal.talk); }
     if ('have' in goal) { for (const i in goal.have) { yield* this.get(i, goal.have[i]); this.want.add(i); } for (const i in goal.have) this.want.delete(i); return; }
     if ('level' in goal) return yield* this.train(goal.level, goal.n);
-    if ('gear' in goal) { let id = goal.gear.find(i => g.count(i) && !g.lacks(i)); if (!id) { id = goal.gear.find(i => ITEMS[i].value <= g.s.coins && Object.values(SHOPS).some(s => s.stock.includes(i)))!; yield* this.get(id, 1); } this.wear(id); yield; return; }
+    if ('gear' in goal) { let id = goal.gear.find(i => g.count(i) && !g.lacks(i)); if (!id) { id = goal.gear.find(i => ITEMS[i].value <= g.s.coins && Object.entries(SHOPS).some(([k, s]) => k !== 'cart' && s.stock.includes(i)))!; yield* this.get(id, 1); } this.wear(id); yield; return; }
     const [a, b, c] = goal.ev.split(':');
     if (a === 'near') { const [x, z] = b.split(',').map(Number); return yield* this.until(met, () => ({k: 'tile', x, z})); }
     if (a === 'tab') { yield* this.wait(2); g.sig(goal.ev); return; }

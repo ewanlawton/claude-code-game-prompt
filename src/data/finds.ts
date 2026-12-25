@@ -1,0 +1,70 @@
+/** The Book of Finds: every creature met, every thing found, feats, and the small creatures that decide to follow you home.
+ *  Pages are worked out from the other data files, so anything new in the game turns up here by itself. */
+import type {Game} from '../sim/game';
+import {ITEMS} from './items';
+import {MARKS, MOBS, OBJ, RECIPES, SHOPS} from './things';
+import {QUESTS} from './quests';
+import {PEOPLE} from './people';
+import {SKILL_NAME} from '../sim/xp';
+import {PATHS} from './paths';
+
+export interface Pal { id: string; name: string; beast: string; coat: number; size: number; /** what you have to be doing, and one chance in how many each time. No odds: it is a reward */ from: string; odds?: number; how: string; look: string[] }
+export const PALS: Pal[] = [
+  {id: 'crumb', name: 'Crumb', beast: 'nibbler', coat: 0, size: .42, from: 'kill:nibbler', odds: 250, how: 'Hiding behind a bigger nibbler.', look: ['It has eaten your bootlace and is considering the boot.', 'It holds your sleeve when it is nervous. It is always nervous.', 'It has a very small opinion about cheese.']},
+  {id: 'stubble', name: 'Stubble', beast: 'chaffling', coat: 0, size: .42, from: 'kill:chaffling', odds: 250, how: 'Left over when a chaffling comes apart.', look: ['It is mostly loose ends.', 'It salutes you with the wrong straw.', 'Keep it away from candles. And horses.']},
+  {id: 'scrap', name: 'Scrap', beast: 'crowkite', coat: 0, size: .4, from: 'kill:crowkite', odds: 220, how: 'Tangled in a crowkite’s tail.', look: ['It keeps bringing you string. It wants something for it.', 'It flies exactly as high as your knee, with pride.', 'It has memorised one rude word.']},
+  {id: 'puddle', name: 'Puddle', beast: 'dripling', coat: 0, size: .45, from: 'gather:fishing', odds: 1100, how: 'It comes up on the line and will not go back.', look: ['It is one third river, two thirds feelings.', 'Its little boat is called Boat.', 'It leaves a wet ring wherever it sits. It is sorry.']},
+  {id: 'dusk', name: 'Dusk', beast: 'gloamling', coat: 0, size: .42, from: 'kill:gloamling', odds: 220, how: 'A shadow that has lost its shadow.', look: ['It hums when it thinks you are asleep.', 'It stands in your shadow to feel tall.', 'It is afraid of the dark. You have not said anything.']},
+  {id: 'thistle', name: 'Thistle', beast: 'bramblehog', coat: 0, size: .32, from: 'gather:woodcutting', odds: 1100, how: 'Asleep in the roots of something you were chopping.', look: ['It would like a cuddle. You would not.', 'A flower has come up behind its ear. It has not noticed.', 'It snores like a small saw.']},
+  {id: 'pebble', name: 'Pebble', beast: 'stoneback', coat: 0, size: .28, from: 'gather:mining', odds: 1100, how: 'You are sure it was just a rock.', look: ['It is running as fast as it can.', 'It has been sulking since the last rock you hit.', 'There is a very small tree on it, and in the tree, a very small nest.']},
+  {id: 'henrietta', name: 'Henrietta', beast: 'hen', coat: 1, size: 1, from: 'paths', how: 'Finish all four Paths. She likes people who finish things.', look: ['She has inspected your work. It will do.', 'She is following you. She would like it known that it is the other way round.', 'She lays exactly one egg a day, somewhere awkward.']},
+  {id: 'bishop', name: 'Bishop', beast: 'cat', coat: 1, size: .95, from: 'feats', how: 'Earn 20 feats. He has been keeping count too.', look: ['He knows the ending. He is not telling.', 'He sat on your map. That is where you are going now.', 'He looks at the sky exactly when you do.']},
+];
+export const PAL = Object.fromEntries(PALS.map(p => [p.id, p]));
+
+const kind = (id: string) => ITEMS[id].shape, pageOf: Record<string, string> = {}, put = (id: string, p: string) => { if (ITEMS[id] && !ITEMS[id].key && !pageOf[id]) pageOf[id] = p; };
+for (const o of Object.values(OBJ)) if (o.item && !/sprat/.test(o.item)) put(o.item, 'wild'); for (const q of QUESTS) if (!q.tutorial) for (const i in q.items || {}) put(i, ITEMS[i].eq ? 'gear' : ITEMS[i].food ? 'made' : 'odd');
+for (const r of RECIPES) if (!/sprat/.test(r.out)) put(r.out, ITEMS[r.out].eq?.slot === 'charm' || ITEMS[r.out].food || !ITEMS[r.out].eq && !ITEMS[r.out].tool ? 'made' : 'gear');
+const rest = [...Object.values(MOBS).flatMap(m => m.drops.map(d => d[0])), ...Object.values(SHOPS).flatMap(s => s.stock), ...Object.values(MARKS).flatMap(m => m.loot.map(l => l[0])), ...Object.values(OBJ).flatMap(o => o.steal?.loot.map(l => l[0]) || []), ...PATHS.flatMap(p => p.goals.flatMap(g => Object.keys(g.items || {})))]; for (const i of rest) put(i, ITEMS[i]?.eq || ITEMS[i]?.tool ? 'gear' : 'odd'); put('spark', 'odd'); put('burnt', 'made');
+const items = (p: string) => Object.keys(ITEMS).filter(i => pageOf[i] === p).sort((a, b) => (kind(a) < kind(b) ? -1 : kind(a) > kind(b) ? 1 : 0) || ITEMS[a].value - ITEMS[b].value);
+/** which creatures are in the book, weakest first */
+export const FOES = Object.values(MOBS).filter(m => !/cagerat|paperbird/.test(m.id)).sort((a, b) => a.level - b.level);
+export const LEAVES: {id: string; name: string; note: string; items: string[]}[] = [
+  {id: 'wild', name: 'Gathered', note: 'Out of the ground, off the trees and up from the clouds.', items: items('wild')}, {id: 'made', name: 'Made', note: 'By hand. Some of it on purpose.', items: items('made')},
+  {id: 'gear', name: 'Gear', note: 'Things to wear, wield and wave.', items: items('gear')}, {id: 'odd', name: 'Oddments', note: 'The sort of thing you find in a pocket. Often somebody else’s.', items: items('odd')}];
+export const INBOOK = new Set(LEAVES.flatMap(l => l.items));
+
+/** Feats: small things worth being smug about. Worked out from the save, so whatever you already did counts. */
+export interface Feat { id: string; name: string; how: string; at: (g: Game) => [number, number] }
+const sum = (g: Game, r: RegExp) => Object.entries(g.s.tally).reduce((a, [k, v]) => a + (r.test(k) ? v : 0), 0), T = (r: RegExp, n: number) => (g: Game): [number, number] => [Math.min(n, sum(g, r)), n], K = (id: string, n: number) => (g: Game): [number, number] => [Math.min(n, g.s.kills[id] || 0), n], yes = (f: (g: Game) => unknown) => (g: Game): [number, number] => [f(g) ? 1 : 0, 1];
+export const FEATS: Feat[] = [
+  {id: 'logs', name: 'Mostly Splinters', how: 'Chop 100 logs.', at: T(/^gather:.*_log$/, 100)},
+  {id: 'ore', name: 'Rock Bottom', how: 'Mine 100 ores and stones.', at: T(/^gather:(.*_ore|kitestone|hum_quartz|cloudsalt|skyglass)$/, 100)},
+  {id: 'fish', name: 'The One That Did Not', how: 'Catch 60 fish.', at: T(/^gather:raw_/, 60)},
+  {id: 'cook', name: 'Chef of Sorts', how: 'Cook 50 things that are still food.', at: T(/^make:(minnow|herring|skate|eel|pike|moonfin|bread|broth|honeycake|duskwine|skypie)$/, 50)},
+  {id: 'burn', name: 'A Bit Well Done', how: 'Burn 10 dinners.', at: T(/^burn$/, 10)},
+  {id: 'forge', name: 'Ringing in the Ears', how: 'Forge 30 things at an anvil.', at: T(/^make:(ruddle|greyvane|hush)_(?!bar)/, 30)},
+  {id: 'charm', name: 'Fit to Be Tied', how: 'Bind 10 charms.', at: T(/^make:.*_charm$/, 10)},
+  {id: 'glint', name: 'Eye for a Glint', how: 'Catch 25 glints.', at: T(/^glint$/, 25)},
+  {id: 'swing', name: 'In the Swing', how: 'Fill your swing: five glints without letting one go.', at: yes(g => g.s.flags.swing5)},
+  {id: 'dodge', name: 'Not There Any More', how: 'Step out of the way of 15 big blows.', at: T(/^dodge$/, 15)},
+  {id: 'nib', name: 'Pest Control', how: 'Defeat 50 nibblers.', at: K('nibbler', 50)}, {id: 'chaff', name: 'The Last Straw', how: 'Defeat 30 chafflings.', at: K('chaffling', 30)}, {id: 'drip', name: 'Mopping Up', how: 'Defeat 25 driplings.', at: K('dripling', 25)}, {id: 'crow', name: 'No Strings', how: 'Defeat 25 crowkites.', at: K('crowkite', 25)}, {id: 'gloam', name: 'Lights Out', how: 'Defeat 25 gloamlings.', at: K('gloamling', 25)}, {id: 'hog', name: 'Hedge Trimming', how: 'Defeat 20 bramble hogs.', at: K('bramblehog', 20)}, {id: 'stone', name: 'Heavy Going', how: 'Defeat 15 stonebacks.', at: K('stoneback', 15)},
+  {id: 'pocket', name: 'Light Fingers', how: 'Pick 50 pockets.', at: T(/^rob:/, 50)}, {id: 'stall', name: 'Nothing to See Here', how: 'Steal from all five kinds of stall.', at: g => [Object.keys(g.s.tally).filter(k => /^lift:/.test(k)).length, 5]},
+  {id: 'coins', name: 'Heavy Trousers', how: 'Carry 5,000 coins at once.', at: g => [Math.min(5000, g.s.coins), 5000]}, {id: 'talk', name: 'Local Celebrity', how: 'Talk to 30 people in Stillwind.', at: g => [Math.min(30, Object.keys(g.s.talked).filter(k => g.npcs.some(n => n.p.id === k)).length), 30]},
+  {id: 'quests', name: 'Seven Good Deeds', how: 'Finish all seven quests.', at: g => [QUESTS.filter(q => !q.tutorial && g.s.quests[q.id]?.done).length, 7]},
+  {id: 'ten', name: 'A Bit of Everything', how: 'Reach level 10 in every skill.', at: g => { const l = Object.values(g.levels()); return [l.filter(x => x >= 10).length, l.length]; }}, {id: 'one', name: 'One Thing Well', how: 'Reach level 25 in any skill.', at: g => [Math.min(25, Math.max(...Object.values(g.levels()))), 25]},
+  {id: 'die', name: 'Practice for Later', how: 'Lose a fight and wake at the Lantern Stone.', at: yes(g => g.s.deaths)}, {id: 'eat', name: 'Growing Star', how: 'Eat 60 times.', at: T(/^eat$/, 60)},
+  {id: 'spark', name: 'Finders Keepers', how: 'Pick up 5 cooling sparks before anybody official does.', at: T(/^spark$/, 5)}, {id: 'cart', name: 'Never Seen Before or Since', how: 'Buy something from the traveller by the south road.', at: yes(g => g.s.flags.carted)},
+  {id: 'dress', name: 'Dressed for It', how: 'Wear something in all nine places at once.', at: g => [Object.values(g.s.gear).filter(Boolean).length, 9]}, {id: 'night', name: 'Cannot Sleep Either', how: 'Stand by the Lantern Stone at midnight.', at: yes(g => g.s.flags.midnight)},
+  {id: 'book', name: 'Completely Normal Interest', how: 'Put 60 things in this book.', at: g => [Math.min(60, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 60]}, {id: 'book2', name: 'It Is Not Hoarding', how: 'Put 110 things in this book.', at: g => [Math.min(110, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 110]},
+  {id: 'pal', name: 'Not Alone', how: 'Be followed home by something.', at: yes(g => g.s.pals.length)},
+];
+export const FEAT = Object.fromEntries(FEATS.map(f => [f.id, f]));
+
+/** where a thing comes from, in one short line, so the book helps you fill it */
+export function whence(id: string): string {
+  const o = Object.values(OBJ).find(o => o.item === id && o.level); if (o) return `${SKILL_NAME[o.skill!]} level ${o.level}: ${o.name.toLowerCase()}.`; const r = RECIPES.find(r => r.out === id); if (r) return `${SKILL_NAME[r.skill]} level ${r.level}.`;
+  if (id === 'burnt') return 'Cook with confidence.'; if (id === 'spark') return 'They fall now and then. Listen for them.'; const m = Object.values(MOBS).filter(m => m.drops.some(d => d[0] === id)); if (m.length) return `Carried by the ${m.slice(0, 2).map(m => m.name.toLowerCase()).join(' and the ')}.`;
+  const s = Object.keys(SHOPS).find(k => SHOPS[k].stock.includes(id)); if (s) return `${PEOPLE.find(p => p.shop === s)?.name || SHOPS[s].name} sells it${s === 'cart' ? ', some days' : ''}.`; const q = QUESTS.find(q => q.items?.[id]); if (q) return `A thank-you for ${q.name}.`; const t = PATHS.find(p => p.goals.some(g => g.items?.[id])); if (t) return `Along the ${t.name}.`;
+  if (Object.values(MARKS).some(m => m.loot.some(l => l[0] === id))) return 'In somebody’s pocket.'; return 'Nobody will say.';
+}

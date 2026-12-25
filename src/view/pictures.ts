@@ -5,7 +5,7 @@ import {bootGeo, capeGeo, charmGeo, forearm, G, hatGeo, held, shin, sleeve, thig
 import {BONES, bodyMesh, kitOf, skeleton} from './body';
 import {MODEL} from './models';
 import {WARES} from './wares';
-import {animate, person} from './actors';
+import {animate, creature, person} from './actors';
 import {PLAIN} from '../data/wardrobe';
 import {ITEMS} from '../data/items';
 import {BADGES, type Badge} from '../data/badges';
@@ -148,6 +148,12 @@ export function portrait(look: any, gear: Record<string, string> = {}) {
   const k = JSON.stringify([look, gear]); let u = heads.get(k); if (u) return u; const a = person({...look, k: 1, stand: 'rest'}, gear, 1024), n = 220, c = document.createElement('canvas'); c.width = n * 4; c.height = n; const x = c.getContext('2d')!, b = a.bones!; const tall = ['wiz', 'wizhat'].includes(ITEMS[gear.head]?.shape || look.hat) ? .16 : /topknot|bun|wild|spikes|cloud|crest/.test(look.style) || look.hat || gear.head ? .07 : 0, h = .275 + tall / 2, y = 2.125 + tall / 2;
   a.root.rotation.y = .42; cam.left = -h; cam.right = h; cam.bottom = y - h; cam.top = y + h; cam.position.set(0, 0, 8); cam.rotation.set(0, 0, 0); cam.updateProjectionMatrix(); const was = [sun.intensity, fill.intensity, hemi.intensity]; sun.intensity = 2.9; fill.intensity = 1.1; hemi.intensity = 2.1;
   [[0, 0, 0], [.05, .1, .13], [-.03, .02, .05], [.03, -.08, .16]].forEach(([rx, ry, jw], i) => { b.hd.rotation.set(rx, ry - .12, 0, 'YXZ'); b.jw.rotation.x = jw; b.ey.scale.y = .001; snap(a.root, n, 0); x.drawImage(out, i * n, 0); }); [sun.intensity, fill.intensity, hemi.intensity] = was; a.dispose(); u = c.toDataURL(); if (heads.size > 40) heads.clear(); heads.set(k, u); return u;
+}
+/** a creature, for its page in the Book of Finds */
+const wild = new Map<string, string>();
+export function beastPic(id: string, coat = 0) {
+  const k = id + coat; let u = wild.get(k); if (u) return u; const a = creature(id, coat); a.seed = 1; for (let i = 0; i < 10; i++) animate(a, 'idle', 0, .06); a.root.rotation.set(.16, .55, 0, 'XYZ'); a.root.updateMatrixWorld(true); const b = new T.Box3().setFromObject(a.root, true), h = Math.max((b.max.x - b.min.x) * .84, b.max.y - b.min.y) / 2 * 1.12, x = (b.min.x + b.max.x) / 2, y = (b.min.y + b.max.y) / 2; cam.left = x - h; cam.right = x + h; cam.bottom = y - h; cam.top = y + h; cam.position.set(0, 0, 8); cam.rotation.set(0, 0, 0); cam.updateProjectionMatrix();
+  const was = [sun.intensity, fill.intensity, hemi.intensity]; sun.intensity = 3; fill.intensity = 1.2; hemi.intensity = 2.3; u = snap(a.root, 200, 1.6); [sun.intensity, fill.intensity, hemi.intensity] = was; a.dispose(); wild.set(k, u); return u;
 }
 /** the hero from head to boots in what they are wearing, for the gear screen */
 let hero = ['', ''];

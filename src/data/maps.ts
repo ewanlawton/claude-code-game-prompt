@@ -149,7 +149,7 @@ function windreach(): MapPlan {
   for (const [x, z] of [[42,41],[58,41],[49,48],[51,52],[44,53],[52,59],[47,59],[61,37],[69,41],[38,43],[29,45],[49,38],[52,29],[62,46]] as Pt[]) deco('lamp', x, z, 0, 1, true);
   for (const [x, z, r] of [[52,40,-1.57],[35,53,-1.57],[45,45,0],[59,52,3.14]] as [number, number, number][]) deco('bench', x, z, r, 1, true);
   for (const [x, z] of [[39,37],[50,35],[51,33],[53,52],[59,46],[31,40],[36,47],[70,49],[70,50],[57,53],[59,57],[41,27],[48,27],[29,49],[62,52],[58,40],[58,39]] as Pt[]) deco(R() < .5 ? 'barrel' : 'crate', x, z, R(), 1, true);
-  put('tally', 49, 37); deco('cart', 59, 48, .5, 1, true); deco('cart', 48, 49, -.7, .9, true); deco('bunting', 49.5, 40.8, .15, 1.15); deco('well', 43, 54, .3, 1, true); for (const [x, z, q] of [[53, 36, .2], [59, 37, 0], [36, 48, 1.57], [38, 38, 1.57]] as [number, number, number][]) deco('plantpot', x, z, q, 1.1, true);
+  put('tally', 49, 37); deco('cart', 59, 48, .5, 1, true); deco('cart', 48, 49, -.7, .9, true); deco('wagon', 58, 59, -.12, 1, true); k.solid.push([57, 59], [59, 59]); deco('bunting', 49.5, 40.8, .15, 1.15); deco('well', 43, 54, .3, 1, true); for (const [x, z, q] of [[53, 36, .2], [59, 37, 0], [36, 48, 1.57], [38, 38, 1.57]] as [number, number, number][]) deco('plantpot', x, z, q, 1.1, true);
   // the green: one very large tree, a pond, washing, and everybody's hens
   deco('bigtree', 35, 56.4, .4, 1); for (const [x, z] of [[35, 56], [34, 56], [35, 57], [34, 57]] as Pt[]) { k.solid.push([x, z]); k.take(x, z); } for (const [x, z] of [[28, 52], [33, 52], [30, 55], [27, 54]] as Pt[]) deco('reeds', x, z, x, .8); deco('washing', 37.5, 55.2, .3, 1); deco('washing', 45, 20.6, 0, .9); k.take(36, 55, 4, 1);
   // gardens and yards, each with its own idea of a fence

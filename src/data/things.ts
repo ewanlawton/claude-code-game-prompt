@@ -89,7 +89,8 @@ S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose o
 S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
 // ------------------------------------------------------------------ enemies
-export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number }
+export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
+export interface Tell { shape: 'line'|'plus'|'ring'|'square'|'cross'|'checker'; every: number; beats: number; name: string; tip: string }
 export type Tier = 'always'|'common'|'uncommon'|'rare'|'very rare';
 /** Chance of each tier, rolled per drop line. */
 export const TIER: Record<Tier, number> = {always: 1, common: 1/3, uncommon: 1/12, rare: 1/60, 'very rare': 1/400};
@@ -107,6 +108,13 @@ M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max
 M({id:'tatter',name:'Old Tatter',level:15,hp:78,style:'melee',weak:'magic',max:5,acc:9,def:5,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
 M({id:'doorkeeper',name:'The Doorkeeper',level:16,hp:72,style:'magic',weak:'ranged',max:4,acc:8,def:6,speed:5,range:5,respawn:60,look:'A lock that learned to stand up. It has no face, only a keyhole.',coins:[80,160],drops:[],boss:true});
 
+const TELLS: Record<string, Tell> = {
+  crowkite: {shape: 'line', every: 4, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.'}, gloamling: {shape: 'plus', every: 4, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.'},
+  bramblehog: {shape: 'line', every: 4, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is not good at corners.'}, stoneback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.'},
+  tatter: {shape: 'square', every: 3, beats: 4, name: 'lifts his rake', tip: 'Get off the red squares.'}, doorkeeper: {shape: 'cross', every: 3, beats: 4, name: 'feels its keyhole glow', tip: 'Get off the red squares.'}};
+for (const k in TELLS) MOBS[k].tell = TELLS[k];
+/** what each kind of weapon is good at, apart from hitting things */
+export const QUIRK: Record<string, [name: string, text: string]> = {sword: ['Riposte', 'When something misses you, your next blow cannot miss.'], mace: ['Stagger', 'A heavy hit can make your enemy lose a turn.'], bow: ['First arrow', 'The first arrow into an unhurt enemy hits half as hard again.'], staff: ['Weather', 'Gust shoves, Needlewind finds gaps, Hailburst slows, Thunderclap stuns.'], axe: ['Bite', 'Good against anything made of wood or straw.'], pick: ['Crack', 'Good against anything made of stone.'], fists: ['Nothing up your sleeve', 'Fast, free, and always with you.']};
 // ------------------------------------------------------------------ making things
 export interface Recipe { id: string; station: string; out: string; n?: number; use: [string, number][]; skill: Skill; level: number; xp: number; burn?: number }
 export const RECIPES: Recipe[] = [];
@@ -148,6 +156,7 @@ export const SHOPS: Record<string, {name: string; art: string; sells: string; st
   veg:{name:'Barrow’s Barrow',art:'carrot',sells:'Things from the ground',stock:['barley','flour','honeybulb','duskberry','twine']},
   cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','landing_boots','larkhide_head','kiteweave_head']},
   fish:{name:'Low Tide Fish',art:'fish',sells:'Raw fish, rods and bait',stock:['raw_minnow','raw_herring','herring','dough','feather','line_rod','kite_rod']},
+  cart:{name:'Anything, Once',art:'bag',sells:'Different every day. Gone by dark',stock:['patch_cape','night_cape','poppy_cape','skypie','duskwine','honeycake','eel','cloudsalt','hum_quartz','starmoss','feather','windwort','hush_ore','greyvane_arrow','thunder_log','gale_rod']},
   gems:{name:'The Bright Tray',art:'gem',sells:'Stones and charms',stock:['kitestone','hum_quartz','twig_charm','nettle_charm','kitestone_charm','honey_charm']},
 };
 // ------------------------------------------------------------------ pockets

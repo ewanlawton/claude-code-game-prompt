@@ -3,7 +3,8 @@ import type {Skill} from '../sim/xp';
 export type Style = 'melee'|'ranged'|'magic';
 export type Slot = 'head'|'body'|'legs'|'feet'|'cape'|'weapon'|'shield'|'charm'|'quiver';
 export interface Equip { slot: Slot; acc?: number; pow?: number; style?: Style; speed?: number; range?: number; vm?: number; vr?: number; vg?: number; heal?: number }
-export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number }
+export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number; /** what a good meal does besides healing: energy at once, or a lift for a number of beats */ perk?: Perk }
+export interface Perk { text: string; run?: number; acc?: number; pow?: number; arm?: number; /** glints turn up twice as often */ luck?: boolean; ticks?: number }
 export const ITEMS: Record<string, Item> = {};
 const I = (id: string, name: string, shape: string, c: string, value: number, desc: string, x: Partial<Item> = {}) => { ITEMS[id] = {id, name, shape, c: c.split(' '), value, desc, ...x}; };
 const st = {stack: true};
@@ -50,6 +51,9 @@ I('newcomer_tunic','Newcomer’s tunic','jerkin','#b9a988 #8f7f60',2,'Cut just a
 I('landing_boots','Landing boots','boots','#7a5233 #c79a5c',14,'Thick soles, for people who arrive from above.',{eq:{slot:'feet',vm:1,vr:1,vg:1}});
 I('strider_boots','Strider boots','boots','#4f6b3a #e0c070',140,'Your feet argue less.',{eq:{slot:'feet',vm:3,vr:3,vg:3}});
 I('wool_cape','Wool cape','cape','#a4532f #e8a93a',22,'Dramatic in a breeze. There is no breeze.',{eq:{slot:'cape',vm:1,vr:1,vg:1}});
+I('patch_cape','Patchwork cape','cape','#3f8f86 #e2694a',160,'Nine people’s old coats. They all want them back.',{eq:{slot:'cape',vm:2,vr:2,vg:2}});
+I('night_cape','Nightblue cape','cape','#2f3f8f #ffe08a',240,'The lining is the exact colour of the sky you fell from.',{eq:{slot:'cape',vm:1,vr:2,vg:4}});
+I('poppy_cape','Poppy cape','cape','#d8342e #fff0d0',200,'People will see you coming. That is the point.',{eq:{slot:'cape',vm:3,vr:2,vg:1}});
 I('miner_lamp','Lampcap','helm','#c79a45 #fff0b0',120,'Dorrit’s spare. The candle is real, so do not nod.',{eq:{slot:'head',vm:4,vr:3,vg:3}});
 I('forager_hood','Sorrel’s hood','cap','#6d9a3c #e9d4f5',120,'Smells of soup, and of somewhere else.',{eq:{slot:'head',vm:3,vr:4,vg:5}});
 I('tatter_hat','Old Tatter’s hat','wizhat','#8d5f2f #dcae4c',160,'Still has some straw in it. The straw twitches.',{eq:{slot:'head',acc:3,pow:1,vm:4,vr:4,vg:4}});
@@ -101,6 +105,7 @@ I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow g
 const fish = (id: string, n: string, c: string, v: number, heal: number, d: string) => {
   I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});
 };
+const eaten = (id: string, perk: Perk) => { ITEMS[id].perk = perk; };
 fish('sprat','Cistern sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.');
 fish('minnow','Wisp minnow','#bfe0ea #ffffff',5,6,'Mostly fog, with a face.');
 fish('herring','Drift herring','#8fc3d6 #f2f7f3',9,9,'Swims in shoals above the barley.');
@@ -108,15 +113,17 @@ fish('skate','Cloud skate','#c9b6d6 #f4eaf8',20,12,'Flat, so the wind goes over 
 fish('eel','Lantern eel','#e8b53a #fff3c0',34,15,'Lights up when it is embarrassed.');
 fish('pike','Gale pike','#7f97a8 #dbe8ee',52,18,'Bites kites in half.');
 fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks away.');
+eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: true, ticks: 300}); eaten('pike', {text: 'Hit harder for two minutes.', pow: 4, ticks: 200}); eaten('moonfin', {text: 'Hit straighter for two minutes, and notice more glints.', acc: 5, luck: true, ticks: 200});
 I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
-I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10});
-I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13});
-I('skypie','Sky pie','pot','#d6934a #8fc3d6',75,'Fish, flour and altitude. Heals 20.',{food:20});
-I('duskwine','Duskberry cordial','pot','#6a4a9a #d7a9e8',60,'Heals 16. Nobody ever drinks just one.',{food:16});
+I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10,perk:{text:'Fills a third of your run energy.',run:33}});
+I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13,perk:{text:'Fills two thirds of your run energy.',run:66}});
+I('skypie','Sky pie','pot','#d6934a #8fc3d6',75,'Fish, flour and altitude. Heals 20.',{food:20,perk:{text:'Better armour for two minutes.',arm:5,ticks:200}});
+I('duskwine','Duskberry cordial','pot','#6a4a9a #d7a9e8',60,'Heals 16. Nobody ever drinks just one.',{food:16,perk:{text:'Hit harder and straighter for two minutes.',acc:3,pow:3,ticks:200}});
 // ---- curios
 I('star_fragment','“Genuine” star fragment','ore','#c9b04a #fff0a0',1,'Painted gravel. The paint is still wet.',st);
 I('starglass','Fallen glimmer','star','#ffe9a0 #ffffff',1500,'A real one. Corvin must never find out.');
+I('spark','Cooling spark','star','#ffc36a #fff3c8',60,'It fell a long way to be in your pocket. Tap it to cup it in your hands.');
 I('straw_heart','Straw heart','star','#dcae4c #a4532f',600,'Warm, and beating very slowly.');
 I('kite_ribbon','Lost kite ribbon','twine','#e2694a #ffe0a3',45,'Somebody’s name is written on it, smudged.');
 // ---- quest things: these live in the quest pouch, not in the bag
