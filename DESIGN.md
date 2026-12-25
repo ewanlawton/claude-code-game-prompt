@@ -1,4 +1,4 @@
-# How Thornwake works
+# How VICTRIX works
 
 - **Heartbeat:** everything happens on a 0.6 second beat (`TICK_MS` in `src/config.ts`). Bodies walk along the tiles at a steady speed between beats, and the walk cycle follows the distance covered.
 - **Name:** `GAME_NAME` in `src/config.ts` (also the title in `index.html`).

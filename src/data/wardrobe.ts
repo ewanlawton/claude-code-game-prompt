@@ -1,8 +1,7 @@
 /** Everything a person can be made of: faces, hair, clothes and colours. The arrivals book reads these lists, and townsfolk use the same parts. */
 export type Opt = [id: string, name: string];
-export const BODY: Opt[] = [['m', 'Broad'], ['f', 'Slender']];
+export const BODY: Opt[] = [['m', 'Boy'], ['f', 'Girl']];
 export const SHAPES: Opt[] = [['average', 'Average'], ['slim', 'Slim'], ['wiry', 'Wiry'], ['strong', 'Strong'], ['stout', 'Stout'], ['heavy', 'Heavy']];
-export const HEIGHTS: [number, string][] = [[.92, 'Short'], [.96, 'Shortish'], [1, 'Middling'], [1.04, 'Tallish'], [1.08, 'Tall']];
 export const FACES: Opt[] = [['oval', 'Oval'], ['square', 'Square'], ['round', 'Round'], ['long', 'Long'], ['heart', 'Heart'], ['broad', 'Broad'], ['narrow', 'Narrow'], ['craggy', 'Craggy']];
 export const NOSES: Opt[] = [['straight', 'Straight'], ['small', 'Small'], ['long', 'Long'], ['hooked', 'Hooked'], ['button', 'Button'], ['broad', 'Broad'], ['sharp', 'Sharp']];
 export const EYESHAPES: Opt[] = [['round', 'Round'], ['almond', 'Almond'], ['sleepy', 'Sleepy'], ['narrow', 'Narrow'], ['gentle', 'Gentle'], ['wide', 'Wide awake']];
@@ -34,7 +33,7 @@ const OUTFITS = [['blouse', 'long', 'trousers', 'tall'], ['blouse', 'rolled', 'b
 /** somebody new who looks as though they dressed on purpose */
 export function randomLook(r: () => number = Math.random): Style {
   const of = <T,>(a: T[]) => a[Math.min(a.length - 1, r() * a.length | 0)], id = (a: Opt[]) => of(a)[0], sex = r() < .5 ? 'f' : 'm', o = of(OUTFITS), c = of(SETS), old = r() < .1;
-  return {sex, build: id(SHAPES), k: of(HEIGHTS)[0], skin: of(SKINS), hair: old ? '#d8d2c6' : r() < .82 ? HAIRS[r() * 7 | 0][0] : id(HAIRS), eye: id(EYES), style: r() < .04 ? 'bald' : of(HAIRDOS.slice(0, -2))[0], face: id(FACES), snout: id(NOSES), lids: id(EYESHAPES), brows: id(BROWS), mouth: id(MOUTHS), mark: r() < .55 ? 'none' : id(MARKS), fuzz: sex === 'm' && r() < .5 ? of(BEARDS.slice(1))[0] : 'none', fit: o[0], arms: o[1], low: o[2], shoes: o[3], top: c[0], trim: c[1], leg: c[2], boot: c[3]};
+  return {sex, build: id(SHAPES), k: 1, skin: of(SKINS), hair: old ? '#d8d2c6' : r() < .82 ? HAIRS[r() * 7 | 0][0] : id(HAIRS), eye: id(EYES), style: r() < .04 ? 'bald' : of(HAIRDOS.slice(0, -2))[0], face: id(FACES), snout: id(NOSES), lids: id(EYESHAPES), brows: id(BROWS), mouth: id(MOUTHS), mark: r() < .55 ? 'none' : id(MARKS), fuzz: sex === 'm' && r() < .5 ? of(BEARDS.slice(1))[0] : 'none', fit: o[0], arms: o[1], low: o[2], shoes: o[3], top: c[0], trim: c[1], leg: c[2], boot: c[3]};
 }
 /** the person you are before you have chosen anything */
 export const PLAIN: Style = {sex: 'm', build: 'average', k: 1, skin: '#d99c6c', hair: '#5a2f1b', eye: '#4a90c0', style: 'short', face: 'oval', snout: 'straight', lids: 'round', brows: 'soft', mouth: 'calm', mark: 'none', fuzz: 'none', fit: 'blouse', arms: 'rolled', low: 'trousers', shoes: 'tall', top: '#3f7f86', trim: '#e8c878', leg: '#5b4a3c', boot: '#5a3a24'};

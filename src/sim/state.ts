@@ -7,16 +7,16 @@ export interface Stack { id: string; n: number }
 export interface QState { s: number; c: Record<string, string[] | number>; t: number; done?: boolean }
 export interface Save {
   v: number; build: string; name: string; look: Style;
-  map: 'cradle'|'windreach'; x: number; z: number; xp: Record<Skill, number>; hp: number; energy: number; running: boolean;
+  map: 'cradle'|'windreach'; x: number; z: number; xp: Record<Skill, number>; hp: number;
   bag: (Stack|null)[]; gear: Partial<Record<Slot, Stack>>; bank: Stack[]; keys: string[]; coins: number;
   quests: Record<string, QState>; flags: Record<string, boolean>; time: number; ticks: number; deaths: number; kills: Record<string, number>;
   stance: 'power'|'even'|'guard'; spell: string; retaliate: boolean; talked: Record<string, number>; made: boolean; tested?: boolean;
   /** given by the tutors of the Cradle, in the order you earned them */ badges: string[]; /** how often each thing has been gathered or made */ tally: Record<string, number>; /** how many goals of each Path have been collected */ paths: Record<string, number>;
-  /** the Book of Finds: what you have ever had, and on which beat you first did */ found: Record<string, number>; feats: string[]; /** small creatures that follow you, and which one is out */ pals: string[]; pal: string; /** what your last good meal is doing for you, and until when */ perk: {id: string; until: number} | null;
+  /** the Book of Finds: what you have ever had, and on which beat you first did */ found: Record<string, number>; feats: string[]; /** small creatures that follow you, and which one is out */ pals: string[]; pal: string; /** the quest the arrow follows, out of all the ones you have on */ track: string; /** what your last good meal is doing for you, and until when */ perk: {id: string; until: number} | null;
 }
 export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {...PLAIN}, map: 'cradle', x: 8, z: 46,
-  xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, energy: 100, running: false, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
-  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}, found: {}, feats: [], pals: [], pal: '', perk: null});
+  xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
+  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}, found: {}, feats: [], pals: [], pal: '', track: '', perk: null});
 
 /** Old saves are brought up to date here. Add a step for each new SAVE_VERSION; never remove one. */
 const MIGRATE: Record<number, (s: any) => void> = {
@@ -28,6 +28,8 @@ const MIGRATE: Record<number, (s: any) => void> = {
   3: s => { const l = s.look || {}; s.look = {...PLAIN, ...l, fuzz: l.beard ? 'short' : 'none'}; delete s.look.beard; delete s.look.nose; if (s.made) s.flags = {...s.flags, remake: true}; },
   // 4 to 5: the Book of Finds. Everything you own or have ever made goes in it at once
   4: s => { s.found = {}; const put = (id?: string) => { if (id) s.found[id] = 1; }; for (const b of [...(s.bag || []), ...(s.bank || []), ...Object.values(s.gear || {})] as any[]) put(b?.id); for (const k in s.tally || {}) { const m = /^(?:gather|make):(.+)$/.exec(k); if (m) put(m[1]); } s.feats = []; s.pals = []; s.pal = ''; s.perk = null; },
+  // 5 to 6: nobody tires any more and everybody is the same height, and each staff burns its own motes (whoever has the Kitestone staff is given as many ember motes as they had air motes)
+  5: s => { delete s.energy; delete s.running; if (s.look) s.look.k = 1; s.track = ''; const all = [...(s.bag || []), ...(s.bank || []), ...Object.values(s.gear || {})] as any[]; if (all.some(b => b?.id === 'kite_staff')) { const n = all.reduce((a, b) => a + (b?.id === 'mote' ? b.n : 0), 0); if (n) { const e = s.bag.indexOf(null); if (e >= 0) s.bag[e] = {id: 'ember_mote', n: Math.min(9999, n)}; else s.bank.push({id: 'ember_mote', n}); } } },
 };
 export function fixSave(raw: any): Save {
   if (!raw || typeof raw !== 'object' || !raw.xp || !raw.bag) throw Error('That is not a save.');

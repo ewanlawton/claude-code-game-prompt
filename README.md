@@ -1,4 +1,4 @@
-# Thornwake
+# VICTRIX
 
 An original old-school RPG for a phone held sideways.
 

@@ -1,4 +1,4 @@
-# Thornwake: notes for Claude
+# VICTRIX: notes for Claude
 
 Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. The owner does not code: use plain English.
 

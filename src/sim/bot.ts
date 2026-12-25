@@ -53,7 +53,7 @@ export class Bot {
   wear(id: string) { const g = this.g, i = g.s.bag.findIndex(b => b?.id === id); if (i >= 0 && !g.lacks(id)) g.equip(i); }
   arm(style: string) { const w = {melee: ['nobody_blade','ruddle_sword','council_blade'], ranged: ['sway_bow','ash_bow'], magic: ['kite_staff','wind_staff']}[style]!; for (const x of w) if (this.g.s.gear.weapon?.id === x) return; for (const x of w) if (this.g.count(x) && !this.g.lacks(x)) { this.wear(x); break; } if (style === 'ranged' && !this.g.s.gear.quiver) this.wear('ruddle_arrow'); }
   *kill(mob: string, style: string, done: () => boolean): Run {
-    const g = this.g; if (g.s.map === 'cradle') this.arm(style); else { this.arm(style); if (style !== 'melee' && !g.count(style === 'magic' ? 'mote' : 'x') && !g.s.gear.quiver) yield* this.get(style === 'magic' ? 'mote' : 'ruddle_arrow', 30); }
+    const g = this.g; if (g.s.map === 'cradle') this.arm(style); else { this.arm(style); if (style !== 'melee' && !g.count(style === 'magic' ? g.fuel() : 'x') && !g.s.gear.quiver) yield* this.get(style === 'magic' ? g.fuel() : 'ruddle_arrow', 30); }
     for (let i = 0; i < 4000 && !done(); i++) {
       if (g.dlg) { yield* this.clear(); continue; }
       const m = g.me, on = g.mobs.find(b => b.tele); if (on) { const bad = (x: number, z: number) => on.tele!.tiles.some(t => t[0] === x && t[1] === z); if (bad(m.x, m.z)) { const p = g.world.path(m.x, m.z, (x, z) => !bad(x, z)); if (p?.length && !(m.intent?.target.k === 'tile')) { const e = p[p.length - 1]; g.act({k: 'tile', x: e[0], z: e[1]}); } yield; continue; } yield; continue; }
@@ -73,15 +73,15 @@ export class Bot {
     const [a, b, c] = goal.ev.split(':');
     if (a === 'near') { const [x, z] = b.split(',').map(Number); return yield* this.until(met, () => ({k: 'tile', x, z})); }
     if (a === 'tab') { yield* this.wait(2); g.sig(goal.ev); return; }
-    if (a === 'runon') { yield* this.wait(2); g.setRun(true); return; }
-    if (a === 'run') { g.s.running = true; const o = g.stepOf(q).goals.find(x => x !== goal); if (o) yield* this.solve(q, o); return; }
+    if (a === 'walk' || a === 'run') { const far = a === 'run' ? 5 : 1; for (let n = 0; !met() && n < 40; n++) { const to = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, z]) => [g.me.x + x * far, g.me.z + z * far]).filter(([x, z]) => g.world.free(x, z)); const [x, z] = to[n % to.length]; g.act({k: 'tile', x, z}); yield* this.wait(5); } return; }
+    if (a === 'outside') { return yield* this.until(met, () => ({k: 'tile', x: 105, z: 22})); }
     if (a === 'below' || a === 'above') { const st = g.stepOf(q), id = (st.at as any).obj.slice(1); return yield* this.until(met, () => ({k: 'obj', id})); }
     if (a === 'camera') { yield* this.wait(3); g.sig('camera'); return; }
     if (a === 'deposit') { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.deposit(g.s.bag.findIndex(b => b && !/sword|axe|pick/.test(b.id))); return; }
     if (a === 'gather') { const o = Object.values(OBJ).find(o => o.item === b && g.world.objs.some(w => w.def.id === o.id))!; while (!met()) yield* this.gatherOnce(o.id); return; }
     if (a === 'make') { while (!met()) yield* this.craft(b, 1); return; }
     if (a === 'inspect') { if (c !== '*') return yield* this.until(met, () => this.near(c), 'look'); for (const o of Object.values(OBJ).filter(o => o.kind === b)) { if (met()) return; if (g.world.objs.some(w => w.def.id === o.id)) { yield* this.until(() => !!g.events.length && met() || this.looked(o.id), () => this.near(o.id), 'look', 400); } } return; }
-    if (a === 'kill') { if (b === 'tatter' || b === 'doorkeeper') { yield* this.food(110); return yield* this.kill(b, b === 'tatter' ? 'magic' : 'ranged', met); } return yield* this.kill(b, c === '*' ? 'melee' : c, met); }
+    if (a === 'kill') { if (b === 'tatter' || b === 'doorkeeper') { yield* this.food(110); return yield* this.kill(b, b === 'tatter' ? 'magic' : 'ranged', met); } return yield* this.kill(b, c === '*' ? 'melee' : c === 'safe' ? 'ranged' : c, met); }
     if (a === 'use') { const st = g.stepOf(q); if (st.take) for (const i in st.take) if (!item(i).key) yield* this.get(i, st.take[i]); return yield* this.until(met, () => b[0] === '@' ? {k: 'obj', id: b.slice(1)} : this.near(b)); }
     throw Error('Bot cannot ' + goal.ev);
   }

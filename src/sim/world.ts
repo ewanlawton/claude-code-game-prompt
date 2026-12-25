@@ -56,6 +56,12 @@ export class World {
     return seen;
   }
   /** Shortest walk to any tile that satisfies `done`. If there is none and `near` is given, gets as close to it as possible. */
+  /** can you go in a straight line from here to there, without clipping a corner? Works between tiles too */
+  clear(ax: number, az: number, bx: number, bz: number) { const n = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(bz - az)) * 5) || 1; let px = Math.round(ax), pz = Math.round(az); for (let i = 1; i <= n; i++) { const x = Math.round(ax + (bx - ax) * i / n), z = Math.round(az + (bz - az) * i / n); if (x === px && z === pz) continue; if (!this.canStep(px, pz, x - px, z - pz)) return false; px = x; pz = z; } return true; }
+  /** the same number of steps, laid in straight lines wherever nothing is in the way */
+  straight(x: number, z: number, p: Pt[]): Pt[] {
+    const all: Pt[] = [[x, z], ...p], out: Pt[] = []; let i = 0; while (i < all.length - 1) { let j = i + 1, best: Pt[] = [all[j]]; for (let k = Math.min(all.length - 1, i + 26); k > i + 1; k--) { const [a, b] = all[i], [c, d] = all[k], n = Math.max(Math.abs(c - a), Math.abs(d - b)); if (n !== k - i) continue; const run: Pt[] = []; let ok = true, px = a, pz = b; for (let q = 1; q <= n; q++) { const u = a + Math.round((c - a) * q / n), v = b + Math.round((d - b) * q / n); if (!this.canStep(px, pz, u - px, v - pz)) { ok = false; break; } run.push([u, v]); px = u; pz = v; } if (ok) { j = k; best = run; break; } } out.push(...best); i = j; } return out;
+  }
   path(x: number, z: number, done: (x: number, z: number) => boolean, near?: Pt): Pt[] | null {
     if (done(x, z)) return [];
     const from = new Int32Array(this.w * this.h).fill(-2), q = [this.i(x, z)]; from[q[0]] = -1;

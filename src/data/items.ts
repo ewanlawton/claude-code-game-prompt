@@ -3,8 +3,8 @@ import type {Skill} from '../sim/xp';
 export type Style = 'melee'|'ranged'|'magic';
 export type Slot = 'head'|'body'|'legs'|'feet'|'cape'|'weapon'|'shield'|'charm'|'quiver';
 export interface Equip { slot: Slot; acc?: number; pow?: number; style?: Style; speed?: number; range?: number; vm?: number; vr?: number; vg?: number; heal?: number }
-export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number; /** what a good meal does besides healing: energy at once, or a lift for a number of beats */ perk?: Perk }
-export interface Perk { text: string; run?: number; acc?: number; pow?: number; arm?: number; /** glints turn up twice as often */ luck?: boolean; ticks?: number }
+export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number; /** staffs: the kind of mote it burns */ fuel?: string; /** what a good meal does besides healing: energy at once, or a lift for a number of beats */ perk?: Perk }
+export interface Perk { text: string; acc?: number; pow?: number; arm?: number; /** glints turn up twice as often */ luck?: boolean; ticks?: number }
 export const ITEMS: Record<string, Item> = {};
 const I = (id: string, name: string, shape: string, c: string, value: number, desc: string, x: Partial<Item> = {}) => { ITEMS[id] = {id, name, shape, c: c.split(' '), value, desc, ...x}; };
 const st = {stack: true};
@@ -36,9 +36,10 @@ I('nobody_blade','Nobody’s Blade','sword','#8fd0d6 #e6ffff',900,'Forty years l
 I('ash_bow','Ash bow','bow','#c89a5a #efe0b8',40,'Creaks when it is thinking.',{eq:{slot:'weapon',style:'ranged',speed:4,range:6,acc:4,pow:3}});
 I('sway_bow','Swaybough bow','bow','#9dbb62 #efe0b8',220,'It bends and bends and never breaks.',{need:{aim:3},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:9,pow:6}});
 I('horn_bow','Hornbeam bow','bow','#7d5b3c #efe0b8',420,'Pulls like a stubborn door.',{need:{aim:14},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:13,pow:10}});
-I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell on a wizard. He took it as a sign.',{eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:4,pow:2}});
-I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7}});
-I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. Spells use these up.',st);
+I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell on a wizard. He took it as a sign.',{eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:4,pow:2},fuel:'mote'});
+I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7},fuel:'ember_mote'});
+I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. The Windfall staff burns these.',st);
+I('ember_mote','Ember mote','mote','#ff9a3a #ffe9a0',5,'The last warm bit of a very old fire. The Kitestone staff burns these.',st);
 const soft = (p: string, P: string, c: string, lvl: number, sk: Skill, v: number, a: number[], shapes: string[], names: string[], d: string) => (['head','body','legs'] as Slot[]).forEach((slot, i) => {
   const k = [1,2.2,1.6][i], q = (n: number) => Math.round(n * k);
   I(p+'_'+slot, P+' '+names[i], shapes[i], c, v*k|0, d, {need: lvl > 1 ? {[sk]: lvl} : {}, eq:{slot, vm:q(a[0]), vr:q(a[1]), vg:q(a[2]), acc:lvl > 1 ? 2 : 1}});
@@ -116,8 +117,8 @@ fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks 
 eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: true, ticks: 300}); eaten('pike', {text: 'Hit harder for two minutes.', pow: 4, ticks: 200}); eaten('moonfin', {text: 'Hit straighter for two minutes, and notice more glints.', acc: 5, luck: true, ticks: 200});
 I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
-I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10,perk:{text:'Fills a third of your run energy.',run:33}});
-I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13,perk:{text:'Fills two thirds of your run energy.',run:66}});
+I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10,perk:{text:'Warm all the way through: better armour for a minute.',arm:3,ticks:100}});
+I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13,perk:{text:'Glints turn up twice as often for two minutes.',luck:true,ticks:200}});
 I('skypie','Sky pie','pot','#d6934a #8fc3d6',75,'Fish, flour and altitude. Heals 20.',{food:20,perk:{text:'Better armour for two minutes.',arm:5,ticks:200}});
 I('duskwine','Duskberry cordial','pot','#6a4a9a #d7a9e8',60,'Heals 16. Nobody ever drinks just one.',{food:16,perk:{text:'Hit harder and straighter for two minutes.',acc:3,pow:3,ticks:200}});
 // ---- curios

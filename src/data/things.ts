@@ -1,6 +1,6 @@
 /** Trees, rocks, plants, enemies, recipes, spells, shops and drops. Change numbers here freely. */
 import {unitXp, type Skill} from '../sim/xp';
-import type {Style} from './items';
+import {ITEMS, type Item, type Style} from './items';
 
 // ------------------------------------------------------------------ things in the world
 export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number; gate?: boolean; /** stalls: what light fingers can get, and how soon it is laid out again */ steal?: {level: number; loot: [string, number][]; respawn: number} }
@@ -102,7 +102,7 @@ M({id:'dripling',name:'Dripling',level:5,hp:16,style:'magic',weak:'ranged',max:3
 M({id:'nibbler',name:'Nibbler',level:2,hp:9,style:'melee',weak:'magic',max:2,acc:1,def:1,speed:5,range:1,respawn:22,look:'Half mouse, half appetite. Weak to magic.',coins:[1,5],drops:[['barley',1,3,'common'],['twine',1,2,'uncommon'],['kite_ribbon',1,1,'rare']]});
 M({id:'chaffling',name:'Chaffling',level:4,hp:15,style:'melee',weak:'magic',max:3,acc:3,def:3,speed:5,range:1,respawn:26,look:'Straw that got ideas. Weak to magic.',coins:[3,10],drops:[['straw',1,2,'common'],['barley',2,5,'common'],['mote',5,12,'common'],['ruddle_helm',1,1,'uncommon'],['ruddle_mace',1,1,'uncommon'],['straw_heart',1,1,'very rare']]});
 M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. Weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
-M({id:'gloamling',name:'Gloamling',level:9,hp:20,style:'magic',weak:'ranged',max:4,acc:7,def:4,speed:5,range:5,respawn:28,look:'A shadow with nobody attached. Weak to ranged.',coins:[5,18],drops:[['gloam',1,2,'common'],['mote',8,24,'common'],['wind_staff',1,1,'uncommon'],['duskweave_head',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'gloamling',name:'Gloamling',level:9,hp:20,style:'magic',weak:'ranged',max:4,acc:7,def:4,speed:5,range:5,respawn:28,look:'A shadow with nobody attached. Weak to ranged.',coins:[5,18],drops:[['gloam',1,2,'common'],['mote',8,24,'common'],['ember_mote',5,14,'uncommon'],['wind_staff',1,1,'uncommon'],['duskweave_head',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'bramblehog',name:'Bramble hog',level:13,hp:34,style:'melee',weak:'magic',max:6,acc:10,def:9,speed:5,range:1,aggro:3,respawn:34,look:'Eighty kilos of hedge. Weak to magic.',coins:[8,26],drops:[['hide',1,2,'always'],['honeybulb',1,2,'common'],['greyvane_bar',1,1,'uncommon'],['greyvane_mace',1,1,'rare'],['harrier_head',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max:8,acc:15,def:15,speed:6,range:1,respawn:40,look:'You nearly sat on it. Weak to magic.',coins:[14,44],drops:[['greyvane_ore',1,3,'common'],['hum_quartz',1,1,'uncommon'],['cloudsalt',1,2,'uncommon'],['hush_ore',1,2,'uncommon'],['hush_sword',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'tatter',name:'Old Tatter',level:15,hp:78,style:'melee',weak:'magic',max:5,acc:9,def:5,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
@@ -140,10 +140,10 @@ export const SPELLS: Spell[] = [
   {id:'thunder',name:'Thunderclap',level:22,cost:4,kind:'attack',max:15,xp:18,desc:'The loudest way to win an argument.',c:'#ffe27a',icon:'thunder'},
   {id:'home',name:'Homeward',level:3,cost:5,kind:'home',xp:20,desc:'Carries you to the Lantern Stone.',c:'#ffc35a',icon:'home'},
   {id:'mend',name:'Mending Breeze',level:10,cost:8,kind:'heal',xp:30,desc:'Heals 12. Smells of clean washing.',c:'#a8e07a',icon:'mend'},
-  {id:'fleet',name:'Tailwind',level:5,cost:6,kind:'speed',xp:24,desc:'Fills your run energy.',c:'#d8f0a0',icon:'fleet'},
+  {id:'fleet',name:'Tailwind',level:5,cost:6,kind:'speed',xp:24,desc:'Your next six blows come much quicker.',c:'#d8f0a0',icon:'fleet'},
 ];
 
-// ------------------------------------------------------------------ shops (they all buy as well)
+// ------------------------------------------------------------------ shops
 /** `art` is the picture on the map and over the door; `sells` is the one-line answer to "what is in there?" */
 export const SHOPS: Record<string, {name: string; art: string; sells: string; stock: string[]}> = {
   general:{name:'Hask’s Honest Goods',art:'bag',sells:'A bit of everything',stock:['twine','dough','mote','landing_boots','wool_cape','twig_charm','line_rod','bread','star_fragment','wind_staff']},
@@ -152,7 +152,7 @@ export const SHOPS: Record<string, {name: string; art: string; sells: string; st
   food:{name:'Crumb’s Stall',art:'bread',sells:'Hot food',stock:['bread','minnow','herring','broth','flour','dough','raw_minnow']},
   clothes:{name:'Stitch and Sons (no Sons)',art:'shirt',sells:'Light armour, robes and boots',stock:['larkhide_head','larkhide_body','larkhide_legs','kiteweave_head','kiteweave_body','kiteweave_legs','landing_boots','strider_boots','wool_cape','harrier_body','duskweave_body']},
   bows:{name:'The Long Shot',art:'bow',sells:'Bows, arrows and hide',stock:['ash_bow','horn_bow','ruddle_arrow','greyvane_arrow','larkhide_head','larkhide_body','larkhide_legs','harrier_head','harrier_legs']},
-  magic:{name:'Mote and Candle',art:'star',sells:'Staffs, motes and robes',stock:['mote','wind_staff','kite_staff','kiteweave_head','kiteweave_body','kiteweave_legs','duskweave_head','duskweave_legs']},
+  magic:{name:'Mote and Candle',art:'star',sells:'Staffs, motes and robes',stock:['mote','ember_mote','wind_staff','kite_staff','kiteweave_head','kiteweave_body','kiteweave_legs','duskweave_head','duskweave_legs']},
   veg:{name:'Barrow’s Barrow',art:'carrot',sells:'Things from the ground',stock:['barley','flour','honeybulb','duskberry','twine']},
   cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','landing_boots','larkhide_head','kiteweave_head']},
   fish:{name:'Low Tide Fish',art:'fish',sells:'Raw fish, rods and bait',stock:['raw_minnow','raw_herring','herring','dough','feather','line_rod','kite_rod']},
@@ -171,5 +171,15 @@ export const MARKS: Record<string, Mark> = {
 };
 /** beats spent seeing stars after being caught */
 export const STUN = 8;
-export const SELL_RATE = .5;
+/** The general store takes anything, for a little less. Everybody else only wants what belongs in their shop, and pays properly for it */
+export const SELL_RATE = .55, GENERAL_RATE = .4;
+const METAL = /^(ruddle|greyvane|hush)_/, WANTS: Record<string, (i: Item) => boolean> = {
+  tools: i => !!i.tool || i.shape === 'log' || i.id === 'twine', smith: i => ['ore', 'bar'].includes(i.shape) && i.id !== 'star_fragment' || METAL.test(i.id) && !['arrow', 'axe', 'pick'].includes(i.shape) || i.shape === 'sword' || i.id === 'miner_lamp',
+  food: i => !!i.food || ['flour', 'dough', 'barley'].includes(i.id), clothes: i => ['cape', 'boots', 'cap', 'jerkin', 'robe', 'wizhat'].includes(i.shape) || /^(larkhide|harrier|kiteweave|duskweave)_/.test(i.id) || ['cloth_bolt', 'hide', 'twine', 'feather'].includes(i.id),
+  bows: i => ['bow', 'arrow', 'feather', 'log'].includes(i.shape) || /^(larkhide|harrier)_/.test(i.id), magic: i => ['staff', 'mote', 'wizhat', 'robe', 'star'].includes(i.shape) || /^(kiteweave|duskweave)_/.test(i.id) || ['starmoss', 'star_fragment', 'hum_quartz'].includes(i.id),
+  veg: i => ['herb', 'bulb', 'berry', 'grain'].includes(i.shape) || i.id === 'flour', cloth: i => ['cloth_bolt', 'twine', 'kite_ribbon', 'feather', 'hide'].includes(i.id) || ['cape', 'boots', 'cap', 'jerkin', 'robe'].includes(i.shape), fish: i => ['fish', 'cooked', 'rod', 'feather'].includes(i.shape), gems: i => ['gem', 'charm'].includes(i.shape) || i.id === 'star_fragment', cart: () => false,
+};
+export const wants = (shop: string, id: string) => !ITEMS[id].key && (shop === 'general' || SHOPS[shop].stock.includes(id) || !!WANTS[shop]?.(ITEMS[id]));
+/** who would rather have this than the general store: for the line that turns you away */
+export const buyerOf = (id: string) => Object.keys(SHOPS).find(k => k !== 'general' && k !== 'cart' && wants(k, id)) || 'general';
 export const recipesAt = (s: string) => RECIPES.filter(r => r.station === s);

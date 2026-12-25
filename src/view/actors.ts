@@ -7,6 +7,7 @@ import {bodyMesh, BONES, frame, kitOf, skeleton, type Bone, type GearLook} from 
 import {move, Mover} from './motion';
 import {GRIP, LEFT} from './props';
 import {ITEMS} from '../data/items';
+import {Trek} from './follow';
 import {BEASTS, build as beast, drive} from './beasts';
 import type {Look} from '../data/people';
 export {held};
@@ -16,7 +17,7 @@ const TALL = 1.24;
 export class Actor {
   root = new T.Group(); body = new T.Group(); limbs: Record<string, T.Object3D> = {}; hand = new T.Group(); off = new T.Group(); t = Math.random() * 9; tool = ''; label?: string; flash = 0; hgt = 1.95; kind = 'person'; spin = 0; robe = false;
   /** the walk still to be shown, how fast, how far walked, and how long the current action has run */
-  way: number[][] = []; pace = 0; dist = 0; act = ''; at = 0; moving = 0; seen = false; /** a blow that has not landed yet: seconds to go */ late = 0; lit = false; /** how far a blow has pushed it back */ kick = 0; kz = 0; /** standing back to give a fight some room */ gap = 0;
+  trek = new Trek(); pace = 0; dist = 0; act = ''; at = 0; moving = 0; seen = false; /** a blow that has not landed yet: seconds to go */ late = 0; lit = false; /** how far a blow has pushed it back */ kick = 0; kz = 0; /** standing back to give a fight some room */ gap = 0;
   /** townsfolk: which habit is next, when it starts, and what they are busy with now */ habit = Math.random() * 4 | 0; pause = 1 + Math.random() * 5; busy = '';
   /** people only: joints, how they are moving, the skin itself, and the left hand */
   bones: Record<Bone, T.Bone> | null = null; mv!: Mover; big = 1; skin: T.SkinnedMesh | null = null; left = new T.Group(); free: (() => void) | null = null; /** full detail close to, fewer corners further off */ near: ((on: boolean) => void) | null = null;
