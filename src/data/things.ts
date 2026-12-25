@@ -11,8 +11,8 @@ tree('whitebeam','Whitebeam',1,'beam_log','#7fa648 #a98a62',0,'Whitebeam. Level 
 tree('galeash','Gale ash',5,'gale_log','#5c8c3c #7a5233',1,'Gale ash. Level 5. Straight and strong. Too proud to bend.');
 tree('swaybough','Swaybough',6,'sway_log','#b3c95a #8fa85a',2,'It bows to you. There is no wind. The wood bends like rope!',9);
 tree('hornbeam','Hornbeam',10,'horn_log','#4a7a3a #5b4636',3,'Hornbeam. Level 10. Hard as iron, and about as chatty.');
-tree('copperleaf','Copperleaf',15,'copper_log','#d5843a #6d4426',0,'Copperleaf. Level 15. The leaves chime when they touch.');
-tree('thunderoak','Thunder oak',20,'thunder_log','#6b7a4a #3a3430',3,'Thunder oak. Level 20. Stand somewhere else in a storm.');
+tree('copperleaf','Copperleaf',15,'copper_log','#d5843a #6d4426',4,'Copperleaf. Level 15. The leaves chime when they touch.');
+tree('thunderoak','Thunder oak',20,'thunder_log','#6b7a4a #3a3430',5,'Thunder oak. Level 20. Stand somewhere else in a storm.');
 tree('skyroot','Skyroot',24,'sky_log','#6fc0b8 #4f7f86',2,'Skyroot. Level 24. The whole tree is trying to leave.');
 const rock = (id: string, name: string, level: number, item: string, c: string, respawn: number, look: string) => O({id, name, kind:'rock', verb:'Mine', model:'rock', c: c.split(' '), skill:'mining', level, item, xp: Math.round(unitXp(level) * 1.15), lasts: 1, respawn, look});
 rock('ruddle_rock','Ruddle rock',1,'ruddle_ore','#e0662c',7,'Rust-red veins: ruddle. Level 1. Smelts into a good first metal.');
@@ -65,7 +65,7 @@ S('feast','Feast table','feast','Look','Long enough for the whole town, and thei
 S('noticeboard','Noticeboard','board','Read','Mostly lost kites.');
 S('tally','Tally wall','tally','Read','Thousands of little scratches, in fives.');
 S('celldoor','The old cell door','olddoor','Examine','A cell door, bolted to the guardhouse floor and used as a rug-holder. It is locked.',{w:2});
-S('watergate','The Water Gate','watergate','Examine','',{w:7,d:2});
+S('watergate','The Water Gate','watergate','Examine','Shut since the river left. Whichever side the water is on, it is not this one.',{w:7,d:2});
 S('barricade','Road barricade','barricade','Examine','Closed by order of the council. Something about the bridge.',{w:5});
 S('arrivals','Book of arrivals','orderbook','Read','The newest line is yours. The ink is still wet.');
 S('grave','Small stone','grave','Read','A small stone.');
