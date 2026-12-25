@@ -27,7 +27,7 @@ export class Geo {
   }
   build() { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); b.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); b.computeVertexNormals(); b.computeBoundingSphere(); return b; }
 }
-export const MAT = new T.MeshLambertMaterial({vertexColors: true}), GLOW = new T.MeshBasicMaterial({vertexColors: true, fog: true});
+export const MAT = new T.MeshLambertMaterial({vertexColors: true}), GLOW = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true, fog: true});
 /** one mesh for the solid part and one for the glowing part */
 export function mesh(g: Geo, shadow = true) { const m = new T.Mesh(g.build(), MAT); m.castShadow = shadow; m.receiveShadow = true; if (g.g) { const l = new T.Mesh(g.g.build(), GLOW); m.add(l); } return m; }
 export const shade = (c: string, k: number) => '#' + new T.Color(c).multiplyScalar(k).getHexString();
