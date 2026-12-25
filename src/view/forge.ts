@@ -2,6 +2,7 @@
  *  ruddle is short, thick and hammered; greyvane is long and pointed like a weathervane; hushmetal is finned, split like a tuning fork, and glows. */
 import {Geo, shade} from './geo';
 import {ITEMS} from '../data/items';
+import {HATS, PROPS} from './props';
 const G = () => new Geo(), S = Math.sin, C = Math.cos, PI = Math.PI;
 const WOODY = '#7a5534', GRIP = '#4a3020', BRASS = '#c79a45', RUNE = '#cfe0ff';
 export const tierOf = (id: string) => ({ruddle: 1, greyvane: 2, hush: 3} as Record<string, number>)[id.split('_')[0]] || 0;
@@ -16,6 +17,7 @@ const wrap = (g: Geo, y0: number, y1: number, r: number, c: string, n = 5) => { 
 
 /** what an item looks like in the hand: +y is away from the hand */
 export function held(id: string): Geo | null {
+  if (PROPS[id]) return PROPS[id]();
   const it = ITEMS[id]; if (!it) return null; const [a, b = a] = it.c, g = G(), t = tierOf(id), dk = shade(a, .68);
   switch (it.shape) {
     case 'sword': {
@@ -76,6 +78,7 @@ function shield(a: string, b: string, t: number) {
 const ring = (y: number, rx: number, rz: number, h: number, t: number, z = 0) => [[y - h, rx, rz, 0, z], [y - h, rx + t, rz + t, 0, z], [y + h, rx + t, rz + t, 0, z], [y + h, rx, rz, 0, z]];
 /** hats and helms. The head is about .14 wide and .155 deep, the brow at y .2 */
 export function hatGeo(kind: string, a: string, b: string, id = ''): Geo {
+  if (HATS[kind]) return HATS[kind](a, b);
   const g = G(), N = 14, t = tierOf(id), dk = shade(a, .7);
   /** a feather: stem from p towards d */
   const plume = (x: number, y: number, z: number, pts: number[][], w: number, c: string, c2 = c) => { g.as('fur'); const q = [[x, y, z], ...pts.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz])]; for (let i = 0; i < q.length - 1; i++) { const W = w * S((i + .35) / q.length * PI), V = w * S((i + 1.35) / q.length * PI) * (i === q.length - 2 ? 0 : 1), A = q[i], B = q[i + 1], u = [A[0], A[1] + W, A[2] - W * .3], v = [B[0], B[1] + V, B[2] - V * .3], m = [A[0], A[1] - W, A[2] + W * .3], n = [B[0], B[1] - V, B[2] + V * .3]; g.quad(A, B, v, u, c).quad(u, v, B, A, c).quad(m, n, B, A, c2).quad(A, B, n, m, c2); } };
