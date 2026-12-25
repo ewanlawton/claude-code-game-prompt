@@ -1,5 +1,6 @@
 /** Joins everything together: the heartbeat, fingers, saving, sound and the opening. */
 import './style.css';
+import {carve} from './view/carve';
 import {BUILD, GAME_NAME, TICK_MS} from './config';
 import {Game, HAIRS, type GEvent, type Target} from './sim/game';
 import {openMaker} from './maker';
@@ -21,7 +22,7 @@ import {loadSurfaces} from './view/tex';
 import {Sound} from './audio/audio';
 const KEY = 'thornwake.save', $ = (id: string) => document.getElementById(id)!, store = onDevice, accounts = new Accounts(store);
 const settings: Settings = {music: .6, sfx: .8, nature: .5, lefty: false, gfx: 'auto', large: false, trail: true, roofs: 'near', chat: true, ...JSON.parse(store.get('thornwake.settings') || '{}')};
-document.title = GAME_NAME;
+document.title = GAME_NAME; carve();
 const stage = $('stage'), canvas = $('view') as HTMLCanvasElement, game = new Game(), view = new Scene(canvas, game), opening = new Opening(), sound = new Sound();
 sound.vol = settings; let mode: 'title'|'fall'|'play' = 'title', speed = 1, acc = 0, robot: Generator<void> | null = null, turned = false, slow = 0, /** speed before the picture was last made simpler */ was = 0, capped = false, frames = 0, since = 0, warned = false, black: HTMLElement | null = null; const cards: (() => void)[] = [];
 
@@ -109,7 +110,7 @@ function on(e: GEvent) {
     case 'robbed': if (me) view.burst(me.x + Math.sin(game.me.face) * .5, me.y + 1.1, me.z + Math.cos(game.me.face) * .5, ['#ffd86a', '#fff0b0'], 7, 1.6); break;
     case 'stun': if (!e.seen) { later(.12, () => { view.knock(view.me, .9); view.dizzy(STUN * TICK_MS / 1000); view.quake = Math.max(view.quake, .16); sound.fx('ouch'); }); } else sound.fx('windup'); break;
     case 'cuff': { const a = view.npcs.get(e.id); if (a) { view.slash(a, '#ffffff'); later(.25, () => { view.knock(view.me, .8); view.quake = Math.max(view.quake, .12); }); } break; } case 'slam': view.quake = .45; for (const [x, z] of e.tiles) view.burst(x, view.h(x, z) + .1, z, ['#ffb04a', '#8a6a4a'], 3, 2.6); break; case 'level': sound.fx('level', Object.keys(game.s.xp).indexOf(e.skill)); if (me) { view.gesture('cheer', 1.6); view.cheer(me.x, me.z); view.fireworks(me.x, me.z, e.level % 5 ? 3 : 6); } save(); break; case 'rare': sound.fx('rare'); break;
-    case 'death': view.linger('die', 1.55, () => { sound.fx('death'); blackout(`<div class="fallen"><i></i><h2>You have fallen</h2><p>${esc(e.by)} got the better of you.</p><p class="q1">The Lantern Stone calls you back${e.loss ? `, for a fee of ${e.loss} coins` : ''}.</p><small>Everything else is still in your bag. So is the embarrassment.</small></div>`, 3400); }); save(); break; case 'teleport': if (e.soft) break; if (e.ladder) view.linger('climb', .55, () => flash(650)); else { sound.fx('whoosh'); view.swirl(); view.linger('vanish', 1.05, () => { flash(900, '#dfeaff'); view.swirl(); }); } break;
+    case 'death': view.linger('die', 1.55, () => { sound.fx('death'); blackout(`<div class="fallen"><i></i>${pic('sp-home')}<h2>You have fallen</h2><p>${esc(e.by)} got the better of you.</p><p class="q1">The Lantern Stone calls you back${e.loss ? `, for a fee of ${e.loss} coins` : ''}.</p><small>Everything else is still in your bag. So is the embarrassment.</small></div>`, 3400); }); save(); break; case 'teleport': if (e.soft) break; if (e.ladder) view.linger('climb', .55, () => flash(650)); else { sound.fx('whoosh'); view.swirl(); view.linger('vanish', 1.05, () => { flash(900, '#dfeaff'); view.swirl(); }); } break;
     case 'eat': view.gesture('eat', .8, /broth|duskwine|ale$|tea$|milk|water|brew|soup/.test(e.id) ? 'mug' : 'bite'); break; case 'arrived': cards.push(() => setTimeout(() => { if (!game.dlg && mode === 'play' && !robot && !game.me.intent && !game.me.path.length) game.act({k: 'npc', id: 'posy'}); }, 1600)); save(); break; case 'questdone': if (e.id === 'cradle') { if (!robot) goodbye(); break; } sound.fx('quest'); cards.push(() => hud.questCard(e.id)); save(); break; case 'finished': cards.push(() => { sound.fx('quest'); hud.endCard(); }); break; case 'step': sound.fx('get'); save(); break; case 'queststart': sound.fx('quest'); save(); break; case 'area': music(); break;
   } hud.event(e);
 }

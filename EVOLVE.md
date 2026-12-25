@@ -71,5 +71,18 @@ What matters most to the owner: choosing your character, models, animation, grap
 - [ ] Three skill icons are dark mud on navy; item icons are thin (round 3).
 - [ ] Bugs: black spikes in the grass at the cliff (43,13 and 46,14), a dark slab at the top of the view (49,9 and 43,13), chimney smoke is a big polygon, place name covers the hero's face, name labels overlap, shirt colours in the character maker come out wrong, ghost figure drawn over people close up, dotted fades look like noise.
 
+**After round 2.** Character maker 7.5, faces 6, hair 7, clothes 7.5, gear 7, named townsfolk 8, animation 7, people in the real view 7. "Big, obvious improvement?" Yes: "the old people are pale, thin and similar, the new ones have colour, outlines, props and real costumes, and it shows at normal distance without being told." To do:
+- [ ] The see-through effect tears ragged holes in people and leaves lamps glowing with no post: fade things whole. Keep townsfolk off the spot where you return.
+- [ ] The name box in the maker covers a tall hero's head.
+- [ ] Trousers look like underpants over leggings: carry colour and pattern over the hips.
+- [ ] Face shapes and noses too alike, slender has the broad one's jaw and neck.
+- [ ] The darkest skins lose their features at full size.
+- [ ] Hushmetal is one pale lilac mass: dark indigo with bright edges and one glow, a smaller bell on the mace.
+- [ ] Armour stops at the boots: foot plates with the greaves, darker under-layer on Ruddle.
+- [ ] Hair band pokes through the closed Hush helm. Sorrel's hood is a plain slab behind.
+- [ ] Hair looks carved: bigger locks, smoother crown, a soft shine, fainter grain.
+- [ ] Stiff standing: weight on one hip, a slight smile, bent knees in a fight, enemies half a step back.
+- [ ] Small: colour dots and row tabs small for thumbs, third row of tops only a sliver.
+
 ## Needs the owner's decision
 (ideas for new quests and story go here, not into the game)
