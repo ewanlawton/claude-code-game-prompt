@@ -1,0 +1,3 @@
+// Packs the finished build into a single page: play/index.html
+const fs = require('fs'), a = fs.readdirSync('dist/assets'), js = fs.readFileSync('dist/assets/' + a.find(f => f.endsWith('.js')), 'utf8').replace(/<\/script/gi, '<\\/script'), css = fs.readFileSync('dist/assets/' + a.find(f => f.endsWith('.css')), 'utf8');
+let h = fs.readFileSync('dist/index.html', 'utf8').replace(/<script type="module"[^>]*><\/script>/, '').replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`).replace('</body>', () => `<script type="module">${js}</script></body>`); fs.mkdirSync('play', {recursive: true}); fs.writeFileSync('play/index.html', h); console.log((h.length / 1024 | 0) + ' KB');

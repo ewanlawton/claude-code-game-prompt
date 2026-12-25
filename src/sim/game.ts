@@ -1,0 +1,407 @@
+/** The rules of the game. No graphics in here: screens listen to `events` and call the public methods. */
+import {DAY_TICKS, DEATH_COIN_CAP, DEATH_COIN_LOSS} from '../config';
+import {ITEMS, item, type Slot, type Style} from '../data/items';
+import {MOBS, OBJ, RECIPES, SELL_RATE, SHOPS, SPELLS, TIER, type MobDef, type Recipe} from '../data/things';
+import {PEOPLE, PERSON, SIGNS, type Person} from '../data/people';
+import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step} from '../data/quests';
+import {COMBAT, fightingLevel, gatherChance, levelForXp, SKILL_NAME, SKILLS, type Skill} from './xp';
+import {cheb, DIRS, World, type Obj, type Pt} from './world';
+import {newSave, type Save, type Stack} from './state';
+
+export type GEvent = {t: string; [k: string]: any};
+export interface Mover { x: number; z: number; trail: Pt[]; face: number }
+export interface Mob extends Mover { uid: number; def: MobDef; home: Pt; hp: number; on: boolean; cd: number; dead: number; stun: number; swings: number; tele?: {tiles: Pt[]; at: number; kind: string}; when?: string; hidden: boolean; act: string }
+export interface Npc extends Mover { p: Person; path: Pt[]; hold: number; leg: number }
+export interface Loot { uid: number; id: string; n: number; x: number; z: number; until: number }
+export type Target = {k: 'obj'; id: string} | {k: 'npc'; id: string} | {k: 'mob'; id: number} | {k: 'loot'; id: number} | {k: 'tile'; x: number; z: number};
+export interface Intent { target: Target; verb: string }
+export interface Choice { label: string; go: () => void }
+export interface Dialogue { lines: {who: string; name: string; text: string}[]; i: number; choices?: Choice[]; end?: () => void }
+const ORDER: Record<Style, Style> = {melee: 'ranged', ranged: 'magic', magic: 'melee'}; // each style beats the next
+export const WEAPON_SKILL: Record<Style, Skill> = {melee: 'might', ranged: 'aim', magic: 'spellcraft'};
+const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
+export const HAIRS: [string, string][] = [['#2e2622','black'],['#5a2f1b','brown'],['#8a4a22','chestnut'],['#d8743a','red'],['#d9a441','golden'],['#d8d2c6','silver'],['#8fae9a','moss green'],['#7a5aa8','violet']];
+export const TOPS: [string, string][] = [['#3f7f86','teal'],['#a4532f','rust'],['#5f7a4a','green'],['#4f5fa8','blue'],['#8a3f4c','plum'],['#c99a3e','gold'],['#4b4b55','charcoal'],['#c46a8a','pink']];
+export const SKINS = ['#f3cfae','#e6b48a','#d99c6c','#c98d62','#a86f48','#8a5a3c','#6b4430','#4f3223'];
+HAIRS.forEach(([c, n]) => HAIR[c] = n); TOPS.forEach(([c, n]) => TOP[c] = n);
+
+export class Game {
+  events: GEvent[] = []; world: World; mobs: Mob[] = []; npcs: Npc[] = []; loot: Loot[] = [];
+  me: Mover & {act: string; path: Pt[]; intent: Intent | null; queue: Intent[]; cd: number; work: number; combo: number; fight: number | null} = {x: 0, z: 0, trail: [], face: 0, act: 'idle', path: [], intent: null, queue: [], cd: 0, work: 0, combo: 0, fight: null};
+  dlg: Dialogue | null = null; uid = 1; safe = 0; private chat: Record<string, number> = {};
+  constructor(public s: Save = newSave(), public rnd: () => number = Math.random) { this.enter(s.map, [s.x, s.z]); }
+
+  // ---------------------------------------------------------------- basics
+  emit(t: string, o: object = {}) { this.events.push({t, ...o}); if (this.events.length > 400) this.events.shift(); }
+  say(text: string, c = '') { this.emit('log', {text, c}); }
+  lvl(k: Skill) { return levelForXp(this.s.xp[k]); }
+  levels() { return Object.fromEntries(SKILLS.map(k => [k, this.lvl(k)])) as Record<Skill, number>; }
+  fighting() { return fightingLevel(this.levels()); }
+  maxHp() { return 18 + this.lvl('vigour') * 2; }
+  hour() { return (this.s.time % DAY_TICKS) / (DAY_TICKS / 24); }
+  addXp(k: Skill, n: number) {
+    if (n <= 0) return; const a = this.lvl(k); this.s.xp[k] += n; const b = this.lvl(k);
+    this.emit('xp', {skill: k, n: Math.round(n)});
+    if (b > a) { if (k === 'vigour') this.s.hp += (b - a) * 2; this.emit('level', {skill: k, level: b}); this.say(`${SKILL_NAME[k]} is now level ${b}!`, 'good'); }
+  }
+  enter(map: 'cradle'|'windreach', at?: Pt) {
+    const s = this.s; s.map = map; this.world = new World(map); const p = at && this.world.free(at[0], at[1]) ? at : this.world.plan.start;
+    Object.assign(this.me, {x: p[0], z: p[1], trail: [], path: [], intent: null, queue: [], act: 'idle', fight: null}); s.x = p[0]; s.z = p[1];
+    this.mobs = this.world.plan.mobs.map(m => ({uid: this.uid++, def: MOBS[m.id], home: [m.x, m.z], x: m.x, z: m.z, trail: [], face: this.rnd() * 6, hp: MOBS[m.id].hp, on: false, cd: 0, dead: 0, stun: 0, swings: 0, when: m.when, hidden: !!m.when, act: 'idle'}));
+    this.npcs = PEOPLE.filter(q => q.map === map).map(q => { const leg = this.legOf(q), d = q.day[leg]; return {p: q, x: d[1], z: d[2], trail: [], face: 0, path: [], hold: 0, leg}; });
+    this.loot = []; this.applyFlags(); this.emit('map', {map});
+  }
+  applyFlags() { const f = this.s.flags, w = this.world; if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; this.emit('flags'); }
+  legOf(p: Person) { const h = this.hour(); let l = p.day.length - 1; p.day.forEach((d, i) => { if (h >= d[0]) l = i; }); return p.day.some(d => h >= d[0]) ? l : p.day.length - 1; }
+
+  // ---------------------------------------------------------------- bag, gear, bank
+  count(id: string) { const s = this.s; if (ITEMS[id]?.key) return s.keys.includes(id) ? 1 : 0; return s.bag.reduce((a, b) => a + (b?.id === id ? b.n : 0), 0); }
+  carries(id: string) { return this.count(id) + Object.values(this.s.gear).reduce((a, b) => a + (b?.id === id ? b.n : 0), 0); }
+  space() { return this.s.bag.filter(b => !b).length; }
+  /** Puts items in the bag. Returns how many did not fit. */
+  add(id: string, n = 1): number {
+    const it = item(id), s = this.s; if (it.key) { if (!s.keys.includes(id)) s.keys.push(id); return 0; }
+    if (it.stack) { const g = Object.values(s.gear).find(b => b?.id === id && it.eq?.slot === 'quiver') || s.bag.find(b => b?.id === id); if (g) { g.n += n; return 0; } const e = s.bag.indexOf(null); if (e < 0) return n; s.bag[e] = {id, n}; return 0; }
+    while (n > 0) { const e = s.bag.indexOf(null); if (e < 0) return n; s.bag[e] = {id, n: 1}; n--; } return 0;
+  }
+  /** Gives something important: whatever does not fit goes to the bank instead of getting lost. */
+  give(id: string, n = 1) { const left = this.add(id, n); if (left) { this.toBank(id, left); this.say(`Your bag is full. ${item(id).name} went to the bank.`, 'warn'); } else this.say(`You receive ${n > 1 ? n + ' × ' : ''}${item(id).name}.`, 'item'); this.emit('gain', {id, n}); }
+  take(id: string, n = 1): boolean {
+    const s = this.s; if (ITEMS[id]?.key) { const i = s.keys.indexOf(id); if (i >= 0) s.keys.splice(i, 1); return i >= 0; }
+    if (this.count(id) < n) return false;
+    for (let i = 0; i < s.bag.length && n > 0; i++) { const b = s.bag[i]; if (b?.id !== id) continue; const k = Math.min(n, b.n); b.n -= k; n -= k; if (!b.n) s.bag[i] = null; } return true;
+  }
+  toBank(id: string, n: number) { const b = this.s.bank.find(b => b.id === id); if (b) b.n += n; else this.s.bank.push({id, n}); }
+  deposit(slot: number, n = 1e9) { const b = this.s.bag[slot]; if (!b) return; const id = b.id, k = Math.min(n, this.count(id)); this.take(id, k); this.toBank(id, k); this.sig('deposit'); this.emit('sound', {s: 'coin'}); }
+  depositAll() { let any = false; this.s.bag.forEach((b, i) => { if (b) { this.toBank(b.id, b.n); this.s.bag[i] = null; any = true; } }); if (any) this.sig('deposit'); }
+  withdraw(id: string, n = 1) { const b = this.s.bank.find(b => b.id === id); if (!b) return; const k = Math.min(n, b.n), left = this.add(id, k); b.n -= k - left; if (left) this.say('Your bag is full.', 'warn'); if (!b.n) this.s.bank.splice(this.s.bank.indexOf(b), 1); }
+  lacks(id: string): string | null { const nd = item(id).need || {}; for (const k in nd) if (this.lvl(k as Skill) < nd[k as Skill]!) return `You need ${SKILL_NAME[k as Skill]} ${nd[k as Skill]} for that.`; return null; }
+  /** The obvious thing to do with an item in the bag. */
+  useSlot(slot: number) { const b = this.s.bag[slot]; if (!b) return; const it = item(b.id); if (it.food || it.poison) this.eat(slot); else if (it.eq) this.equip(slot); else this.say(it.desc); }
+  verbFor(id: string) { const it = item(id); return it.food || it.poison ? 'Eat' : it.eq ? (it.eq.slot === 'weapon' ? 'Wield' : 'Wear') : 'Look at'; }
+  equip(slot: number) {
+    const s = this.s, b = s.bag[slot]; if (!b) return; const it = item(b.id); if (!it.eq) return; const no = this.lacks(b.id); if (no) return this.say(no, 'warn');
+    const old = s.gear[it.eq.slot]; s.gear[it.eq.slot] = b; s.bag[slot] = old || null; this.emit('sound', {s: 'equip'}); this.emit('gear'); this.sig('equip:' + b.id); this.me.cd = Math.max(this.me.cd, 1);
+  }
+  unequip(sl: Slot) { const s = this.s, g = s.gear[sl]; if (!g) return; if (this.add(g.id, g.n)) return this.say('Your bag is full.', 'warn'); delete s.gear[sl]; this.emit('gear'); this.emit('sound', {s: 'equip'}); }
+  eat(slot: number) {
+    const b = this.s.bag[slot]; if (!b || this.me.combo > this.s.ticks) return; const it = item(b.id); b.n--; if (!b.n) this.s.bag[slot] = null;
+    this.me.combo = this.s.ticks + 2; this.me.cd = Math.max(this.me.cd, 0) + 2; this.emit('sound', {s: 'eat'}); this.emit('eat', {id: it.id});
+    if (it.poison) { this.s.hp = Math.max(1, this.s.hp - it.poison); this.say('Your tongue goes purple. That was a mistake.', 'warn'); }
+    else { const h = Math.min(it.food!, this.maxHp() - this.s.hp); this.s.hp += h; this.say(`You eat the ${it.name.toLowerCase()}. +${Math.round(h)} health.`); } this.sig('eat');
+  }
+  drop(slot: number) { const b = this.s.bag[slot]; if (!b) return; this.s.bag[slot] = null; this.spill(b.id, b.n, this.me.x, this.me.z); this.emit('sound', {s: 'drop'}); }
+  spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
+  // shops
+  sellPrice(id: string) { return Math.floor(item(id).value * SELL_RATE); }
+  buy(shop: string, id: string, n = 1) { if (!SHOPS[shop].stock.includes(id)) return; const c = item(id).value; let k = Math.min(n, c ? Math.floor(this.s.coins / c) : n); if (!k) return this.say('You cannot afford that.', 'warn'); const left = this.add(id, k); k -= left; if (!k) return this.say('Your bag is full.', 'warn'); this.s.coins -= k * c; this.sig('buy:' + id); this.emit('sound', {s: 'coin'}); this.say(`You buy ${k > 1 ? k + ' × ' : ''}${item(id).name}.`, 'item'); }
+  sell(id: string, n = 1) { const k = Math.min(n, this.count(id)); if (!k || item(id).key) return; this.take(id, k); this.s.coins += k * this.sellPrice(id); this.emit('sound', {s: 'coin'}); }
+
+  // ---------------------------------------------------------------- what the player is trying to do
+  /** A tap. `queue` adds it to the to-do list instead of replacing what you are doing. */
+  act(target: Target, verb = 'main', queue = false) {
+    if (this.dlg) return; const m = this.me, it: Intent = {target, verb};
+    if (queue && (m.intent || m.path.length)) { if (m.queue.length < 6) m.queue.push(it); return; }
+    // tapping a glinting tree or rock you are already working gives a bonus
+    if (target.k === 'obj' && verb === 'main') { const o = this.world.byId.get(target.id); if (o && o.glint > this.s.ticks && m.intent?.target.k === 'obj' && m.intent.target.id === o.id) return this.catchGlint(o); }
+    m.queue = []; this.begin(it);
+  }
+  private begin(it: Intent) {
+    const m = this.me; m.intent = it; m.path = []; m.work = 0; m.fight = null; const t = it.target;
+    if (t.k === 'tile') { const p = this.world.path(m.x, m.z, (x, z) => x === t.x && z === t.z, [t.x, t.z]) || []; m.path = p; if (!p.length) m.intent = null; }
+  }
+  stop() { this.me.intent = null; this.me.path = []; this.me.queue = []; this.me.fight = null; }
+  private done() { const m = this.me; m.intent = null; m.path = []; if (m.queue.length) this.begin(m.queue.shift()!); }
+  private step() {
+    const m = this.me, s = this.s; const n = s.running && s.energy >= 1 && m.path.length > 1 ? 2 : 1; m.trail = [[m.x, m.z]];
+    for (let i = 0; i < n && m.path.length; i++) { const [x, z] = m.path.shift()!; m.face = Math.atan2(x - m.x, z - m.z); m.x = x; m.z = z; m.trail.push([x, z]); }
+    s.x = m.x; s.z = m.z; m.act = n === 2 ? 'run' : 'walk'; if (n === 2) s.energy = Math.max(0, s.energy - .8);
+  }
+  private facing(x: number, z: number) { this.me.face = Math.atan2(x - this.me.x, z - this.me.z); }
+  /** Walks towards something until close enough. Returns true once there. */
+  private reach(ok: (x: number, z: number) => boolean, near: Pt) {
+    const m = this.me; if (ok(m.x, m.z)) return true; const p = this.world.path(m.x, m.z, ok);
+    if (!p) { this.say('You cannot get there from here.', 'warn'); m.path = this.world.path(m.x, m.z, () => false, near) || []; m.intent = {target: {k: 'tile', x: near[0], z: near[1]}, verb: 'walk'}; if (!m.path.length) m.intent = null; else this.step(); return false; }
+    m.path = p; this.step(); m.path = []; return ok(m.x, m.z);
+  }
+  weapon() { const g = this.s.gear.weapon; return g ? item(g.id).eq! : {slot: 'weapon' as Slot, style: 'melee' as Style, speed: 4, range: 1, acc: 0, pow: 0}; }
+  stats() { const r = {acc: 0, pow: 0, vm: 0, vr: 0, vg: 0, heal: 0}; for (const k in this.s.gear) { const g = this.s.gear[k as Slot]; if (!g) continue; const e = item(g.id).eq!; if (k === 'quiver' && this.weapon().style !== 'ranged') continue; r.acc += e.acc || 0; r.pow += e.pow || 0; r.vm += e.vm || 0; r.vr += e.vr || 0; r.vg += e.vg || 0; r.heal += e.heal || 0; } return r; }
+  toolTier(kind: 'axe'|'pick'|'rod') { let t = -1; const see = (b?: Stack | null) => { const k = b && item(b.id).tool; if (k && k.kind === kind && !this.lacks(b!.id)) t = Math.max(t, k.tier); }; this.s.bag.forEach(see); see(this.s.gear.weapon); return t; }
+
+  // ---------------------------------------------------------------- the heartbeat
+  tick() {
+    const s = this.s, m = this.me; s.ticks++; s.time++; m.trail = []; const wasAt = m.x + ',' + m.z;
+    if (m.cd > 0) m.cd--;
+    m.act = 'idle';
+    if (!this.dlg) this.doIntent();
+    if (m.act !== 'run') s.energy = Math.min(100, s.energy + (m.act === 'idle' ? .6 : .35));
+    if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
+    if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear();
+    this.tickMobs(); this.tickNpcs(); this.tickWorld(); this.tickQuests();
+    if (s.map === 'cradle' && s.quests.cradle?.done && !this.dlg) { s.time = 900; this.enter('windreach'); s.hp = this.maxHp(); this.emit('teleport'); this.say('Welcome to Stillwind.', 'good'); this.emit('arrived'); }
+  }
+  private doIntent() {
+    const m = this.me, it = m.intent; if (!it) return; const t = it.target, w = this.world;
+    if (t.k === 'tile') { if (m.path.length) this.step(); if (!m.path.length) this.done(); return; }
+    if (t.k === 'loot') {
+      const l = this.loot.find(l => l.uid === t.id); if (!l) return this.done();
+      if (!this.reach((x, z) => x === l.x && z === l.z, [l.x, l.z])) return;
+      if (this.add(l.id, l.n)) this.say('Your bag is full.', 'warn'); else { this.loot.splice(this.loot.indexOf(l), 1); this.say(`You pick up ${l.n > 1 ? l.n + ' × ' : ''}${item(l.id).name}.`, 'item'); this.emit('sound', {s: 'pick'}); } m.act = 'pick'; return this.done();
+    }
+    if (t.k === 'npc') {
+      const n = this.npcs.find(n => n.p.id === t.id); if (!n) return this.done(); n.hold = Math.max(n.hold, 2);
+      const indoors = w.buildingAt(n.x, n.z), r = 2;
+      if (!this.reach((x, z) => cheb(x, z, n.x, n.z) <= r && (x !== n.x || z !== n.z) && w.buildingAt(x, z) === indoors, [n.x, n.z])) return;
+      this.facing(n.x, n.z); n.face = Math.atan2(m.x - n.x, m.z - n.z); n.hold = 12; this.done(); if (it.verb === 'trade') this.emit('open', {panel: 'shop', id: n.p.shop}); else this.talk(n.p); return;
+    }
+    if (t.k === 'mob') return this.fightStep(t.id);
+    const o = w.byId.get(t.id); if (!o || o.gone) return this.done();
+    if (it.verb === 'look') { this.facing(o.x, o.z); this.done(); return this.inspect(o); }
+    const r = o.def.kind === 'fish' ? 2 : 1;
+    if (!this.reach((x, z) => { const g = w.gap(o, x, z); return g <= r && (g > 0 || !o.def.solid) && !(o.def.kind === 'plant' && g > 1); }, [o.x, o.z])) return;
+    this.facing(o.x + (o.def.w - 1) / 2, o.z + (o.def.d - 1) / 2);
+    if (o.def.skill) return this.gather(o);
+    if (m.act === 'walk' || m.act === 'run') return; // arrive this beat, act on the next
+    this.useObj(o);
+  }
+  // ---------------------------------------------------------------- gathering
+  private gather(o: Obj) {
+    const m = this.me, d = o.def, k = d.skill!, lv = this.lvl(k), s = this.s; const quit = (t: string) => { this.say(t, 'warn'); this.done(); };
+    if (o.out > s.ticks) return this.done();
+    if (lv < d.level!) return quit(`You need ${SKILL_NAME[k]} ${d.level} for that.`);
+    const kind = d.kind === 'tree' ? 'axe' : d.kind === 'rock' ? 'pick' : d.kind === 'fish' ? 'rod' : null, tier = kind ? this.toolTier(kind) : 0;
+    if (kind && tier < 0) return quit(`You need ${{axe: 'an axe', pick: 'a pickaxe', rod: 'a fishing rod'}[kind]} for that.`);
+    if (d.kind === 'fish' && d.level! >= 4 && tier < 1) return quit('You need a kite rod to reach that far.');
+    if (d.bait && !this.count(d.bait)) return quit(`You need ${item(d.bait).name.toLowerCase()} for these.`);
+    if (!item(d.item!).stack && !this.space()) return quit('Your bag is full.');
+    m.act = {tree: 'chop', rock: 'mine', plant: 'pick', fish: 'fish'}[d.kind as string]!;
+    if (!m.work) { m.work = s.ticks + (d.kind === 'plant' ? 2 : 4); return; }
+    if (d.kind !== 'plant' && (m.work - s.ticks) % 4 === 0 || d.kind !== 'fish' && s.ticks % 2 === 0) this.emit('sound', {s: m.act});
+    if (s.ticks < m.work) return; m.work = s.ticks + 4;
+    if (d.kind !== 'plant' && this.rnd() < .07) { o.glint = s.ticks + 6; this.emit('glint', {id: o.id}); }
+    if (this.rnd() > (d.kind === 'plant' ? .8 : gatherChance(lv, d.level!, tier))) return;
+    this.yield_(o, 1); if (--o.left <= 0 || (d.kind === 'tree' && this.rnd() < .12)) this.deplete(o);
+  }
+  private yield_(o: Obj, n: number) { const d = o.def; if (d.bait) this.take(d.bait, 1); this.add(d.item!, n); this.addXp(d.skill!, d.xp! * n); this.emit('gain', {id: d.item, n}); this.emit('sound', {s: 'get'}); this.sig('gather:' + d.item); }
+  private deplete(o: Obj) { const d = o.def; o.left = d.lasts!; o.glint = 0; if (o.alts) { this.moveSpot(o); this.say('The fish drift off to another spot.'); } else o.out = this.s.ticks + d.respawn!; this.emit('node', {id: o.id}); this.done(); }
+  private moveSpot(o: Obj) { for (let i = 0; i < 20; i++) { const a = o.alts![Math.floor(this.rnd() * o.alts!.length)]; if (!this.world.objs.some(p => p !== o && p.def.kind === 'fish' && p.x === a[0] && p.z === a[1]) && this.world.around(o, 0) && [[1,0],[-1,0],[0,1],[0,-1],[2,0],[0,2],[0,-2]].some(([p, q]) => this.world.free(a[0] + p, a[1] + q))) { o.x = a[0]; o.z = a[1]; return; } } }
+  private catchGlint(o: Obj) { o.glint = 0; if (o.def.bait && !this.count(o.def.bait) || (!item(o.def.item!).stack && !this.space())) return; this.say('Perfect timing! You find a bit extra.', 'good'); this.yield_(o, 1); this.emit('sound', {s: 'glint'}); }
+  inspect(o: Obj) { const d = o.def; if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
+  gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
+
+  // ---------------------------------------------------------------- using things
+  private useObj(o: Obj) {
+    const m = this.me, d = o.def; for (const q of this.active()) { const st = this.stepOf(q); for (const g of st.goals) if ('ev' in g && (g.ev === 'use:' + d.id || g.ev === 'use:@' + o.id) && !this.goalMet(q, g)) return this.questUse(o, st, g); }
+    this.done(); m.act = 'pick';
+    if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]);
+    if (d.id === 'liar_p') return;
+    if (d.station === 'bank') return this.emit('open', {panel: 'bank'});
+    if (d.station === 'mill' && !this.s.flags.millFixed) return this.say('The millstone cannot turn until the windmill is mended.', 'warn');
+    if (d.station) return this.emit('open', {panel: 'make', id: d.station});
+    if (d.shop || o.id === 'c_general') return this.emit('open', {panel: 'shop', id: d.shop || 'general'});
+    if (d.id === 'lantern') { this.say(d.look); this.s.hp = this.maxHp(); this.s.energy = 100; this.emit('sound', {s: 'glint'}); this.say('Its light mends you.', 'good'); return; }
+    if (d.id === 'watergate') return this.openLines(['note: ' + this.gateText()]);
+    this.emit('look', {text: d.look, name: d.name}); this.say(d.look, 'look');
+  }
+  private questUse(o: Obj, st: Step, g: Goal & {ev: string}) {
+    const m = this.me, q = this.active().find(q => this.stepOf(q) === st)!;
+    for (const h of st.goals) if (h !== g && !('ev' in h) && !this.goalMet(q, h)) { this.say(this.goalText(q, h), 'warn'); return this.done(); }
+    if (o.def.id === 'seam' && this.toolTier('pick') < 1) { this.say('You need a ruddle pickaxe or better.', 'warn'); return this.done(); }
+    const lack = st.take && Object.entries(st.take).find(([i, k]) => this.count(i) < k); if (lack) { this.say(`You need ${lack[1]} × ${item(lack[0]).name} in your bag.`, 'warn'); return this.done(); }
+    const n = (g as {n?: number}).n || 1; m.act = o.def.id === 'seam' ? 'mine' : o.def.id === 'anvil' ? 'smith' : 'cook';
+    if (!m.work) { m.work = this.s.ticks + (n > 1 ? 3 : 2); return; }
+    if (this.s.ticks < m.work) return; m.work = this.s.ticks + 3; this.emit('sound', {s: o.def.id === 'trough' ? 'hiss' : o.def.id === 'seam' ? 'mine' : o.def.id === 'anvil' ? 'smith' : 'get'}); this.emit('spark', {x: o.x, z: o.z});
+    this.sig('use:' + o.def.id); this.sig('use:@' + o.id); if (this.goalMet(q, g) || this.stepOf(q) !== st) this.done();
+  }
+  /** Crafting: makes up to n, one every few beats. */
+  make(id: string, n = 1) { const r = RECIPES.find(r => r.id === id)!; this.making = {r, n, next: this.s.ticks + 2}; this.me.act = r.skill === 'smithing' ? 'smith' : 'cook'; }
+  making: {r: Recipe; n: number; next: number} | null = null;
+  canMake(r: Recipe) { return this.lvl(r.skill) >= r.level && r.use.every(([i, k]) => this.count(i) >= k); }
+  private tickMake() {
+    const k = this.making; if (!k) return; if (this.me.intent || this.dlg) { this.making = null; return; } const r = k.r; this.me.act = r.station === 'anvil' ? 'smith' : 'cook';
+    if (this.s.ticks < k.next) return; k.next = this.s.ticks + 3;
+    if (!this.canMake(r)) { this.making = null; this.say(this.lvl(r.skill) < r.level ? `You need ${SKILL_NAME[r.skill]} ${r.level} for that.` : 'You have run out of materials.', 'warn'); return; }
+    r.use.forEach(([i, c]) => this.take(i, c)); const lv = this.lvl(r.skill);
+    const burn = this.s.map === 'cradle' ? 0 : Math.max(0, (r.burn || 0) - (lv - r.level) * .04);
+    if (this.rnd() < burn) { this.give('burnt'); this.say(`You burn the ${item(r.out).name.toLowerCase()}. It happens.`, 'warn'); this.emit('sound', {s: 'hiss'}); this.addXp(r.skill, r.xp * .2); }
+    else { this.give(r.out, r.n); this.addXp(r.skill, r.xp); this.emit('sound', {s: r.station === 'anvil' ? 'smith' : r.station === 'cook' ? 'cook' : 'get'}); this.sig('make:' + r.out); }
+    if (--k.n <= 0 || !this.canMake(r)) this.making = null;
+  }
+
+  // ---------------------------------------------------------------- fighting
+  setStance(v: Save['stance']) { this.s.stance = v; }
+  private spell() { const sp = SPELLS.find(p => p.id === this.s.spell)!; return sp.kind === 'attack' && this.lvl('spellcraft') >= sp.level ? sp : SPELLS[0]; }
+  chance(style: Style, target: MobDef, stunned = false) { if (stunned) return 1; const st = this.stats(), lv = this.lvl(WEAPON_SKILL[style]); let c = .62 + (lv + st.acc - target.def - target.level * .5) * .02; if (target.weak === style) c += .15; if (ORDER[target.style] === style) c -= .12; return Math.max(.12, Math.min(.96, c)); }
+  maxHit(style: Style) { const st = this.stats(), lv = this.lvl(WEAPON_SKILL[style]); return style === 'magic' ? this.spell().max! + Math.floor(lv * .25 + st.pow * .5) : 2 + Math.floor(lv * .3 + st.pow * .4); }
+  private fightStep(id: number) {
+    const m = this.me, s = this.s, b = this.mobs.find(b => b.uid === id); if (!b || b.dead || b.hidden) { m.fight = null; return this.done(); }
+    if (this.me.intent!.verb === 'look') { this.done(); this.facing(b.x, b.z); this.emit('look', {name: `${b.def.name}, level ${b.def.level}`, text: b.def.look}); return this.say(b.def.look, 'look'); }
+    m.fight = id; const w = this.weapon(); let style = w.style!, range = w.range!;
+    if (style === 'ranged' && !s.gear.quiver) { this.say('You have no arrows in your quiver.', 'warn'); m.fight = null; return this.done(); }
+    const sp = this.spell(); if (style === 'magic' && this.count('mote') < sp.cost) { style = 'melee'; range = 1; }
+    if (!this.reach((x, z) => cheb(x, z, b.x, b.z) <= range && (x !== b.x || z !== b.z), [b.x, b.z])) return;
+    const moved = m.act === 'walk' || m.act === 'run'; this.facing(b.x, b.z); if (moved) return; m.act = 'ready';
+    if (m.cd > 0) return; m.cd = w.speed!; m.act = {melee: 'swing', ranged: 'shoot', magic: 'cast'}[style]; b.on = true;
+    if (style === 'ranged') { const q = s.gear.quiver!; if (this.rnd() < .4 && --q.n <= 0) { delete s.gear.quiver; this.say('That was your last arrow!', 'warn'); } this.emit('shot', {kind: 'arrow', from: [m.x, m.z], to: [b.x, b.z], uid: b.uid}); }
+    if (style === 'magic') { this.take('mote', sp.cost); this.emit('shot', {kind: sp.id, from: [m.x, m.z], to: [b.x, b.z], uid: b.uid, c: sp.c}); }
+    this.emit('sound', {s: m.act}); let dmg = 0;
+    if (this.rnd() < this.chance(style, b.def, b.stun > 0)) { const mul = b.def.weak === style ? 1.25 : ORDER[b.def.style] === style ? .8 : 1; dmg = Math.max(1, Math.round((1 + Math.floor(this.rnd() * this.maxHit(style))) * mul * (b.stun > 0 ? 1.6 : 1))); }
+    dmg = Math.min(dmg, b.hp); b.hp -= dmg; this.emit('hit', {uid: b.uid, n: dmg, me: true}); if (style === 'magic') this.addXp('spellcraft', sp.xp);
+    if (dmg) { const k = WEAPON_SKILL[style], x = dmg * 4.5; if (s.stance === 'guard') this.addXp('guard', x); else if (s.stance === 'even') { this.addXp(k, x / 2); this.addXp('guard', x / 2); } else this.addXp(k, x); this.addXp('vigour', dmg * 1.5); }
+    if (b.hp <= 0) this.kill(b, style);
+  }
+  private kill(b: Mob, style: Style) {
+    const s = this.s, d = b.def; b.dead = s.ticks + d.respawn; b.on = false; b.tele = undefined; b.stun = 0; this.me.fight = null; s.kills[d.id] = (s.kills[d.id] || 0) + 1; this.emit('die', {uid: b.uid});
+    const c = d.coins[0] + Math.floor(this.rnd() * (d.coins[1] - d.coins[0] + 1)); if (c) { s.coins += c; this.say(`You find ${c} coins.`, 'item'); }
+    for (const [id, a, z, tier] of d.drops) if (this.rnd() < TIER[tier]) { this.spill(id, a + Math.floor(this.rnd() * (z - a + 1)), b.x, b.z); if (tier === 'rare' || tier === 'very rare') { this.say(`${tier === 'rare' ? 'Rare' : 'VERY RARE'} drop: ${item(id).name}!`, 'rare'); this.emit('rare', {id, tier}); } }
+    this.done(); this.sig(`kill:${d.id}:${style}`);
+  }
+  private hurt(n: number, by: string) { const s = this.s; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n}); if (s.hp <= 0) this.die(by); }
+  die(by: string) {
+    const s = this.s, loss = Math.min(DEATH_COIN_CAP, Math.floor(s.coins * DEATH_COIN_LOSS)); s.coins -= loss; s.deaths++; s.hp = this.maxHp(); s.energy = 100; this.stop(); this.making = null;
+    const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.mobs.forEach(b => { b.on = false; b.tele = undefined; if (!b.dead) { b.hp = b.def.hp; b.x = b.home[0]; b.z = b.home[1]; b.trail = []; } });
+    this.emit('death', {by, loss}); this.say(`${by} got the better of you. You wake at the Lantern Stone${loss ? `, ${loss} coins lighter` : ''}.`, 'warn'); this.safe = s.ticks + 10;
+  }
+  cast(id: string) {
+    const sp = SPELLS.find(p => p.id === id)!, s = this.s; if (this.lvl('spellcraft') < sp.level) return this.say(`You need Spellcraft ${sp.level} for that.`, 'warn');
+    if (sp.kind === 'attack') { s.spell = id; return this.say(`${sp.name} is ready. Wield a staff to cast it.`); }
+    if (this.count('mote') < sp.cost) return this.say(`You need ${sp.cost} air motes.`, 'warn');
+    if (sp.kind === 'home') { if (s.map !== 'windreach') return this.say('The walls soak up the spell. They look pleased about it.', 'warn'); this.stop(); const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.emit('teleport'); }
+    if (sp.kind === 'heal') s.hp = Math.min(this.maxHp(), s.hp + 12); if (sp.kind === 'speed') s.energy = 100;
+    this.take('mote', sp.cost); this.addXp('spellcraft', sp.xp); this.emit('sound', {s: 'cast'}); this.emit('aura', {c: sp.c});
+  }
+  /** Enemy defence roll against you: level, gear and the style triangle all count. */
+  mobChance(d: MobDef) { const st = this.stats(), v = {melee: st.vm, ranged: st.vr, magic: st.vg}[d.style], my = this.weapon().style!; let c = .6 + (d.acc + d.level * .5 - this.lvl('guard') - v * .55) * .018; if (ORDER[d.style] === my) c += .08; if (ORDER[my] === d.style) c -= .08; return Math.max(.08, Math.min(.92, c)); }
+  private tickMobs() {
+    const s = this.s, m = this.me, w = this.world;
+    for (const b of this.mobs) {
+      b.trail = []; b.act = 'idle'; const d = b.def;
+      if (b.when) { const [q, st] = b.when.split(':'), h = !(s.quests[q] && !s.quests[q].done && s.quests[q].s === +st); if (h !== b.hidden) { b.hidden = h; b.hp = d.hp; b.dead = 0; b.on = !h; b.x = b.home[0]; b.z = b.home[1]; } if (h) continue; }
+      if (b.dead) { if (s.ticks >= b.dead) { b.dead = 0; b.hp = d.hp; b.x = b.home[0]; b.z = b.home[1]; b.swings = 0; this.emit('spawn', {uid: b.uid}); } continue; }
+      const dist = cheb(b.x, b.z, m.x, m.z), far = cheb(m.x, m.z, b.home[0], b.home[1]) > (d.boss ? 9 : 12);
+      if (b.stun > 0) { b.stun--; b.act = 'stun'; continue; }
+      if (b.tele) { b.act = 'windup'; if (s.ticks >= b.tele.at) { const hit = b.tele.tiles.some(([x, z]) => x === m.x && z === m.z); b.act = 'slam'; this.emit('slam', {tiles: b.tele.tiles, hit}); this.emit('sound', {s: 'slam'}); b.tele = undefined; if (hit) this.hurt(Math.round(d.max * 2.2 + this.rnd() * 4), d.name); else { b.stun = 6; this.say(`${d.name} is stuck! Hit it now!`, 'good'); } b.cd = d.speed; } continue; }
+      if (!b.on && d.aggro && !this.dlg && s.ticks > this.safe && dist <= d.aggro && this.fighting() < d.level * 2) b.on = true;
+      if (b.on && (far || s.ticks < this.safe)) { b.on = false; b.hp = d.hp; b.swings = 0; }
+      if (b.cd > 0) b.cd--;
+      if (b.on && !this.dlg) {
+        b.face = Math.atan2(m.x - b.x, m.z - b.z);
+        if (dist > d.range) this.stepMob(b, m.x, m.z);
+        else if (!dist) this.stepMob(b, b.x + (this.rnd() < .5 ? 1 : -1), b.z + (this.rnd() < .5 ? 1 : -1));
+        else if (b.cd <= 0) {
+          b.cd = d.speed; b.swings++;
+          if (d.boss && b.swings % 4 === 0) { const tiles: Pt[] = []; for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (d.id === 'tatter' ? Math.max(Math.abs(x), Math.abs(z)) <= 1 : (!x || !z)) if (w.free(m.x + x, m.z + z)) tiles.push([m.x + x, m.z + z]); b.tele = {tiles, at: s.ticks + 4, kind: d.id}; this.emit('windup', {uid: b.uid, tiles}); this.emit('sound', {s: 'windup'}); this.say(d.id === 'tatter' ? 'Old Tatter lifts his rake! Move!' : 'The Doorkeeper’s keyhole glows! Move!', 'warn'); continue; }
+          b.act = 'attack'; if (d.style !== 'melee') this.emit('shot', {kind: d.style === 'magic' ? 'dark' : 'quill', from: [b.x, b.z], to: [m.x, m.z], uid: -1});
+          this.hurt(this.rnd() < this.mobChance(d) ? 1 + Math.floor(this.rnd() * d.max) : 0, d.name);
+          if (s.retaliate && !m.intent && !this.making && s.ticks > this.safe) this.begin({target: {k: 'mob', id: b.uid}, verb: 'main'});
+        }
+      } else if (cheb(b.x, b.z, b.home[0], b.home[1]) > 3) this.stepMob(b, b.home[0], b.home[1]);
+      else if (this.rnd() < .12) { const [dx, dz] = DIRS[Math.floor(this.rnd() * 8)]; if (cheb(b.x + dx, b.z + dz, b.home[0], b.home[1]) <= 2) this.stepMob(b, b.x + dx, b.z + dz); }
+    }
+  }
+  private stepMob(b: Mob, tx: number, tz: number) {
+    const dx = Math.sign(tx - b.x), dz = Math.sign(tz - b.z), w = this.world;
+    for (const [a, c] of [[dx, dz], [dx, 0], [0, dz], [dx, -dz], [-dx, dz]]) { if (!a && !c) continue; const x = b.x + a, z = b.z + c; if (!w.canStep(b.x, b.z, a, c) || (x === this.me.x && z === this.me.z) || w.buildingAt(x, z) || this.mobs.some(o => o !== b && !o.dead && !o.hidden && o.x === x && o.z === z)) continue; b.trail = [[b.x, b.z], [x, z]]; b.face = Math.atan2(a, c); b.x = x; b.z = z; b.act = 'walk'; return; }
+  }
+  // ---------------------------------------------------------------- townsfolk
+  private tickNpcs() {
+    for (const n of this.npcs) {
+      n.trail = []; if (n.hold > 0) { n.hold--; continue; } const leg = this.legOf(n.p);
+      if (leg !== n.leg) { n.leg = leg; const d = n.p.day[leg]; n.path = this.world.path(n.x, n.z, (x, z) => x === d[1] && z === d[2], [d[1], d[2]]) || []; }
+      if (n.path.length) { if (this.s.ticks % 2) continue; const [x, z] = n.path.shift()!; n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
+      const d = n.p.day[n.leg], r = n.p.roam || 0;
+      if (r && this.rnd() < .07) { const [a, b] = DIRS[Math.floor(this.rnd() * 4)]; if (cheb(n.x + a, n.z + b, d[1], d[2]) <= r && this.world.canStep(n.x, n.z, a, b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)) { n.face = Math.atan2(a, b); n.trail = [[n.x, n.z], [n.x + a, n.z + b]]; n.x += a; n.z += b; } }
+      else if (n.p.mutter && this.rnd() < .008) this.emit('bubble', {id: n.p.id, text: n.p.mutter[Math.floor(this.rnd() * n.p.mutter.length)]});
+    }
+  }
+  private tickWorld() { this.tickMake(); const t = this.s.ticks; if (t % 10 === 0) { this.loot = this.loot.filter(l => l.until > t); if (t % 60 === 0) for (const o of this.world.objs) if (o.alts && this.rnd() < .25 && !(this.me.intent?.target.k === 'obj' && this.me.intent.target.id === o.id)) { this.moveSpot(o); this.emit('node', {id: o.id}); } } for (const o of this.world.objs) if (o.out === t) this.emit('node', {id: o.id}); }
+
+  // ---------------------------------------------------------------- talking
+  private fill(t: string) { return t.replace(/\{name\}/g, this.s.name).replace(/\{hair\}/g, (HAIR[this.s.look.hair] || 'odd') + (this.s.look.style === 'bald' ? ' once, now none' : '')).replace(/\{top\}/g, TOP[this.s.look.top] || 'odd'); }
+  openLines(lines: string[], end?: () => void, choices?: Choice[]) {
+    const parsed = lines.map(l => { const i = l.indexOf(': '), who = l.slice(0, i); return {who, name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2))}; });
+    if (this.dlg) { this.dlg.lines.push(...parsed); const old = this.dlg.end; if (end) this.dlg.end = () => { old?.(); end(); }; if (choices) this.dlg.choices = choices; return; }
+    this.dlg = {lines: parsed, i: 0, end, choices}; this.emit('dlg');
+  }
+  /** Next line of the conversation. */
+  next() { const d = this.dlg; if (!d) return; if (d.i < d.lines.length - 1) { d.i++; this.emit('dlg'); } else if (!d.choices?.length) this.closeDlg(); }
+  skipDlg() { const d = this.dlg; if (!d) return; if (d.choices?.length) { d.i = d.lines.length - 1; this.emit('dlg'); } else this.closeDlg(); }
+  choose(i: number) { const c = this.dlg?.choices?.[i]; if (!c) return; this.dlg = null; this.emit('dlg'); c.go(); }
+  closeDlg() { const d = this.dlg; this.dlg = null; this.emit('dlg'); d?.end?.(); }
+  offerFrom(id: string) { return QUESTS.find(q => !q.tutorial && q.giver === id && !this.s.quests[q.id]); }
+  ready(q: Quest) { return (q.needs || []).every(n => this.s.quests[n]?.done); }
+  talk(p: Person) {
+    for (const q of this.active()) { const st = this.stepOf(q), g = st.goals.find(g => 'talk' in g && g.talk === p.id); if (!g) continue;
+      const miss = st.goals.find(h => h !== g && !this.goalMet(q, h)); if (miss) { this.say(this.goalText(q, miss), 'warn'); break; }
+      const lack = st.take && Object.entries(st.take).find(([i, n]) => this.count(i) < n); if (lack) { this.say(`${p.name} needs ${lack[1]} × ${item(lack[0]).name}.`, 'warn'); break; }
+      this.s.quests[q.id].c['talk:' + p.id] = 1; this.checkSteps(); return; }
+    const first = !this.s.talked[p.id]; this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; this.menu(p, first ? p.hello : [this.smallTalk(p)]);
+  }
+  private smallTalk(p: Person) { const done = QUESTS.filter(q => this.s.quests[q.id]?.done).flatMap(q => p.after?.[q.id] || []).reverse(), pool = [...done, ...p.chat], n = this.chat[p.id] = (this.chat[p.id] ?? -1) + 1; return pool[n % pool.length]; }
+  private menu(p: Person, lines: string[]) {
+    const q = this.offerFrom(p.id), c: Choice[] = [];
+    if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, go: () => this.startQuest(q.id)}, {label: 'Not just now.', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!])});
+    if (p.shop) c.push({label: 'Show me what you sell.', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
+    if (p.star) c.push({label: 'What do you make of the Starfallen?', go: () => this.openLines(p.star!, () => this.menu(p, [this.smallTalk(p)]))});
+    c.push({label: 'How are things?', go: () => this.menu(p, [this.smallTalk(p)])}, {label: 'Goodbye.', go: () => {}});
+    this.openLines(lines, undefined, c);
+  }
+
+  // ---------------------------------------------------------------- quests
+  active() { return QUESTS.filter(q => this.s.quests[q.id] && !this.s.quests[q.id].done); }
+  stepOf(q: Quest) { return q.steps[this.s.quests[q.id].s]; }
+  startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } this.checkSteps(); }
+  goalKey = (g: Goal) => 'ev' in g ? g.ev : 'talk' in g ? 'talk:' + g.talk : '';
+  progress(q: Quest, g: Goal): [number, number] {
+    const c = this.s.quests[q.id].c;
+    if ('ev' in g) { const v = c[g.ev]; return [Math.min(g.n || 1, Array.isArray(v) ? v.length : v || 0), g.n || 1]; }
+    if ('talk' in g) return [c['talk:' + g.talk] ? 1 : 0, 1];
+    if ('have' in g) { const k = Object.entries(g.have); return [k.reduce((a, [i, n]) => a + Math.min(n, this.carries(i)), 0), k.reduce((a, [, n]) => a + n, 0)]; }
+    if ('level' in g) return [Math.min(g.n, this.lvl(g.level)), g.n];
+    return [Object.values(this.s.gear).some(b => b && g.gear.includes(b.id)) ? 1 : 0, 1];
+  }
+  goalMet(q: Quest, g: Goal) { const [a, b] = this.progress(q, g); return a >= b; }
+  goalText(q: Quest, g: Goal): string { const [a, b] = this.progress(q, g); if ('ev' in g) return b > 1 ? `${g.label}: ${a}/${b}` : g.label; if ('have' in g) return Object.entries(g.have).map(([i, n]) => `${item(i).name}: ${Math.min(n, this.carries(i))}/${n}`).join(', '); if ('level' in g) return `${SKILL_NAME[g.level]} level: ${a}/${b}`; if ('gear' in g) return g.label; return `Talk to ${PERSON[g.talk].name}`; }
+  /** Tells every active quest that something happened. */
+  sig(ev: string) {
+    for (const q of this.active()) { const c = this.s.quests[q.id].c; for (const g of this.stepOf(q).goals) { if (!('ev' in g) || !(g.ev === ev || (g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))))) continue;
+      if (g.distinct) { const l = (c[g.ev] as string[]) || []; if (!l.includes(ev)) { l.push(ev); this.emit('progress', {q: q.id}); } c[g.ev] = l; } else { c[g.ev] = ((c[g.ev] as number) || 0) + 1; this.emit('progress', {q: q.id}); } } }
+    this.checkSteps();
+  }
+  private sigNear() { for (const q of this.active()) for (const g of this.stepOf(q).goals) if ('ev' in g && g.ev.startsWith('near:')) { const [x, z] = g.ev.slice(5).split(',').map(Number); if (cheb(this.me.x, this.me.z, x, z) <= 1) this.sig(g.ev); } }
+  private checking = false;
+  checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
+  private finishStep(q: Quest) {
+    const S = this.s, qs = S.quests[q.id], st = this.stepOf(q); if (st.take) for (const i in st.take) this.take(i, st.take[i]);
+    if (st.say) this.openLines(st.say); if (st.give) for (const i in st.give) this.give(i, st.give[i]);
+    qs.s++; qs.c = {}; qs.t = S.ticks; if (qs.s >= q.steps.length) qs.done = true;
+    if (st.flag) { S.flags[st.flag] = true; this.applyFlags(); }
+    if (qs.done) { qs.s = q.steps.length - 1; for (const k in q.xp) this.addXp(k as Skill, q.xp[k as Skill]!); S.coins += q.coins; if (q.items) for (const i in q.items) this.give(i, q.items[i]); this.emit('questdone', {id: q.id}); if (!q.tutorial) this.say(`Quest complete: ${q.name}!`, 'good'); if (q.id === 'cell') this.emit('finished'); }
+    else { this.emit('step', {q: q.id}); }
+  }
+  /** Tutorial only: skips the step you are on and hands over whatever it would have given you. */
+  skipStep() {
+    const q = QUEST.cradle, qs = this.s.quests.cradle; if (!qs || qs.done || this.dlg) return; const st = this.stepOf(q), c = qs.c;
+    if (st.skip) for (const i in st.skip) this.give(i, st.skip[i]);
+    for (const g of st.goals) if ('ev' in g) c[g.ev] = g.n || 1; else if ('talk' in g) c['talk:' + g.talk] = 1; else if ('gear' in g) { const i = this.s.bag.findIndex(b => b && g.gear.includes(b.id)); if (i >= 0) this.equip(i); else { this.give(g.gear[0]); const j = this.s.bag.findIndex(b => b?.id === g.gear[0]); if (j >= 0) this.equip(j); } }
+    this.checkSteps();
+  }
+  private tickQuests() {
+    this.checkSteps();
+    for (const q of this.active()) { const qs = this.s.quests[q.id], st = this.stepOf(q); if (!st.timer) continue; if (this.dlg) { qs.t++; continue; } if (this.s.ticks - qs.t <= st.timer) continue;
+      this.say(st.late!, 'warn'); this.emit('sound', {s: 'hiss'}); // too slow: undo steps back to the last one without a timer
+      do { qs.s--; const p = q.steps[qs.s]; for (const i in p.give || {}) this.take(i, p.give![i]); for (const i in p.take || {}) this.add(i, p.take![i]); } while (q.steps[qs.s].timer); qs.c = {}; qs.t = this.s.ticks; this.emit('step', {q: q.id}); }
+  }
+  /** Which quest the marker follows. */
+  tracked: string | null = null;
+  tracking() { const a = this.active(); return a.find(q => q.id === this.tracked) || a[0] || null; }
+  /** Where the current step wants you to go, as a tile. */
+  markFor(mark?: Mark): Pt | null {
+    if (!mark) return null; const m = this.me, near = <T extends {x: number; z: number}>(a: T[]) => a.sort((p, q) => cheb(p.x, p.z, m.x, m.z) - cheb(q.x, q.z, m.x, m.z))[0];
+    if ('npc' in mark) { const n = this.npcs.find(n => n.p.id === mark.npc); return n ? [n.x, n.z] : null; }
+    if ('mob' in mark) { const b = near(this.mobs.filter(b => b.def.id === mark.mob && !b.dead && !b.hidden)); return b ? [b.x, b.z] : null; }
+    if ('obj' in mark) { const o = mark.obj[0] === '@' ? this.world.byId.get(mark.obj.slice(1)) : near(this.world.objs.filter(o => o.def.id === mark.obj && o.out <= this.s.ticks)) || near(this.world.objs.filter(o => o.def.id === mark.obj)); return o ? [o.x + (o.def.w - 1) / 2, o.z + (o.def.d - 1) / 2] : null; }
+    return [mark.x, mark.z];
+  }
+  marker(): Pt | null { const q = this.tracking(); return q ? this.markFor(this.stepOf(q).at) : null; }
+}
