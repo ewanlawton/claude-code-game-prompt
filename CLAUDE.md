@@ -2,6 +2,9 @@
 
 Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. The owner does not code: use plain English.
 
+## Read first
+At the start of every session and every round, re-read `evolve-the-game-prompt.md`, `EVOLVE.md` and `PROGRESS.md`. The prompt is the owner's brief. It stays out of this public repository, so a fresh copy may lack it: `EVOLVE.md` holds the goal, the rules and the scores.
+
 ## Layout
 - `src/sim` rules only, no graphics. `game.ts` fills `events`; screens read them. `bot.ts` is the robot player. `world.ts` holds the ground, gates and ladders. `debug.ts` is the test menu.
 - `src/data` items, things, people, quests, maps. Add content here first. `paths.ts` is the Paths (small goals with rewards). `badges.ts` the nine tutor badges. `ahead.ts` how to train each skill and the plans up to level 100.
