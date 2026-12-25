@@ -1,7 +1,7 @@
 /** Everyone you can talk to. "x: words" means x is speaking; "me:" is the player, "note:" is narration.
  *  {name} {hair} are filled in. Keep every speech under 130 letters so it fits in three short lines. */
-export interface Look { skin: string; hair: string; style: 'short'|'long'|'bun'|'bald'|'wild'|'hood'; top: string; leg: string; hat?: 'straw'|'helm'|'cap'|'wiz'; apron?: string; beard?: boolean; k?: number; cape?: string }
-export interface Person { id: string; name: string; role: string; map: 'cradle'|'windreach'; look: Look; /** [hour, x, z] the place to be from that hour on */ day: [number, number, number][]; roam?: number; shop?: string; hello: string[]; star?: string[]; chat: string[]; after?: Record<string, string[]>; mutter?: string[] }
+export interface Look { skin: string; hair: string; style: 'short'|'long'|'bun'|'bald'|'wild'|'hood'|'braid'|'crop'|'curly'|'fringe'|'topknot'; top: string; leg: string; hat?: 'straw'|'helm'|'cap'|'wiz'; apron?: string; beard?: boolean; k?: number; cape?: string }
+export interface Person { id: string; name: string; role: string; map: 'cradle'|'windreach'; look: Look; /** [hour, x, z] the place to be from that hour on */ day: [number, number, number][]; roam?: number; shop?: string; hello: string[]; star?: string[]; chat: string[]; after?: Record<string, string[]>; mutter?: string[]; /** tutorial only: from this step on, wait at x, z instead */ later?: [number, number, number]; /** extra things to ask about */ ask?: [string, string[]][] }
 const L = (skin: string, hair: string, style: Look['style'], top: string, leg: string, x: Partial<Look> = {}): Look => ({skin, hair, style, top, leg, ...x});
 export const PEOPLE: Person[] = [
 // ------------------------------------------------------------------ Stillwind
@@ -90,28 +90,52 @@ export const PEOPLE: Person[] = [
  star:['fitch: What if it is me? What if I am the one? I ate a candle yesterday.'],
  chat:['fitch: I have been here a year, and I am level two in most things. Level one in stairs.','fitch: I caught a fish! It got away. Then it came back to apologise.','fitch: Do you ever dream about a door? No? Me neither. Forget it. Bye.'],
  after:{soup:['fitch: Sorrel told you about the door? So it is not just me. I do not like that it is not just me.'],cell:['fitch: The scrap says one of us does something BAD? Please do not let it be the candle thing.']},mutter:['Ow.','Is this an axe?','I meant to do that.']},
+{id:'posy',name:'Posy Larch',role:'official welcomer',map:'windreach',look:L('#a86f48','#8a3f4c','braid','#d9a441','#5f7a4a',{cape:'#8a3f4c'}),day:[[6,52,47],[19,45,43]],roam:0,
+ hello:['posy: Welcome to Stillwind! Mind the step. There is no step. People like to be warned.'],
+ star:['posy: I have a basket and a sash. I welcome everybody. It is a volunteer position. Nobody else volunteered.'],
+ ask:[['What should I do first?',['posy: Look in your Quests tab. There are four Paths in there: small jobs, small prizes, no speeches.','posy: If somebody has a star over their head, they need help. That pays better, and there are speeches.']],
+  ['Where is everything?',['posy: Bank and smithy, east side. Shops west and north. The inn has the hearth, and Odda.','posy: Woods to the north-west, quarry north, barley east, cliff west. South is shut. Do not ask Ilse why.','posy: And that ditch with the bridge is the river. It moved out. We are giving it space.']]],
+ chat:['posy: Forty-one people live here, and every one of them has told me to stop waving.','posy: The bridge is lovely. It is the best bridge in the county that does not go over anything.'],mutter:['Welcome!','Hello! Hello!','Is my sash straight?']},
+{id:'aldo',name:'Aldo Finn',role:'ferryman, resting',map:'windreach',look:L('#c98d62','#5a5652','short','#4b6f86','#4b4436',{hat:'cap',beard:true}),day:[[6,56,59],[12,46,35],[15,56,59]],roam:1,
+ hello:['aldo: Careful, she is moored. Not that she needs it.'],star:['aldo: You lot arrive from above. I only ever took folk across. I feel we would have got on.'],
+ chat:['aldo: Went to bed with a river. Woke up with a ditch and a boat. There was a noise, like a plug.','aldo: It went down that hole, under the west bank. There is a ladder. Take something sharp.','aldo: I still charge a coin to stand in the boat. It is about dignity.'],mutter:['All aboard...','Low tide.','Any day now.']},
+{id:'mabel',name:'Mabel Fenn',role:'gardener',map:'windreach',look:L('#edc09a','#d8d2c6','bun','#5f7a4a','#6b4a34',{hat:'straw',apron:'#d9c79a'}),day:[[6,41,31],[11,48,49],[16,38,31]],roam:3,
+ hello:['mabel: Mind the hedge. I have been cutting it into a swan for nine years. It is still a hedge.'],star:['mabel: One of you landed in my marrows. Took first prize. The marrow, I mean.'],
+ chat:['mabel: Nothing blows away in this town. Leaves just stay where they fall and look at you.','mabel: Odda is my sister. She counts you. I count slugs. Mine are better behaved.'],mutter:['Snip.','Swan. Swan. Swan.','Slug forty-one.']},
+{id:'tobin',name:'Tobin Rusk',role:'bridge inspector',map:'windreach',look:L('#8a5a3c','#2e2622','crop','#8a5a34','#3d342e',{hat:'cap'}),day:[[7,50,58],[13,56,44],[17,50,57]],roam:2,
+ hello:['tobin: Bridge is sound. I check it every hour. Nothing else to check.'],star:['tobin: Starfallen always run across. Never one of them stops to admire a rivet.'],
+ chat:['tobin: They pay me by the river. I have not been paid since Monday. It has been Monday for some time.','tobin: Two of the stones hum. I wrote it down. Somebody rubbed it out.'],mutter:['Sound.','Still sound.','One, two, three stones...']},
+{id:'winna',name:'Winna Sedge',role:'keeps the chapel',map:'windreach',look:L('#6b4430','#e6dfd2','bun','#5a4a86','#3a3040',{cape:'#cfc8b8'}),day:[[6,66,28],[19,66,38]],roam:1,
+ hello:['winna: Come in, sit down. You do not have to believe anything. Most of us are still deciding.'],star:['winna: Lumen says you are lanterns. I say you are tired. Both can be true.'],
+ chat:['winna: We light a candle for each of you that lands. The candle bill is frightful.','winna: The altar was here before the chapel. The chapel was built round it, quite quickly.','winna: Old hymns all end the same way: “and then they shut the door”. Nice tune, though.'],mutter:['Mmm-hmm-hmm...','Four thousand candles...']},
+{id:'kip',name:'Kip',role:'aged eight',map:'windreach',look:L('#edc09a','#d9a441','curly','#a4532f','#4b5b72',{k:.66}),day:[[7,48,46],[10,57,44],[13,47,40],[16,53,50],[19,46,48]],roam:3,
+ hello:['kip: Pell is it. No, you are it. You are it now.'],star:['kip: Did it hurt? Pell said it did not hurt. Pell has never fallen off ANYTHING.'],
+ chat:['kip: I went down the river hole. There is a sad puddle that throws itself at you.','kip: I am not scared of the crowkites. I am just faster on the other side of the wall.'],mutter:['You are it!','Cannot catch me!','Pell cheats!']},
 // ------------------------------------------------------------------ the Cradle
-{id:'hobb',name:'Guard Hobb',role:'cell guard',map:'cradle',look:L('#d99c6c','#6b3f22','short','#4a5f7a','#3a3f48',{hat:'helm',beard:true}),day:[[0,9,33]],roam:0,
- hello:['hobb: Straw all right? We fluff it for new arrivals.'],chat:['hobb: It is not a jail. It has a jail’s walls, doors and guards. But the FEELING is different.','hobb: Everybody asks for the way out. The way out is at the end. That is where ends are.']},
-{id:'maud',name:'Councillor Maud',role:'of the council',map:'cradle',look:L('#8a5a3c','#d8d2c6','bun','#6a4a8a','#3a3040',{cape:'#c79a45'}),day:[[0,20,29]],roam:1,
+{id:'hobb',name:'Guard Hobb',role:'looks after the straw',map:'cradle',look:L('#d99c6c','#6b3f22','short','#4a5f7a','#3a3f48',{hat:'helm',beard:true}),day:[[0,11,47]],roam:0,
+ hello:['hobb: Straw all right? We fluff it for new arrivals.'],chat:['hobb: It is not a jail. It has a jail’s walls, gates and guards. But the FEELING is different.','hobb: Everybody asks for the way out. The way out is at the end. That is where ends are.']},
+{id:'maud',name:'Councillor Maud',role:'of the council',map:'cradle',look:L('#8a5a3c','#d8d2c6','bun','#6a4a8a','#3a3040',{cape:'#c79a45'}),day:[[0,17,30]],roam:0,
  hello:['maud: Another one! Marvellous. Do try not to be the wrong one.'],chat:['maud: You are kept here for your own safety. From what? From... outside. And also from asking.','maud: The prophecy is very clear, right up to the point where it stops.']},
-{id:'pim',name:'Quartermaster Pim',role:'hands out trousers',map:'cradle',look:L('#edc09a','#d8743a','short','#7a8a5a','#4b4436',{apron:'#7a5233'}),day:[[0,28,31]],roam:0,
+{id:'pim',name:'Quartermaster Pim',role:'hands out trousers',map:'cradle',look:L('#edc09a','#d8743a','curly','#7a8a5a','#4b4436',{apron:'#7a5233'}),day:[[0,21,43]],roam:0,
  hello:['pim: Boots, tools, tunic. Sign here. You cannot remember your name? Draw a duck.'],chat:['pim: I have one of everything, and nine hundred of beige.']},
-{id:'ash',name:'Trainer Ash',role:'woodcutting',map:'cradle',look:L('#c98d62','#3a2a20','long','#5f7a4a','#4b4436'),day:[[0,36,29]],roam:1,
+{id:'ash',name:'Trainer Ash',role:'trees and fish',map:'cradle',look:L('#c98d62','#3a2a20','braid','#5f7a4a','#4b4436'),day:[[0,33,49]],roam:1,
  hello:['ash: Trees. Hit them until they are logs. That is the whole of the science.'],chat:['ash: The walls are trees too. Do not chop the walls. They sulk, and then they grow.']},
-{id:'gritta',name:'Trainer Gritta',role:'mining and smithing',map:'cradle',look:L('#a86f48','#8a4a22','bun','#8a8378','#3d342e',{apron:'#5a4632'}),day:[[0,38,20]],roam:1,
+{id:'gritta',name:'Trainer Gritta',role:'mining and smithing',map:'cradle',look:L('#a86f48','#8a4a22','topknot','#8a8378','#3d342e',{apron:'#5a4632'}),day:[[0,108,36]],roam:1,
  hello:['gritta: Rock, fire, hammer. In that order. I have seen the other orders.'],chat:['gritta: You would be amazed how many saviours of the world cannot find the hot end.']},
-{id:'marl',name:'Trainer Marl',role:'fishing and cooking',map:'cradle',look:L('#d9a07a','#5a5652','bald','#3f7f86','#4b5b72',{hat:'straw'}),day:[[0,30,13]],roam:1,
- hello:['marl: Everything in that cistern was put there by the council. Even the fish look guilty.'],chat:['marl: Eat what you cook. That is how you learn.']},
-{id:'brock',name:'Trainer Brock',role:'fighting',map:'cradle',look:L('#edc09a','#2e2622','short','#a43b32','#3a3f48',{beard:true}),day:[[0,17,14]],roam:1,
- hello:['brock: You cannot die in here. I have tried to arrange it. The mages will not budge.'],chat:['brock: Hit the rat. Do not name the rat. The last one named the rat.']},
-{id:'tibb',name:'Clerk Tibb',role:'vault clerk',map:'cradle',look:L('#8a5a3c','#d8d2c6','short','#3d4a5a','#2e2e38'),day:[[0,8,17]],roam:1,
+{id:'marl',name:'Trainer Marl',role:'cooking',map:'cradle',look:L('#d9a07a','#5a5652','bald','#3f7f86','#4b5b72',{hat:'straw'}),day:[[0,36,30]],roam:1,
+ hello:['marl: Everything in that pond was put there by the council. Even the fish look guilty.'],chat:['marl: Eat what you cook. That is how you learn.']},
+{id:'brock',name:'Trainer Brock',role:'fighting',map:'cradle',look:L('#edc09a','#2e2622','crop','#a43b32','#3a3f48',{beard:true}),day:[[0,104,22]],roam:0,
+ hello:['brock: Stand up straight. Rats can smell a slouch.'],chat:['brock: Every one of them is called “no”. That way nobody gets attached.','brock: Hit the rat. Do not name the rat. The last one named the rat.']},
+{id:'tibb',name:'Clerk Tibb',role:'vault clerk',map:'cradle',look:L('#8a5a3c','#d8d2c6','short','#3d4a5a','#2e2e38'),day:[[0,12,10]],roam:0,
  hello:['tibb: Leave your things with me and collect them from any bank. No, I will not explain how.'],chat:['tibb: The boxes talk to one another at night. Very professional about it.']},
-{id:'wren',name:'Mage Wren',role:'grew the walls',map:'cradle',look:L('#edc09a','#8fae9a','long','#5a4a86','#3a3040',{hat:'wiz'}),day:[[0,20,20]],roam:0,
+{id:'wren',name:'Mage Wren',role:'grew the walls, folds the birds',map:'cradle',look:L('#edc09a','#8fae9a','long','#5a4a86','#3a3040',{hat:'wiz'}),day:[[0,34,11]],roam:0,later:[26,54,19],
  hello:['wren: The walls were woven so tightly that not one of you could climb out. I mean, that nothing could climb IN.'],chat:['wren: One cell? Never opened? Who told you... there are no such cells. Lovely weather.']},
-{id:'new1',name:'Dob',role:'newcomer',map:'cradle',look:L('#d99c6c','#d8743a','wild','#b9a988','#8f7f60'),day:[[0,33,27]],roam:7,hello:['new1: I have been hitting this tree for an hour. It turns out it is a guard.'],chat:['new1: Which end is the axe?'],mutter:['I ate the bait.','Is this the tree?','Timber? ...Timber?']},
-{id:'new2',name:'Una',role:'newcomer',map:'cradle',look:L('#8a5a3c','#2e2622','bun','#b9a988','#8f7f60'),day:[[0,26,16]],roam:7,hello:['new2: I fished up a boot. Then I cooked the boot. I have some regrets.'],chat:['new2: They said I was worthy. Then they said “no, not you, the one behind you”.'],mutter:['Boot again.','It is on fire. Good?','Hello, fish.']},
-{id:'new3',name:'Osk',role:'newcomer',map:'cradle',look:L('#c98d62','#d8d2c6','short','#b9a988','#8f7f60'),day:[[0,16,22]],roam:7,hello:['new3: The rat won. We are friends now.'],chat:['new3: I put my trousers in the bank. I was still wearing them.'],mutter:['Ow. Ow. Ow.','Sorry, rat.','Which way is up?']},
+{id:'new1',name:'Dob',role:'newcomer',map:'cradle',look:L('#d99c6c','#d8743a','wild','#b9a988','#8f7f60'),day:[[0,32,45]],roam:3,hello:['new1: I have been hitting this tree for an hour. It turns out it is a guard.'],chat:['new1: Which end is the axe?'],mutter:['I ate the bait.','Is this the tree?','Timber? ...Timber?']},
+{id:'new2',name:'Una',role:'newcomer',map:'cradle',look:L('#8a5a3c','#2e2622','bun','#b9a988','#8f7f60'),day:[[0,42,48]],roam:3,hello:['new2: I fished up a boot. Then I cooked the boot. I have some regrets.'],chat:['new2: They said I was worthy. Then they said “no, not you, the one behind you”.'],mutter:['Boot again.','It is on fire. Good?','Hello, fish.']},
+{id:'new3',name:'Osk',role:'newcomer',map:'cradle',look:L('#c98d62','#d8d2c6','short','#b9a988','#8f7f60'),day:[[0,99,19]],roam:2,hello:['new3: The rat won. We are friends now.'],chat:['new3: I put my trousers in the bank. I was still wearing them.'],mutter:['Ow. Ow. Ow.','Sorry, rat.','Which way is up?']},
+{id:'new4',name:'Tansel',role:'newcomer',map:'cradle',look:L('#6b4430','#2e2622','curly','#b9a988','#8f7f60'),day:[[0,57,47]],roam:4,hello:['new4: I am not leaving. The pillows are free and nobody expects anything.'],chat:['new4: I have been worthy twice. Both times I hid.','new4: There is a cottage for everyone. There are more cottages than there are of us. Is that odd?'],mutter:['Is it lunch?','Nobody saw me.']},
+{id:'new5',name:'Birdie',role:'newcomer',map:'cradle',look:L('#f3cfae','#d8743a','fringe','#b9a988','#8f7f60'),day:[[0,48,34]],roam:5,hello:['new5: I followed the wall all the way round. It took a day. I met myself coming back.'],chat:['new5: The branches grow back overnight. I pulled out one leaf, and in the morning there were two.'],mutter:['Left, left, left...','Is this the same bush?']},
+{id:'new6',name:'Old Mossop',role:'never left',map:'cradle',look:L('#c98d62','#d8d2c6','wild','#8a7a5a','#6f6250',{beard:true}),day:[[0,63,41]],roam:2,hello:['new6: I was the chosen one, once. Then I sat down for a minute.'],chat:['new6: Forty years I have watched them go into that circle. Nobody ever writes.','new6: Ask what is on the last page. Go on. Watch how fast they change the subject.'],mutter:['Just a minute more...','Nobody ever writes.']},
 ];
 export const PERSON: Record<string, Person> = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
 /** What signs, stones and noticeboards say. The key is the id of that one object on the map. */
@@ -126,6 +150,7 @@ export const SIGNS: Record<string, string[]> = {
   board:['note: LOST: one kite, red. LOST: one kite, blue. FOUND: a crow, tangled, furious.','note: WANTED: help at the mill, quarry, smithy, cliff, meadow and farm. Apply in person.','note: FOR SALE: genuine star fragments. Underneath, someone has written “lol”.'],
   grave1:['note: “Here lies number 311. He saved a cat.” There are fresh flowers.'],
   grave2:['note: “Number 1. We are sorry.” The rest has been chiselled away.'],
+  sign_sink:['note: SINKHOLE. Where the river went. Climb down at your own risk, and up at everyone’s relief.'],
   crater:['note: A shallow crater, long grown over. In the middle, one perfect bootprint, pointing up.'],
 };
 export const NEAR_LINES = ['Lovely and still today.','Another drop, is it?','Mind your head. Star season.','Did you hear humming?'];

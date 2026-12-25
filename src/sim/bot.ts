@@ -13,17 +13,20 @@ export class Bot {
   *clear(): Run { let n = 0; while (this.g.dlg && n++ < 80) { const d = this.g.dlg; yield; if (this.g.dlg !== d) continue; if (d.i >= d.lines.length - 1 && d.choices?.length) this.g.choose(d.choices.length - 1); else this.g.next(); } }
   /** keep doing something until the condition is met */
   *until(ok: () => boolean, t: () => Target | null, verb = 'main', max = 3000): Run {
-    for (let i = 0; i < max && !ok(); i++) { if (this.g.dlg) { yield* this.clear(); continue; } if (this.g.s.hp < this.g.maxHp() * .5) this.snack(); if (!this.g.me.intent) { const q = t(); if (q) this.g.act(q, verb); } yield; }
+    for (let i = 0; i < max && !ok(); i++) { if (this.g.dlg) { yield* this.clear(); continue; } if (this.g.s.hp < this.g.maxHp() * .5) this.snack(); if (!this.g.me.intent) { const q = t(), l = q && this.ladder(q); if (l) this.g.act(l); else if (q) this.g.act(q, verb); } yield; }
     if (!ok()) throw Error('Bot is stuck: ' + JSON.stringify(t()) + ' ' + verb + ' at ' + this.g.me.x + ',' + this.g.me.z);
   }
   snack() { const g = this.g, best = g.s.bag.map((b, i) => [b && ITEMS[b.id].food || 0, i]).sort((a, b) => b[0] - a[0])[0]; if (best[0]) g.eat(best[1]); }
+  /** the ladder to climb first, if something is in another part of the map */
+  ladder(t: Target): Target | null { const g = this.g, e: any = t.k === 'tile' ? t : t.k === 'npc' ? g.npcs.find(n => n.p.id === t.id) : t.k === 'mob' ? g.mobs.find(m => m.uid === t.id) : t.k === 'obj' ? g.world.byId.get(t.id) : g.loot.find(l => l.uid === t.id), l = e && g.via([e.x, e.z]); return l ? {k: 'obj', id: l.id} : null; }
+  *travel(t: Target): Run { for (let n = 0; n < 6; n++) { const l = this.ladder(t); if (!l) return; const was = this.g.me.x; this.g.act(l); for (let i = 0; i < 300 && this.g.me.intent; i++) yield; void was; } }
   near(def: string): Target | null { const g = this.g, m = g.me, o = g.world.objs.filter(o => o.def.id === def && o.out <= g.s.ticks && !o.gone).sort((a, b) => cheb(a.x, a.z, m.x, m.z) - cheb(b.x, b.z, m.x, m.z))[0]; return o ? {k: 'obj', id: o.id} : null; }
-  *talk(id: string, pick?: string): Run { const g = this.g; yield* this.clear(); for (let n = 0; n < 5; n++) { g.act({k: 'npc', id}); for (let i = 0; i < 300 && !g.dlg; i++) { yield; if (!g.dlg && !g.me.intent) break; } if (g.dlg) break; } if (!g.dlg) throw Error('Could not talk to ' + id);
+  *talk(id: string, pick?: string): Run { const g = this.g; yield* this.clear(); yield* this.travel({k: 'npc', id}); for (let n = 0; n < 5; n++) { g.act({k: 'npc', id}); for (let i = 0; i < 300 && !g.dlg; i++) { yield; if (!g.dlg && !g.me.intent) break; } if (g.dlg) break; } if (!g.dlg) throw Error('Could not talk to ' + id);
     if (pick) { while (g.dlg && g.dlg.i < g.dlg.lines.length - 1) { yield; g.next(); } const i = g.dlg?.choices?.findIndex(c => c.label.includes(pick)) ?? -1; if (i < 0) throw Error(id + ' has no option ' + pick); g.choose(i); } }
   *roomy(n: number): Run { const g = this.g; if (g.space() >= n) return; const keep = /axe|pick|rod|sword|mace|staff|bow|arrow|mote|blade|dough/; for (const id of new Set(g.s.bag.filter(Boolean).map(b => b!.id))) if (!keep.test(id) && !this.want.has(id)) { const c = g.count(id); if (g.s.map === 'windreach') { yield* this.shop('general'); g.sell(id, c); } } if (g.space() < n) { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.s.bag.forEach((b, i) => { if (b && !this.want.has(b.id) && !/_axe|_pick|_rod|arrow|mote|dough/.test(b.id)) g.deposit(i); }); if (g.space() < n) for (const id of this.want) { const c = g.count(id); if (c > 4 && !ITEMS[id].stack) g.deposit(g.s.bag.findIndex(b => b?.id === id), c - 4); } } }
   want = new Set<string>();
   close(def: string) { const g = this.g; return g.world.objs.some(o => o.def.id === def && g.world.gap(o, g.me.x, g.me.z) <= 1) && !g.me.intent; }
-  *shop(id: string): Run { const p = PEOPLE.find(p => p.shop === id)!, g = this.g; yield* this.clear(); for (let n = 0; n < 5; n++) { g.act({k: 'npc', id: p.id}, 'trade'); let open = false; for (let i = 0; i < 300 && g.me.intent; i++) yield; open = cheb(g.me.x, g.me.z, g.npcs.find(q => q.p === p)!.x, g.npcs.find(q => q.p === p)!.z) <= 3; if (open) return; } throw Error('No way to shop ' + id); }
+  *shop(id: string): Run { const p = PEOPLE.find(p => p.shop === id)!, g = this.g; yield* this.clear(); yield* this.travel({k: 'npc', id: p.id}); for (let n = 0; n < 5; n++) { g.act({k: 'npc', id: p.id}, 'trade'); let open = false; for (let i = 0; i < 300 && g.me.intent; i++) yield; open = cheb(g.me.x, g.me.z, g.npcs.find(q => q.p === p)!.x, g.npcs.find(q => q.p === p)!.z) <= 3; if (open) return; } throw Error('No way to shop ' + id); }
   *gatherOnce(def: string): Run { const g = this.g, id = OBJ[def].item!, n = g.count(id); if (OBJ[def].bait && !g.count(OBJ[def].bait!)) yield* this.get(OBJ[def].bait!, 10); yield* this.roomy(1); const was = g.s.xp[OBJ[def].skill!]; yield* this.until(() => g.s.xp[OBJ[def].skill!] > was || g.count(id) > n, () => this.near(def)); }
   /** Get hold of an item however possible: withdraw, craft, gather or buy. */
   *get(id: string, n: number): Run {
@@ -39,7 +42,7 @@ export class Bot {
     }
     this.want.delete(id); if (g.carries(id) < n) throw Error('Gave up getting ' + id);
   }
-  *craft(id: string, n: number): Run { const g = this.g, r = RECIPES.find(r => r.id === id)!; for (const [i, k] of r.use) { yield* this.get(i, k * n); this.want.add(i); } const def = {furnace: 'furnace', anvil: 'anvil', cook: 'hearth', loom: 'loom', mill: 'millstone'}[r.station]!; yield* this.until(() => this.close(def), () => this.near(def)); yield* this.clear(); r.use.forEach(([i]) => this.want.delete(i)); g.make(id, n); let t = 0; while (g.making && t++ < 200) yield; }
+  *craft(id: string, n: number): Run { const g = this.g, r = RECIPES.find(r => r.id === id)!; for (const [i, k] of r.use) { yield* this.get(i, k * n); this.want.add(i); } const def = {furnace: 'furnace', anvil: 'anvil', cook: this.g.s.map === 'cradle' ? 'range' : 'hearth', loom: 'loom', mill: 'millstone'}[r.station]!; yield* this.until(() => this.close(def), () => this.near(def)); yield* this.clear(); r.use.forEach(([i]) => this.want.delete(i)); g.make(id, n); let t = 0; while (g.making && t++ < 200) yield; }
   *earn(c: number): Run { const g = this.g; this.note('earning ' + c); while (g.s.coins < c) { for (let i = 0; i < 8; i++) yield* this.gatherOnce('whitebeam'); yield* this.shop('general'); g.sell('beam_log', 99); } }
   *train(k: string, n: number): Run {
     const g = this.g; let q = 0; while (g.lvl(k as any) < n && q++ < 500) { const lv = g.lvl(k as any);
@@ -50,12 +53,12 @@ export class Bot {
   wear(id: string) { const g = this.g, i = g.s.bag.findIndex(b => b?.id === id); if (i >= 0 && !g.lacks(id)) g.equip(i); }
   arm(style: string) { const w = {melee: ['nobody_blade','ruddle_sword','council_blade'], ranged: ['sway_bow','ash_bow'], magic: ['kite_staff','wind_staff']}[style]!; for (const x of w) if (this.g.s.gear.weapon?.id === x) return; for (const x of w) if (this.g.count(x) && !this.g.lacks(x)) { this.wear(x); break; } if (style === 'ranged' && !this.g.s.gear.quiver) this.wear('ruddle_arrow'); }
   *kill(mob: string, style: string, done: () => boolean): Run {
-    const g = this.g; if (g.s.map === 'windreach') { this.arm(style); if (style !== 'melee' && !g.count(style === 'magic' ? 'mote' : 'x') && !g.s.gear.quiver) yield* this.get(style === 'magic' ? 'mote' : 'ruddle_arrow', 30); }
+    const g = this.g; if (g.s.map === 'cradle') this.arm(style); else { this.arm(style); if (style !== 'melee' && !g.count(style === 'magic' ? 'mote' : 'x') && !g.s.gear.quiver) yield* this.get(style === 'magic' ? 'mote' : 'ruddle_arrow', 30); }
     for (let i = 0; i < 4000 && !done(); i++) {
       if (g.dlg) { yield* this.clear(); continue; }
       const m = g.me, on = g.mobs.find(b => b.tele); if (on) { const bad = (x: number, z: number) => on.tele!.tiles.some(t => t[0] === x && t[1] === z); if (bad(m.x, m.z)) { const p = g.world.path(m.x, m.z, (x, z) => !bad(x, z)); if (p?.length && !(m.intent?.target.k === 'tile')) { const e = p[p.length - 1]; g.act({k: 'tile', x: e[0], z: e[1]}); } yield; continue; } yield; continue; }
       if (g.s.hp < g.maxHp() * .45) this.snack();
-      if (!m.intent) { const b = g.mobs.filter(b => b.def.id === mob && !b.dead && !b.hidden).sort((a, b) => cheb(a.x, a.z, m.x, m.z) - cheb(b.x, b.z, m.x, m.z))[0]; if (b) g.act({k: 'mob', id: b.uid}); else if (!g.mobs.some(b => b.def.id === mob)) throw Error('No ' + mob); }
+      if (!m.intent) { const b = g.mobs.filter(b => b.def.id === mob && !b.dead && !b.hidden).sort((a, b) => cheb(a.x, a.z, m.x, m.z) - cheb(b.x, b.z, m.x, m.z))[0]; if (b) g.act(this.ladder({k: 'mob', id: b.uid}) || {k: 'mob', id: b.uid}); else if (!g.mobs.some(b => b.def.id === mob)) throw Error('No ' + mob); }
       yield;
     }
     if (!done()) throw Error('Could not defeat ' + mob);
@@ -69,6 +72,9 @@ export class Bot {
     if ('gear' in goal) { let id = goal.gear.find(i => g.count(i) && !g.lacks(i)); if (!id) { id = goal.gear.find(i => ITEMS[i].value <= g.s.coins && Object.values(SHOPS).some(s => s.stock.includes(i)))!; yield* this.get(id, 1); } this.wear(id); yield; return; }
     const [a, b, c] = goal.ev.split(':');
     if (a === 'near') { const [x, z] = b.split(',').map(Number); return yield* this.until(met, () => ({k: 'tile', x, z})); }
+    if (a === 'tab') { yield* this.wait(2); g.sig(goal.ev); return; }
+    if (a === 'run') { g.s.running = true; const o = g.stepOf(q).goals.find(x => x !== goal); if (o) yield* this.solve(q, o); return; }
+    if (a === 'below' || a === 'above') { const st = g.stepOf(q), id = (st.at as any).obj.slice(1); return yield* this.until(met, () => ({k: 'obj', id})); }
     if (a === 'camera') { yield* this.wait(3); g.sig('camera'); return; }
     if (a === 'deposit') { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.deposit(g.s.bag.findIndex(b => b && !/sword|axe|pick/.test(b.id))); return; }
     if (a === 'gather') { const o = Object.values(OBJ).find(o => o.item === b && g.world.objs.some(w => w.def.id === o.id))!; while (!met()) yield* this.gatherOnce(o.id); return; }

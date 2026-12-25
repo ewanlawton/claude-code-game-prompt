@@ -16,7 +16,7 @@ export class Sound {
   }
   volumes(v = this.vol) { this.vol = v; if (!this.ctx) return; const t = this.ctx.currentTime; this.music.gain.setTargetAtTime(v.music * .8, t, .05); this.sfx.gain.setTargetAtTime(v.sfx, t, .05); this.nature.gain.setTargetAtTime(v.nature, t, .05); }
   sleep(on: boolean) { if (!this.ctx) return; if (on) this.ctx.suspend().catch(() => {}); else this.ctx.resume().catch(() => {}); }
-  play(tune: string) { this.want = TUNES[tune] ? tune : 'town'; if (this.ctx) this.wind.gain.setTargetAtTime(({town: 0, cradle: 0, hill: .5, cliff: .55, gate: .4, sky: .6, woods: .16, quarry: .3, fields: .25, meadow: .18, patch: .25, boss: .2} as any)[tune] || 0, this.ctx.currentTime, 1.2); }
+  play(tune: string) { tune = tune.startsWith('cr_') ? 'cradle' : tune; this.want = TUNES[tune] ? tune : 'town'; if (this.ctx) this.wind.gain.setTargetAtTime(({town: 0, cradle: 0, hill: .5, cliff: .55, gate: .4, sky: .6, woods: .16, quarry: .3, fields: .25, meadow: .18, patch: .25, deep: .22, boss: .2} as any)[tune] || 0, this.ctx.currentTime, 1.2); }
   // ------------------------------------------------ music
   private pump() {
     const c = this.ctx!; if (c.state !== 'running') return; const t = c.currentTime;

@@ -1,15 +1,15 @@
 import {OBJ, type ObjDef} from '../data/things';
 import {buildMap, type MapPlan} from '../data/maps';
 /** Ground types. 0 is open sky (or thicket) and cannot be walked on. */
-export const G = {VOID: 0, GRASS: 1, PATH: 2, COBBLE: 3, FLOOR: 4, WHEAT: 5, STONE: 6, DIRT: 7, MEADOW: 8, WATER: 9, STRAW: 10, PLANK: 11} as const;
-export interface Obj { id: string; def: ObjDef; x: number; z: number; rot: number; out: number; left: number; glint: number; alts?: [number, number][]; gone?: boolean; v: number }
-export interface Building { id: string; name: string; x: number; z: number; w: number; d: number; door: [number, number]; wall: string; roof: string }
-export interface Decor { m: string; x: number; z: number; rot: number; k: number; c?: string }
+export const G = {VOID: 0, GRASS: 1, PATH: 2, COBBLE: 3, FLOOR: 4, WHEAT: 5, STONE: 6, DIRT: 7, MEADOW: 8, WATER: 9, STRAW: 10, PLANK: 11, GRAVEL: 12, CHEQUER: 13, TILE: 14, FLAG: 15, CAVE: 16} as const;
+export interface Obj { id: string; def: ObjDef; x: number; z: number; rot: number; out: number; left: number; glint: number; alts?: [number, number][]; gone?: boolean; v: number; /** gates only */ open?: boolean; /** ladders and doorways: where they lead */ to?: [number, number]; /** gates: the tutorial step that opens it */ need?: number }
+export interface Building { id: string; name: string; x: number; z: number; w: number; d: number; door: [number, number]; wall: string; roof: string; /** how it is built: see view/houses.ts */ style?: string; /** height of the ground it stands on */ y?: number; trim?: string; banner?: string }
+export interface Decor { m: string; x: number; z: number; rot: number; k: number; c?: string; /** lifted this far off the ground */ y?: number }
 export type Pt = [number, number];
 
 export class World {
   w: number; h: number; ground: Uint8Array; block: Uint8Array; objs: Obj[] = []; byId = new Map<string, Obj>();
-  plan: MapPlan;
+  plan: MapPlan; /** which part of the map each tile belongs to. Parts are joined only by ladders. */ zone: Uint8Array;
   constructor(public id: 'cradle'|'windreach') {
     const p = this.plan = buildMap(id); this.w = p.w; this.h = p.h; this.ground = p.ground; this.block = new Uint8Array(p.w * p.h);
     for (let i = 0; i < this.block.length; i++) if (p.ground[i] === G.VOID || p.ground[i] === G.WATER) this.block[i] = 1;
@@ -18,18 +18,29 @@ export class World {
     for (const [x, z] of p.solid) this.block[this.i(x, z)] = 1;
     p.objs.forEach((o, n) => {
       const def = OBJ[o.def]; if (!def) throw Error('No such object ' + o.def);
-      const ob: Obj = {id: o.id || o.def + '_' + n, def, x: o.x, z: o.z, rot: o.rot || 0, out: 0, left: def.lasts || 1, glint: 0, alts: o.alts, v: (n * 7919) % 97 / 97};
-      this.objs.push(ob); this.byId.set(ob.id, ob); if (def.solid) this.setSolid(ob, 1);
+      const ob: Obj = {id: o.id || o.def + '_' + n, def, x: o.x, z: o.z, rot: o.rot || 0, out: 0, left: def.lasts || 1, glint: 0, alts: o.alts, to: o.to, need: o.need, v: (n * 7919) % 97 / 97};
+      this.objs.push(ob); this.byId.set(ob.id, ob); if (def.solid && !def.gate) this.setSolid(ob, 1);
     });
     // anything a player could never reach is taken off the map
     const seen = this.flood(p.start[0], p.start[1]);
     for (const e of p.extraStarts) this.flood(e[0], e[1], seen);
+    this.zone = new Uint8Array(p.w * p.h); let z = 0; for (const e of [p.start, ...p.extraStarts]) { const i = this.i(e[0], e[1]); if (this.zone[i] || this.block[i]) continue; z++; this.flood(e[0], e[1]).forEach((v, j) => { if (v) this.zone[j] = z; }); }
     this.objs = this.objs.filter(o => { const ok = !o.def.skill || this.around(o, 2).some(([x, z]) => seen[this.i(x, z)]); if (!ok) { this.byId.delete(o.id); if (o.def.solid) this.setSolid(o, 0); } return ok; });
   }
+  zoneNear(x: number, z: number) { for (let r = 0; r < 5; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.max(Math.abs(a), Math.abs(b)) === r && this.inside(x + a, z + b)) { const q = this.zone[this.i(x + a, z + b)]; if (q) return q; } return 0; }
+  /** the ladder to use next to get from one spot to another, or null if you can simply walk */
+  ladder(from: Pt, to: Pt): Obj | null {
+    const a = this.zoneNear(...from), b = this.zoneNear(Math.round(to[0]), Math.round(to[1])); if (!a || !b || a === b) return null; const q: [number, Obj | null][] = [[a, null]], seen = new Set([a]);
+    for (let n = 0; n < q.length; n++) for (const o of this.objs) if (o.to && this.zoneNear(o.x, o.z) === q[n][0]) { const z = this.zoneNear(...o.to), first = q[n][1] || o; if (z === b) return first; if (!seen.has(z)) { seen.add(z); q.push([z, first]); } } return null;
+  }
+  /** is this spot in the underground part of the map? */
+  under(x: number, z: number) { const u = this.plan.under; return !!u && x >= u.x && z >= u.z && x <= u.x + u.w && z <= u.z + u.d; }
   i(x: number, z: number) { return z * this.w + x; }
   inside(x: number, z: number) { return x >= 0 && z >= 0 && x < this.w && z < this.h; }
   free(x: number, z: number) { return this.inside(x, z) && !this.block[this.i(x, z)]; }
   setSolid(o: Obj, v: number) { for (let x = 0; x < o.def.w; x++) for (let z = 0; z < o.def.d; z++) this.block[this.i(o.x + x, o.z + z)] = v; }
+  /** opens or shuts a gate */
+  swing(o: Obj, open: boolean) { o.open = open; this.setSolid(o, open ? 0 : 1); }
   remove(o: Obj) { if (o.gone) return; o.gone = true; if (o.def.solid) this.setSolid(o, 0); }
   buildingAt(x: number, z: number) { return this.plan.buildings.find(b => x >= b.x && z >= b.z && x < b.x + b.w && z < b.z + b.d); }
   /** gap in tiles between a point and an object's footprint (0 means on it) */

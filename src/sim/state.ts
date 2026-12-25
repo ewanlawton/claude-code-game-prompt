@@ -4,24 +4,28 @@ import type {Slot} from '../data/items';
 export interface Stack { id: string; n: number }
 export interface QState { s: number; c: Record<string, string[] | number>; t: number; done?: boolean }
 export interface Save {
-  v: number; build: string; name: string; look: {skin: string; hair: string; style: string; top: string};
+  v: number; build: string; name: string; look: {skin: string; hair: string; style: string; top: string; leg?: string; beard?: boolean; k?: number};
   map: 'cradle'|'windreach'; x: number; z: number; xp: Record<Skill, number>; hp: number; energy: number; running: boolean;
   bag: (Stack|null)[]; gear: Partial<Record<Slot, Stack>>; bank: Stack[]; keys: string[]; coins: number;
   quests: Record<string, QState>; flags: Record<string, boolean>; time: number; ticks: number; deaths: number; kills: Record<string, number>;
   stance: 'power'|'even'|'guard'; spell: string; retaliate: boolean; talked: Record<string, number>; made: boolean; tested?: boolean;
+  /** how often each thing has been gathered or made */ tally: Record<string, number>; /** how many goals of each Path have been collected */ paths: Record<string, number>;
 }
-export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {skin: '#d99c6c', hair: '#5a2f1b', style: 'short', top: '#3f7f86'}, map: 'cradle', x: 8, z: 32,
-  xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, energy: 100, running: true, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
-  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false});
+export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {skin: '#d99c6c', hair: '#5a2f1b', style: 'short', top: '#3f7f86'}, map: 'cradle', x: 8, z: 46,
+  xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, energy: 100, running: false, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
+  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, tally: {}, paths: {}});
 
 /** Old saves are brought up to date here. Add a step for each new SAVE_VERSION; never remove one. */
-const MIGRATE: Record<number, (s: any) => void> = {};
+const MIGRATE: Record<number, (s: any) => void> = {
+  // 1 to 2: the Cradle was rebuilt with different lessons, so anyone still inside starts it again (bag and skills are kept)
+  1: s => { if (s.map === 'cradle') { s.x = 8; s.z = 46; } if (s.quests?.cradle && !s.quests.cradle.done) { delete s.quests.cradle; s.redo = true; } },
+};
 export function fixSave(raw: any): Save {
   if (!raw || typeof raw !== 'object' || !raw.xp || !raw.bag) throw Error('That is not a save.');
   if (raw.v > SAVE_VERSION) throw Error('That save is from a newer version.');
   while (raw.v < SAVE_VERSION) { MIGRATE[raw.v]?.(raw); raw.v++; }
   const base = newSave(), s = {...base, ...raw, xp: {...base.xp, ...raw.xp}} as Save;
-  while (s.bag.length < BAG_SLOTS) s.bag.push(null);
+  while (s.bag.length < BAG_SLOTS) s.bag.push(null); if ((s as any).redo) { delete (s as any).redo; s.quests.cradle = {s: 0, c: {}, t: s.ticks}; }
   return s;
 }
 const sum = (s: string) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };

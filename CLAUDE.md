@@ -3,10 +3,12 @@
 Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. The owner does not code: use plain English.
 
 ## Layout
-- `src/sim` rules only, no graphics. `game.ts` fills `events`; screens read them. `bot.ts` is the robot player. `debug.ts` is the test menu.
-- `src/data` items, things, people, quests, maps. Add content here first.
-- `src/view` the screen. `tex.ts` paints every surface, `geo.ts` builds shapes, `wear.ts` clothes and tools, `actors.ts` people, creatures and movement, `models.ts` scenery and houses, `ground.ts` land and water, `scene.ts` joins them, `pictures.ts` photographs models for icons and talking heads, `hud.ts` + `style.css` the interface. `src/audio` music and sounds, made in code.
-- `src/main.ts` joins it all: loop, touch, saving.
+- `src/sim` rules only, no graphics. `game.ts` fills `events`; screens read them. `bot.ts` is the robot player. `world.ts` holds the ground, gates and ladders. `debug.ts` is the test menu.
+- `src/data` items, things, people, quests, maps. Add content here first. `paths.ts` is the Paths (small goals with rewards).
+- `src/view` the screen. `tex.ts` paints every surface, `geo.ts` builds shapes, `wear.ts` clothes and tools, `actors.ts` people, creatures and movement, `houses.ts` buildings by style, `furniture.ts` what goes in them, `models.ts` other scenery, `surfaces.webp` the painted surfaces (made by `npm run paint`), `opening.ts` the fall, `ground.ts` land and water, `scene.ts` joins them, `pictures.ts` photographs models for icons and talking heads, `hud.ts` + `style.css` the interface. `src/audio` music and sounds, made in code.
+- `src/save.ts` where saves are kept. `src/main.ts` joins it all: loop, touch, mouse and keys, character maker.
+- Underground is part of the same map: `plan.under` is its area, about 40 below ground. Ladders have `to`.
+- Tutorial gates in `maps.ts` have `need`: the step number that opens them. Changing tutorial steps means changing those, `TAUGHT` in `hud.ts` and the recipe steps in `tools/touch.cjs`.
 
 ## Rules
 - Nothing from any existing game: no names, text, maps, tunes, icons, tables or layouts. New libraries need a licence that allows sale; add them to `CREDITS.md`.
@@ -19,4 +21,4 @@ Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. T
 
 ## Checks
 - `npm test` rules, content, saving, every quest. `npm run playthrough 1 2 3` robot runs. `npm run xp` levelling speed.
-- `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps).
+- `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps; `UNTIL=14` and `FROM=14` split it in two) and `node tools/desktop.cjs` (mouse, keys, dragging, opening a real save from the last version, `tools/old-save.json`).

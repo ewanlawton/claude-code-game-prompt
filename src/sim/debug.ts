@@ -6,9 +6,9 @@ import type {Game} from './game';
 /** What a finished quest leaves behind: rewards, levels and changes to the world. */
 function finish(g: Game, q: Quest) {
   const s = g.s, had = s.quests[q.id]; if (had?.done) return; s.quests[q.id] = {s: q.steps.length - 1, c: {}, t: s.ticks, done: true}; const up = (k: Skill, n: number) => s.xp[k] = Math.max(s.xp[k], xpForLevel(n));
-  for (const st of q.steps) { if (st.flag) s.flags[st.flag] = true; for (const x of st.goals) if ('level' in x) up(x.level, x.n); for (const i in st.give || {}) if (ITEMS[i].key || ITEMS[i].eq || ITEMS[i].tool) g.add(i, st.give![i]); }
+  for (const st of q.steps) { if (st.flag) s.flags[st.flag] = true; for (const x of st.goals) if ('level' in x) up(x.level, x.n); for (const i in st.give || {}) if (ITEMS[i].key || ITEMS[i].eq || ITEMS[i].tool || ITEMS[i].stack) g.add(i, st.give![i]); }
   for (const st of q.steps) for (const i in st.take || {}) if (ITEMS[i].key) g.take(i); for (const k in q.xp) s.xp[k as Skill] += q.xp[k as Skill]!; s.coins += q.coins; for (const i in q.items || {}) if (g.add(i, q.items![i])) g.toBank(i, q.items![i]);
-  if (q.tutorial) { for (const i of ['ruddle_sword']) g.add(i); if (!s.gear.body) { const j = s.bag.findIndex(b => b?.id === 'newcomer_tunic'); if (j >= 0) g.equip(j); } }
+  if (q.tutorial) { s.running = true; for (const i of ['ruddle_sword']) g.add(i); if (!s.gear.body) { const j = s.bag.findIndex(b => b?.id === 'newcomer_tunic'); if (j >= 0) g.equip(j); } }
 }
 export function jumpTo(g: Game, id: string) {
   const s = g.s; s.tested = true; s.made = true; g.dlg = null; const all = QUESTS.map(q => q.id), at = all.indexOf(id);

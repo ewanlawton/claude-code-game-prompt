@@ -6,12 +6,13 @@ import {PEOPLE, PERSON, SIGNS, type Person} from '../data/people';
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, SKILL_NAME, SKILLS, type Skill} from './xp';
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
+import {PATHS} from '../data/paths';
 import {newSave, type Save, type Stack} from './state';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
 export interface Mob extends Mover { uid: number; def: MobDef; home: Pt; hp: number; on: boolean; cd: number; dead: number; stun: number; swings: number; tele?: {tiles: Pt[]; at: number; kind: string}; when?: string; hidden: boolean; act: string }
-export interface Npc extends Mover { p: Person; path: Pt[]; hold: number; leg: number }
+export interface Npc extends Mover { p: Person; path: Pt[]; hold: number; leg: number; /** where they are heading */ goal?: number; wait?: number }
 export interface Loot { uid: number; id: string; n: number; x: number; z: number; until: number }
 export type Target = {k: 'obj'; id: string} | {k: 'npc'; id: string} | {k: 'mob'; id: number} | {k: 'loot'; id: number} | {k: 'tile'; x: number; z: number};
 export interface Intent { target: Target; verb: string }
@@ -21,6 +22,8 @@ const ORDER: Record<Style, Style> = {melee: 'ranged', ranged: 'magic', magic: 'm
 export const WEAPON_SKILL: Record<Style, Skill> = {melee: 'might', ranged: 'aim', magic: 'spellcraft'};
 const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
 export const HAIRS: [string, string][] = [['#2e2622','black'],['#5a2f1b','brown'],['#8a4a22','chestnut'],['#d8743a','red'],['#d9a441','golden'],['#d8d2c6','silver'],['#8fae9a','moss green'],['#7a5aa8','violet']];
+/** trouser colours */
+export const LEGS: [string, string][] = [['#5b4a3c','brown'],['#3d342e','dark'],['#4b5b72','blue'],['#5f6f4a','moss'],['#7a3f34','rust'],['#8f7f60','sand']];
 export const TOPS: [string, string][] = [['#3f7f86','teal'],['#a4532f','rust'],['#5f7a4a','green'],['#4f5fa8','blue'],['#8a3f4c','plum'],['#c99a3e','gold'],['#4b4b55','charcoal'],['#c46a8a','pink']];
 export const SKINS = ['#f3cfae','#e6b48a','#d99c6c','#c98d62','#a86f48','#8a5a3c','#6b4430','#4f3223'];
 HAIRS.forEach(([c, n]) => HAIR[c] = n); TOPS.forEach(([c, n]) => TOP[c] = n);
@@ -48,10 +51,13 @@ export class Game {
     const s = this.s; s.map = map; this.world = new World(map); const p = at && this.world.free(at[0], at[1]) ? at : this.world.plan.start;
     Object.assign(this.me, {x: p[0], z: p[1], trail: [], path: [], intent: null, queue: [], act: 'idle', fight: null}); s.x = p[0]; s.z = p[1];
     this.mobs = this.world.plan.mobs.map(m => ({uid: this.uid++, def: MOBS[m.id], home: [m.x, m.z], x: m.x, z: m.z, trail: [], face: this.rnd() * 6, hp: MOBS[m.id].hp, on: false, cd: 0, dead: 0, stun: 0, swings: 0, when: m.when, hidden: !!m.when, act: 'idle'}));
-    this.npcs = PEOPLE.filter(q => q.map === map).map(q => { const leg = this.legOf(q), d = q.day[leg]; return {p: q, x: d[1], z: d[2], trail: [], face: 0, path: [], hold: 0, leg}; });
-    this.loot = []; this.applyFlags(); this.emit('map', {map});
+    this.npcs = PEOPLE.filter(q => q.map === map).map(q => { const leg = this.legOf(q), d = q.day[leg]; return {p: q, x: d[1], z: d[2], trail: [], face: 0, path: [], hold: 0, leg}; }).map(n => { const [x, z] = this.spotOf(n.p, n.leg); n.x = x; n.z = z; return n; });
+    this.loot = []; this.applyFlags(true); this.emit('map', {map});
   }
-  applyFlags() { const f = this.s.flags, w = this.world; if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; this.emit('flags'); }
+  /** how far through the tutorial you are; 99 once it is over */
+  lesson() { const q = this.s.quests.cradle; if (!q && !this.s.made && this.s.map === 'cradle') return 0; return q && !q.done && this.s.map === 'cradle' ? q.s : 99; }
+  private spotOf(p: Person, leg: number): Pt { if (p.later && this.lesson() < 99 && this.lesson() >= p.later[0]) return [p.later[1], p.later[2]]; const d = p.day[leg]; return [d[1], d[2]]; }
+  applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; this.emit('flags'); }
   legOf(p: Person) { const h = this.hour(); let l = p.day.length - 1; p.day.forEach((d, i) => { if (h >= d[0]) l = i; }); return p.day.some(d => h >= d[0]) ? l : p.day.length - 1; }
 
   // ---------------------------------------------------------------- bag, gear, bank
@@ -72,6 +78,9 @@ export class Game {
     for (let i = 0; i < s.bag.length && n > 0; i++) { const b = s.bag[i]; if (b?.id !== id) continue; const k = Math.min(n, b.n); b.n -= k; n -= k; if (!b.n) s.bag[i] = null; } return true;
   }
   toBank(id: string, n: number) { const b = this.s.bank.find(b => b.id === id); if (b) b.n += n; else this.s.bank.push({id, n}); }
+  sortBag() { const s = this.s, rank = (id: string) => { const i = item(id); return i.tool ? 0 : i.eq ? 1 : i.food ? 2 : i.stack ? 3 : 4; }; const full = s.bag.filter(Boolean) as Stack[]; full.sort((a, b) => rank(a.id) - rank(b.id) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); s.bag.fill(null); full.forEach((b, i) => s.bag[i] = b); }
+  /** moves something to another bag space, swapping if that space is taken */
+  move(from: number, to: number) { const b = this.s.bag; if (from === to || to < 0 || to >= b.length || !b[from]) return; [b[from], b[to]] = [b[to], b[from]]; }
   deposit(slot: number, n = 1e9) { const b = this.s.bag[slot]; if (!b) return; const id = b.id, k = Math.min(n, this.count(id)); this.take(id, k); this.toBank(id, k); this.sig('deposit'); this.emit('sound', {s: 'coin'}); }
   depositAll() { let any = false; this.s.bag.forEach((b, i) => { if (b) { this.toBank(b.id, b.n); this.s.bag[i] = null; any = true; } }); if (any) this.sig('deposit'); }
   withdraw(id: string, n = 1) { const b = this.s.bank.find(b => b.id === id); if (!b) return; const k = Math.min(n, b.n), left = this.add(id, k); b.n -= k - left; if (left) this.say('Your bag is full.', 'warn'); if (!b.n) this.s.bank.splice(this.s.bank.indexOf(b), 1); }
@@ -108,20 +117,20 @@ export class Game {
   }
   private begin(it: Intent) {
     const m = this.me; m.intent = it; m.path = []; m.work = 0; m.fight = null; const t = it.target;
-    if (t.k === 'tile') { const p = this.world.path(m.x, m.z, (x, z) => x === t.x && z === t.z, [t.x, t.z]) || []; m.path = p; if (!p.length) m.intent = null; }
+    if (t.k === 'tile') { const p = this.world.path(m.x, m.z, (x, z) => x === t.x && z === t.z, [t.x, t.z]) || []; const e = p[p.length - 1]; if (e && this.npcs.some(n => n.x === e[0] && n.z === e[1] && !n.path.length)) p.pop(); m.path = p; if (!p.length) m.intent = null; }
   }
   stop() { this.me.intent = null; this.me.path = []; this.me.queue = []; this.me.fight = null; }
   private done() { const m = this.me; m.intent = null; m.path = []; if (m.queue.length) this.begin(m.queue.shift()!); }
   private step() {
     const m = this.me, s = this.s; const n = s.running && s.energy >= 1 && m.path.length > 1 ? 2 : 1; m.trail = [[m.x, m.z]];
     for (let i = 0; i < n && m.path.length; i++) { const [x, z] = m.path.shift()!; m.face = Math.atan2(x - m.x, z - m.z); m.x = x; m.z = z; m.trail.push([x, z]); }
-    s.x = m.x; s.z = m.z; m.act = n === 2 ? 'run' : 'walk'; if (n === 2) s.energy = Math.max(0, s.energy - .8);
+    s.x = m.x; s.z = m.z; m.act = n === 2 ? 'run' : 'walk'; if (n === 2) { s.energy = Math.max(0, s.energy - .8); this.sig('run'); }
   }
   private facing(x: number, z: number) { this.me.face = Math.atan2(x - this.me.x, z - this.me.z); }
   /** Walks towards something until close enough. Returns true once there. */
   private reach(ok: (x: number, z: number) => boolean, near: Pt) {
     const m = this.me; if (ok(m.x, m.z)) return true; const p = this.world.path(m.x, m.z, ok);
-    if (!p) { this.say('You cannot get there from here.', 'warn'); m.path = this.world.path(m.x, m.z, () => false, near) || []; m.intent = {target: {k: 'tile', x: near[0], z: near[1]}, verb: 'walk'}; if (!m.path.length) m.intent = null; else this.step(); return false; }
+    if (!p) { const shut = this.world.objs.find(o => o.def.gate && !o.open && cheb(o.x, o.z, m.x, m.z) < 40); this.say(shut ? 'A gate is in the way. It opens when this lesson is done.' : 'You cannot get there from here.', 'warn'); m.path = this.world.path(m.x, m.z, () => false, near) || []; m.intent = {target: {k: 'tile', x: near[0], z: near[1]}, verb: 'walk'}; if (!m.path.length) m.intent = null; else this.step(); return false; }
     m.path = p; this.step(); m.path = []; return ok(m.x, m.z);
   }
   weapon() { const g = this.s.gear.weapon; return g ? item(g.id).eq! : {slot: 'weapon' as Slot, style: 'melee' as Style, speed: 4, range: 1, acc: 0, pow: 0}; }
@@ -137,8 +146,8 @@ export class Game {
     if (m.act !== 'run') s.energy = Math.min(100, s.energy + (m.act === 'idle' ? .6 : .35));
     if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
     if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear();
-    this.tickMobs(); this.tickNpcs(); this.tickWorld(); this.tickQuests();
-    if (s.map === 'cradle' && s.quests.cradle?.done && !this.dlg) { s.time = 900; this.enter('windreach'); s.hp = this.maxHp(); this.emit('teleport'); this.say('Welcome to Stillwind.', 'good'); this.emit('arrived'); }
+    this.tickMobs(); this.tickNpcs(); this.tickWorld(); this.tickQuests(); this.tickPaths();
+    if (s.map === 'cradle' && s.quests.cradle?.done && !this.dlg) { s.running = true; s.time = 900; this.enter('windreach'); s.hp = this.maxHp(); this.emit('teleport'); this.say('Welcome to Stillwind.', 'good'); this.emit('arrived'); }
   }
   private doIntent() {
     const m = this.me, it = m.intent; if (!it) return; const t = it.target, w = this.world;
@@ -190,11 +199,14 @@ export class Game {
   gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
 
   // ---------------------------------------------------------------- using things
+  private climb(o: Obj) { const m = this.me, [x, z] = o.to!; this.stop(); Object.assign(m, {x, z, trail: []}); this.s.x = x; this.s.z = z; this.emit('teleport', {ladder: true}); this.emit('sound', {s: 'drop'}); this.sigNear(); }
   private useObj(o: Obj) {
-    const m = this.me, d = o.def; for (const q of this.active()) { const st = this.stepOf(q); for (const g of st.goals) if ('ev' in g && (g.ev === 'use:' + d.id || g.ev === 'use:@' + o.id) && !this.goalMet(q, g)) return this.questUse(o, st, g); }
+    const m = this.me, d = o.def; if (o.to) return this.climb(o); if (d.gate) { this.done(); if (o.open) return; const q = this.tracking(); return this.say('The gate stays shut for now. ' + (q ? this.stepOf(q).log : ''), 'warn'); } for (const q of this.active()) { const st = this.stepOf(q); for (const g of st.goals) if ('ev' in g && (g.ev === 'use:' + d.id || g.ev === 'use:@' + o.id) && !this.goalMet(q, g)) return this.questUse(o, st, g); }
     this.done(); m.act = 'pick';
     if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]);
     if (d.id === 'liar_p') return;
+    if (d.id === 'mural') { this.s.flags.mural = true; return this.openLines(['note: Tiny painted people fall out of a painted sky. Below them, a long table is laid for one.', 'note: One of the falling people is not falling. That one is climbing back up.', 'note: Somebody has scratched a word underneath, over and over, in the same hand: SORRY.']); }
+    if (d.id === 'hoard') { if (this.s.flags.hoard) return this.say('Empty, apart from one very smug shell.', 'look'); this.s.flags.hoard = true; this.emit('node', {id: o.id}); this.emit('sound', {s: 'rare'}); this.s.coins += 90; this.emit('parcel', {title: 'You open the river chest!', items: {kitestone: 2, hum_quartz: 1, bread: 3}, coins: 90}); for (const [i, n] of [['kitestone', 2], ['hum_quartz', 1], ['bread', 3]] as [string, number][]) this.give(i, n); return; }
     if (d.station === 'bank') return this.emit('open', {panel: 'bank'});
     if (d.station === 'mill' && !this.s.flags.millFixed) return this.say('The millstone cannot turn until the windmill is mended.', 'warn');
     if (d.station) return this.emit('open', {panel: 'make', id: d.station});
@@ -242,8 +254,8 @@ export class Game {
     if (!this.reach((x, z) => cheb(x, z, b.x, b.z) <= range && (x !== b.x || z !== b.z), [b.x, b.z])) return;
     const moved = m.act === 'walk' || m.act === 'run'; this.facing(b.x, b.z); if (moved) return; m.act = 'ready';
     if (m.cd > 0) return; m.cd = w.speed!; m.act = {melee: 'swing', ranged: 'shoot', magic: 'cast'}[style]; b.on = true;
-    if (style === 'ranged') { const q = s.gear.quiver!; if (this.rnd() < .4 && --q.n <= 0) { delete s.gear.quiver; this.say('That was your last arrow!', 'warn'); } this.emit('shot', {kind: 'arrow', from: [m.x, m.z], to: [b.x, b.z], uid: b.uid}); }
-    if (style === 'magic') { this.take('mote', sp.cost); this.emit('shot', {kind: sp.id, from: [m.x, m.z], to: [b.x, b.z], uid: b.uid, c: sp.c}); }
+    if (style === 'ranged') { const q = s.gear.quiver!; if (s.map !== 'cradle' && this.rnd() < .4 && --q.n <= 0) { delete s.gear.quiver; this.say('That was your last arrow!', 'warn'); } this.emit('shot', {kind: 'arrow', from: [m.x, m.z], to: [b.x, b.z], uid: b.uid}); }
+    if (style === 'magic') { if (s.map !== 'cradle') this.take('mote', sp.cost); this.emit('shot', {kind: sp.id, from: [m.x, m.z], to: [b.x, b.z], uid: b.uid, c: sp.c}); }
     this.emit('sound', {s: m.act}); let dmg = 0;
     if (this.rnd() < this.chance(style, b.def, b.stun > 0)) { const mul = b.def.weak === style ? 1.25 : ORDER[b.def.style] === style ? .8 : 1; dmg = Math.max(1, Math.round((1 + Math.floor(this.rnd() * this.maxHit(style))) * mul * (b.stun > 0 ? 1.6 : 1))); }
     dmg = Math.min(dmg, b.hp); b.hp -= dmg; this.emit('hit', {uid: b.uid, n: dmg, me: true}); if (style === 'magic') this.addXp('spellcraft', sp.xp);
@@ -266,7 +278,7 @@ export class Game {
     const sp = SPELLS.find(p => p.id === id)!, s = this.s; if (this.lvl('spellcraft') < sp.level) return this.say(`You need Spellcraft ${sp.level} for that.`, 'warn');
     if (sp.kind === 'attack') { s.spell = id; return this.say(`${sp.name} is ready. Wield a staff to cast it.`); }
     if (this.count('mote') < sp.cost) return this.say(`You need ${sp.cost} air motes.`, 'warn');
-    if (sp.kind === 'home') { if (s.map !== 'windreach') return this.say('The walls soak up the spell. They look pleased about it.', 'warn'); this.stop(); const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.emit('teleport'); }
+    if (sp.kind === 'home') { if (s.map !== 'windreach') return this.say('The woven walls soak up the spell. They look pleased about it.', 'warn'); this.stop(); const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.emit('teleport'); }
     if (sp.kind === 'heal') s.hp = Math.min(this.maxHp(), s.hp + 12); if (sp.kind === 'speed') s.energy = 100;
     this.take('mote', sp.cost); this.addXp('spellcraft', sp.xp); this.emit('sound', {s: 'cast'}); this.emit('aura', {c: sp.c});
   }
@@ -306,11 +318,13 @@ export class Game {
   // ---------------------------------------------------------------- townsfolk
   private tickNpcs() {
     for (const n of this.npcs) {
-      n.trail = []; if (n.hold > 0) { n.hold--; continue; } const leg = this.legOf(n.p);
-      if (leg !== n.leg) { n.leg = leg; const d = n.p.day[leg]; n.path = this.world.path(n.x, n.z, (x, z) => x === d[1] && z === d[2], [d[1], d[2]]) || []; }
-      if (n.path.length) { if (this.s.ticks % 2) continue; const [x, z] = n.path.shift()!; n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
-      const d = n.p.day[n.leg], r = n.p.roam || 0;
-      if (r && this.rnd() < .07) { const [a, b] = DIRS[Math.floor(this.rnd() * 4)]; if (cheb(n.x + a, n.z + b, d[1], d[2]) <= r && this.world.canStep(n.x, n.z, a, b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)) { n.face = Math.atan2(a, b); n.trail = [[n.x, n.z], [n.x + a, n.z + b]]; n.x += a; n.z += b; } }
+      n.trail = []; const taken = (x: number, z: number) => this.npcs.some(o => o !== n && o.x === x && o.z === z) || (this.me.x === x && this.me.z === z), leg = this.legOf(n.p), [tx, tz] = this.spotOf(n.p, leg), key = tx * 1000 + tz;
+      if (n.hold <= 0 && taken(n.x, n.z)) { const d = DIRS.find(([a, b]) => this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); if (d && !n.path.length) { n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; continue; } }
+      if (n.hold > 0) { n.hold--; continue; }
+      if (n.goal === undefined) n.goal = key; if (key !== n.goal) { n.goal = key; n.leg = leg; n.path = this.world.path(n.x, n.z, (x, z) => x === tx && z === tz, [tx, tz]) || []; }
+      if (n.path.length) { if (this.s.ticks % 2) continue; const [x, z] = n.path[0]; if (taken(x, z) && (n.wait = (n.wait || 0) + 1) < 4) continue; n.wait = 0; n.path.shift(); if (!n.path.length && taken(x, z)) continue; n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
+      const r = n.p.roam || 0;
+      if (r && this.rnd() < .07) { const [a, b] = DIRS[Math.floor(this.rnd() * 4)]; if (cheb(n.x + a, n.z + b, tx, tz) <= r && !taken(n.x + a, n.z + b) && this.world.canStep(n.x, n.z, a, b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)) { n.face = Math.atan2(a, b); n.trail = [[n.x, n.z], [n.x + a, n.z + b]]; n.x += a; n.z += b; } }
       else if (n.p.mutter && this.rnd() < .008) this.emit('bubble', {id: n.p.id, text: n.p.mutter[Math.floor(this.rnd() * n.p.mutter.length)]});
     }
   }
@@ -343,6 +357,7 @@ export class Game {
     if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, go: () => this.startQuest(q.id)}, {label: 'Not just now.', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!])});
     if (p.shop) c.push({label: 'Show me what you sell.', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
     if (p.star) c.push({label: 'What do you make of the Starfallen?', go: () => this.openLines(p.star!, () => this.menu(p, [this.smallTalk(p)]))});
+    for (const [q2, a] of p.ask || []) c.push({label: q2, go: () => this.openLines(a, () => this.menu(p, [this.smallTalk(p)]))});
     c.push({label: 'How are things?', go: () => this.menu(p, [this.smallTalk(p)])}, {label: 'Goodbye.', go: () => {}});
     this.openLines(lines, undefined, c);
   }
@@ -350,7 +365,7 @@ export class Game {
   // ---------------------------------------------------------------- quests
   active() { return QUESTS.filter(q => this.s.quests[q.id] && !this.s.quests[q.id].done); }
   stepOf(q: Quest) { return q.steps[this.s.quests[q.id].s]; }
-  startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } this.checkSteps(); }
+  startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } if (q.tutorial) this.applyFlags(true); this.checkSteps(); }
   goalKey = (g: Goal) => 'ev' in g ? g.ev : 'talk' in g ? 'talk:' + g.talk : '';
   progress(q: Quest, g: Goal): [number, number] {
     const c = this.s.quests[q.id].c;
@@ -364,26 +379,27 @@ export class Game {
   goalText(q: Quest, g: Goal): string { const [a, b] = this.progress(q, g); if ('ev' in g) return b > 1 ? `${g.label}: ${a}/${b}` : g.label; if ('have' in g) return Object.entries(g.have).map(([i, n]) => `${item(i).name}: ${Math.min(n, this.carries(i))}/${n}`).join(', '); if ('level' in g) return `${SKILL_NAME[g.level]} level: ${a}/${b}`; if ('gear' in g) return g.label; return `Talk to ${PERSON[g.talk].name}`; }
   /** Tells every active quest that something happened. */
   sig(ev: string) {
+    if (/^(gather|make):|^deposit/.test(ev)) this.s.tally[ev] = (this.s.tally[ev] || 0) + 1;
     for (const q of this.active()) { const c = this.s.quests[q.id].c; for (const g of this.stepOf(q).goals) { if (!('ev' in g) || !(g.ev === ev || (g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))))) continue;
       if (g.distinct) { const l = (c[g.ev] as string[]) || []; if (!l.includes(ev)) { l.push(ev); this.emit('progress', {q: q.id}); } c[g.ev] = l; } else { c[g.ev] = ((c[g.ev] as number) || 0) + 1; this.emit('progress', {q: q.id}); } } }
     this.checkSteps();
   }
-  private sigNear() { for (const q of this.active()) for (const g of this.stepOf(q).goals) if ('ev' in g && g.ev.startsWith('near:')) { const [x, z] = g.ev.slice(5).split(',').map(Number); if (cheb(this.me.x, this.me.z, x, z) <= 1) this.sig(g.ev); } }
+  private sigNear() { if (this.world.plan.under) this.sig(this.world.under(this.me.x, this.me.z) ? 'below' : 'above'); for (const q of this.active()) for (const g of this.stepOf(q).goals) if ('ev' in g && g.ev.startsWith('near:')) { const [x, z] = g.ev.slice(5).split(',').map(Number); if (cheb(this.me.x, this.me.z, x, z) <= 1) this.sig(g.ev); } }
   private checking = false;
   checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
   private finishStep(q: Quest) {
     const S = this.s, qs = S.quests[q.id], st = this.stepOf(q); if (st.take) for (const i in st.take) this.take(i, st.take[i]);
-    if (st.say) this.openLines(st.say); if (st.give) for (const i in st.give) this.give(i, st.give[i]);
+    if (st.say) this.openLines(st.say); if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
     qs.s++; qs.c = {}; qs.t = S.ticks; if (qs.s >= q.steps.length) qs.done = true;
     if (st.flag) { S.flags[st.flag] = true; this.applyFlags(); }
     if (qs.done) { qs.s = q.steps.length - 1; for (const k in q.xp) this.addXp(k as Skill, q.xp[k as Skill]!); S.coins += q.coins; if (q.items) for (const i in q.items) this.give(i, q.items[i]); this.emit('questdone', {id: q.id}); if (!q.tutorial) this.say(`Quest complete: ${q.name}!`, 'good'); if (q.id === 'cell') this.emit('finished'); }
-    else { this.emit('step', {q: q.id}); }
+    else { this.emit('step', {q: q.id}); if (q.tutorial) this.applyFlags(); }
   }
   /** Tutorial only: skips the step you are on and hands over whatever it would have given you. */
   skipStep() {
     const q = QUEST.cradle, qs = this.s.quests.cradle; if (!qs || qs.done || this.dlg) return; const st = this.stepOf(q), c = qs.c;
     if (st.skip) for (const i in st.skip) this.give(i, st.skip[i]);
-    for (const g of st.goals) if ('ev' in g) c[g.ev] = g.n || 1; else if ('talk' in g) c['talk:' + g.talk] = 1; else if ('gear' in g) { const i = this.s.bag.findIndex(b => b && g.gear.includes(b.id)); if (i >= 0) this.equip(i); else { this.give(g.gear[0]); const j = this.s.bag.findIndex(b => b?.id === g.gear[0]); if (j >= 0) this.equip(j); } }
+    for (const g of st.goals) if ('ev' in g) { c[g.ev] = g.n || 1; if (g.ev === 'run') this.s.running = true; } else if ('talk' in g) c['talk:' + g.talk] = 1; else if ('gear' in g) { const i = this.s.bag.findIndex(b => b && g.gear.includes(b.id)); if (i >= 0) this.equip(i); else { this.give(g.gear[0]); const j = this.s.bag.findIndex(b => b?.id === g.gear[0]); if (j >= 0) this.equip(j); } }
     this.checkSteps();
   }
   private tickQuests() {
@@ -392,6 +408,12 @@ export class Game {
       this.say(st.late!, 'warn'); this.emit('sound', {s: 'hiss'}); // too slow: undo steps back to the last one without a timer
       do { qs.s--; const p = q.steps[qs.s]; for (const i in p.give || {}) this.take(i, p.give![i]); for (const i in p.take || {}) this.add(i, p.take![i]); } while (q.steps[qs.s].timer); qs.c = {}; qs.t = this.s.ticks; this.emit('step', {q: q.id}); }
   }
+  // ---------------------------------------------------------------- Paths
+  /** the goal you are on in each Path, and whether its present is ready */
+  path(id: string) { const p = PATHS.find(p => p.id === id)!, i = this.s.paths[id] || 0, goal = p.goals[i]; if (!goal) return {p, i, done: true, at: [1, 1] as [number, number], ready: false}; const at = goal.at(this); return {p, i, goal, at, ready: at[0] >= at[1], done: false}; }
+  claim(id: string) { const q = this.path(id); if (!q.ready || !q.goal) return; this.s.paths[id] = q.i + 1; this.s.coins += q.goal.coins || 0; for (const i in q.goal.items || {}) this.give(i, q.goal.items![i]); this.emit('parcel', {title: q.goal.text + ': done!', items: q.goal.items || {}, coins: q.goal.coins}); this.emit('sound', {s: 'quest'}); }
+  private told = new Set<string>();
+  private tickPaths() { if (this.s.map !== 'windreach' || this.s.ticks % 5) return; for (const p of PATHS) { const q = this.path(p.id), k = p.id + q.i; if (q.ready && !this.told.has(k)) { this.told.add(k); this.say(`${p.name}: “${q.goal!.text}” is done! Collect your reward in the Quests tab.`, 'good'); this.emit('pathready', {id: p.id}); } } }
   /** Which quest the marker follows. */
   tracked: string | null = null;
   tracking() { const a = this.active(); return a.find(q => q.id === this.tracked) || a[0] || null; }
@@ -403,5 +425,13 @@ export class Game {
     if ('obj' in mark) { const o = mark.obj[0] === '@' ? this.world.byId.get(mark.obj.slice(1)) : near(this.world.objs.filter(o => o.def.id === mark.obj && o.out <= this.s.ticks)) || near(this.world.objs.filter(o => o.def.id === mark.obj)); return o ? [o.x + (o.def.w - 1) / 2, o.z + (o.def.d - 1) / 2] : null; }
     return [mark.x, mark.z];
   }
-  marker(): Pt | null { const q = this.tracking(); return q ? this.markFor(this.stepOf(q).at) : null; }
+  /** the ladder to take first, when a place is in another part of the map */
+  via(p: Pt) { return this.world.ladder([this.me.x, this.me.z], p); }
+  marker(): Pt | null { const q = this.tracking(), p = q && this.markFor(this.stepOf(q).at); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
+  /** the very thing the marker is about, so that it can be lit up */
+  pointing(): Target | null {
+    const q = this.tracking(), at = q && this.stepOf(q).at, p = at && this.markFor(at); if (!at || !p) return null; const l = this.via(p); if (l) return {k: 'obj', id: l.id};
+    if ('npc' in at) return {k: 'npc', id: at.npc}; if ('mob' in at) { const b = this.mobs.find(b => b.def.id === at.mob && !b.dead && !b.hidden && b.x === p[0] && b.z === p[1]); return b ? {k: 'mob', id: b.uid} : null; }
+    if ('obj' in at) { const o = this.world.objs.find(o => (at.obj[0] === '@' ? o.id === at.obj.slice(1) : o.def.id === at.obj) && o.x + (o.def.w - 1) / 2 === p[0] && o.z + (o.def.d - 1) / 2 === p[1]); return o ? {k: 'obj', id: o.id} : null; } return null;
+  }
 }

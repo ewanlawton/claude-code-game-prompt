@@ -65,7 +65,7 @@ export class Geo {
   build() { this.fix(); const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); b.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); b.setAttribute('lay', new T.Float32BufferAttribute(this.l, 1)); b.computeBoundingSphere(); return b; }
 }
 /** how many times each surface repeats per metre */
-const SCALE = [.7, 1, .8, .55, .5, .62, .5, .62, .9, 1.3, 1.2, 1.6, 2];
+const SCALE = [.7, .8, .8, .62, .5, .7, .4, .55, .8, 1.3, 1.1, 1.6, 2, .5, .6, .62, .75];
 /** anything between the camera and this spot thins out, so trees and roofs never hide the player */
 export const PEEK = {eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}};
 export const MAT = new T.MeshLambertMaterial({vertexColors: true}), GLOW = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true, fog: true});
@@ -75,14 +75,18 @@ const surface = (peek: boolean) => (s: any) => {
   s.uniforms.surf = {value: surfaces()}; s.uniforms.pEye = PEEK.eye; s.uniforms.pFoc = PEEK.foc; s.uniforms.pOn = PEEK.on;
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lay; varying float vLay; varying vec3 vOP; varying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = lay; vOP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz;');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; uniform vec3 pEye, pFoc; uniform float pOn; const float SC[13] = float[13](${SCALE.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
+precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; uniform vec3 pEye, pFoc; uniform float pOn; const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
 ${peek ? 'if (pOn > .5)' : 'if (false)'} { vec3 d = pFoc - pEye, w = vWP - pEye; float t = dot(w, d) / dot(d, d); if (t < .86) { float r = length(w - d * clamp(t, 0., 1.)) / (1.1 + 1.1 * max(t, 0.)), keep = max(smoothstep(.55, 1.1, r), .1); keep = min(keep, max(.08, smoothstep(.45, .66, length(w) / length(d)))); ivec2 q = ivec2(gl_FragCoord.xy) % 4; float th = (float((q.x * 7 + q.y * 5 + (q.x * q.y) * 3) % 16) + .5) / 16.; if (th > keep) discard; } }
 { int L = int(vLay + .5); vec3 dx = dFdx(vOP), dy = dFdy(vOP), n = cross(dx, dy); vec3 a = abs(n); vec2 uv, gx, gy;
-if (L == 7 || L == 8) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
+if (L == 7 || L == 8 || L == 15) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
 else if (a.y > a.x && a.y > a.z) { uv = vOP.xz; gx = dx.xz; gy = dy.xz; } else if (a.x > a.z) { uv = vOP.zy; gx = dx.zy; gy = dy.zy; } else { uv = vOP.xy; gx = dx.xy; gy = dy.xy; }
 float k = SC[L]; diffuseColor.rgb *= textureGrad(surf, vec3(uv * k, float(L)), gx * k, gy * k).r * 2.; }`);
 };
 MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = surface(false); BODY.customProgramCacheKey = () => 'body';
+/** cave walls: cut low between you and the camera, so the near side of a cave never hides anything */
+export const CAVE = new T.MeshLambertMaterial({vertexColors: true, side: T.DoubleSide}); CAVE.customProgramCacheKey = () => 'cave';
+CAVE.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>').replace(/void main\(\) \{/, `void main() {
+{ vec2 cd = normalize(pEye.xz - pFoc.xz + .0001); float ct = dot(vWP.xz - pFoc.xz, cd); if (vWP.y > pFoc.y - 1. + mix(3.6, .3, smoothstep(-.5, 3., ct))) discard; }`); };
 /** one mesh for the solid part and one for the glowing part */
 export function mesh(g: Geo, shadow = true) { const m = new T.Mesh(g.build(), MAT); m.castShadow = shadow; m.receiveShadow = true; if (g.g) { const l = new T.Mesh(g.g.build(), GLOW); m.add(l); } return m; }
 export const shade = (c: string, k: number) => '#' + new T.Color(c).multiplyScalar(k).getHexString();

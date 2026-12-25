@@ -1,5 +1,6 @@
 /** Every object model in the game, built from simple shapes. */
 import {Geo, rand, shade} from './geo';
+import {FURNITURE} from './furniture';
 import type {ObjDef} from '../data/things';
 const WOOD = '#74502f', DARK = '#50351f', PALE = '#97703f', STONE = '#837d73', IRON = '#565a60';
 type Fn = (c: string[], v: number, d?: ObjDef) => Geo;
@@ -87,27 +88,4 @@ export function windmill(fixed: boolean) {
   const a = G(); a.ico(.3, DARK, 0, 0, 0).cyl(.12, .12, .8, DARK, 0, 0, -.35, 1.57); for (let i = 0; i < 4; i++) { if (i === 1 && !fixed) { a.box(.14, .8, .12, DARK, -.4, 0, 0, 0, 0, 1.57).box(.1, .4, .1, '#e0bd86', -.95, .1, 0, 0, 0, 1.2); continue; } const arm = G().box(.14, 3.2, .12, i === 1 ? '#8fa85a' : DARK, 0, 1.6).box(.85, 2.4, .05, i % 2 ? '#cdbf9f' : '#9c4a32', .48, 1.9); const r = i * Math.PI / 2, c = Math.cos(r), s = Math.sin(r); for (let k = 0; k < arm.p.length; k += 3) { const x = arm.p[k], y = arm.p[k + 1]; a.p.push(x * c - y * s, x * s + y * c, arm.p[k + 2]); } a.c.push(...arm.c); }
   return {tower: t, arms: a};
 }
-export function house(w: number, d: number, door: [number, number], wall: string, roof: string) {
-  // w,d count tiles; walls run through the middle of the outer tiles, so the house is w-1 by d-1
-  const low = G(), top = G(), W = w - 1, D = d - 1, H = 2.5, L = 1; const beam = DARK, w2 = shade(wall, .74), foot = '#7a7469'; roof = shade(roof, .72);
-  const run = (x0: number, z0: number, x1: number, z1: number) => { // one side, tile by tile
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)), dx = Math.sign(x1 - x0), dz = Math.sign(z1 - z0), ry = dz ? 1.5708 : 0;
-    for (let i = 0; i <= n; i++) { const x = x0 + dx * i, z = z0 + dz * i, isDoor = x === door[0] && z === door[1]; const len = i === 0 || i === n ? .5 : 1, off = i === 0 ? .25 : i === n ? -.25 : 0, px = x + dx * off, pz = z + dz * off;
-      if (isDoor) { top.as('plaster').box(1, H - 1.95, .22, w2, x, (H + 1.95) / 2, z, 0, ry); top.as('wood').box(1.12, .15, .34, beam, x, 1.96, z, 0, ry); for (const s of [-.5, .5]) low.as('wood').box(.14, L, .34, beam, x + dx * s, L / 2, z + dz * s), top.as('wood').box(.14, 1.96 - L, .34, beam, x + dx * s, (1.96 + L) / 2, z + dz * s); low.as('stone').box(.95, .05, .5, foot, x, .03, z, 0, ry); continue; }
-      low.as('brick').box(len, .62, .3, foot, px, .31, pz, 0, ry); low.as('plaster').box(len, L - .62, .22, w2, px, (L + .62) / 2, pz, 0, ry); low.as('wood').box(len, .1, .28, beam, px, .66, pz, 0, ry); top.as('plaster').box(len, H - L, .22, w2, px, (H + L) / 2, pz, 0, ry); top.as('wood').box(len, .13, .27, beam, px, H - .1, pz, 0, ry);
-      const nearDoor = Math.abs(x - door[0]) + Math.abs(z - door[1]) <= 1;
-      if (len === 1 && i % 2 === 1 && !nearDoor) { top.as('metal').box(.52, .62, .25, '#3d4a50', x, 1.5, z, 0, ry); top.as('wood').box(.045, .62, .29, beam, x, 1.5, z, 0, ry).box(.52, .045, .29, beam, x, 1.5, z, 0, ry).box(.7, .09, .36, WOOD, x, 1.15, z, 0, ry).box(.7, .08, .32, WOOD, x, 1.84, z, 0, ry); for (const s of [-1, 1]) top.box(.08, .66, .32, WOOD, x + dx * s * .3, 1.5, z + dz * s * .3, 0, ry); }
-      else if (len === 1) { top.as('wood').box(.12, H - L, .27, beam, x, (H + L) / 2, z, 0, ry); low.box(.12, L - .62, .27, beam, x, (L + .62) / 2, z, 0, ry); if (!nearDoor) { const q = i % 4 ? 1 : -1; if (dz) top.box(.25, 1.3, .1, beam, x, 1.72, z + .5 * q, .66 * q, 0, 0); else top.box(.1, 1.3, .25, beam, x + .5 * q, 1.72, z, 0, 0, -.66 * q); } } } };
-  run(0, 0, W, 0); run(0, D, W, D); run(0, 0, 0, D); run(W, 0, W, D);
-  for (const x of [0, W]) for (const z of [0, D]) { low.as('brick').box(.4, .66, .4, shade(foot, .9), x, .33, z); low.as('wood').box(.26, L - .6, .26, beam, x, (L + .6) / 2, z); top.as('wood').box(.26, H - L, .26, beam, x, (H + L) / 2, z); }
-  // roof: a gable along the longer side, sagging a little at the ridge
-  const alongX = W >= D, len = (alongX ? W : D) + 1.2, half = (alongX ? D : W) / 2 + .62, rise = half * .92 + .3, cx = W / 2, cz = D / 2, T = .13, prof = [[-half, 0], [-half * .55, rise * .42], [0, rise], [half * .55, rise * .42], [half, 0]], SEG = 4;
-  const at = (a: number, y: number, l: number) => { const sag = Math.cos(l / len * Math.PI) * -.09 * (y / rise); return alongX ? [cx + l, H - .16 + y + sag, cz + a] : [cx + a, H - .16 + y + sag, cz - l]; };
-  for (let i = 0; i < 4; i++) { const [a, y] = prof[i], [b, u] = prof[i + 1], c = shade(roof, [.92, 1.04, .98, .84][i]); for (let q = 0; q < SEG; q++) { const l0 = -len / 2 + len * q / SEG, l1 = l0 + len / SEG; top.as('shingle').quad(at(b, u + T, l0), at(a, y + T, l0), at(a, y + T, l1), at(b, u + T, l1), c); top.as('wood').quad(at(b, u, l1), at(a, y, l1), at(a, y, l0), at(b, u, l0), shade(beam, .7)); }
-    for (const e of [-1, 1]) { const l = e * len / 2, il = e * (len / 2 - .6), A = at(a, y + T, l), B = at(b, u + T, l), B2 = at(b, u - .06, l), A2 = at(a, y - .06, l); top.as('wood'); e > 0 ? top.quad(A, A2, B2, B, WOOD) : top.quad(B, B2, A2, A, WOOD); const g0 = at(a, 0, il), g1 = at(b, 0, il), g2 = at(b, u, il), g3 = at(a, y, il); top.as('plaster'); e > 0 ? top.quad(g0, g1, g2, g3, shade(w2, .95)) : top.quad(g3, g2, g1, g0, shade(w2, .95)); } }
-  for (const s of [-1, 1]) for (const q of [-1, 1]) { const a = at(s * half, T / 2, q * len / 4); top.as('wood').box(alongX ? len / 2 : .1, T + .05, alongX ? .1 : len / 2, beam, a[0], a[1] - .02, a[2]); }
-  for (const e of [-1, 1]) { const p = at(0, rise * .5, e * (len / 2 - .58)); top.as('wood').box(alongX ? .08 : .13, rise * .95, alongX ? .13 : .08, beam, p[0], p[1], p[2]); const o = at(0, .06, e * (len / 2 - .58)); top.box(alongX ? .1 : half * 2 - .5, .14, alongX ? half * 2 - .5 : .1, beam, o[0], o[1], o[2]); }
-  for (let q = 0; q < SEG; q++) { const r = at(0, rise + T + .02, -len / 2 + len * (q + .5) / SEG); top.as('shingle').box(alongX ? len / SEG + .03 : .3, .1, alongX ? .3 : len / SEG + .03, shade(roof, .75), r[0], r[1], r[2]); }
-  const ch = at(half * .45, rise * .6, len * .28); top.as('brick').box(.56, 1.6, .56, '#7d6a5a', ch[0], ch[1] + .1, ch[2]).as('stone').box(.68, .13, .68, '#625a50', ch[0], ch[1] + .92, ch[2]).as('plain').box(.3, .04, .3, '#1c1512', ch[0], ch[1] + .99, ch[2]);
-  return {low: low.grounded(.8, .72), top};
-}
+Object.assign(MODEL, FURNITURE);

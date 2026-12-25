@@ -1,6 +1,6 @@
 # Credits
 
-Everything you see, hear and read in Thornwake was made for it, in code: models, surfaces, icons, maps, text, music and sounds. Nothing was taken from another game.
+Everything you see, hear and read in Thornwake was made for it, in code: models, surfaces (painted by `tools/paint-surfaces.ts`), icons, maps, text, music and sounds. Nothing was taken from another game.
 
 Outside pieces, all free to use in something you sell:
 

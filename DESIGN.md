@@ -23,3 +23,10 @@
 - A phone locked upright still works: the picture is turned round.
 - "Auto" graphics lowers sharpness, then shadows, if the game runs below about 42 frames a second.
 - The Water Gate shows its requirements but stays shut in Stage 1.
+- Paths are lists of small goals, not quests: the quest count stays at seven.
+- The tutorial hides buttons until they are taught, except map and settings. Skipping a step also unlocks its button.
+- Underground sits far below the same map, so there are no loading screens and one save position covers both.
+- Cave walls are cut low on the side nearest the camera, so nothing hides you.
+- Gift cards and level messages wait until a conversation ends.
+- The greeter only walks up if you are standing still.
+- Skills keep our own 100-level curve.

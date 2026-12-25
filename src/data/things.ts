@@ -3,7 +3,7 @@ import {unitXp, type Skill} from '../sim/xp';
 import type {Style} from './items';
 
 // ------------------------------------------------------------------ things in the world
-export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number }
+export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number; gate?: boolean }
 export const OBJ: Record<string, ObjDef> = {};
 const O = (d: ObjDef) => { OBJ[d.id] = {solid: true, w: 1, d: 1, ...d}; };
 const tree = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, lasts = 5) => O({id, name, kind:'tree', verb:'Chop', model:'tree', c: c.split(' '), shape, skill:'woodcutting', level, item, xp: unitXp(level), lasts, respawn: 24 + level * 2, look});
@@ -71,6 +71,13 @@ S('kitepole','Kite pole','kitepole','Look','No wind down here, so somebody has n
 S('scratches','Scratched names','tally','Read','Centuries of names. Some are crossed out. One just says “AGAIN?”');
 S('portal','Council circle','circle','Look','The mages stand here to send you out. Nobody has ever been sent in.',{solid:false,w:3,d:3});
 S('stall','Food stall','stall','Trade','Smells of flatbread and gossip.',{w:3,shop:'food'});
+S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
+S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
+S('hoard','River chest','hoard','Open','Whatever the river was saving up for.');
+S('gate','Gate','gate','Look','It opens when you are ready. It is a very judgemental gate.',{gate:true});
+S('ladder_down','Ladder down','ladderdown','Climb down','Dark, and smelling of hot metal.');
+S('ladder_up','Ladder up','ladderup','Climb up','Daylight, at the top.');
+S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose one.',{station:'cook',w:2});
 S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
 // ------------------------------------------------------------------ enemies
@@ -81,6 +88,8 @@ export const TIER: Record<Tier, number> = {always: 1, common: 1/3, uncommon: 1/1
 export const MOBS: Record<string, MobDef> = {};
 const M = (d: MobDef) => { MOBS[d.id] = d; };
 M({id:'cagerat',name:'Cage rat',level:1,hp:6,style:'melee',weak:'magic',max:1,acc:0,def:0,speed:5,range:1,respawn:12,look:'It has a better cell than you did.',coins:[0,0],drops:[]});
+M({id:'paperbird',name:'Paper bird',level:1,hp:3,style:'melee',weak:'magic',max:1,acc:-60,def:0,speed:6,range:1,respawn:10,look:'Folded this morning. It has already learned to be annoyed.',coins:[0,0],drops:[]});
+M({id:'dripling',name:'Dripling',level:5,hp:16,style:'magic',weak:'ranged',max:3,acc:3,def:3,speed:5,range:4,respawn:30,look:'A bit of the river that stayed behind. It misses the rest. Weak to ranged.',coins:[3,12],drops:[['mote',6,14,'common'],['raw_minnow',1,1,'common'],['kitestone',1,1,'uncommon'],['hum_quartz',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'nibbler',name:'Nibbler',level:2,hp:9,style:'melee',weak:'magic',max:2,acc:1,def:1,speed:5,range:1,respawn:22,look:'Half mouse, half appetite. Weak to magic.',coins:[1,5],drops:[['barley',1,3,'common'],['twine',1,2,'uncommon'],['kite_ribbon',1,1,'rare']]});
 M({id:'chaffling',name:'Chaffling',level:4,hp:15,style:'melee',weak:'magic',max:3,acc:3,def:3,speed:5,range:1,respawn:26,look:'Straw that got ideas. Weak to magic.',coins:[3,10],drops:[['straw',1,2,'common'],['barley',2,5,'common'],['mote',5,12,'common'],['ruddle_helm',1,1,'uncommon'],['ruddle_mace',1,1,'uncommon'],['straw_heart',1,1,'very rare']]});
 M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. Weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
