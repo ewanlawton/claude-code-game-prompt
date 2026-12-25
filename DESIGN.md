@@ -21,7 +21,11 @@
 - Anything between you and the camera thins out so you can see yourself. Roofs lift off when you go in.
 - The quest text lets taps through, except its title and Skip button.
 - A phone locked upright still works: the picture is turned round.
-- "Auto" graphics lowers sharpness, then shadows, if the game runs below about 42 frames a second.
+- "Auto" graphics lowers sharpness, then shadows and glow, if the game runs below about 46 frames a second. If that makes no difference (a phone in low power mode holds games at 30), it puts the good picture back.
+- The look is modern and stylised, not retro. The play is still old-school.
+- A trail of light on the ground leads to the next step. It can be turned off in settings. The arrow and trail lead to missing materials first, or to whoever sells them.
+- When a quest asks you to look something over, a plain tap does it.
+- Messages in the corner fade after seven seconds. The chat button still shows them all.
 - The Water Gate shows its requirements but stays shut in Stage 1.
 - Paths are lists of small goals, not quests: the quest count stays at seven.
 - The tutorial hides buttons until they are taught, except map and settings. Skipping a step also unlocks its button.

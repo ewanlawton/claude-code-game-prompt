@@ -3,7 +3,7 @@ export const GAME_NAME = 'Thornwake';
 /** The heartbeat. Everything in the game happens on this beat. */
 export const TICK_MS = 600;
 /** Change this for every test build sent out: a new build opens as a first launch. */
-export const BUILD = 'stage1-c';
+export const BUILD = 'stage1-d';
 export const SAVE_VERSION = 2;
 export const MAX_LEVEL = 100;
 export const BAG_SLOTS = 28;

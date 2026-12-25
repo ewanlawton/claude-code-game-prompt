@@ -1,0 +1,34 @@
+/** The last step of every picture: glow round bright things, film-like colour, soft corners, and the bright edge round whatever is picked out. */
+import * as T from 'three';
+import {maskOf, PEEK} from './geo';
+const VERT = 'out vec2 uv; void main(){ uv = vec2(gl_VertexID == 1 ? 2. : 0., gl_VertexID == 2 ? 2. : 0.); gl_Position = vec4(uv * 2. - 1., 0., 1.); }';
+const pass = (fragmentShader: string, uniforms: Record<string, T.IUniform>) => new T.RawShaderMaterial({glslVersion: T.GLSL3, vertexShader: 'precision highp float;\n' + VERT, fragmentShader: 'precision highp float; in vec2 uv; out vec4 o;\n' + fragmentShader, uniforms, depthTest: false, depthWrite: false});
+export class Post {
+  main!: T.WebGLRenderTarget; mask: T.WebGLRenderTarget; chain: T.WebGLRenderTarget[] = []; type: T.TextureDataType = T.HalfFloatType; soft = true; W = 1; H = 1;
+  private q = new T.Mesh(new T.BufferGeometry(), undefined as any); private s = new T.Scene(); private c = new T.Camera();
+  private down = pass('uniform sampler2D t; uniform vec2 px; uniform float cut; void main(){ vec3 a = texture(t, uv + px * vec2(-1., -1.)).rgb, b = texture(t, uv + px * vec2(1., -1.)).rgb, c = texture(t, uv + px * vec2(-1., 1.)).rgb, d = texture(t, uv + px).rgb; if (cut > 0.) { a /= 1. + max(a.r, max(a.g, a.b)); b /= 1. + max(b.r, max(b.g, b.b)); c /= 1. + max(c.r, max(c.g, c.b)); d /= 1. + max(d.r, max(d.g, d.b)); vec3 m = (a + b + c + d) * .25; m /= max(1. - max(m.r, max(m.g, m.b)), .02); float l = max(m.r, max(m.g, m.b)); o = vec4(min(m, vec3(12.)) * smoothstep(cut, cut * 2.2, l), 1.); } else o = vec4((a + b + c + d) * .25, 1.); }', {t: {value: null}, px: {value: new T.Vector2()}, cut: {value: 0}});
+  private up = pass('uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = texture(t, uv).rgb * 4.; for (int i = 0; i < 4; i++) { float a = float(i) * 1.5708; c += texture(t, uv + vec2(cos(a), sin(a)) * px * 1.4).rgb * 2.; c += texture(t, uv + vec2(cos(a + .785), sin(a + .785)) * px * 1.4).rgb; } o = vec4(c / 16. * .82, 1.); }', {t: {value: null}, px: {value: new T.Vector2()}});
+  final = pass(`uniform sampler2D t, b, m; uniform vec2 px; uniform vec3 e0, e1, low, high; uniform float glow, edge, sat, vig, fade, beat; uniform vec3 ink;
+vec3 film(vec3 x){ x *= .86; return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+void main(){ vec3 c = texture(t, uv).rgb; if (glow > 0.) c += texture(b, uv).rgb * glow; c = film(max(c, 0.)); c = mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c));
+float l = dot(c, vec3(.299, .587, .114)); c = mix(vec3(l), c, sat); c *= mix(low, high, smoothstep(0., .85, l)); vec2 v = uv - .5; c *= 1. - vig * smoothstep(.28, .95, length(v * vec2(1.15, 1.)) * 1.35);
+if (edge > 0.) { vec2 me = texture(m, uv).rg, a = vec2(0.), g = vec2(0.); for (int i = 0; i < 12; i++) { float q = float(i) * .5236; vec2 d = vec2(cos(q), sin(q)); a = max(a, texture(m, uv + d * px * 2.6).rg); g += texture(m, uv + d * px * 6.5).rg / 12.; } vec2 k = clamp(a - me, 0., 1.), h = g * (1. - me) * .55; c = mix(c, e0, max(k.x, h.x)); c = mix(c, e1, max(k.y, h.y) * beat); }
+c = mix(c, ink, fade); c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.; o = vec4(c, 1.); }`, {t: {value: null}, b: {value: null}, m: {value: null}, px: {value: new T.Vector2()}, e0: {value: new T.Color('#ffffff').convertLinearToSRGB()}, e1: {value: new T.Color('#ffd23c').convertLinearToSRGB()}, low: {value: new T.Vector3(.95, .985, 1.05)}, high: {value: new T.Vector3(1.02, 1.0, .975)}, glow: {value: .55}, edge: {value: 0}, sat: {value: 1.08}, vig: {value: .2}, fade: {value: 0}, beat: {value: 1}, ink: {value: new T.Color(0, 0, 0)}});
+  constructor(public r: T.WebGLRenderer) {
+    this.q.geometry.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(9), 3)); this.q.frustumCulled = false; this.s.add(this.q); this.mask = new T.WebGLRenderTarget(1, 1, {depthBuffer: false, generateMipmaps: false}); const gl = r.getContext() as WebGL2RenderingContext;
+    // some phones cannot draw into deep-colour pictures: then ordinary ones are used, and bright light simply stops at white
+    if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) this.type = T.UnsignedByteType; this.make(4);
+  }
+  private make(samples: number) { this.main?.dispose(); this.main = new T.WebGLRenderTarget(this.W, this.H, {type: this.type, samples, generateMipmaps: false}); if (!this.chain.length) for (let i = 0; i < 5; i++) this.chain.push(new T.WebGLRenderTarget(1, 1, {type: this.type, depthBuffer: false, generateMipmaps: false})); }
+  quality(low: boolean) { this.soft = !low; PEEK.fine.value = low ? 0 : 1; this.make(low ? 0 : 4); this.size(); }
+  size() { const v = this.r.getDrawingBufferSize(new T.Vector2()); this.W = v.x; this.H = v.y; this.main.setSize(v.x, v.y); this.mask.setSize(v.x >> 1, v.y >> 1); this.chain.forEach((c, i) => c.setSize(Math.max(2, v.x >> i + 1), Math.max(2, v.y >> i + 1))); }
+  private run(m: T.RawShaderMaterial, to: T.WebGLRenderTarget | null) { this.q.material = m; this.r.setRenderTarget(to); this.r.render(this.s, this.c); }
+  private inks = [maskOf(1, 0), maskOf(0, 1)];
+  /** draws a scene. `marks` are the things to outline: first list in the first colour, second in the second. */
+  draw(s: T.Scene, cam: T.Camera, marks: T.Mesh[][] = []) {
+    const r = this.r, f = this.final.uniforms, any = marks.some(m => m.length); r.setRenderTarget(this.main); r.render(s, cam);
+    if (any) { const was: [T.Mesh, any][] = [], bg = s.background, fog = s.fog; marks.forEach((l, i) => l.forEach(m => { was.push([m, m.material]); m.material = m.geometry.attributes.card ? this.inks[i].leaf : this.inks[i].plain; m.layers.enable(3); })); s.background = null; s.fog = null; cam.layers.set(3); r.setRenderTarget(this.mask); r.setClearColor(0, 0); r.clear(); r.render(s, cam); cam.layers.set(0); s.background = bg; s.fog = fog; for (const [m, a] of was) { m.material = a; m.layers.disable(3); } }
+    const auto = r.autoClear; r.autoClear = false; if (this.soft) { const d = this.down.uniforms, u = this.up.uniforms; let src = this.main.texture, w = this.W, h = this.H; this.chain.forEach((c, i) => { d.t.value = src; d.px.value.set(1 / w, 1 / h); d.cut.value = i ? 0 : .95; this.run(this.down, c); src = c.texture; w = c.width; h = c.height; }); this.up.blending = T.AdditiveBlending; for (let i = 4; i > 0; i--) { u.t.value = this.chain[i].texture; u.px.value.set(1 / this.chain[i].width, 1 / this.chain[i].height); this.run(this.up, this.chain[i - 1]); } }
+    f.t.value = this.main.texture; f.b.value = this.chain[0].texture; f.m.value = this.mask.texture; f.px.value.set(1 / this.W, 1 / this.H).multiplyScalar(Math.max(1, this.H / 800)); f.glow.value = this.soft ? .34 : 0; f.edge.value = any ? 1 : 0; this.run(this.final, null); r.autoClear = auto;
+  }
+}

@@ -425,12 +425,22 @@ export class Game {
     if ('obj' in mark) { const o = mark.obj[0] === '@' ? this.world.byId.get(mark.obj.slice(1)) : near(this.world.objs.filter(o => o.def.id === mark.obj && o.out <= this.s.ticks)) || near(this.world.objs.filter(o => o.def.id === mark.obj)); return o ? [o.x + (o.def.w - 1) / 2, o.z + (o.def.d - 1) / 2] : null; }
     return [mark.x, mark.z];
   }
+  /** what you still have to gather for the thing this step asks you to make, and where it comes from */
+  missing(): {id: string; n: number; at: Mark} | null { const q = this.tracking(); if (!q) return null; for (const g of this.stepOf(q).goals) if ('ev' in g && g.ev.startsWith('make:') && !this.goalMet(q, g)) { const r = RECIPES.find(r => r.out === g.ev.slice(5)); return r ? this.source(r) : null; } return null; }
+  private source(r: Recipe, deep = 0): {id: string; n: number; at: Mark} | null {
+    for (const [i, k] of r.use) { const n = k - this.count(i); if (n <= 0) continue; const d = this.world.objs.find(o => o.def.item === i && this.lvl(o.def.skill!) >= o.def.level!)?.def, own = RECIPES.find(x => x.out === i && this.lvl(x.skill) >= x.level); if (d) return {id: i, n, at: {obj: d.id}};
+      if (own && deep < 3) { const s = this.source(own, deep + 1), at = this.world.objs.find(o => o.def.station === own.station); if (s) return s; if (this.canMake(own) && at) return {id: i, n, at: {obj: at.def.id}}; } const shop = this.npcs.find(p => p.p.shop && SHOPS[p.p.shop].stock.includes(i)); return shop ? {id: i, n, at: {npc: shop.p.id}} : null; } return null;
+  }
+  /** where the arrow points: to whatever is missing first, then to the place the step is about */
+  aim(): Mark | undefined { const q = this.tracking(); if (q && this.stepOf(q).goals.some(x => 'gear' in x && !this.goalMet(q, x) && x.gear.some(i => this.count(i)))) return undefined; /* you have it: just put it on */ return q ? this.missing()?.at || this.stepOf(q).at : undefined; }
+  /** whether the quest you are following wants this looked over, so that a plain tap does that */
+  wantsLook(o: Obj) { const q = this.tracking(), ev = `inspect:${o.def.kind}:${o.def.id}`; return !!q && this.stepOf(q).goals.some(g => 'ev' in g && g.ev.startsWith('inspect:') && !this.goalMet(q, g) && (g.ev === ev || g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))) && !(g.distinct && ((this.s.quests[q.id].c[g.ev] as string[]) || []).includes(ev))); }
   /** the ladder to take first, when a place is in another part of the map */
   via(p: Pt) { return this.world.ladder([this.me.x, this.me.z], p); }
-  marker(): Pt | null { const q = this.tracking(), p = q && this.markFor(this.stepOf(q).at); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
+  marker(): Pt | null { const q = this.tracking(), p = q && this.markFor(this.aim()); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
   /** the very thing the marker is about, so that it can be lit up */
   pointing(): Target | null {
-    const q = this.tracking(), at = q && this.stepOf(q).at, p = at && this.markFor(at); if (!at || !p) return null; const l = this.via(p); if (l) return {k: 'obj', id: l.id};
+    const q = this.tracking(), at = q && this.aim(), p = at && this.markFor(at); if (!at || !p) return null; const l = this.via(p); if (l) return {k: 'obj', id: l.id};
     if ('npc' in at) return {k: 'npc', id: at.npc}; if ('mob' in at) { const b = this.mobs.find(b => b.def.id === at.mob && !b.dead && !b.hidden && b.x === p[0] && b.z === p[1]); return b ? {k: 'mob', id: b.uid} : null; }
     if ('obj' in at) { const o = this.world.objs.find(o => (at.obj[0] === '@' ? o.id === at.obj.slice(1) : o.def.id === at.obj) && o.x + (o.def.w - 1) / 2 === p[0] && o.z + (o.def.d - 1) / 2 === p[1]); return o ? {k: 'obj', id: o.id} : null; } return null;
   }

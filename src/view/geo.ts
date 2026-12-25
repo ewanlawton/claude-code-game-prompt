@@ -6,12 +6,22 @@ const raw = (key: string, make: () => T.BufferGeometry) => { let a = cache.get(k
 const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), P = new T.Vector3(), S = new T.Vector3(), V = new T.Vector3(), C = new T.Color();
 let seed = 1; export const reseed = (n: number) => { seed = n; }; export const rand = () => { seed = (seed * 16807 + 11) % 2147483647; return (seed & 0xffffff) / 0xffffff; };
 export type Surface = keyof typeof LAY;
+/** leaves: flat cards that always face you, each a little spray of foliage. Four corners each: centre, light direction, colour, and (corner x, corner y, size, kind + twist). */
+export class Cards {
+  p: number[] = []; n: number[] = []; c: number[] = []; q: number[] = [];
+  /** kind: 0 broad leaves, 1 needles, 2 hanging strands, 3 small dense leaves */
+  card(x: number, y: number, z: number, nx: number, ny: number, nz: number, r: number, g: number, b: number, size: number, kind = 0) { const l = Math.hypot(nx, ny, nz) || 1, t = kind + rand() * .98; for (const [a, e] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { this.p.push(x, y, z); this.n.push(nx / l, ny / l, nz / l); this.c.push(r, g, b); this.q.push(a, e, size, t); } return this; }
+  add(o: Cards, x: number, y: number, z: number, ry: number, k: number, tint: number) { const co = Math.cos(ry), si = Math.sin(ry); for (let i = 0; i < o.p.length; i += 3) { const a = o.p[i] * k, b = o.p[i + 2] * k, e = o.n[i], f = o.n[i + 2]; this.p.push(a * co + b * si + x, o.p[i + 1] * k + y, -a * si + b * co + z); this.n.push(e * co + f * si, o.n[i + 1], -e * si + f * co); this.c.push(o.c[i] * tint, o.c[i + 1] * tint, o.c[i + 2] * tint); } for (let i = 0; i < o.q.length; i += 4) this.q.push(o.q[i], o.q[i + 1], o.q[i + 2] * k, o.q[i + 3]); }
+  build() { const b = new T.BufferGeometry(), n = this.p.length / 12, ix = new Uint32Array(n * 6); for (let i = 0; i < n; i++) ix.set([0, 1, 2, 0, 2, 3].map(q => q + i * 4), i * 6); b.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); b.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); b.setAttribute('card', new T.Float32BufferAttribute(this.q, 4)); b.setIndex(new T.BufferAttribute(ix, 1)); b.computeBoundingSphere(); b.boundingSphere!.radius += 1.2; return b; }
+}
 export class Geo {
   /** thickens thin rods when a model is photographed for a small icon */
   static fat = 1;
-  p: number[] = []; c: number[] = []; l: number[] = []; n: number[] = []; g: Geo | null = null; lay = 0; crease = .5;
+  p: number[] = []; c: number[] = []; l: number[] = []; n: number[] = []; g: Geo | null = null; f: Cards | null = null; lay = 0; crease = .5;
   /** shapes added to `glow` shine by themselves */
   get glow() { return this.g ||= new Geo(); }
+  /** leaf cards */
+  get leaves() { return this.f ||= new Cards(); }
   /** the surface used from here on */
   as(s: Surface) { this.lay = LAY[s]; return this; }
   /** faces that meet at less than this angle (a cosine) are shaded as one smooth surface */
@@ -57,36 +67,88 @@ export class Geo {
   /** copies another shape in, moved, turned, scaled and slightly tinted */
   add(o: Geo, x = 0, y = 0, z = 0, ry = 0, k = 1, tint = 1): this {
     this.fix(); o.fix(); const co = Math.cos(ry), si = Math.sin(ry), c = co * k, s = si * k; for (let i = 0; i < o.p.length; i += 3) { const a = o.p[i], b = o.p[i + 2], e = o.n[i], f = o.n[i + 2]; this.p.push(a * c + b * s + x, o.p[i + 1] * k + y, -a * s + b * c + z); this.n.push(e * co + f * si, o.n[i + 1], -e * si + f * co); } for (let i = 0; i < o.c.length; i++) this.c.push(o.c[i] * tint); for (let i = 0; i < o.l.length; i++) this.l.push(o.l[i]);
-    if (o.g) this.glow.add(o.g, x, y, z, ry, k); return this;
+    if (o.g) this.glow.add(o.g, x, y, z, ry, k); if (o.f) this.leaves.add(o.f, x, y, z, ry, k, tint); return this;
   }
   /** turns the whole shape */
-  turn(rx: number, ry = 0, rz = 0) { this.fix(); M.makeRotationFromEuler(E.set(rx, ry, rz)); for (const a of [this.p, this.n]) for (let i = 0; i < a.length; i += 3) { V.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(M); a[i] = V.x; a[i + 1] = V.y; a[i + 2] = V.z; } this.g?.turn(rx, ry, rz); return this; }
-  move(x: number, y: number, z: number, k = 1) { for (let i = 0; i < this.p.length; i += 3) { this.p[i] = this.p[i] * k + x; this.p[i + 1] = this.p[i + 1] * k + y; this.p[i + 2] = this.p[i + 2] * k + z; } this.g?.move(x, y, z, k); return this; }
+  turn(rx: number, ry = 0, rz = 0) { this.fix(); M.makeRotationFromEuler(E.set(rx, ry, rz)); for (const a of [this.p, this.n, this.f?.p || [], this.f?.n || []]) for (let i = 0; i < a.length; i += 3) { V.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(M); a[i] = V.x; a[i + 1] = V.y; a[i + 2] = V.z; } this.g?.turn(rx, ry, rz); return this; }
+  move(x: number, y: number, z: number, k = 1) { for (let i = 0; i < this.p.length; i += 3) { this.p[i] = this.p[i] * k + x; this.p[i + 1] = this.p[i + 1] * k + y; this.p[i + 2] = this.p[i + 2] * k + z; } if (this.f) { const {p, q} = this.f; for (let i = 0; i < p.length; i += 3) { p[i] = p[i] * k + x; p[i + 1] = p[i + 1] * k + y; p[i + 2] = p[i + 2] * k + z; } for (let i = 2; i < q.length; i += 4) q[i] *= k; } this.g?.move(x, y, z, k); return this; }
   build() { this.fix(); const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); b.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); b.setAttribute('lay', new T.Float32BufferAttribute(this.l, 1)); b.computeBoundingSphere(); return b; }
 }
 /** how many times each surface repeats per metre */
 const SCALE = [.7, .8, .8, .62, .5, .7, .4, .55, .8, 1.3, 1.1, 1.6, 2, .5, .6, .62, .75];
+/** how strongly each surface's painted detail shows: low is smooth and calm, high is rugged */
+const DEEP = [.5, .62, .7, .4, .62, .7, .5, .8, .7, .45, .4, .55, .3, .62, .72, .8, .6];
 /** anything between the camera and this spot thins out, so trees and roofs never hide the player */
-export const PEEK = {eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}};
-export const MAT = new T.MeshLambertMaterial({vertexColors: true}), GLOW = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true, fog: true});
+export const PEEK = {eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}, /** 1 when the screen can blend see-through things smoothly, 0 when it has to use dots */ fine: {value: 1}};
+export const time = {value: 0};
+/** light that every surface shares: the bright rim from the sky, and the shadows of passing clouds */
+export const AIR = {rim: {value: new T.Color('#9fc4e8')}, cloud: {value: 0}, sun: {value: new T.Color('#fff1d2')}};
+export const NOISE = `float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
+float fb(vec2 p){ return vn(p) * .5 + vn(p * 2.1 + 7.) * .3 + vn(p * 4.3 + 3.) * .2; }
+/** 1 in the sun, less where a cloud is passing over */
+float drift(vec2 p, float t){ return smoothstep(.36, .66, vn(p * .042 + vec2(t * .022, t * .011)) * .7 + vn(p * .1 + vec2(t * .03, 3.)) * .3); }`;
+export const MAT = new T.MeshLambertMaterial({vertexColors: true, alphaToCoverage: true}), GLOW = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true, fog: true});
 /** the same surface for people and creatures, which never thin out */
 export const BODY = new T.MeshLambertMaterial({vertexColors: true});
+/** softer light: it wraps a little way round corners instead of stopping dead */
+export const WRAP = T.ShaderChunk.lights_lambert_pars_fragment.replace('saturate( dot( geometryNormal, directLight.direction ) )', 'saturate( ( dot( geometryNormal, directLight.direction ) + .22 ) / 1.22 )');
+/** the light on blades of grass does not depend on which side of them you see */
+export const FLAT = T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
+const THIN = `{ vec3 d = pFoc - pEye, w = vWP - pEye; float t = dot(w, d) / dot(d, d); if (t < .86) { float r = length(w - d * clamp(t, 0., 1.)) / (1.1 + 1.1 * max(t, 0.)); keep = smoothstep(.72, 1.06, r); keep = min(keep, smoothstep(.47, .6, length(w) / length(d))); } }`;
 const surface = (peek: boolean) => (s: any) => {
-  s.uniforms.surf = {value: surfaces()}; s.uniforms.pEye = PEEK.eye; s.uniforms.pFoc = PEEK.foc; s.uniforms.pOn = PEEK.on;
-  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lay; varying float vLay; varying vec3 vOP; varying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = lay; vOP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; uniform vec3 pEye, pFoc; uniform float pOn; const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
-${peek ? 'if (pOn > .5)' : 'if (false)'} { vec3 d = pFoc - pEye, w = vWP - pEye; float t = dot(w, d) / dot(d, d); if (t < .86) { float r = length(w - d * clamp(t, 0., 1.)) / (1.1 + 1.1 * max(t, 0.)), keep = max(smoothstep(.55, 1.1, r), .1); keep = min(keep, max(.08, smoothstep(.45, .66, length(w) / length(d)))); ivec2 q = ivec2(gl_FragCoord.xy) % 4; float th = (float((q.x * 7 + q.y * 5 + (q.x * q.y) * 3) % 16) + .5) / 16.; if (th > keep) discard; } }
-{ int L = int(vLay + .5); vec3 dx = dFdx(vOP), dy = dFdy(vOP), n = cross(dx, dy); vec3 a = abs(n); vec2 uv, gx, gy;
+  s.uniforms.surf = {value: surfaces()}; s.uniforms.pEye = PEEK.eye; s.uniforms.pFoc = PEEK.foc; s.uniforms.pOn = PEEK.on; s.uniforms.pA = PEEK.fine; s.uniforms.rim = AIR.rim; s.uniforms.cloud = AIR.cloud; s.uniforms.time = time;
+  s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float lay; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform float cloud, time; ${NOISE}`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = lay; vOP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz; vSun = mix(1., drift(vWP.xz, time), cloud);');
+  s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', WRAP).replace('#include <common>', `#include <common>
+precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')}); const float DEEP[17] = float[17](${DEEP.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
+int L = int(vLay + .5);
+${peek ? `if (pOn > .5) { float keep = 1.; ${THIN} float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { keep += (th - .5) * .24 * step(keep, .99); if (keep < .05) discard; diffuseColor.a = keep; } else if (th > keep) discard; }` : ''}
+{ vec3 dx = dFdx(vOP), dy = dFdy(vOP), n = cross(dx, dy); vec3 a = abs(n); vec2 uv, gx, gy;
 if (L == 7 || L == 8 || L == 15) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
 else if (a.y > a.x && a.y > a.z) { uv = vOP.xz; gx = dx.xz; gy = dy.xz; } else if (a.x > a.z) { uv = vOP.zy; gx = dx.zy; gy = dy.zy; } else { uv = vOP.xy; gx = dx.xy; gy = dy.xy; }
-float k = SC[L]; diffuseColor.rgb *= textureGrad(surf, vec3(uv * k, float(L)), gx * k, gy * k).r * 2.; }`);
+float k = SC[L]; diffuseColor.rgb *= mix(1., textureGrad(surf, vec3(uv * k, float(L)), gx * k, gy * k).r * 2., DEEP[L]); }`).replace('#include <opaque_fragment>', `outgoingLight -= reflectedLight.directDiffuse * (1. - vSun) * .42;
+{ vec3 V = normalize(vViewPosition), U = (viewMatrix * vec4(0., 1., 0., 0.)).xyz; float f = 1. - saturate(dot(normal, V)); outgoingLight += rim * f * f * f * (dot(normal, U) * .5 + .5) * (.12 + diffuseColor.rgb * .9);
+#if NUM_DIR_LIGHTS > 0
+if (L == 10 || L == 12) { float h = saturate(dot(normal, normalize(directionalLights[0].direction + V))); outgoingLight += directionalLights[0].color * (L == 10 ? diffuseColor.rgb * (pow(h, 26.) * 1.3 + pow(h, 5.) * .16) : vec3(pow(h, 22.) * .05)); }
+#endif
+}
+#include <opaque_fragment>`);
 };
 MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = surface(false); BODY.customProgramCacheKey = () => 'body';
 /** cave walls: cut low between you and the camera, so the near side of a cave never hides anything */
 export const CAVE = new T.MeshLambertMaterial({vertexColors: true, side: T.DoubleSide}); CAVE.customProgramCacheKey = () => 'cave';
-CAVE.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>').replace(/void main\(\) \{/, `void main() {
+CAVE.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace(/void main\(\) \{/, `void main() {
 { vec2 cd = normalize(pEye.xz - pFoc.xz + .0001); float ct = dot(vWP.xz - pFoc.xz, cd); if (vWP.y > pFoc.y - 1. + mix(3.6, .3, smoothstep(-.5, 3., ct))) discard; }`); };
-/** one mesh for the solid part and one for the glowing part */
-export function mesh(g: Geo, shadow = true) { const m = new T.Mesh(g.build(), MAT); m.castShadow = shadow; m.receiveShadow = true; if (g.g) { const l = new T.Mesh(g.g.build(), GLOW); m.add(l); } return m; }
+/** the vertex half of every leaf card: turns it to face you, twists it, and lets the wind move it */
+const LEAFY = `vec4 mvPosition = vec4(position, 1.); { vec3 w = (modelMatrix * vec4(position, 1.)).xyz; float kd = floor(card.w), tw = fract(card.w); float gu = vn(w.xz * .16 + vec2(time * .42, time * .26)); mvPosition.xz += (vec2(gu - .4, sin(time * 1.3 + w.x) * .12) * .16 + sin(time * 2.6 + tw * 40.) * .012) * smoothstep(.3, 2.5, w.y - (modelMatrix * vec4(0., 0., 0., 1.)).y + 2.); mvPosition = modelViewMatrix * mvPosition; float a = (kd == 0. || kd == 3. ? tw * 6.283 : (tw - .5) * .7) + (gu - .5) * .3; vec2 c = card.xy * card.z * (kd == 2. ? vec2(.55, 1.5) : vec2(1.)); if (kd == 2.) c.y -= card.z * 1.2; mvPosition.xy += mat2(cos(a), sin(a), -sin(a), cos(a)) * c; mvPosition.z += card.z * .25; vCard = (card.xy * .5 + .5 + vec2(mod(kd, 2.), floor(kd * .5))) * .5; } gl_Position = projectionMatrix * mvPosition;`;
+/** leaf cards */
+export const LEAF = new T.MeshLambertMaterial({vertexColors: true, alphaTest: .42, alphaToCoverage: true});
+LEAF.onBeforeCompile = s => {
+  Object.assign(s.uniforms, {time, sprays: {value: sprays()}, pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on, pA: PEEK.fine, cloud: AIR.cloud, rim: AIR.rim});
+  s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 card; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform float time, cloud; ${NOISE}`).replace('#include <project_vertex>', LEAFY + ' vWP = (modelMatrix * vec4(position, 1.)).xyz; vSun = mix(1., drift(vWP.xz, time), cloud);');
+  s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', WRAP).replace('#include <common>', '#include <common>\nuniform sampler2D sprays; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; float keep = 1.;').replace('#include <color_fragment>', `#include <color_fragment>
+{ vec4 t = texture2D(sprays, vCard); float lod = max(0., log2(max(length(dFdx(vCard)), length(dFdy(vCard))) * 512.)); diffuseColor.rgb *= .62 + t.r * .62; diffuseColor.a = t.a * (1. + lod * .22); if (pOn > .5) { ${THIN} } }`).replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
+if (keep < .99) { float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { diffuseColor.a *= clamp(keep + (th - .5) * .24, 0., 1.); if (diffuseColor.a < .05) discard; } else if (th > keep) discard; }`).replace('#include <opaque_fragment>', `outgoingLight -= reflectedLight.directDiffuse * (1. - vSun) * .42;
+#if NUM_DIR_LIGHTS > 0
+{ vec3 V = normalize(vViewPosition); outgoingLight += diffuseColor.rgb * directionalLights[0].color * pow(saturate(dot(-V, directionalLights[0].direction) * .5 + .5), 3.) * .1; }
+#endif
+#include <opaque_fragment>`);
+};
+/** one flat colour, for drawing the shape of whatever is lit up */
+export const maskOf = (r: number, g: number) => { const c = new T.Color(r, g, 0), plain = new T.MeshBasicMaterial({color: c, fog: false, side: T.DoubleSide, toneMapped: false}), leaf = new T.ShaderMaterial({uniforms: {time, sprays: {value: sprays()}, c: {value: c}}, vertexShader: `attribute vec4 card; varying vec2 vCard; uniform float time; ${NOISE} void main(){ ${LEAFY} }`, fragmentShader: 'uniform sampler2D sprays; uniform vec3 c; varying vec2 vCard; void main(){ if (texture2D(sprays, vCard).a < .4) discard; gl_FragColor = vec4(c, 1.); }'}); return {plain, leaf}; };
+/** the four sprays of foliage, drawn once on a canvas: broad leaves, needles, hanging strands, small leaves */
+let spray: T.CanvasTexture | null = null;
+function sprays() {
+  if (spray) return spray; const c = document.createElement('canvas'), S = 512, H = S / 2; c.width = c.height = S; const x = c.getContext('2d')!; let sd = 7; const R = () => (sd = (sd * 16807 + 11) % 2147483647, (sd & 0xffffff) / 0xffffff);
+  const leaf = (X: number, Y: number, a: number, L: number, w: number, v: number) => { x.save(); x.translate(X, Y); x.rotate(a); const g = x.createLinearGradient(-w, 0, w, 0), k = (q: number) => { const n = Math.min(255, v * q) | 0; return `rgb(${n},${n},${n})`; }; g.addColorStop(0, k(1.12)); g.addColorStop(.49, k(1)); g.addColorStop(.51, k(.8)); g.addColorStop(1, k(.72)); x.fillStyle = g; x.beginPath(); x.moveTo(0, -L / 2); x.bezierCurveTo(w * 1.2, -L * .2, w * .9, L * .3, 0, L / 2); x.bezierCurveTo(-w * .9, L * .3, -w * 1.2, -L * .2, 0, -L / 2); x.fill(); x.restore(); };
+  const at = (i: number, f: () => void) => { x.save(); x.beginPath(); x.rect(i % 2 * H + 1, (1 - (i >> 1)) * H + 1, H - 2, H - 2); x.clip(); x.translate(i % 2 * H + H / 2, (1 - (i >> 1)) * H + H / 2); f(); x.restore(); };
+  at(0, () => { for (let i = 0; i < 74; i++) { const q = 1 - i / 74, r = Math.sqrt(q) * 92, a = i * 2.4 + R(), v = 120 + (1 - q) * 95 + R() * 40; leaf(Math.sin(a) * r, -Math.cos(a) * r, a + (R() - .5) * 1.3, 44 + R() * 16, 13 + R() * 5, v); } });
+  at(1, () => { for (let l = 0; l < 5; l++) for (let i = -8; i <= 8; i++) { const a = i * .17 + (R() - .5) * .12, L = 74 + R() * 40 - Math.abs(i) * 3, y0 = -74 + l * 28; leaf(Math.sin(a) * L * .62, y0 + Math.cos(a) * L * .55, Math.PI - a, L, 5.5, 105 + l * 26 + R() * 36); } });
+  at(2, () => { for (let i = 0; i < 9; i++) { const X = -92 + i * 23 + (R() - .5) * 10, L = 190 + R() * 55, sw = (R() - .5) * 26; for (let q = 0; q < 24; q++) { const t = q / 23; leaf(X + sw * t * t + (q % 2 ? 7 : -7), -122 + t * L, Math.PI + (q % 2 ? -.7 : .7), 30 - t * 9, 7.5 - t * 2, 130 + R() * 80); } } });
+  at(3, () => { for (let i = 0; i < 130; i++) { const q = 1 - i / 130, r = Math.sqrt(q) * 104, a = i * 2.4 + R(), v = 118 + (1 - q) * 80 + R() * 55; leaf(Math.sin(a) * r, -Math.cos(a) * r, a + (R() - .5) * 2, 24 + R() * 9, 9 + R() * 3, v); } });
+  // colour the see-through part too, so that small copies have no pale edges
+  const d = x.getImageData(0, 0, S, S); for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3] < 8) d.data[i] = d.data[i + 1] = d.data[i + 2] = 130; x.putImageData(d, 0, 0); spray = new T.CanvasTexture(c); spray.anisotropy = 4; spray.premultiplyAlpha = false; return spray;
+}
+/** one mesh for the solid part, one for the glowing part and one for the leaves */
+export function mesh(g: Geo, shadow = true) { const m = new T.Mesh(g.build(), MAT); m.castShadow = shadow; m.receiveShadow = true; if (g.g) { const l = new T.Mesh(g.g.build(), GLOW); m.add(l); } if (g.f) m.add(new T.Mesh(g.f.build(), LEAF)); return m; }
 export const shade = (c: string, k: number) => '#' + new T.Color(c).multiplyScalar(k).getHexString();
