@@ -25,6 +25,7 @@ const OWN: Record<string, Own> = {
   landing: {chimney: 2, dormers: 2, ivy: 1}, kitchen: {chimney: 2, big: true, boxes: true, awning: ['#4f8f96', '#f6ecd6'], sign: 'loaf'}, records: {dormers: 3, chimney: 1, sign: 'scroll'}, vault: {sign: 'coin'}, tower: {}, cot1: {chimney: 1, ivy: 1, porch: true}, cot2: {chimney: 1, ivy: 2, boxes: true}, cot3: {chimney: 0, roof: 'barn', sign: 'bed'},
 };
 const own = (b: Building) => OWN[b.id] || {}, base = (b: Building) => { const o = own(b), S = STYLES[b.style || 'timber']; return {...S, kind: o.roof || S.kind, h: o.h || S.h, steep: o.steep || S.steep}; };
+export const wallHeight = (b: Building) => base(b).h;
 export const houseHeight = (b: Building) => base(b).h + 1 + (own(b).storeys ? 1.9 : 0);
 /** a picture in the round on a board, hung from an iron arm */
 function sign(kind: string, c: string): Geo {
@@ -67,6 +68,7 @@ export function house(b: Building) {
       }
       low.as(S.low).box(len, L - .4, .25, S.low === 'boards' ? wDark : wall, px, (L + .4) / 2, pz, 0, ry); top.as(S.high).box(len, H - L, .25, wall, px, (H + L) / 2, pz, 0, ry); // stones, no two alike, along the foot of the wall
       { let u = -len / 2; while (u < len / 2 - .05) { const w = Math.min(len / 2 - u, .3 + R() * .3), h = .34 + R() * .22; stone(low, px + dx * (u + w / 2) + ox * .03, h / 2, pz + dz * (u + w / 2) + oz * .03, w + .04, h, .42 + R() * .12, ry); u += w; } }
+      low.as(S.high === 'ashlar' || S.high === 'stone' ? 'ashlar' : 'wood').box(len + .03, .11, .33, S.high === 'ashlar' || S.high === 'stone' ? shade(foot, .72) : shade(beam, 1.2), px, L - .03, pz, 0, ry, 0, .02); // a rail that finishes the wall off when the top is cut away
       if (S.beams) { low.as('wood').box(len + .02, .15, .34, beam, px, .62, pz, 0, ry, 0, .02); top.as('wood').box(len + .02, .2, .36, beam, px, H - .1, pz, 0, ry, 0, .02); } else if (S.low !== 'boards') top.as('ashlar').box(len + .02, .17, .4, shade(foot, 1.3), px, H - .08, pz, 0, ry, 0, .02); else top.as('wood').box(len + .02, .16, .34, beam, px, H - .08, pz, 0, ry);
       const nearDoor = Math.abs(x - door[0]) + Math.abs(z - door[1]) <= 1, win = len === 1 && i % 2 === 1 && !nearDoor;
       if (win) { const g = S.win === 'glass', y = g ? 1.95 : S.win === 'slit' ? 1.95 : 1.62; if (S.win === 'round') for (const yy of S.kind === 'spire' ? [1.75, 3.5] : [1.5]) pane(x, yy, z, dz, 'round', S.kind === 'spire' ? .62 : .56, 0); else pane(x, y, z, dz, S.win, g ? .5 : .56, g ? 1.3 : S.win === 'arch' ? .6 : .72); if (O.boxes && S.win !== 'glass' && R() < .75) flowers(x, y - .52, z, ox, oz, dx, dz); }
