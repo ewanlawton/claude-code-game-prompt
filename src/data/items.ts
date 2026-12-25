@@ -1,0 +1,132 @@
+/** Every item in the game. `shape` + colours are used to draw its icon. */
+import type {Skill} from '../sim/xp';
+export type Style = 'melee'|'ranged'|'magic';
+export type Slot = 'head'|'body'|'legs'|'feet'|'cape'|'weapon'|'shield'|'charm'|'quiver';
+export interface Equip { slot: Slot; acc?: number; pow?: number; style?: Style; speed?: number; range?: number; vm?: number; vr?: number; vg?: number; heal?: number }
+export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number }
+export const ITEMS: Record<string, Item> = {};
+const I = (id: string, name: string, shape: string, c: string, value: number, desc: string, x: Partial<Item> = {}) => { ITEMS[id] = {id, name, shape, c: c.split(' '), value, desc, ...x}; };
+const st = {stack: true};
+
+// ---- metals, weapons, armour (three Windreach tiers)
+const METALS: [string,string,string,number,number][] = [['ruddle','Ruddle','#d98244 #f3ab6d',1,1],['greyvane','Greyvane','#8fa3ad #cfdde2',8,2],['hush','Hushmetal','#7c86b8 #c3c9f0',18,3]];
+for (const [m, M, c, lvl, t] of METALS) {
+  const v = [0, 1, 3.2, 9][t], might = lvl > 1 ? {might: lvl} : {}, guard = lvl > 1 ? {guard: lvl} : {};
+  I(m+'_ore', M+' ore', 'ore', c, 6*v|0, {ruddle:'Rusty red and soft. A good first ore.',greyvane:'Always points the way the wind is going.',hush:'Tap it. Nothing. It eats the sound.'}[m]);
+  I(m+'_bar', M+' bar', 'bar', c, 15*v|0, 'Ready for the anvil.');
+  I(m+'_sword', M+' sword', 'sword', c, 32*v|0, 'Quick and honest.', {need: might, eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:[0,4,9,16][t],pow:[0,4,8,14][t]}});
+  I(m+'_mace', M+' mace', 'mace', c, 36*v|0, 'Slow, but it makes its point.', {need: might, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:[0,2,6,12][t],pow:[0,7,12,20][t]}});
+  I(m+'_helm', M+' helm', 'helm', c, 24*v|0, 'Keeps your thoughts in.', {need: guard, eq:{slot:'head',vm:[0,2,4,7][t],vr:[0,2,4,7][t],vg:0}});
+  I(m+'_plate', M+' plate', 'plate', c, 60*v|0, 'Heavy, and worth it.', {need: guard, eq:{slot:'body',vm:[0,5,9,15][t],vr:[0,5,9,14][t],vg:-1}});
+  I(m+'_greaves', M+' greaves', 'legs', c, 42*v|0, 'They clank when you sneak.', {need: guard, eq:{slot:'legs',vm:[0,3,6,10][t],vr:[0,3,6,10][t],vg:0}});
+  I(m+'_shield', M+' shield', 'shield', c, 36*v|0, 'Point the flat side at the problem.', {need: guard, eq:{slot:'shield',vm:[0,4,7,12][t],vr:[0,4,7,12][t],vg:1}});
+  I(m+'_axe', M+' axe', 'axe', c, 28*v|0, 'For trees. Mostly.', {need:{woodcutting:[0,3,8,18][t]}, tool:{kind:'axe',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
+  I(m+'_pick', M+' pickaxe', 'pick', c, 28*v|0, 'Pointed at both ends, for indecisive miners.', {need:{mining:[0,3,8,18][t]}, tool:{kind:'pick',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
+  I(m+'_arrow', M+' arrow', 'arrow', c, Math.max(2,2*v|0), 'Pointy end first.', {...st, need: lvl > 1 ? {aim: lvl} : {}, eq:{slot:'quiver',pow:[0,2,5,9][t]}});
+}
+I('worn_axe','Worn axe','axe','#9b8a78 #c2b4a2',4,'Older than you. Then again, you cannot be sure.',{tool:{kind:'axe',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
+I('worn_pick','Worn pickaxe','pick','#9b8a78 #c2b4a2',4,'The handle remembers many hands.',{tool:{kind:'pick',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
+I('line_rod','Line rod','rod','#b27a44 #e2694a',6,'A stick, a string and some patience.',{tool:{kind:'rod',tier:0}});
+I('kite_rod','Kite rod','rod','#a86b38 #4f9fb5',30,'The kite carries the hook out to the clouds.',{tool:{kind:'rod',tier:1}});
+I('gale_rod','Gale rod','rod','#6d4426 #e8a93a',160,'Braced with greyvane. Does not mind a storm.',{tool:{kind:'rod',tier:2},need:{fishing:8}});
+I('council_blade','Cradle blade','sword','#a9a39a #d8d2c6',8,'Council property. They will not want it back.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:3,pow:3}});
+I('nobody_blade','Nobody’s Blade','sword','#8fd0d6 #e6ffff',900,'Forty years late. It fits your hand exactly.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:11,pow:9}});
+// ---- ranged and magic
+I('ash_bow','Ash bow','bow','#c89a5a #efe0b8',40,'Creaks when it is thinking.',{eq:{slot:'weapon',style:'ranged',speed:4,range:6,acc:4,pow:3}});
+I('sway_bow','Swaybough bow','bow','#9dbb62 #efe0b8',220,'It bends and bends and never breaks.',{need:{aim:3},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:9,pow:6}});
+I('horn_bow','Hornbeam bow','bow','#7d5b3c #efe0b8',420,'Pulls like a stubborn door.',{need:{aim:14},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:13,pow:10}});
+I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell on a wizard. He took it as a sign.',{eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:4,pow:2}});
+I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7}});
+I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. Spells use these up.',st);
+const soft = (p: string, P: string, c: string, lvl: number, sk: Skill, v: number, a: number[], shapes: string[], names: string[], d: string) => (['head','body','legs'] as Slot[]).forEach((slot, i) => {
+  const k = [1,2.2,1.6][i], q = (n: number) => Math.round(n * k);
+  I(p+'_'+slot, P+' '+names[i], shapes[i], c, v*k|0, d, {need: lvl > 1 ? {[sk]: lvl} : {}, eq:{slot, vm:q(a[0]), vr:q(a[1]), vg:q(a[2]), acc:lvl > 1 ? 2 : 1}});
+});
+soft('larkhide','Larkhide','#a9764a #e0b57e',1,'aim',18,[1,1.4,2],['cap','jerkin','legs'],['cap','jerkin','trousers'],'Light enough to forget you have it on.');
+soft('harrier','Harrier','#5f7a4a #c8d08a',12,'aim',95,[2.4,3,4],['cap','jerkin','legs'],['cap','jerkin','trousers'],'Stitched for people who prefer to be elsewhere.');
+soft('kiteweave','Kiteweave','#4f7fa8 #e8d9a8',1,'spellcraft',18,[.6,1.6,2],['wizhat','robe','legs'],['hat','robe','skirts'],'Made of old kites. Flaps when excited.');
+soft('duskweave','Duskweave','#5a4a86 #d7a9e8',12,'spellcraft',95,[1.4,3.4,4],['wizhat','robe','legs'],['hat','robe','skirts'],'Dyed with duskberry. Do not lick it.');
+I('newcomer_tunic','Newcomer’s tunic','jerkin','#b9a988 #8f7f60',2,'One size fits nobody.',{eq:{slot:'body',vm:1,vr:1,vg:1}});
+I('landing_boots','Landing boots','boots','#7a5233 #c79a5c',14,'Thick soles, for people who arrive from above.',{eq:{slot:'feet',vm:1,vr:1,vg:1}});
+I('strider_boots','Strider boots','boots','#4f6b3a #e0c070',140,'Your feet argue less.',{eq:{slot:'feet',vm:3,vr:3,vg:3}});
+I('wool_cape','Wool cape','cape','#a4532f #e8a93a',22,'Dramatic in a breeze. There is no breeze.',{eq:{slot:'cape',vm:1,vr:1,vg:1}});
+I('miner_lamp','Lampcap','helm','#c79a45 #fff0b0',120,'Dorrit’s spare. The candle is real, so do not nod.',{eq:{slot:'head',vm:4,vr:3,vg:3}});
+I('forager_hood','Sorrel’s hood','cap','#6d9a3c #e9d4f5',120,'Smells of soup, and of somewhere else.',{eq:{slot:'head',vm:3,vr:4,vg:5}});
+I('tatter_hat','Old Tatter’s hat','wizhat','#8d5f2f #dcae4c',160,'Still has some straw in it. The straw twitches.',{eq:{slot:'head',acc:3,pow:1,vm:4,vr:4,vg:4}});
+// ---- charms (Binding)
+const charm = (id: string, n: string, c: string, v: number, lvl: number, e: Partial<Equip>, d: string) => I(id, n, 'charm', c, v, d, {need: lvl > 1 ? {binding: lvl} : {}, eq:{slot:'charm', ...e}});
+charm('twig_charm','Twig charm','#8a5a32 #d8b27a',10,1,{vm:1,vr:1,vg:1},'Two sticks holding hands.');
+charm('nettle_charm','Nettle charm','#5f9440 #b7df8a',24,4,{vm:3,vr:1,vg:1},'It stings whatever stings you.');
+charm('kitestone_charm','Kitestone ward','#ffb84a #fff0c0',60,7,{vm:2,vr:3,vg:4},'Pulls gently upwards.');
+charm('honey_charm','Honeybulb charm','#e8b53a #fff0b0',90,10,{vm:3,vr:3,vg:3,heal:1},'Slowly mends you. Slowly attracts bees.');
+charm('hum_charm','Hum charm','#b48ae0 #f0dcff',170,13,{vm:4,vr:5,vg:7,acc:2},'It knows your name but will not say it.');
+charm('salt_charm','Cloudsalt ward','#d6eef2 #ffffff',260,17,{vm:7,vr:7,vg:5,pow:1},'Tastes of the sky.');
+charm('lily_charm','Sorrow charm','#8fa0e8 #e6ecff',420,21,{vm:7,vr:7,vg:9,acc:3,heal:1},'It cries at night so you do not have to.');
+charm('sky_charm','Skyglass ward','#6fd0e0 #ffffff',700,24,{vm:9,vr:9,vg:10,acc:4,pow:2},'Look through it and the stars are closer.');
+// ---- wood
+const log = (id: string, n: string, c: string, v: number, d: string) => I(id, n, 'log', c, v, d);
+log('beam_log','Whitebeam log','#a98a62 #f0dcb0',4,'Pale, plain and everywhere.');
+log('gale_log','Gale ash log','#8d6a48 #e0c394',8,'Straight grained. Snaps if you insult it.');
+log('sway_log','Swaybough log','#8fa85a #e4efb4',14,'Bends like it is bowing to you.');
+log('horn_log','Hornbeam log','#6d5038 #d2ac7c',18,'Blunts axes for fun.');
+log('copper_log','Copperleaf log','#a4532f #f0a86a',30,'Warm to the touch, even in snow.');
+log('thunder_log','Thunder oak log','#4e4640 #c9b28a',46,'Struck by lightning so often it stopped noticing.');
+log('sky_log','Skyroot log','#4f7f86 #bfe8e0',70,'Its roots grow up. Nobody has asked it why.');
+// ---- stones
+I('kitestone','Kitestone','gem','#ffb84a #fff0c0',12,'Lighter than it should be.');
+I('hum_quartz','Hum quartz','gem','#b48ae0 #f0dcff',34,'Hold it to your ear. Somebody is muttering.');
+I('cloudsalt','Cloudsalt','gem','#d6eef2 #ffffff',28,'Clouds, once they settle down.');
+I('skyglass','Skyglass','gem','#6fd0e0 #ffffff',110,'A window with no house.');
+// ---- plants
+const herb = (id: string, n: string, sh: string, c: string, v: number, d: string, x: Partial<Item> = {}) => I(id, n, sh, c, v, d, x);
+herb('bellmint','Bellmint','herb','#77ab4c #e9d4f5',4,'Rings very faintly when picked.');
+herb('nettle','Stoutnettle','herb','#4f8038 #cfe07a',6,'Rude to touch. Lovely in broth.');
+herb('honeybulb','Honeybulb','bulb','#e8b53a #fff0b0',10,'Sweet, sticky and full of opinions about bees.',{food:3});
+herb('dreamparsley','Dream parsley','herb','#6fae8e #ffffff',9,'Smooth stems. Smells of a house you do not know.');
+herb('liarparsley','Liar’s parsley','herb','#7fae5e #b05a8a',1,'Spotted stems. It is lying about being parsley.',{poison:6});
+herb('duskberry','Duskberry','berry','#6a4a9a #a98ad8',14,'Only ripe when nobody is watching.',{food:5});
+herb('windwort','Windwort','herb','#8fc3c0 #ffffff',18,'Grows sideways out of spite.');
+herb('sorrowlily','Sorrow lily','bulb','#8fa0e8 #e6ecff',26,'It droops because it knows.');
+herb('starmoss','Starmoss','herb','#4a5a8a #ffe9a0',40,'Glows where something once landed.');
+I('twine','Vine twine','twine','#8fae4a #d8e39a',2,'Holds charms together. And trousers.',st);
+// ---- farm and kitchen
+I('barley','Barley','grain','#e0b450 #f6dc8a',2,'Whiskery.',st);
+I('flour','Barley flour','sack','#e8dcc0 #ffffff',5,'It gets everywhere. It is already in your ears.',st);
+I('dough','Dough bait','bulb','#e6cfa0 #fff0d0',2,'Fish adore it. So does Pell.',st);
+I('feather','Crowkite feather','feather','#3f4a5a #8fa3ad',4,'Half feather, half paper.',st);
+I('straw','Enchanted straw','grain','#dcae4c #fff0a0',6,'Still trying to walk off.',st);
+I('hide','Hog bristle','feather','#6d4a3a #b58a6a',9,'Used for brushes, and for regrets.',st);
+I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow gives up.',st);
+const fish = (id: string, n: string, c: string, v: number, heal: number, d: string) => {
+  I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});
+};
+fish('sprat','Cistern sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.');
+fish('minnow','Wisp minnow','#bfe0ea #ffffff',5,6,'Mostly fog, with a face.');
+fish('herring','Drift herring','#8fc3d6 #f2f7f3',9,9,'Swims in shoals above the barley.');
+fish('skate','Cloud skate','#c9b6d6 #f4eaf8',20,12,'Flat, so the wind goes over it.');
+fish('eel','Lantern eel','#e8b53a #fff3c0',34,15,'Lights up when it is embarrassed.');
+fish('pike','Gale pike','#7f97a8 #dbe8ee',52,18,'Bites kites in half.');
+fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks away.');
+I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
+I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
+I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10});
+I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13});
+I('skypie','Sky pie','pot','#d6934a #8fc3d6',75,'Fish, flour and altitude. Heals 20.',{food:20});
+I('duskwine','Duskberry cordial','pot','#6a4a9a #d7a9e8',60,'Heals 16. Nobody ever drinks just one.',{food:16});
+// ---- curios
+I('star_fragment','“Genuine” star fragment','ore','#c9b04a #fff0a0',1,'Painted gravel. The paint is still wet.',st);
+I('starglass','Fallen glimmer','star','#ffe9a0 #ffffff',1500,'A real one. Corvin must never find out.');
+I('straw_heart','Straw heart','star','#dcae4c #a4532f',600,'Warm, and beating very slowly.');
+I('kite_ribbon','Lost kite ribbon','twine','#e2694a #ffe0a3',45,'Somebody’s name is written on it, smudged.');
+// ---- quest things: these live in the quest pouch, not in the bag
+const K = (id: string, n: string, sh: string, c: string, d: string) => I(id, n, sh, c, 0, d, {key: true});
+K('hum_note','Hum rubbing','scroll','#efe0b8 #b48ae0','A rubbing of the carving in the sealed seam.');
+K('star_blank','Unfinished sword','sword','#6f8f98 #a8c8d0','Bram has dusted it every day for forty years.');
+K('hot_blank','Glowing sword','sword','#ff7a2e #ffe08a','White hot. Get it to the anvil!');
+K('drawn_blank','Shaped sword','sword','#d8583a #ffc08a','Shaped and still hot. Quench it!');
+K('memory_soup','Memory soup','pot','#6fae8e #e9d4f5','Do not drink it. You have little enough to remember.');
+K('tally_page','Odda’s first page','scroll','#efe0b8 #a4532f','Line one has a number, but no tick and no name.');
+K('hum_core','Tuned quartz','gem','#b48ae0 #ffffff','Dorrit tuned it by shouting at it.');
+K('cell_key','Humming key','key','#c79a45 #b48ae0','It pulls towards the guardhouse.');
+K('page_scrap','Scrap of a page','scroll','#f6ead0 #5a3820','“…and one shall fall who—” and then it is torn.');
+export const item = (id: string) => { const i = ITEMS[id]; if (!i) throw Error('No such item: ' + id); return i; };

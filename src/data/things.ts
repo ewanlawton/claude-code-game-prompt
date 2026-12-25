@@ -1,0 +1,130 @@
+/** Trees, rocks, plants, enemies, recipes, spells, shops and drops. Change numbers here freely. */
+import {unitXp, type Skill} from '../sim/xp';
+import type {Style} from './items';
+
+// ------------------------------------------------------------------ things in the world
+export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number }
+export const OBJ: Record<string, ObjDef> = {};
+const O = (d: ObjDef) => { OBJ[d.id] = {solid: true, w: 1, d: 1, ...d}; };
+const tree = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, lasts = 5) => O({id, name, kind:'tree', verb:'Chop', model:'tree', c: c.split(' '), shape, skill:'woodcutting', level, item, xp: unitXp(level), lasts, respawn: 24 + level * 2, look});
+tree('whitebeam','Whitebeam',1,'beam_log','#7fa648 #a98a62',0,'Whitebeam. Level 1. Soft pale wood. Snaps when bent.');
+tree('galeash','Gale ash',5,'gale_log','#5c8c3c #7a5233',1,'Gale ash. Level 5. Straight and strong. Too proud to bend.');
+tree('swaybough','Swaybough',6,'sway_log','#b3c95a #8fa85a',2,'It bows to you. There is no wind. The wood bends like rope!',9);
+tree('hornbeam','Hornbeam',10,'horn_log','#4a7a3a #5b4636',3,'Hornbeam. Level 10. Hard as iron, and about as chatty.');
+tree('copperleaf','Copperleaf',15,'copper_log','#d5843a #6d4426',0,'Copperleaf. Level 15. The leaves chime when they touch.');
+tree('thunderoak','Thunder oak',20,'thunder_log','#6b7a4a #3a3430',3,'Thunder oak. Level 20. Stand somewhere else in a storm.');
+tree('skyroot','Skyroot',24,'sky_log','#6fc0b8 #4f7f86',2,'Skyroot. Level 24. The whole tree is trying to leave.');
+const rock = (id: string, name: string, level: number, item: string, c: string, respawn: number, look: string) => O({id, name, kind:'rock', verb:'Mine', model:'rock', c: c.split(' '), skill:'mining', level, item, xp: Math.round(unitXp(level) * 1.15), lasts: 1, respawn, look});
+rock('ruddle_rock','Ruddle rock',1,'ruddle_ore','#d98244',7,'Rust-red veins: ruddle. Level 1. Smelts into a good first metal.');
+rock('kite_rock','Kitestone rock',4,'kitestone','#ffb84a',9,'Amber specks: kitestone. Level 4. Used in charms.');
+rock('grey_rock','Greyvane rock',8,'greyvane_ore','#a9c0ca',12,'Pale blue lines, all pointing one way: greyvane. Level 8.');
+rock('hum_rock','Hum quartz rock',12,'hum_quartz','#b48ae0',18,'Purple crystal: hum quartz. Level 12. It is humming a tune you nearly know.');
+rock('salt_rock','Cloudsalt rock',16,'cloudsalt','#e6f6fa',18,'White crust: cloudsalt. Level 16.');
+rock('hush_rock','Hushmetal rock',20,'hush_ore','#7c86b8',24,'Dull violet: hushmetal. Level 20. You cannot hear yourself inspect it.');
+rock('sky_rock','Skyglass rock',24,'skyglass','#6fd0e0',50,'A slab of trapped sky: skyglass. Level 24.');
+const plant = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, respawn = 22) => O({id, name, kind:'plant', verb:'Pick', model:'plant', c: c.split(' '), shape, skill:'foraging', level, item, xp: Math.round(unitXp(level) * .82), lasts: 1, respawn, look, solid: false});
+plant('bellmint_p','Bellmint',1,'bellmint','#77ab4c #e9d4f5',0,'Bellmint. Level 1. Little lilac bells. Safe.');
+plant('nettle_p','Stoutnettle',3,'nettle','#4f8038 #cfe07a',1,'Stoutnettle. Level 3. Jagged leaves. Hold it by the stalk.');
+plant('dream_p','Dream parsley',5,'dreamparsley','#6fae8e #ffffff',2,'White flowers and SMOOTH stems. This is real dream parsley.');
+plant('liar_p','Dream parsley?',1,'liarparsley','#7fae5e #f6e6f0',2,'White flowers, but SPOTTED stems. Liar’s parsley. Poisonous!');
+plant('honey_p','Honeybulb',6,'honeybulb','#e8b53a #fff0b0',3,'Honeybulb. Level 6. The bees have already complained.');
+plant('dusk_p','Duskberry bush',9,'duskberry','#6a4a9a #4f7038',4,'Duskberry. Level 9. Ripe, now that you have looked away.');
+plant('wind_p','Windwort',13,'windwort','#8fc3c0 #ffffff',1,'Windwort. Level 13. Leaning into a wind that is not there.');
+plant('lily_p','Sorrow lily',17,'sorrowlily','#8fa0e8 #e6ecff',3,'Sorrow lily. Level 17. Try not to make eye contact.');
+plant('moss_p','Starmoss',22,'starmoss','#4a5a8a #ffe9a0',5,'Starmoss. Level 22. Only grows in craters.');
+plant('vine_p','Creeping vine',1,'twine','#8fae4a #d8e39a',5,'Good for twine. Level 1.',14);
+const spot = (id: string, name: string, level: number, fish: string, look: string, bait?: string) => O({id, name, kind:'fish', verb:'Fish', model:'fishspot', skill:'fishing', level, item: 'raw_'+fish, xp: unitXp(level), lasts: 14, respawn: 3, look, solid: false, bait});
+spot('sprat_f','Ripples',1,'sprat','Something small is thinking about something small.');
+spot('minnow_f','Wisp minnows',1,'minnow','Wisp minnows, level 1. A line or kite rod will do. No bait needed.');
+spot('herring_f','Drift herring',4,'herring','Drift herring, level 4. Needs a kite rod and dough bait.','dough');
+spot('skate_f','Cloud skate',10,'skate','Cloud skate, level 10. Needs a kite rod and dough bait.','dough');
+spot('eel_f','Lantern eels',15,'eel','Lantern eels, level 15. They only fall for feathers.','feather');
+spot('pike_f','Gale pike',20,'pike','Gale pike, level 20. Bait with a feather. Keep your fingers.','feather');
+spot('moonfin_f','Moonfin',24,'moonfin','Moonfin, level 24. Bait with a feather. Whisper.','feather');
+// stations and scenery you can use or inspect
+const S = (id: string, name: string, model: string, verb: string, look: string, x: Partial<ObjDef> = {}) => O({id, name, kind: x.station || x.shop ? 'station' : 'special', model, verb, look, ...x});
+S('furnace','Furnace','furnace','Smelt','Hot enough to have opinions.',{station:'furnace',w:2,d:2});
+S('anvil','Anvil','anvil','Forge','Dented in all the right places.',{station:'anvil'});
+S('trough','Quenching trough','trough','Use','Hisses when it is happy.');
+S('hearth','Hearth','hearth','Cook','Something is always nearly burning here.',{station:'cook'});
+S('loom','Binding loom','loom','Bind charms','For tying protective charms. The knots do most of the work.',{station:'loom',w:2});
+S('millstone','Millstone','millstone','Grind','Turns barley into flour, when the mill is turning.',{station:'mill'});
+S('bankbox','Bank chest','chest','Bank','Deep enough to lose a cousin in.',{station:'bank'});
+S('counter','Counter','counter','Trade','Polished by elbows.',{w:2});
+S('lantern','Lantern Stone','lantern','Touch','Warm. When you lose a fight, you wake up here. Nobody remembers lighting it.',{w:3,d:3});
+S('sign','Signpost','sign','Read','A signpost.');
+S('windarm','Windmill arm','windarm','Examine','One great arm has snapped clean through.',{w:5,d:5});
+S('vice','Bending post','vice','Test wood','Clamp a log in and lean on it. That is the whole test.');
+S('humstone','Humming stone','humstone','Listen','It hums when the wind crosses it.');
+S('seam','Sealed seam','seam','Break open','A wall of rock, bricked up from the outside. The hum is loudest here.',{w:3});
+S('orderbook','Order book','orderbook','Read','Bram’s order book. Forty years of nails, and one sword.');
+S('cauldron','Sorrel’s cauldron','cauldron','Make soup','Bubbling in a language you almost speak.');
+S('feast','Feast table','feast','Look','Long enough for the whole town, and their grudges.',{w:4});
+S('noticeboard','Noticeboard','board','Read','Mostly lost kites.');
+S('tally','Tally wall','tally','Read','Thousands of little scratches, in fives.');
+S('celldoor','The old cell door','olddoor','Examine','A cell door, bolted to the guardhouse floor and used as a rug-holder. It is locked.',{w:2});
+S('watergate','The Water Gate','watergate','Examine','',{w:7,d:2});
+S('barricade','Road barricade','barricade','Examine','Closed by order of the council. Something about the bridge.',{w:5});
+S('arrivals','Book of arrivals','orderbook','Read','The newest line is yours. The ink is still wet.');
+S('grave','Small stone','grave','Read','A small stone.');
+S('kitepole','Kite pole','kitepole','Look','No wind down here, so somebody has nailed the kite up.');
+S('scratches','Scratched names','tally','Read','Centuries of names. Some are crossed out. One just says “AGAIN?”');
+S('portal','Council circle','circle','Look','The mages stand here to send you out. Nobody has ever been sent in.',{solid:false,w:3,d:3});
+S('stall','Food stall','stall','Trade','Smells of flatbread and gossip.',{w:3,shop:'food'});
+S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
+
+// ------------------------------------------------------------------ enemies
+export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number }
+export type Tier = 'always'|'common'|'uncommon'|'rare'|'very rare';
+/** Chance of each tier, rolled per drop line. */
+export const TIER: Record<Tier, number> = {always: 1, common: 1/3, uncommon: 1/12, rare: 1/60, 'very rare': 1/400};
+export const MOBS: Record<string, MobDef> = {};
+const M = (d: MobDef) => { MOBS[d.id] = d; };
+M({id:'cagerat',name:'Cage rat',level:1,hp:6,style:'melee',weak:'magic',max:1,acc:0,def:0,speed:5,range:1,respawn:12,look:'It has a better cell than you did.',coins:[0,0],drops:[]});
+M({id:'nibbler',name:'Nibbler',level:2,hp:9,style:'melee',weak:'magic',max:2,acc:1,def:1,speed:5,range:1,respawn:22,look:'Half mouse, half appetite. Weak to magic.',coins:[1,5],drops:[['barley',1,3,'common'],['twine',1,2,'uncommon'],['kite_ribbon',1,1,'rare']]});
+M({id:'chaffling',name:'Chaffling',level:4,hp:15,style:'melee',weak:'magic',max:3,acc:3,def:3,speed:5,range:1,respawn:26,look:'Straw that got ideas. Weak to magic.',coins:[3,10],drops:[['straw',1,2,'common'],['barley',2,5,'common'],['mote',5,12,'common'],['ruddle_helm',1,1,'uncommon'],['ruddle_mace',1,1,'uncommon'],['straw_heart',1,1,'very rare']]});
+M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. Weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'gloamling',name:'Gloamling',level:9,hp:20,style:'magic',weak:'ranged',max:4,acc:7,def:4,speed:5,range:5,respawn:28,look:'A shadow with nobody attached. Weak to ranged.',coins:[5,18],drops:[['gloam',1,2,'common'],['mote',8,24,'common'],['wind_staff',1,1,'uncommon'],['duskweave_head',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'bramblehog',name:'Bramble hog',level:13,hp:34,style:'melee',weak:'magic',max:6,acc:10,def:9,speed:5,range:1,aggro:3,respawn:34,look:'Eighty kilos of hedge. Weak to magic.',coins:[8,26],drops:[['hide',1,2,'always'],['honeybulb',1,2,'common'],['greyvane_bar',1,1,'uncommon'],['greyvane_mace',1,1,'rare'],['harrier_head',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max:8,acc:15,def:15,speed:6,range:1,aggro:2,respawn:40,look:'You nearly sat on it. Weak to magic.',coins:[14,44],drops:[['greyvane_ore',1,3,'common'],['hum_quartz',1,1,'uncommon'],['cloudsalt',1,2,'uncommon'],['hush_ore',1,2,'uncommon'],['hush_sword',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'tatter',name:'Old Tatter',level:15,hp:100,style:'melee',weak:'magic',max:5,acc:9,def:7,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
+M({id:'doorkeeper',name:'The Doorkeeper',level:16,hp:72,style:'magic',weak:'ranged',max:4,acc:8,def:6,speed:5,range:5,respawn:60,look:'A lock that learned to stand up. It has no face, only a keyhole.',coins:[80,160],drops:[],boss:true});
+
+// ------------------------------------------------------------------ making things
+export interface Recipe { id: string; station: string; out: string; n?: number; use: [string, number][]; skill: Skill; level: number; xp: number; burn?: number }
+export const RECIPES: Recipe[] = [];
+const R = (station: string, skill: Skill, out: string, level: number, xp: number, use: string, n = 1, burn?: number) => RECIPES.push({id: out, station, out, n, skill, level, xp, burn, use: use.split(',').map(u => { const [i, k] = u.split('*'); return [i, +(k || 1)] as [string, number]; })});
+R('furnace','smithing','ruddle_bar',1,14,'ruddle_ore*2'); R('furnace','smithing','greyvane_bar',8,34,'greyvane_ore*2'); R('furnace','smithing','hush_bar',18,62,'hush_ore*2');
+([['ruddle',1],['greyvane',8],['hush',18]] as [string, number][]).forEach(([m, L]) => { const k = unitXp(L) * 1.7;
+  ([['sword',0,1],['arrow',1,1],['axe',2,1],['pick',2,1],['mace',3,2],['helm',3,1],['shield',4,2],['greaves',5,2],['plate',6,3]] as [string, number, number][]).forEach(([p, d, bars]) =>
+    R('anvil','smithing',m+'_'+p, L + d, Math.round(k * bars), m+'_bar*'+bars + (p === 'arrow' ? ',beam_log' : ''), p === 'arrow' ? 15 : 1)); });
+R('anvil','smithing','gale_rod',9,60,'greyvane_bar,gale_log,twine*2');
+([['sprat',1],['minnow',1],['herring',4],['skate',10],['eel',15],['pike',20],['moonfin',24]] as [string, number][]).forEach(([f, l]) => R('cook','cooking',f,l,Math.round(unitXp(l) * 1.4),'raw_'+f,1,.42));
+R('cook','cooking','bread',1,13,'flour',1,.35); R('cook','cooking','dough',1,4,'flour',6,0); R('cook','cooking','broth',6,28,'nettle*2,bellmint',1,.35);
+R('cook','cooking','honeycake',12,44,'honeybulb,flour',1,.35); R('cook','cooking','duskwine',14,46,'duskberry*2',1,.25); R('cook','cooking','skypie',18,74,'raw_skate,flour,cloudsalt',1,.35);
+R('mill','cooking','flour',1,3,'barley*2');
+([['twig_charm',1,'beam_log,twine'],['nettle_charm',4,'nettle*2,twine'],['kitestone_charm',7,'kitestone,twine*2'],['honey_charm',10,'honeybulb*2,kitestone,twine*2'],['hum_charm',13,'hum_quartz,twine*3'],['salt_charm',17,'cloudsalt*2,windwort,twine*3'],['lily_charm',21,'sorrowlily*2,hum_quartz,twine*3'],['sky_charm',24,'skyglass,starmoss,twine*4']] as [string, number, string][]).forEach(([o, l, u]) => R('loom','binding',o,l,Math.round(unitXp(l) * 2),u));
+export const STATION: Record<string, {title: string; verb: string}> = {furnace:{title:'Furnace',verb:'Smelt'},anvil:{title:'Anvil',verb:'Forge'},cook:{title:'Hearth',verb:'Cook'},loom:{title:'Binding loom',verb:'Bind'},mill:{title:'Millstone',verb:'Grind'}};
+
+// ------------------------------------------------------------------ spells
+export interface Spell { id: string; name: string; level: number; cost: number; kind: 'attack'|'heal'|'home'|'speed'; max?: number; xp: number; desc: string; c: string; icon: string }
+export const SPELLS: Spell[] = [
+  {id:'gust',name:'Gust',level:1,cost:1,kind:'attack',max:3,xp:3,desc:'A rude shove of air.',c:'#bfeef2',icon:'gust'},
+  {id:'needle',name:'Needlewind',level:7,cost:2,kind:'attack',max:6,xp:6,desc:'A draught with a grudge.',c:'#8fd8a8',icon:'needle'},
+  {id:'hail',name:'Hailburst',level:14,cost:3,kind:'attack',max:10,xp:11,desc:'Weather, aimed.',c:'#9fc0f2',icon:'hail'},
+  {id:'thunder',name:'Thunderclap',level:22,cost:4,kind:'attack',max:15,xp:18,desc:'The loudest way to win an argument.',c:'#ffe27a',icon:'thunder'},
+  {id:'home',name:'Homeward',level:3,cost:5,kind:'home',xp:20,desc:'Carries you to the Lantern Stone.',c:'#ffc35a',icon:'home'},
+  {id:'mend',name:'Mending Breeze',level:10,cost:8,kind:'heal',xp:30,desc:'Heals 12. Smells of clean washing.',c:'#a8e07a',icon:'mend'},
+  {id:'fleet',name:'Tailwind',level:5,cost:6,kind:'speed',xp:24,desc:'Fills your run energy.',c:'#d8f0a0',icon:'fleet'},
+];
+
+// ------------------------------------------------------------------ shops (they all buy as well)
+export const SHOPS: Record<string, {name: string; stock: string[]}> = {
+  general:{name:'Hask’s Honest Goods',stock:['twine','dough','mote','landing_boots','wool_cape','twig_charm','line_rod','bread','star_fragment','wind_staff']},
+  tools:{name:'Tooke’s Tools',stock:['worn_axe','worn_pick','ruddle_axe','ruddle_pick','kite_rod','greyvane_axe','greyvane_pick','ash_bow','ruddle_arrow','twine','dough']},
+  smith:{name:'Tuck’s Smithy',stock:['ruddle_ore','ruddle_bar','ruddle_sword','ruddle_mace','ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_sword','greyvane_mace','greyvane_shield']},
+  food:{name:'Crumb’s Stall',stock:['bread','minnow','herring','broth','flour','dough','raw_minnow']},
+  clothes:{name:'Stitch and Sons (no Sons)',stock:['larkhide_head','larkhide_body','larkhide_legs','kiteweave_head','kiteweave_body','kiteweave_legs','landing_boots','strider_boots','wool_cape','harrier_body','duskweave_body']},
+};
+export const SELL_RATE = .5;
+export const recipesAt = (s: string) => RECIPES.filter(r => r.station === s);
