@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {Game} from './sim/game'; import {Bot} from './sim/bot'; import {rng} from './sim/rng'; import {exportCode, fixSave, importCode, newSave} from './sim/state'; import {jumpTo, finishStep} from './sim/debug';
-import {levelForXp, SKILLS, targetHours, xpForLevel} from './sim/xp'; import {ITEMS} from './data/items'; import {MOBS, OBJ, RECIPES, SHOPS, TIER} from './data/things'; import {PEOPLE, SIGNS} from './data/people'; import {QUESTS} from './data/quests'; import {hasArt} from './view/icons';
+import {levelForXp, SKILLS, targetHours, xpForLevel} from './sim/xp'; import {ITEMS} from './data/items'; import {MOBS, OBJ, RECIPES, SHOPS, TIER} from './data/things'; import {PEOPLE, SIGNS} from './data/people'; import {QUESTS} from './data/quests'; import {hasArt} from './view/pictures';
 const run = (g: Game, gen: Generator<any>, max = 60000) => { let t = 0; while (!gen.next().done) { g.tick(); g.events.length = 0; if (++t > max) throw Error('too long'); } };
 const ready = (seed = 1) => { const g = new Game(undefined, rng(seed)); jumpTo(g, 'mill'); return g; };
 describe('XP', () => {

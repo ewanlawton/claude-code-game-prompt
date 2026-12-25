@@ -5,7 +5,7 @@ Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. T
 ## Layout
 - `src/sim` rules only, no graphics. `game.ts` fills `events`; screens read them. `bot.ts` is the robot player. `debug.ts` is the test menu.
 - `src/data` items, things, people, quests, maps. Add content here first.
-- `src/view` 3D scene, models, HUD ("The Bough"), icons, opening. `src/audio` music and sounds, made in code.
+- `src/view` the screen. `tex.ts` paints every surface, `geo.ts` builds shapes, `wear.ts` clothes and tools, `actors.ts` people, creatures and movement, `models.ts` scenery and houses, `ground.ts` land and water, `scene.ts` joins them, `pictures.ts` photographs models for icons and talking heads, `hud.ts` + `style.css` the interface. `src/audio` music and sounds, made in code.
 - `src/main.ts` joins it all: loop, touch, saving.
 
 ## Rules
@@ -14,6 +14,7 @@ Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. T
 - Saves must survive updates: raise `SAVE_VERSION` and add a step to `MIGRATE` in `src/sim/state.ts`.
 - Speech: under 142 letters, always skippable. Hint at the mystery, never explain it fully.
 - No quests beyond the seven without asking. Do not start Stage 2 without a go-ahead.
+- The look: old-school 3D RPG (textured low-poly, muted earth colours, carved stone panels, parchment talk). That style is wanted; copying any game's art, icons, names, map or text is not.
 - Look at iPhone-sized screenshots before calling a visual change done.
 
 ## Checks

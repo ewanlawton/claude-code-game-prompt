@@ -1,6 +1,6 @@
 # How Thornwake works
 
-- **Heartbeat:** everything happens on a 0.6 second beat (`TICK_MS` in `src/config.ts`). Pictures glide between beats.
+- **Heartbeat:** everything happens on a 0.6 second beat (`TICK_MS` in `src/config.ts`). Bodies walk along the tiles at a steady speed between beats, and the walk cycle follows the distance covered.
 - **Name:** `GAME_NAME` in `src/config.ts` (also the title in `index.html`).
 - **Skills (12):** Might, Guard, Aim, Spellcraft, Vigour, Woodcutting, Mining, Fishing, Foraging, Smithing, Cooking, Binding. Level 2 in about a minute, 10 in about 16 minutes, 50 in about 15 hours, 100 in about 200 hours. Check with `npm run xp`.
 - **Triangle:** blades beat bows, bows beat magic, magic beats blades. Every enemy also has one weakness.
@@ -12,10 +12,14 @@
 - **Boss swings:** red tiles show where the big hit lands. Step off and the boss is stunned.
 - **Controls:** tap = obvious thing. Hold = every option, with "then" to queue it. Drag turns, pinch zooms, compass resets.
 
+- **Fast taps:** if you are standing still, a tap starts the next beat at once (at most once per beat). Buttons act when the finger lifts. A small slide still counts as a tap.
+- **Interface:** round map with health, motes and run gauges; eight tab buttons; one side panel that stays open while you play; bigger windows for shop, bank, making, map and settings. Tap the map to walk. Tap the heart to eat. In a shop, tap your bag to sell. In a bank, tap your bag to put things in.
+- **Icons** are photos of the real 3D models, taken as the game starts.
+
 ## Small choices made along the way
 - Coins are a purse, not a bag slot.
-- When something hides you, you show through it as a pale outline. Roofs lift off when you go in.
-- The quest card lets taps through, except its title and Skip button.
+- Anything between you and the camera thins out so you can see yourself. Roofs lift off when you go in.
+- The quest text lets taps through, except its title and Skip button.
 - A phone locked upright still works: the picture is turned round.
 - "Auto" graphics lowers sharpness, then shadows, if the game runs below about 42 frames a second.
 - The Water Gate shows its requirements but stays shut in Stage 1.

@@ -49,7 +49,7 @@ function cradle(): MapPlan {
   deco('washing', 26, 22, .4, 1); deco('lamp', 18, 26, 0, 1, true); deco('lamp', 31, 24, 0, 1, true); deco('lamp', 12, 16, 0, 1, true); deco('lamp', 24, 18, 0, 1, true); deco('bench', 17, 25, 1.2, 1, true); deco('bench', 25, 23, 0, 1, true);
   k.scatter(60, 6, 6, 36, 32, [GRASS], 0, (x, z) => deco(k.R() < .7 ? 'tuft' : 'flower', x, z, k.R() * 6, .8 + k.R() * .5));
   for (let x = 0; x < w; x++) for (let z = 0; z < h; z++) if (!g(x, z)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (g(x + a, z + b)) near = true; if (near) deco((x >= 5 && x <= 13 && z >= 29 && z <= 36) ? 'cellwall' : 'weave', x, z, k.R() * 6, .9 + k.R() * .3); }
-  return {w, h, ...k, start: [8, 32], extraStarts: [], wake: [20, 25], height: () => 0, area: () => ({id: 'cradle', name: 'The Cradle'})};
+  return {w, h, ...k, start: [8, 32], extraStarts: [], wake: [20, 25], height: (x, z) => .16 * Math.sin(x * .45) * Math.cos(z * .5) * Math.min(1, Math.hypot(x - 21, z - 22) / 6), area: () => ({id: 'cradle', name: 'The Cradle'})};
 }
 
 // =================================================================== the Windreach: Stillwind and around
@@ -122,9 +122,9 @@ function windreach(): MapPlan {
   scatter(330, 2, 2, 100, 86, [GRASS, MEADOW], 0, (x, z) => deco(R() < .7 ? 'tuft' : 'flower', x + R() * .6 - .3, z + R() * .6 - .3, R() * 6, .7 + R() * .6));
   const flat = (x: number, z: number, cx: number, cz: number, rx: number, rz: number) => Math.max(0, Math.min(1, Math.hypot((x - cx) / rx, (z - cz) / rz) * 2 - 1.6));
   const height = (x: number, z: number) => {
-    let a = .3 + .28 * Math.sin(x * .19) * Math.cos(z * .23) + .16 * Math.sin(x * .41 + z * .3);
+    let a = .62 + .6 * Math.sin(x * .19) * Math.cos(z * .23) + .3 * Math.sin(x * .41 + z * .3) + (x < 42 && z < 36 ? .35 * Math.sin(x * .33 + 1) * Math.sin(z * .37) : 0);
     a *= flat(x, z, 50, 44, 21, 19) * flat(x, z, 78, 34, 7, 6) * flat(x, z, 25, 59, 6, 6) * flat(x, z, 87, 62, 9, 9) * (z > 58 && x > 42 && x < 60 ? 0 : 1);
-    const m = Math.hypot(x - 76.5, z - 19.5); return a + 1.5 * Math.max(0, Math.min(1, (13 - m) / 8)) * (z < 32 ? 1 : 0);
+    const m = Math.hypot(x - 76.5, z - 19.5); return a + 2.6 * Math.max(0, Math.min(1, (13 - m) / 8)) * (z < 32 ? 1 : 0);
   };
   const area = (x: number, z: number) => z > 65 && x > 40 && x < 64 ? {id: 'gate', name: 'The Water Gate road'} : x < 40 && z < 34 ? {id: 'woods', name: 'The Whisper Woods'} : z < 23 && x < 72 ? {id: 'quarry', name: 'Stillwind Quarry'} : x > 66 && z < 28 ? {id: 'hill', name: 'Mill Hill'} : x < 21 && z < 58 ? {id: 'cliff', name: 'Cloud’s Edge'} : x < 42 && z > 52 ? {id: 'meadow', name: 'Sorrel’s Meadow'} : x > 81 && z > 56 ? {id: 'patch', name: 'The Walled Patch'} : x > 69 ? {id: 'fields', name: 'The Barley Fields'} : {id: 'town', name: 'Stillwind'};
   return {w, h, ...k, start: [50, 48], extraStarts: [[50, 80]], wake: [50, 48], height, area};
