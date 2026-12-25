@@ -116,6 +116,8 @@ if (L == 10 || L == 12) { float h = saturate(dot(normal, normalize(directionalLi
 #include <opaque_fragment>`);
 };
 MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n#include <opaque_fragment>'); }; BODY.customProgramCacheKey = () => 'body';
+/** people: the same surface with a painted picture on it */
+export const folk = (map: T.Texture) => { const m = new T.MeshLambertMaterial({vertexColors: true, map}); m.onBeforeCompile = BODY.onBeforeCompile; m.customProgramCacheKey = () => 'folk'; m.userData.folk = true; return m; };
 /** one for each roof, because a roof melts away as a whole when it would hide you */
 export const roofMat = (k: {value: number}) => { const m = new T.MeshLambertMaterial({vertexColors: true, alphaToCoverage: true}); m.onBeforeCompile = surface(false, k); m.customProgramCacheKey = () => 'roof'; return m; };
 /** cave walls: cut low between you and the camera, so the near side of a cave never hides anything */

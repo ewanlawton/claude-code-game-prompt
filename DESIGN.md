@@ -2,7 +2,7 @@
 
 - **Heartbeat:** everything happens on a 0.6 second beat (`TICK_MS` in `src/config.ts`). Bodies walk along the tiles at a steady speed between beats, and the walk cycle follows the distance covered.
 - **Name:** `GAME_NAME` in `src/config.ts` (also the title in `index.html`).
-- **Skills (12):** Might, Guard, Aim, Spellcraft, Vigour, Woodcutting, Mining, Fishing, Foraging, Smithing, Cooking, Binding. Level 2 in about a minute, 10 in about 16 minutes, 50 in about 15 hours, 100 in about 200 hours. Check with `npm run xp`.
+- **Skills (12):** Might, Guard, Aim, Spellcraft, Vigour, Woodcutting, Mining, Fishing, Thieving, Smithing, Cooking, Binding. Level 2 in about a minute, 10 in about 16 minutes, 50 in about 15 hours, 100 in about 200 hours. Check with `npm run xp`.
 - **Triangle:** blades beat bows, bows beat magic, magic beats blades. Every enemy also has one weakness.
 - **Stances:** Forceful (all XP to the weapon skill), Even (shared with Guard), Careful (all to Guard). Vigour always grows.
 - **Drops:** always, common 1/3, uncommon 1/12, rare 1/60, very rare 1/400.
@@ -19,7 +19,7 @@
 ## Small choices made along the way
 - Coins are a purse, not a bag slot.
 - Anything between you and the camera thins out so you can see yourself. Roofs lift off when you go in.
-- The quest text lets taps through, except its title and Skip button.
+- The quest text lets taps through, except its title.
 - A phone locked upright still works: the picture is turned round.
 - "Auto" graphics lowers sharpness, then shadows and glow, if the game runs below about 46 frames a second. If that makes no difference (a phone in low power mode holds games at 30), it puts the good picture back.
 - The look is modern and stylised, not retro. The play is still old-school.
@@ -33,9 +33,16 @@
 - A shop or bank opens your bag and shuts it again.
 - The Water Gate shows its requirements but stays shut in Stage 1.
 - Paths are lists of small goals, not quests: the quest count stays at seven.
-- The tutorial hides buttons until they are taught, except map and settings. Skipping a step also unlocks its button.
+- The tutorial hides buttons until they are taught, except map and settings.
 - Underground sits far below the same map, so there are no loading screens and one save position covers both.
 - Cave walls are cut low on the side nearest the camera, so nothing hides you.
 - Gift cards and level messages wait until a conversation ends.
 - The greeter only walks up if you are standing still.
 - Skills keep our own 100-level curve.
+- Accounts are on the phone until there is a server. Each account has its own save, and so does playing without one.
+- The tutorial cannot be skipped. `skipStep` and `skipDlg` stay in the code for the test tools only.
+- Until the first lesson is done, `locked()` refuses every move and the boot shakes instead.
+- The films (`src/view/shows.ts`) use the real people in the real place. The heartbeat waits while one plays. The farewell words move on by themselves or with a tap.
+- Children cannot be pickpocketed.
+- Skill guide: entries from the game's own data first, then `src/data/ahead.ts`, clearly marked as not open yet. The level 100 reward is a small star that follows you.
+- Compare calls a weapon better by damage over time, and anything else by the sum of its numbers.

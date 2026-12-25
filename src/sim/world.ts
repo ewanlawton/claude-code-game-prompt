@@ -25,7 +25,7 @@ export class World {
     const seen = this.flood(p.start[0], p.start[1]);
     for (const e of p.extraStarts) this.flood(e[0], e[1], seen);
     this.zone = new Uint8Array(p.w * p.h); let z = 0; for (const e of [p.start, ...p.extraStarts]) { const i = this.i(e[0], e[1]); if (this.zone[i] || this.block[i]) continue; z++; this.flood(e[0], e[1]).forEach((v, j) => { if (v) this.zone[j] = z; }); }
-    this.objs = this.objs.filter(o => { const ok = !o.def.skill || this.around(o, 2).some(([x, z]) => seen[this.i(x, z)]); if (!ok) { this.byId.delete(o.id); if (o.def.solid) this.setSolid(o, 0); } return ok; });
+    this.objs = this.objs.filter(o => { const ok = !o.def.item || this.around(o, 2).some(([x, z]) => seen[this.i(x, z)]); if (!ok) { this.byId.delete(o.id); if (o.def.solid) this.setSolid(o, 0); } return ok; });
   }
   zoneNear(x: number, z: number) { for (let r = 0; r < 5; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.max(Math.abs(a), Math.abs(b)) === r && this.inside(x + a, z + b)) { const q = this.zone[this.i(x + a, z + b)]; if (q) return q; } return 0; }
   /** the ladder to use next to get from one spot to another, or null if you can simply walk */

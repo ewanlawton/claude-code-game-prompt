@@ -27,10 +27,12 @@ export const PATHS: Path[] = [
     {text: 'Find what the river left behind', how: 'Follow the dry river west from the bridge, then climb down.', at: flag('hoard'), coins: 60},
     {text: 'Defeat 6 driplings', how: 'They live in the Sinkhole. Arrows upset them most.', at: kills('dripling', 6), coins: 60, items: {ruddle_arrow: 40}},
     {text: 'Reach Fighting Level 10', how: 'Look a creature over to learn what it hates.', at: g => [Math.min(10, g.fighting()), 10], coins: 150, items: {greyvane_helm: 1}}]},
-  {id: 'nose', name: 'Path of the Nose', icon: 'foraging', blurb: 'For people who like to poke it into things.', goals: [
+  {id: 'nose', name: 'Path of the Nose', icon: 'thieving', blurb: 'For people who like to poke it into things.', goals: [
     {text: 'Talk to 10 people', how: 'Everyone has an opinion about you. Go and collect them.', at: g => [Math.min(10, Object.keys(g.s.talked).filter(k => g.npcs.some(n => n.p.id === k)).length), 10], coins: 30},
-    {text: 'Finish a quest', how: 'People who need help have a star over their heads.', at: quests(1), coins: 60},
+    {text: 'Finish a quest', how: 'People who need help have a gold mark over their heads.', at: quests(1), coins: 60},
     {text: 'Look at the old painting', how: 'It is somewhere the river used to be. Bring a weapon.', at: flag('mural'), coins: 60},
     {text: 'Bind a charm', how: 'Use the loom in Perrin’s shop. Twine and twigs will do.', at: g => [Math.min(1, Object.keys(g.s.tally).filter(k => /^make:.*_charm$/.test(k)).length), 1], coins: 60, items: {twine: 10}},
-    {text: 'Finish four quests', how: 'You are becoming locally famous. Hollis hates it.', at: quests(4), coins: 200, items: {strider_boots: 1}}]},
+    {text: 'Finish four quests', how: 'You are becoming locally famous. Hollis hates it.', at: quests(4), coins: 200, items: {strider_boots: 1}},
+    {text: 'Pick 20 pockets', how: 'Hold a finger on somebody and choose “Pickpocket”. Start with villagers.', at: g => [Math.min(20, Object.keys(g.s.tally).filter(k => k.startsWith('rob:')).reduce((a, k) => a + g.s.tally[k], 0)), 20], coins: 80},
+    {text: 'Rob three kinds of stall', how: 'Wait until nobody is facing you. Then be somewhere else.', at: g => [Math.min(3, Object.keys(g.s.tally).filter(k => k.startsWith('lift:')).length), 3], coins: 150, items: {cloth_bolt: 3}}]},
 ];

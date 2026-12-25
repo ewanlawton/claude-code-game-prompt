@@ -27,13 +27,13 @@ export class Bot {
   want = new Set<string>();
   close(def: string) { const g = this.g; return g.world.objs.some(o => o.def.id === def && g.world.gap(o, g.me.x, g.me.z) <= 1) && !g.me.intent; }
   *shop(id: string): Run { const p = PEOPLE.find(p => p.shop === id)!, g = this.g; yield* this.clear(); yield* this.travel({k: 'npc', id: p.id}); for (let n = 0; n < 5; n++) { g.act({k: 'npc', id: p.id}, 'trade'); let open = false; for (let i = 0; i < 300 && g.me.intent; i++) yield; open = cheb(g.me.x, g.me.z, g.npcs.find(q => q.p === p)!.x, g.npcs.find(q => q.p === p)!.z) <= 3; if (open) return; } throw Error('No way to shop ' + id); }
-  *gatherOnce(def: string): Run { const g = this.g, id = OBJ[def].item!, n = g.count(id); if (OBJ[def].bait && !g.count(OBJ[def].bait!)) yield* this.get(OBJ[def].bait!, 10); yield* this.roomy(1); const was = g.s.xp[OBJ[def].skill!]; yield* this.until(() => g.s.xp[OBJ[def].skill!] > was || g.count(id) > n, () => this.near(def)); }
+  *gatherOnce(def: string): Run { const g = this.g, id = OBJ[def].item!, n = g.count(id); if (OBJ[def].bait && !g.count(OBJ[def].bait!)) yield* this.get(OBJ[def].bait!, 10); yield* this.roomy(1); const sk = OBJ[def].skill, was = sk ? g.s.xp[sk] : 0; yield* this.until(() => !!sk && g.s.xp[sk] > was || g.count(id) > n, () => this.near(def)); }
   /** Get hold of an item however possible: withdraw, craft, gather or buy. */
   *get(id: string, n: number): Run {
     const g = this.g; this.want.add(id); let guard = 0;
     while (g.carries(id) < n && guard++ < 400) {
       const bk = g.s.bank.find(b => b.id === id); if (bk && g.s.map === 'windreach') { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.withdraw(id, n); continue; }
-      const def = Object.values(OBJ).find(o => o.item === id && o.level! <= g.lvl(o.skill!)); if (def && g.world.objs.some(o => o.def.id === def.id)) { yield* this.gatherOnce(def.id); continue; }
+      const def = Object.values(OBJ).find(o => o.item === id && (!o.skill || o.level! <= g.lvl(o.skill))); if (def && g.world.objs.some(o => o.def.id === def.id)) { yield* this.gatherOnce(def.id); continue; }
       const r = RECIPES.find(r => r.out === id && r.level <= g.lvl(r.skill)), shop = Object.keys(SHOPS).find(k => SHOPS[k].stock.includes(id)), cost = item(id).value * (n - g.carries(id));
       if (shop && g.s.coins >= cost && (!r || /axe|pick/.test(id) || id === 'dough')) { yield* this.roomy(1); yield* this.shop(shop); g.buy(shop, id, n - g.carries(id)); yield; continue; }
       if (r) { yield* this.craft(r.id, 1); continue; }
@@ -73,6 +73,7 @@ export class Bot {
     const [a, b, c] = goal.ev.split(':');
     if (a === 'near') { const [x, z] = b.split(',').map(Number); return yield* this.until(met, () => ({k: 'tile', x, z})); }
     if (a === 'tab') { yield* this.wait(2); g.sig(goal.ev); return; }
+    if (a === 'runon') { yield* this.wait(2); g.setRun(true); return; }
     if (a === 'run') { g.s.running = true; const o = g.stepOf(q).goals.find(x => x !== goal); if (o) yield* this.solve(q, o); return; }
     if (a === 'below' || a === 'above') { const st = g.stepOf(q), id = (st.at as any).obj.slice(1); return yield* this.until(met, () => ({k: 'obj', id})); }
     if (a === 'camera') { yield* this.wait(3); g.sig('camera'); return; }

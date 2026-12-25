@@ -92,6 +92,7 @@ I('twine','Vine twine','twine','#8fae4a #d8e39a',2,'Holds charms together. And t
 // ---- farm and kitchen
 I('barley','Barley','grain','#e0b450 #f6dc8a',2,'Whiskery.',st);
 I('flour','Barley flour','sack','#e8dcc0 #ffffff',5,'It gets everywhere. It is already in your ears.',st);
+I('cloth_bolt','Bolt of cloth','sack','#a43b5a #f0c8a0',26,'Good cloth. It fell off the back of a stall.');
 I('dough','Dough bait','bulb','#e6cfa0 #fff0d0',2,'Fish adore it. So does Pell.',st);
 I('feather','Crowkite feather','feather','#3f4a5a #8fa3ad',4,'Half feather, half paper.',st);
 I('straw','Enchanted straw','grain','#dcae4c #fff0a0',6,'Still trying to walk off.',st);

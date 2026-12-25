@@ -1,8 +1,8 @@
 import {MAX_LEVEL} from '../config';
-export const SKILLS = ['might','guard','aim','spellcraft','vigour','woodcutting','mining','fishing','foraging','smithing','cooking','binding'] as const;
+export const SKILLS = ['might','guard','aim','spellcraft','vigour','woodcutting','mining','fishing','thieving','smithing','cooking','binding'] as const;
 export type Skill = typeof SKILLS[number];
 export const COMBAT: Skill[] = ['might','guard','aim','spellcraft','vigour'];
-export const SKILL_NAME: Record<Skill,string> = {might:'Might',guard:'Guard',aim:'Aim',spellcraft:'Spellcraft',vigour:'Vigour',woodcutting:'Woodcutting',mining:'Mining',fishing:'Fishing',foraging:'Foraging',smithing:'Smithing',cooking:'Cooking',binding:'Binding'};
+export const SKILL_NAME: Record<Skill,string> = {might:'Might',guard:'Guard',aim:'Aim',spellcraft:'Spellcraft',vigour:'Vigour',woodcutting:'Woodcutting',mining:'Mining',fishing:'Fishing',thieving:'Thieving',smithing:'Smithing',cooking:'Cooking',binding:'Binding'};
 
 /** XP for one unit of a resource that unlocks at this level. */
 export const unitXp = (lvl: number) => Math.round(8 + 1.6 * lvl);
@@ -31,4 +31,6 @@ export function fightingLevel(lv: Record<string, number>) {
 /** Chance that one swing at a tree, rock or fishing spot pays off. */
 export const gatherChance = (lvl: number, req: number, toolTier: number) =>
   Math.max(.1, Math.min(.95, .45 + .012 * (lvl - req) + .06 * (toolTier - toolTierFor(req))));
+/** Chance that a hand in a pocket comes out again unnoticed. */
+export const stealChance = (lvl: number, req: number) => Math.max(.1, Math.min(.96, .6 + .013 * (lvl - req)));
 export const toolTierFor = (req: number) => req >= 18 ? 3 : req >= 8 ? 2 : req >= 3 ? 1 : 0;

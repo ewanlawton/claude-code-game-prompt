@@ -3,7 +3,7 @@ import {unitXp, type Skill} from '../sim/xp';
 import type {Style} from './items';
 
 // ------------------------------------------------------------------ things in the world
-export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number; gate?: boolean }
+export interface ObjDef { id: string; name: string; kind: 'tree'|'rock'|'plant'|'fish'|'station'|'look'|'door'|'special'; verb?: string; model: string; c?: string[]; skill?: Skill; level?: number; item?: string; xp?: number; respawn?: number; lasts?: number; look: string; w?: number; d?: number; solid?: boolean; bait?: string; station?: string; shop?: string; shape?: number; gate?: boolean; /** stalls: what light fingers can get, and how soon it is laid out again */ steal?: {level: number; loot: [string, number][]; respawn: number} }
 export const OBJ: Record<string, ObjDef> = {};
 const O = (d: ObjDef) => { OBJ[d.id] = {solid: true, w: 1, d: 1, ...d}; };
 const tree = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, lasts = 5) => O({id, name, kind:'tree', verb:'Chop', model:'tree', c: c.split(' '), shape, skill:'woodcutting', level, item, xp: unitXp(level), lasts, respawn: 24 + level * 2, look});
@@ -22,19 +22,20 @@ rock('hum_rock','Hum quartz rock',12,'hum_quartz','#b48ae0',18,'Purple crystal: 
 rock('salt_rock','Cloudsalt rock',16,'cloudsalt','#e6f6fa',18,'White crust: cloudsalt. Level 16.');
 rock('hush_rock','Hushmetal rock',20,'hush_ore','#5a5fb0',24,'Dull violet: hushmetal. Level 20. You cannot hear yourself inspect it.');
 rock('sky_rock','Skyglass rock',24,'skyglass','#6fd0e0',50,'A slab of trapped sky: skyglass. Level 24.');
-const plant = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, respawn = 22) => O({id, name, kind:'plant', verb:'Pick', model:'plant', c: c.split(' '), shape, skill:'foraging', level, item, xp: Math.round(unitXp(level) * .82), lasts: 1, respawn, look, solid: false});
-plant('bellmint_p','Bellmint',1,'bellmint','#77ab4c #e9d4f5',0,'Bellmint. Level 1. Little lilac bells. Safe.');
-plant('nettle_p','Stoutnettle',3,'nettle','#4f8038 #cfe07a',1,'Stoutnettle. Level 3. Jagged leaves. Hold it by the stalk.');
-plant('dream_p','Dream parsley',5,'dreamparsley','#6fae8e #ffffff',2,'White flowers and SMOOTH stems. This is real dream parsley.');
-plant('liar_p','Dream parsley?',1,'liarparsley','#7fae5e #f6e6f0',2,'White flowers, but SPOTTED stems. Liar’s parsley. Poisonous!');
-plant('honey_p','Honeybulb',6,'honeybulb','#e8b53a #fff0b0',3,'Honeybulb. Level 6. The bees have already complained.');
-plant('dusk_p','Duskberry bush',9,'duskberry','#6a4a9a #4f7038',4,'Duskberry. Level 9. Ripe, now that you have looked away.');
-plant('wind_p','Windwort',13,'windwort','#8fc3c0 #ffffff',1,'Windwort. Level 13. Leaning into a wind that is not there.');
-plant('lily_p','Sorrow lily',17,'sorrowlily','#8fa0e8 #e6ecff',3,'Sorrow lily. Level 17. Try not to make eye contact.');
-plant('moss_p','Starmoss',22,'starmoss','#4a5a8a #ffe9a0',5,'Starmoss. Level 22. Only grows in craters.');
-plant('vine_p','Creeping vine',1,'twine','#8fae4a #d8e39a',5,'Good for twine. Level 1.',14);
+/** herbs need no skill: anybody can pick them */
+const plant = (id: string, name: string, item: string, c: string, shape: number, look: string, respawn = 22) => O({id, name, kind:'plant', verb:'Pick', model:'plant', c: c.split(' '), shape, item, lasts: 1, respawn, look, solid: false});
+plant('bellmint_p','Bellmint','bellmint','#77ab4c #e9d4f5',0,'Bellmint. Little lilac bells. Safe.');
+plant('nettle_p','Stoutnettle','nettle','#4f8038 #cfe07a',1,'Stoutnettle. Jagged leaves. Hold it by the stalk.');
+plant('dream_p','Dream parsley','dreamparsley','#6fae8e #ffffff',2,'White flowers and SMOOTH stems. This is real dream parsley.');
+plant('liar_p','Dream parsley?','liarparsley','#7fae5e #f6e6f0',2,'White flowers, but SPOTTED stems. Liar’s parsley. Poisonous!');
+plant('honey_p','Honeybulb','honeybulb','#e8b53a #fff0b0',3,'Honeybulb. The bees have already complained.');
+plant('dusk_p','Duskberry bush','duskberry','#6a4a9a #4f7038',4,'Duskberry. Ripe, now that you have looked away.');
+plant('wind_p','Windwort','windwort','#8fc3c0 #ffffff',1,'Windwort. Leaning into a wind that is not there.');
+plant('lily_p','Sorrow lily','sorrowlily','#8fa0e8 #e6ecff',3,'Sorrow lily. Try not to make eye contact.');
+plant('moss_p','Starmoss','starmoss','#4a5a8a #ffe9a0',5,'Starmoss. Only grows in craters.');
+plant('vine_p','Creeping vine','twine','#8fae4a #d8e39a',5,'Good for twine.',14);
 const spot = (id: string, name: string, level: number, fish: string, look: string, bait?: string) => O({id, name, kind:'fish', verb:'Fish', model:'fishspot', skill:'fishing', level, item: 'raw_'+fish, xp: unitXp(level), lasts: 14, respawn: 3, look, solid: false, bait});
-spot('sprat_f','Ripples',1,'sprat','Something small is thinking about something small.');
+spot('sprat_f','Pond sprats',1,'sprat','Something small is thinking about something small.');
 spot('minnow_f','Wisp minnows',1,'minnow','Wisp minnows, level 1. A line or kite rod will do. No bait needed.');
 spot('herring_f','Drift herring',4,'herring','Drift herring, level 4. Needs a kite rod and dough bait.','dough');
 spot('skate_f','Cloud skate',10,'skate','Cloud skate, level 10. Needs a kite rod and dough bait.','dough');
@@ -70,7 +71,13 @@ S('grave','Small stone','grave','Read','A small stone.');
 S('kitepole','Kite pole','kitepole','Look','No wind down here, so somebody has nailed the kite up.');
 S('scratches','Scratched names','tally','Read','Centuries of names. Some are crossed out. One just says “AGAIN?”');
 S('portal','Council circle','circle','Look','The mages stand here to send you out. Nobody has ever been sent in.',{solid:false,w:3,d:3});
-S('stall','Food stall','stall','Trade','Smells of flatbread and gossip.',{w:3,shop:'food'});
+const stall = (id: string, name: string, model: string, shop: string, level: number, respawn: number, loot: [string, number][], look: string) => S(id, name, model, 'Trade', look, {w: 3, shop, steal: {level, loot, respawn}});
+stall('stall_veg','Vegetable stall','stallveg','veg',3,9,[['barley',2],['honeybulb',1],['duskberry',1]],'Everything on it was in the ground this morning.');
+stall('stall','Bread stall','stall','food',8,11,[['bread',1],['broth',1]],'Smells of flatbread and gossip.');
+stall('stall_cloth','Cloth stall','stallcloth','cloth',13,15,[['cloth_bolt',1]],'Every colour, and one that has not been named.');
+stall('stall_fish','Fish stall','stallfish','fish',17,15,[['raw_herring',1],['raw_skate',1]],'They are all looking at you.');
+stall('stall_gem','Charm stall','stallgem','gems',23,34,[['kitestone',2],['hum_quartz',1],['cloudsalt',1]],'It twinkles. So does Isolde, until you touch something.');
+S('stores','Pim’s stores','stores','Look','One of everything, and a form to go with it.',{w:3});
 S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
 S('hoard','River chest','hoard','Open','Whatever the river was saving up for.');
@@ -128,12 +135,31 @@ export const SPELLS: Spell[] = [
 ];
 
 // ------------------------------------------------------------------ shops (they all buy as well)
-export const SHOPS: Record<string, {name: string; stock: string[]}> = {
-  general:{name:'Hask’s Honest Goods',stock:['twine','dough','mote','landing_boots','wool_cape','twig_charm','line_rod','bread','star_fragment','wind_staff']},
-  tools:{name:'Tooke’s Tools',stock:['worn_axe','worn_pick','ruddle_axe','ruddle_pick','kite_rod','greyvane_axe','greyvane_pick','ash_bow','ruddle_arrow','twine','dough']},
-  smith:{name:'Tuck’s Smithy',stock:['ruddle_ore','ruddle_bar','ruddle_sword','ruddle_mace','ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_sword','greyvane_mace','greyvane_shield']},
-  food:{name:'Crumb’s Stall',stock:['bread','minnow','herring','broth','flour','dough','raw_minnow']},
-  clothes:{name:'Stitch and Sons (no Sons)',stock:['larkhide_head','larkhide_body','larkhide_legs','kiteweave_head','kiteweave_body','kiteweave_legs','landing_boots','strider_boots','wool_cape','harrier_body','duskweave_body']},
+/** `art` is the picture on the map and over the door; `sells` is the one-line answer to "what is in there?" */
+export const SHOPS: Record<string, {name: string; art: string; sells: string; stock: string[]}> = {
+  general:{name:'Hask’s Honest Goods',art:'bag',sells:'A bit of everything',stock:['twine','dough','mote','landing_boots','wool_cape','twig_charm','line_rod','bread','star_fragment','wind_staff']},
+  tools:{name:'Tooke’s Tools',art:'axe',sells:'Axes, pickaxes and rods',stock:['worn_axe','worn_pick','ruddle_axe','ruddle_pick','kite_rod','greyvane_axe','greyvane_pick','twine','dough']},
+  smith:{name:'Tuck’s Smithy',art:'sword',sells:'Swords, maces and metal armour',stock:['ruddle_ore','ruddle_bar','ruddle_sword','ruddle_mace','ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_sword','greyvane_mace','greyvane_shield']},
+  food:{name:'Crumb’s Stall',art:'bread',sells:'Hot food',stock:['bread','minnow','herring','broth','flour','dough','raw_minnow']},
+  clothes:{name:'Stitch and Sons (no Sons)',art:'shirt',sells:'Light armour, robes and boots',stock:['larkhide_head','larkhide_body','larkhide_legs','kiteweave_head','kiteweave_body','kiteweave_legs','landing_boots','strider_boots','wool_cape','harrier_body','duskweave_body']},
+  bows:{name:'The Long Shot',art:'bow',sells:'Bows, arrows and hide',stock:['ash_bow','horn_bow','ruddle_arrow','greyvane_arrow','larkhide_head','larkhide_body','larkhide_legs','harrier_head','harrier_legs']},
+  magic:{name:'Mote and Candle',art:'star',sells:'Staffs, motes and robes',stock:['mote','wind_staff','kite_staff','kiteweave_head','kiteweave_body','kiteweave_legs','duskweave_head','duskweave_legs']},
+  veg:{name:'Barrow’s Barrow',art:'carrot',sells:'Things from the ground',stock:['barley','flour','honeybulb','duskberry','twine']},
+  cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','landing_boots','larkhide_head','kiteweave_head']},
+  fish:{name:'Low Tide Fish',art:'fish',sells:'Raw fish, rods and bait',stock:['raw_minnow','raw_herring','herring','dough','feather','line_rod','kite_rod']},
+  gems:{name:'The Bright Tray',art:'gem',sells:'Stones and charms',stock:['kitestone','hum_quartz','twig_charm','nettle_charm','kitestone_charm','honey_charm']},
 };
+// ------------------------------------------------------------------ pockets
+/** Whose pockets can be picked, and what is in them. `hurt` is what being caught costs you. */
+export interface Mark { name: string; level: number; coins: [number, number]; loot: [string, number, number][]; hurt: number; shout: string[] }
+export const MARKS: Record<string, Mark> = {
+  villager:{name:'Villagers',level:1,coins:[1,3],loot:[['twine',1,.08],['bread',1,.04]],hurt:1,shout:['Oi! Hands!','That is MY pocket!','I felt that!']},
+  farmhand:{name:'Farm and craft folk',level:6,coins:[2,5],loot:[['barley',2,.15],['dough',2,.08]],hurt:2,shout:['Get off, you magpie!','I have a pitchfork, you know!']},
+  trader:{name:'Shopkeepers and traders',level:12,coins:[4,9],loot:[['mote',3,.1],['cloth_bolt',1,.03]],hurt:2,shout:['THIEF! Politely, but THIEF!','We are CLOSED!']},
+  scholar:{name:'Scholars and clerks',level:18,coins:[7,14],loot:[['mote',6,.15],['hum_quartz',1,.02]],hurt:3,shout:['I counted those!','How dare you, statistically!']},
+  warden:{name:'The Watch',level:24,coins:[11,22],loot:[['greyvane_bar',1,.06],['kitestone',1,.05]],hurt:4,shout:['You picked the WRONG pocket.','Oh, that is brave.']},
+};
+/** beats spent seeing stars after being caught */
+export const STUN = 8;
 export const SELL_RATE = .5;
 export const recipesAt = (s: string) => RECIPES.filter(r => r.station === s);
