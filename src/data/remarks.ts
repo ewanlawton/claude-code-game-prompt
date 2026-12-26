@@ -45,4 +45,23 @@ export const REMARKS: Remark[] = [
   {when: ['lvl:fishing:15'], say: ['Caught anything with a face?']},
   {when: ['lvl:woodcutting:15'], say: ['The trees have gone quiet. They’ve seen you.']},
   {when: ['lvl:mining:15'], say: ['You’ve got quarry in your hair.']},
+  // what you have got from a shop that nobody else sells
+  {when: ['has:carrot'], say: ['Don’t point that carrot at me. I haven’t DONE anything.', 'It’s pointing at Fitch. It’s always Fitch.']},
+  {when: ['has:carrot'], who: 'fitch', say: ['It’s not ME. Tell it. Tell the carrot.']},
+  {when: ['has:whelks'], say: ['Have you found the button yet?']},
+  {when: ['has:hardtack'], say: ['Is that a ship’s biscuit? Don’t bite it. It bites back.']},
+  {when: ['has:daypie'], say: ['Ooh, pie of the day! Which day did she say?']},
+  {when: ['has:smokecheese'], say: ['I can smell that cheese from here. It’s telling me things.']},
+  {when: ['has:starbun'], say: ['A dropped bun! Did it bounce? It’s good luck if it bounced.']},
+  // feats get about
+  {when: ['feat:burn'], say: ['You’re the one who burns things. I’ve heard about the smoke.']},
+  {when: ['feat:logs'], say: ['Leave us ONE tree, eh?']},
+  {when: ['feat:nib'], say: ['My cheese is safe because of you. Thank you from me. And the cheese.']},
+  {when: ['feat:watch'], say: ['Look sharp. It’s the one who helps the Watch.']},
+  {when: ['feat:round'], say: ['You bought me a drink once! I THINK it was me.']},
+  {when: ['feat:bench'], say: ['I sat on your bench this morning. It’s warmer than you’d think.']},
+  {when: ['feat:pat'], say: ['The hens speak very highly of you.']},
+  {when: ['feat:returned'], say: ['You found those teeth! You’re a good soul. So are the teeth.']},
+  {when: ['feat:ten'], say: ['Is there anything you DON’T do?']},
+  {when: ['feat:quests'], say: ['There they go. That’s the one. Seven of them, all sorted out.']},
 ];

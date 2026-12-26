@@ -138,6 +138,13 @@ eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: 
 I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
 I('stillpear','Stillpear','bulb','#e6c84a #8fae3f',4,'A pear that never fell. It is a little proud of it. Heals 3.',{...st,food:3});
+// one thing that only one shop sells
+I('carrot','Pointing carrot','bulb','#f08a3a #7aa84a',9,'It is always pointing at somebody. Hettie says it is never wrong. Heals 4.',{food:4});
+I('whelks','Jar of whelks','pot','#bcd8d2 #c9a27a',18,'One of them is a button. Morrow will not say which. Heals 8.',{food:8});
+I('hardtack','Ship’s biscuit','bread','#d9b878 #a87a42',11,'Baked for a voyage. It is still waiting, and so is the ship. Heals 6.',{food:6});
+I('daypie','Pie of the day','bread','#c98a3a #6a3a24',22,'Magda shouts a different day each time you ask. Heals 9.',{food:9});
+I('smokecheese','Smoked cheese','bread','#d98a2e #7a4018',26,'It hung next to the herring for a month. Only one of them learned anything. Heals 10.',{food:10});
+I('starbun','Dropped bun','bread','#e0a04e #fff0c8',14,'Una drops every one from the top step, for luck. Star shaped, afterwards. Heals 7.',{food:7});
 I('peartart','Pear tart','bread','#e6c84a #c98a4a',26,'Six slices, perfectly straight. Heals 11.',{food:11,perk:{text:'Steady hands: you hit straighter for two minutes.',acc:4,ticks:200}});
 I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10,perk:{text:'Warm all the way through: better armour for a minute.',arm:3,ticks:100}});
 I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13,perk:{text:'Glints turn up twice as often for two minutes.',luck:true,ticks:200}});
