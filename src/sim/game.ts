@@ -161,7 +161,7 @@ export class Game {
     const now = this.lesson(), st = this.stepOf(QUEST.cradle), w = this.world, tell = (why: string, gap = 0) => { if (this.s.ticks < this.strayed) return; this.strayed = this.s.ticks + gap; this.emit('astray', {why, todo: st.log}); }; if (verb === 'look') return false;
     if (t.k === 'obj') { const o = w.byId.get(t.id); if (!o) return false; if (o.def.gate && !o.open) { tell('That gate is shut until you have done what comes first.'); return false; } const id = o.def.kind === 'fish' ? 'sprat_f' : o.def.id, first = QUEST.cradle.steps.findIndex(x => x.at && 'obj' in x.at && (x.at.obj === id || x.at.obj === '@' + o.id)); if (first > now) { tell('Good eye, but that comes later.'); return true; } return false; }
     if (t.k === 'mob') { const b = this.mobs.find(b => b.uid === t.id); if (b && now < (b.def.id === 'cagerat' ? 19 : 26)) { tell('Not yet! You have not been shown which end to hold.'); return true; } return false; }
-    if (t.k === 'tile') { const mk = this.marker(), m = this.me; if (!mk) return false; const near = cheb(m.x, m.z, mk[0], mk[1]) < 5, len = (x: number, z: number) => w.path(x, z, (a, b) => cheb(a, b, Math.round(mk[0]), Math.round(mk[1])) <= 1)?.length ?? 999, a = len(m.x, m.z), b = len(t.x, t.z); if (b > a + (near ? 9 : 7)) tell(b === 999 ? 'You cannot get out that way. Not yet.' : 'That is not the way to the mainland.', 12); }
+    if (t.k === 'tile') { const mk = this.marker(), m = this.me; if (!mk) return false; const near = cheb(m.x, m.z, mk[0], mk[1]) < 5, len = (x: number, z: number) => w.path(x, z, (a, b) => cheb(a, b, Math.round(mk[0]), Math.round(mk[1])) <= 1)?.length ?? 999, a = len(m.x, m.z), b = len(t.x, t.z); if (b > a + 7 && !(near && b < 999)) tell(b === 999 ? 'You cannot get out that way. Not yet.' : 'That is not the way to the mainland.', 12); }
     return false;
   }
   /** are you inside the rat cage? */
@@ -636,7 +636,11 @@ export class Game {
   /** the ladder to take first, when a place is in another part of the map */
   via(p: Pt) { return this.world.ladder([this.me.x, this.me.z], p); }
   /** no quest on, but a job for the Watch: the nearest one of them, or whoever is going to pay you */
-  private wantedAt(): Pt | null { const b = this.s.bounty; if (!b || this.s.map !== 'windreach') return null; if (b.n >= b.of) { const n = this.npcs.find(n => n.p.id === b.by); return n ? [n.x, n.z] : null; } let best: Pt | null = null, far = 1e9; for (const m of this.mobs) if (m.def.id === b.mob && !m.dead) { const d = Math.hypot(m.x - this.me.x, m.z - this.me.z); if (d < far) { far = d; best = [m.x, m.z]; } } return best; }
+  /** somebody has asked for something small and you are on it: pears for Wilmot */
+  picking() { return !!this.s.flags.pearjob && this.s.map === 'windreach'; }
+  /** the quest to begin with, until you have begun one: everybody and everything names the same one */
+  first() { return QUESTS.some(q => !q.tutorial && this.s.quests[q.id]) ? undefined : QUESTS.find(q => !q.tutorial && this.ready(q)); }
+  private wantedAt(): Pt | null { const b = this.s.bounty; if (!b && this.picking()) { if (this.count('stillpear') >= 12) { const n = this.npcs.find(n => n.p.id === 'wilmot'); return n ? [n.x, n.z] : null; } let best: Pt | null = null, far = 1e9; for (const o of this.world.objs) if (o.id.startsWith('pear_tree') && !(o.out > this.s.ticks)) { const d = Math.hypot(o.x - this.me.x, o.z - this.me.z); if (d < far) { far = d; best = [o.x, o.z]; } } return best; } if (!b && this.s.map === 'windreach' && this.s.made) { const q = this.first(), n = q && this.npcs.find(n => n.p.id === q.giver); return n ? [n.x, n.z] : null; } if (!b || this.s.map !== 'windreach') return null; if (b.n >= b.of) { const n = this.npcs.find(n => n.p.id === b.by); return n ? [n.x, n.z] : null; } let best: Pt | null = null, far = 1e9; for (const m of this.mobs) if (m.def.id === b.mob && !m.dead) { const d = Math.hypot(m.x - this.me.x, m.z - this.me.z); if (d < far) { far = d; best = [m.x, m.z]; } } return best; }
   marker(): Pt | null { const q = this.tracking(), p = q ? this.markFor(this.aim()) : this.wantedAt(); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
   /** the very thing the marker is about, so that it can be lit up */
   pointing(): Target | null {

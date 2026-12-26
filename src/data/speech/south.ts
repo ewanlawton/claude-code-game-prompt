@@ -64,8 +64,8 @@ again Round and round! That’s how you get a noose!
 - Then where IS she?
 >c Did anybody see it afterwards?
 - One of the Watch brought me the bottom three rungs. She’d found them up by the wall. Cut, not snapped. Cut clean. From above.
-? What’s Nan like?
-- Best hands on the dock. I’ve seen her mend a net with her eyes shut, talking. She leaves one hole in every one. She says it’s so there’s a way home.
+? Who mends a net best on this dock?
+- Nan. Best hands we’ve got. I’ve seen her mend a net with her eyes shut, talking. She leaves one hole in every one. She says it’s so there’s a way home.
 ? Got any advice?
 - Bowline for boats, reef for parcels, granny for people you don’t like. And never tie anything while you’re cross. It remembers.
 ? What d’you think of us lot?
@@ -92,7 +92,7 @@ again Same as before. Only browner.
 ? Why did you smoke your hat?
 - It fell in. Came out lovely. A clerk ate it. Said it wanted salt.
 - (sad) That was my dad’s hat. I didn’t like to say. He’d finished it by then.
-? What do you make of Osbert?
+? Two people on one street, both cooking fish?
 - He fries. I smoke. We don’t discuss it. It’s like two priests. *cough* His chips are very good. If you tell him I said so I’ll cure you.
 ? Doesn’t the smoke bother people?
 - There’s no wind, see. It goes straight up. Dead straight. You could hang a coat on it. And then it gets to a certain height and stops, like there’s a lid. *cough* I don’t look at it much. #ways_lid
@@ -117,7 +117,7 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 - That’s right. That’s what I say. I say it to him every night.
 ? How long have you had it? #still_maggs
 - Ten years. TEN years I’ve been trying to melt that thing, and I’m nearly out of swearing.
-? What do you think of Bram?
+? Do you and Bram ever talk shop?
 - He makes a sword like he’s writing a letter. I make an anchor like I’m having a row. He came and stood in my door once, for an hour. Said “Hm.” I’ve had it framed. In here.
 ? What happened to your eyebrows?
 - Which ones?
@@ -228,7 +228,7 @@ again That’s a question with a handle on both sides. Somebody else has got the
 - (happy) Fourteen stone. That’s what it WEIGHS. ...They know it’s here. That’s nice, isn’t it? Being expected.
 ? What do you hear about the rats?
 - They’ve got a system. I respect it. They steal a crate, they sign for it. I’ve got the chits. The foreman does a lovely signature. It’s an R.
-? What do you make of Minnow?
+? Who’s the small one with the receipts?
 - She holds me up on Tuesdays. I give her a fish, and she gives me a receipt. I lift her up so she can see over the edge. She’s looking for a sea. I say it’s behind that one.
 ? What’s it like, falling?
 - * He asks it before you do, and then he waits, as if he has all day. He has.
@@ -254,7 +254,7 @@ again Round we go. That’s how you make a net.
 - (laugh) It’s not wise, love. It’s sixty years. It’s a sore wrist.
 >c Twyla says you leave one hole.
 - Does she, the tattletale? It’s so there’s a way home. A net with no way out’s a wicked thing.
-? What’s Gerald like?
+? How do you know it’s Gerald on the steps?
 - Loud boots. Whistles. He’s got a whistle, he does two notes on it when he’s at the bottom of the steps, so I can put the potatoes on.
 - He says “I’m only going to look at the water.” I say “it’ll still be there tomorrow”. (laugh) That’s the only time I ever won.
 >k He sounds lovely.
@@ -269,8 +269,8 @@ again Round we go. That’s how you make a net.
 - (happy) There’s a good soul. Now, hold this end.
 >c Then why do you put up the notices?
 - Because he might be able to read them. I don’t know what he can do now. Nobody’s ever said what the river does with them.
-? What do you think of Brannagh?
-- She chalks her line and shouts at the sky. She lost her mother off that wall. We don’t talk about it. We sit there of a Sunday and don’t talk about it for hours.
+? Who do you sit with of a Sunday?
+- Brannagh. She chalks her line and shouts at the sky. She lost her mother off that wall. We don’t talk about it. We sit there of a Sunday and don’t talk about it for hours.
 ? What do they say about the tide?
 - “Falls,” they say. “One who falls.” It was my gran’s word for low water. The fall. When the fall goes out it takes what it’s owed, and when it comes in it brings back what it can spare. #page_nan
 
@@ -309,7 +309,7 @@ again (quiet) That’s been in the pan twice already.
 - (quiet) I’ve got a different one every night. It’s never been the feet.
 ? Do you get a turn at the range?
 - (quiet) At four in the morning. I come down in my socks, and I do one chip. Properly. Then I sit with it.
-? What do you make of Ned?
+? Does one herring really take Ned eight hours?
 - (quiet) He takes eight hours. For a herring. I had one of his at Still Supper, and I had to go outside. ...Don’t tell him.
 ? What would you ask for, if you could fall somewhere?
 - (quiet) A kitchen. You all come down in hay. Who’s aiming? Somebody ought to have a word.

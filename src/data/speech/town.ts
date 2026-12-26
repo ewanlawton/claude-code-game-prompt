@@ -106,7 +106,7 @@ again Hm. Same as last time.
 - Four. “I heard you, and I’m not going to answer.”
 >h Hm.
 - (happy) That was nearly a six. Six is “good weld”. You keep practising.
-? What’s Dorrit like?
+? The one who brings your ore. What’s she like?
 - Loud.
 - She brings the ore herself. She could send the cart. Forty years, she’s never sent the cart. I don’t know what that means and I’m not going to ask.
 ? Is Maggs a better smith than you?
@@ -281,11 +281,11 @@ again Ask me tomorrow. I will not know then either, but I will not know it diffe
 - I said that to a man with a lighthouse. He believed me. I send him a spoon now and then.
 >h You’ve got the sheep.
 - (laugh) They count me at night. If the number is ever wrong, I would like to think they would mention it.
-? What do you make of Aldo?
+? Does Aldo really charge you to stand in a boat?
 - He charges me a coin to stand in a boat and gives it back when I step out. We have done this all summer.
 - It is the same coin. I have marked it. I think it may be the most honest business in this town.
-? What do you make of Tobin?
-- He guards the way in from the south and tells everybody that nobody comes in from the south. I wave to him every time.
+? Who do you keep waving at?
+- Tobin. He guards the way in from the south and tells everybody that nobody comes in from the south. I wave to him every time.
 - He waves back. Then he writes down “nobody”. I am very proud of being his nobody.
 ? What was the question all nine of you asked? [heard:star:juno]
 - (sly) You want me to give you your own question? That is like buying your own hat.
@@ -327,7 +327,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 - (laugh) I’d give her double. I’d give her the SHOP.
 >c Who bought it?
 - A small woman with a big basket. I only saw the basket. It could be anybody. It could be half of Southbank.
-? What do you think of Isolde?
+? Has Isolde seen your certificate?
 - (cross) That woman sells pebbles with a straight face! It’s a disgrace to a noble trade!
 >h You’ve got a drawing of her stall.
 - It’s research! It’s competitive... why, is it a good likeness? I couldn’t get the hands.
@@ -388,7 +388,7 @@ again Asked twice. That’s either an interrogation or you’re lonely. Go and s
 - She’s found every lost thing in this town for six years and never put in one report. I read her face instead. It’s all there.
 >h She got lost in High Town.
 - (sly) She got lost behind the vane. At midnight. Next to the only grate in High Town. I did wonder what she was following.
-? What do you think of Councillor Maud?
+? Do you trust Councillor Maud?
 - (cross) She smiles with all the doors shut.
 - She’s frightened. I’ve seen her check a sleeping person’s hands. I never found out for what.
 ? What did you mean, looking the same? [done:cell]
@@ -437,7 +437,7 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 - She mended it with a door. Not a good door. I’ve got a hinge in my ceiling now. On warm nights I open it.
 >c Where did she go?
 - Council’s cart came for her. You’ve all got to start in the proper straw. She waved out the back with my loaf and my rope. She said she’d send the rope back.
-? What do you make of Gunnel?
+? Is Gunnel any good with an axe?
 - (laugh) He’s sold axes for thirty years and he holds one like it’s somebody’s baby! I’ve never let on. Don’t you either.
 ? Does Una buy your flour?
 - Three sacks a week, middle of the night. That woman’s up before the dough is. Never says a word about where she’s from.
@@ -715,10 +715,10 @@ again You asked. I answered. It’s hanging up there with the others.
 >c Can I see the wet one?
 - * He opens the drawer a crack. He closes it again.
 - Not when you’re stood there. It turns to point at you. It’s only ever done that with your sort. #fall_tool
-? What do you make of Bram?
-- He makes them, I name them. He gave me a pick once and said “hm”. So that’s what it’s called.
-? What do you make of Corvin?
-- Borrowed a saw in the spring. Brought it back painted silver with a certificate.
+? Why is that pick called “Hm”?
+- Bram makes them, I name them. He gave me a pick once and said “hm”. So that’s what it’s called.
+? Why is that saw silver?
+- Corvin borrowed it in the spring. Brought it back painted silver with a certificate.
 ? What do your customers ask for most?
 - Drops? Axe, pick, rod, in that order. Then they stand there like they’ve forgotten something. I say, “That’s everything.” They say, “Is it?”
 
@@ -943,6 +943,11 @@ again Same answer, same smile! I do not run out of either!
 - (happy) Oh. Now I have got sash in my eye.
 >c What happened to him?
 - He walked off south. I never found out his number. I look for him in Odda’s doorframe. I think he is 3,870. He had a nice voice.
+? What should I do first? [!on:mill,!done:mill]
+- Tamsin, at the mill! It stopped turning last Monday, and she has been hitting it ever since! Start there!
+? What should I do now? [done:mill]
+- Anybody with a gold mark over their head needs help! It pays! There are speeches!
+- If you would rather have no speeches, there are four Paths in your Quests tab. Small jobs. Small prizes. Nobody cries.
 ? Who should I meet first?
 - Odda, for a chair. Bram, for a sword. Hollis, for perspective. And Fitch! Everybody should meet Fitch, briefly, near a towel.
 ? What is the step you keep warning us about?

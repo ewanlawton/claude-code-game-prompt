@@ -75,7 +75,7 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 - He keeps other people’s boxes. I keep one empty jar. You decide...
 ? Is it hard, being seen?
 - I had two years of nobody noticing I hum. It turns out I hum all the time. Maudie’s been so polite about it...
-? What do you think of the Fallen?
+? Would you have liked it, where I’m from?
 - You come from a place nobody can see into. I think I’d have liked it there. Was there... could you see your hands?
 
 @maudie likes=kind hates=blunt
@@ -151,8 +151,8 @@ again I answered. It did not make much of an impression. I am used to it.
 - Bletherspit. In my eye.
 ? How long has Rain been at lunch? #still_cuthbert
 - Since the spring. This spring. It must be this spring. I am still on the same box of tea. It is a very large box of tea.
-? What do you make of Tibb Fallow?
-- We share a corridor. We nod. In a good week I nod twice. He once told me I was “barely there” and I believe it was the nicest thing he had.
+? Who’s that you nod to in the corridor?
+- Tibb Fallow. We share a corridor. In a good week I nod twice. He once told me I was “barely there” and I believe it was the nicest thing he had.
 
 @ottilie likes=blunt hates=curious
 hi Quietly. I can hear you deciding to say something.
@@ -253,7 +253,7 @@ again DO I LOOK LIKE AN ECHO? ...LIKE AN ECHO?
 - (laugh) They do. Flat out, and no brakes.
 ? How do I choose armour?
 - WHAT’S HITTING YOU? If it’s teeth or clubs, wear metal. If it’s arrows, wear metal and move. Magic goes through metal like a rumour. Wear cloth and look sorry.
-? What do you make of Bram?
+? Has Bram ever said more than “Hm”?
 - Finest smith in the city. I’ve told him so. He said “Hm.” I said “Is that a yes?” He said “Hm.” We’ve been in talks since the spring.
 ? Were you a soldier?
 - Thirty years on the wall. Every night I shouted “WHO GOES THERE?” ...Nobody ever did.
@@ -390,7 +390,7 @@ again You’ve had that, and it’s wilted.
 - Nobody orders for that one. I put the leftovers there on a Sunday. It’s a funny thing. They last. A fortnight, three weeks. As if nobody’s told them. #one_flowers
 ? Can flowers really hear?
 - Sorrow lilies can. Say something untrue and a petal drops. I had a couple come in to choose wedding flowers. I was sweeping till four.
-? What do you make of Hedley?
+? What happened to Hedley’s swan?
 - He cut a hedge swan so lovely I cried, and then he cut it square and I cried again. I said “Hedley, why?” and he said “Mabel.” That’s all he said. “Mabel.”
 
 @decimal likes=kind hates=cheeky
@@ -453,7 +453,7 @@ again Answer unchanged! Been guarding it all day!
 ? What did your mother say when you stopped her?
 - She said “It’s me, Brian!” I said “That’s what they’d SAY!” Asked for her pass! She’d MADE one! With a little drawing of me on it!
 - (happy) Still got it! Excellent likeness!
-? What do you think of Warden Ilse?
+? Why’s the Warden’s window dark at four?
 - Best officer in the city! Sleeps now! Good! I do the four o’clock round past her window, and there used to be a light!
 ? Did we really come over your wall?
 - You lot came OVER my WALL! Two hundred years of wall! OVER it! I’ve had it made slightly taller!
@@ -468,7 +468,7 @@ bye Lovely. See you next time round.
 bye Mind that... no, it’s fine. It was a shadow. It was a good one, though.
 again We’ve had this chat! I liked it. Let’s have it again on Friday.
 again Did I say? I think I said. I was looking at a bird.
-? What’s it like guarding a vane?
+? What do you say to a weather vane all day?
 - It’s dead peaceful. I say “evening”. It doesn’t say anything. I say “that’s fair”.
 >h Has it ever tried to escape?
 - (laugh) Once! I dreamt it! It went “cheerio, Dobbs” and flew off! I got to the end of the dream and I’d been SACKED.
@@ -513,7 +513,7 @@ again You’ve been over that bit. It’s starting to show.
 - On my window sill. If you put it to your ear, you don’t hear the sea. You hear somebody else, listening.
 ? Do you miss the rain?
 - It’s the smell. That’s what I tell folk. It isn’t. It’s that when it rained I could stop. I’d stand in the shed and nobody could say a word to me.
-? What do you make of the Fallen?
+? Did one of us really land in your flowers?
 - One of you came down in my dahlias. Got up, looked about, and said, “Oh, it’s all in rows.” And cried. I’ve kept them in rows.
 
 @perpetua likes=kind hates=cheeky
@@ -550,7 +550,7 @@ again Again? How energetic.
 ? Tell me about the Glasslands. #lands_glass
 - My cousin Araminta married a man there. She writes: “Everything breaks. Bring socks.” One is not to raise one’s voice after dark. The ground rings.
 - In the last letter she said that it had started to ring back. One supposes she meant it kindly.
-? What do you think of the Fallen?
+? Why do you stare at us so?
 - You arrive with nothing, before a great many people, in dreadful clothes. And you get UP. ...One finds one cannot stop thinking about it.
 
 @oswin likes=curious hates=cheeky

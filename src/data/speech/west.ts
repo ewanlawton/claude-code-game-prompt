@@ -109,7 +109,7 @@ again It only goes round so many times, and then you’ve got to reel it in.
 - My mum did the frames, my dad did the tails, and I did the falling off roofs. They’re both upstairs. They’re on the same string. They’d have a fit if they weren’t.
 ? Is Granny Thimble a friend?
 - She brings me eggs and tells me I’m wasting my life. She’s got her own one picked out. It’s yellow. She’s had me redo the tail twice.
-? What do you make of the Fallen?
+? Why do you look at me like I’ve come from somewhere?
 - You come from where they’re all trying to get to. I look at you lot and I think, was it nice? Did you see anybody?
 >k I wish I could tell you.
 - That’s all right. I ask everyone. It’s only so they know somebody asked.
@@ -140,7 +140,7 @@ again I’m old. I haven’t got the time to say it twice. You’re using it up.
 - I’m scared it IS, and she never came down for a cup of tea.
 ? How long has the wind been gone? #still_thimble
 - Since the spring. This one. I’d just had the washing out. ...Don’t look at me like that. I know when my own SPRING was.
-? What do you make of the Fallen?
+? Has one of us ever landed on you?
 - One came through my henhouse. Six eggs in one go. He stood there with yolk on his ears and said “sorry, are these yours?” I said “that’s six pence”. He’d been alive a MINUTE and he’d no pockets. I took a sock.
 ? Have you got a kite picked out?
 - Course I have. Yellow. I’m not going up in BEIGE. I’ve told Ivo, I want a long tail and a bell on it, so they know I’m coming.

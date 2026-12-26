@@ -257,7 +257,7 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - Purple. It’s coming back. It’s been coming back since before my knees went. I’ve got a whole shelf.
 >h Bet you a coin it isn’t.
 - (cross) You’re young. Purple has a long stride.
-? What’s Hettie like as a neighbour?
+? Do you and Hettie get on?
 - She calls my silks “the bedding”. When I had the cough she left soup behind the green velvet, and told me the cat had done it. There isn’t a cat.
 
 @morrow likes=cheeky hates=curious
@@ -309,7 +309,7 @@ again Ooh. Twice. Now you’re only fishing.
 - Hold this one. Go on. ...Feel it tug? That’s a hill, asking for it back. You tell me what’s fake.
 >c Is there one you’d never sell?
 - (quiet) There’s one I made for me. For a particular... anyway. It doesn’t work. It’s been six years. Perhaps he’s wearing one of his own.
-? What do you think of Corvin?
+? Is Corvin’s glass real, then?
 - (cross) A fraud. A peacock. He blew on a wet pebble and told a bishop it was “breathing”.
 - * She laughs, puts her hand over it, and is a stern woman again.
 >h You like him.
@@ -357,8 +357,8 @@ again You’ve. Heard it.
 - (happy) That’s the first sensible thing. Anyone’s said about it.
 ? What are you waiting for?
 - One shot. Something quick. That knows I’m here. The straw man’s very good but. His heart’s not in it.
-? What do you think of Brannagh?
-- She threw a boathook at a rat. Thirty paces. From a chair. I took a day off. To think about it.
+? Who’s the best shot you ever saw?
+- Brannagh. Threw a boathook at a rat. Thirty paces. From a chair. I took a day off. To think about it.
 ? Could you hit somebody falling?
 - (cross) I’ve worked it out. That’s not the same. As wanting to. ...Two arrow lengths ahead. And you’d have to not be looking at their face.
 
@@ -429,8 +429,8 @@ again Same answer. My knees went up and down for that, you know.
 >h “Reconnoitring.”
 - * He writes that down very fast.
 - You never saw me do that.
-? What do you think of Constable Muddle?
-- Couldn’t find a wall if she leaned on it. I share a hut with her. She comes in every night with her helmet full of something, and shoves it under the bed, and says “don’t ask”. So I don’t. I’m off duty.
+? What’s it like sharing a hut with Muddle?
+- Couldn’t find a wall if she leaned on it. She comes in every night with her helmet full of something, and shoves it under the bed, and says “don’t ask”. So I don’t. I’m off duty.
 ? Have you always been a constable?
 - Gravedigger’s boy, me. In a town that sends its dead up on KITES. Nobody told me. I got there with my own shovel and everything. #kites_reed
 ? How do the Fallen get on here?
@@ -532,7 +532,7 @@ again I’d answer. ...But I already did, so I’ve got that in hand.
 - Does he? ...I dreamed about humming. I thought that was the goat.
 ? Which is the best bench?
 - Pond bench for thinking. Chapel wall for not. Market for faces. ...There’s one up in High Town facing the vane, and nobody will sit there after dark. Dobbs says it’s warm. I don’t want a bench that’s already warm.
-? What do you make of Ada?
+? How often does Ada go by?
 - Goes past a lot. ...Seventeen times, yesterday. ...I count them. I’ve started saying a thing each time, to make her slow down. Got her to stop for a whole pear on Friday.
 ? Will you go back to the river?
 - If it comes back. ...If it comes back, I’ll have to stop resting and find out if I’ve still got it. I’m not in a hurry about that river.
@@ -633,7 +633,7 @@ again (quiet) Same as I said, but quieter.
 - (quiet) Look at it. A whole day. Then buy Bess a ribbon, and then I’d have had it for a whole day AND got the ribbon.
 ? Does Bess know you like her?
 - (scared) SHH. Not you, barley. Well. Yes. You as well.
-? What do you think of the Fallen?
+? Are you frightened of me?
 - (quiet) You come down so hard, and you get up so soft. Barley’s like that. I think you’d get on.
 
 @bess likes=cheeky hates=kind
@@ -661,9 +661,9 @@ again Ask me something heavier!
 - She didn’t say! She spent the rest of it on a barrel she’d lifted. A BARREL. With a man in it!
 >b She might not be there.
 - (cross) She’s there. She owes me a barrel.
-? What do you make of Jory?
+? Does Jory always say it twice?
 - He says everything twice, so you only need to listen half the time. He’s soft as butter. He cried when we sold the ram. He cried when the ram came back.
-? What’s Col like?
+? Does Col ever speak up?
 - He whispers all day and then he snores like a plough. He gave me a barley grain last week and went red. I’ve got it in a tin. It’s got my chin.
 
 @ferrow likes=curious hates=kind
