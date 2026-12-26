@@ -49,7 +49,7 @@ const SHAPE: Record<string, (a: string, b: string, id: string) => Geo> = {
   scroll: (a, b) => { const g = G().as('cloth').box(.34, .44, .015, a, 0, 0, 0).cyl(.045, .045, .42, shade(a, .88), 0, .23, .02, 0, 0, 1.57, 9).cyl(.045, .045, .42, shade(a, .88), 0, -.23, .02, 0, 0, 1.57, 9).as('plain'); for (let i = 0; i < 5; i++) g.box(.24 - i % 3 * .05, .018, .008, b, i % 3 * -.02, .13 - i * .065, .012); return g.turn(0, .25, .12); },
   key: (a, b) => { const g = G().as('metal').tor(.11, .032, a, 0, .2, 0, 0, 0, 0, 13).cyl(.028, .028, .42, a, 0, -.12, 0, 0, 0, 0, 7).box(.12, .04, .035, a, .06, -.3, 0).box(.09, .04, .035, a, .045, -.22, 0); g.glow.ico(.045, b, 0, .2, 0, 1); return g.turn(0, .3, -.6); },
 };
-export const hasArt = (shape: string) => shape in SHAPE || ['sword', 'mace', 'axe', 'pick', 'rod', 'bow', 'staff', 'shield', 'arrow'].includes(shape);
+export const hasArt = (shape: string, id = '') => shape in SHAPE || !!(WARES[id] || PANTRY[id] || TURNUPS[id]) || ['sword', 'mace', 'axe', 'pick', 'rod', 'bow', 'staff', 'shield', 'arrow'].includes(shape);
 export function itemGeo(id: string): Geo { const it = ITEMS[id], [a, b = a] = it.c; reseed(id.length * 97 + id.charCodeAt(0)); const w = WARES[id] || PANTRY[id] || TURNUPS[id]; if (w) return w(a, b); const f = SHAPE[it.shape]; return f ? f(a, b, id) : held(id)!; }
 /** an item lying on the ground */
 const lying = new Map<string, T.Mesh>();

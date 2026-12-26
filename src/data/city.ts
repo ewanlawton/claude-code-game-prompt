@@ -76,7 +76,7 @@ function oldTown(k: Local) {
   road([[66,36],[62,37]], 1.1, PATH); road([[42,55],[46,53]], .9, PATH); road([[37,28],[33,31]], .9, PATH); road([[71,53],[72,50]], .8, PATH); road([[32,45],[32,43]], .8, PATH);
   [[54,36],[59,42],[62,50],[38,40],[43,50],[52,56],[51,48],[51,56],[25,62],[45,37]].forEach(([x, z]) => set(x, z, g(x, z) === COB ? COB : PATH));
   // the market
-  put('lantern', 49, 43, {id: 'lantern'}, 3, 3); put('noticeboard', 46, 38, {id: 'board'}); put('sign', 46, 54, {id: 'sign_town', rot: -.3}); put('stall', 54, 43, {}, 3, 1); put('stall_cloth', 54, 39, {}, 3, 1); put('stall_fish', 39, 45, {}, 3, 1); put('stall_veg', 45, 48, {}, 3, 1); put('stall_gem', 47, 39, {}, 3, 1); put('hearth', 47, 57); put('kitepole', 42, 44); put('feast', 41, 38, {}, 4, 1);
+  put('lantern', 49, 43, {id: 'lantern'}, 3, 3); put('namebench', 46, 44, {id: 'namebench'}, 2, 1); put('noticeboard', 46, 38, {id: 'board'}); put('sign', 46, 54, {id: 'sign_town', rot: -.3}); put('stall', 54, 43, {}, 3, 1); put('stall_cloth', 54, 39, {}, 3, 1); put('stall_fish', 39, 45, {}, 3, 1); put('stall_veg', 45, 48, {}, 3, 1); put('stall_gem', 47, 39, {}, 3, 1); put('hearth', 47, 57); put('kitepole', 42, 44); put('feast', 41, 38, {}, 4, 1);
   // the inn
   put('hearth', 41, 30); put('range', 46, 30, {}, 2); deco('counterlong', 43, 32, 0, 1); for (const x of [42, 43, 44]) k.solid.push([x, 32]); deco('table', 47, 33, .3, 1, true); deco('barrel', 48, 32, 0, 1, true); against('inn', 'n', 3, 'shelf'); against('inn', 'n', 4, 'clock'); deco('chair', 47, 34, Math.PI, 1); against('inn', 'w', 5, 'barrel'); deco('rug', 45, 34.6, 0, .8, false, '#8a3a2c'); against('inn', 'e', 5, 'pots');
   // the shops

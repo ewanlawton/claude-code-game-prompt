@@ -12,7 +12,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {PETS} from '../data/pets'; import {EVENING} from '../data/evening'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {PETS} from '../data/pets'; import {EVENING} from '../data/evening'; import {treats} from './treats'; import {BENCH} from '../data/treats'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -29,6 +29,7 @@ const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
 export {HAIRS, SKINS, TOPS, LEGS};
 HAIRS.forEach(([c, n]) => HAIR[c] = n); TOPS.forEach(([c, n]) => TOP[c] = n);
 
+const BARE = /\((?:happy|laugh|cross|sad|sly|scared|quiet|shout|loud|ask)\) /g, FACE = 'happy|laugh|cross|sad|sly|scared|quiet|shout|loud|ask', MID = new RegExp(`(?<=\\S) (?=\\((?:${FACE})\\) )`);
 export class Game {
   events: GEvent[] = []; world: World; mobs: Mob[] = []; npcs: Npc[] = []; loot: Loot[] = [];
   me: Mover & {act: string; path: Pt[]; /** on the way to a thing: the steps still to come */ ahead: Pt[]; /** 1 walking, 2 running */ gait: number; intent: Intent | null; queue: Intent[]; cd: number; work: number; combo: number; fight: number | null; /** seeing stars until this beat */ stun: number; /** whose pocket you were last in */ last: {id: string; until: number} | null; /** your swing, 0 to 5: glints caught one after another. Each step is a little more XP */ flow: number; flowAt: number; /** something has just missed you, so a sword answers */ wary: boolean; /** quick blows left from a tailwind */ swift: number; /** already told that the motes have run out */ dry: boolean} = {x: 0, z: 0, trail: [], face: 0, act: 'idle', path: [], ahead: [], gait: 0, intent: null, queue: [], cd: 0, work: 0, combo: 0, fight: null, stun: 0, last: null, flow: 0, flowAt: 0, wary: false, swift: 0, dry: false};
@@ -38,7 +39,7 @@ export class Game {
   constructor(public s: Save = newSave(), public rnd: () => number = Math.random) { this.enter(s.map, [s.x, s.z]); }
 
   // ---------------------------------------------------------------- basics
-  emit(t: string, o: object = {}) { this.events.push({t, ...o}); if (this.events.length > 400) this.events.shift(); }
+  emit(t: string, o: any = {}) { if (t === 'bubble') o.text = o.text.replace(BARE, ''); this.events.push({t, ...o}); if (this.events.length > 400) this.events.shift(); }
   say(text: string, c = '') { this.emit('log', {text, c}); }
   lvl(k: Skill) { return levelForXp(this.s.xp[k]); }
   levels() { return Object.fromEntries(SKILLS.map(k => [k, this.lvl(k)])) as Record<Skill, number>; }
@@ -62,7 +63,7 @@ export class Game {
   private spotOf(p: Person, leg: number): Pt { const sup = seatOf(this, p.id); if (sup) return [sup.x, sup.z]; if (p.later && this.lesson() < 99 && this.lesson() >= p.later[0]) return [p.later[1], p.later[2]]; const e = this.abed() && EVENING[p.id]; if (e) return [e[0], e[1]]; const d = p.day[leg]; return [d[1], d[2]]; }
   /** the hours when the stalls are packed up and the inns are full */
   abed() { return this.s.map === 'windreach' && (this.hour() >= 19.8 || this.hour() < 5.6); }
-  applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0) && !(o.id === 'gate_pen' && (now > 21 && now < 99 || now === 21 && !this.penned())); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; this.emit('flags'); }
+  applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0) && !(o.id === 'gate_pen' && (now > 21 && now < 99 || now === 21 && !this.penned())); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; const nb = w.byId.get('namebench'); if (nb) nb.gone = !f.bench; this.emit('flags'); }
   legOf(p: Person) { const h = this.hour(); let l = p.day.length - 1; p.day.forEach((d, i) => { if (h >= d[0]) l = i; }); return p.day.some(d => h >= d[0]) ? l : p.day.length - 1; }
 
   // ---------------------------------------------------------------- bag, gear, bank
@@ -267,7 +268,7 @@ export class Game {
     if (s.late && !this.s.flags[k] && h[k] && holds(this, s.late.when)) { this.s.flags[k] = true; learn(this, s.late.lore); this.emit('sound', {s: 'quest'}); return this.openLines(s.late.say); }
     const say = dark && s.night ? s.night : h[k] && s.again ? s.again : s.say; h[k] = (h[k] || 0) + 1; learn(this, s.lore); this.openLines(say);
   }
-  inspect(o: Obj) { const d = o.def; if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
+  inspect(o: Obj) { const d = o.def; if (d.id === 'namebench') return this.openLines([BENCH.look]); if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
   gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
 
   // ---------------------------------------------------------------- light fingers
@@ -317,7 +318,7 @@ export class Game {
     this.done(); m.act = 'pick';
     if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4));
     if (d.id === 'book') { this.emit('open', {panel: 'read', id: o.id.slice(5)}); return; }
-    if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]);
+    if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); if (d.id === 'namebench') return this.inspect(o);
     if (d.id === 'liar_p') return;
     if (d.id === 'mural') { this.s.flags.mural = true; return this.openLines(['note: Tiny painted people fall out of a painted sky. Below them, a long table is laid for one.', 'note: One of the falling people is not falling. That one is climbing back up.', 'note: Somebody has scratched a word underneath, over and over, in the same hand: SORRY.']); }
     if (d.id === 'hoard') { if (this.s.flags.hoard) return this.say('Empty, apart from one very smug shell.', 'look'); this.s.flags.hoard = true; this.emit('node', {id: o.id}); this.emit('sound', {s: 'rare'}); this.s.coins += 90; this.emit('parcel', {title: 'You open the river chest!', items: {kitestone: 2, hum_quartz: 1, bread: 3}, coins: 90}); for (const [i, n] of [['kitestone', 2], ['hum_quartz', 1], ['bread', 3]] as [string, number][]) this.give(i, n); return; }
@@ -490,7 +491,7 @@ export class Game {
   private fill(t: string) { return t.replace(/\{name\}/g, this.s.name).replace(/\{hair\}/g, (HAIR[this.s.look.hair] || 'odd') + (this.s.look.style === 'bald' ? ' once, now none' : '')).replace(/\{top\}/g, TOP[this.s.look.top] || 'odd'); }
   openLines(lines: string[], end?: () => void, choices?: Choice[]) {
     if (!lines.length && this.lastLine) { this.dlg = {lines: [this.lastLine], i: 0, end, choices, still: true}; this.emit('dlg'); return; }
-    const parsed = lines.map(l => { const i = l.indexOf(': '), who = l.slice(0, i); const m = /^\((\w+)\) /.exec(l.slice(i + 2)), w = l.slice(i + 2); return {who, mood: m?.[1] || (who === 'note' ? undefined : /!/.test(w) && /\b[A-Z]{3,}\b/.test(w) ? 'loud' : /!/.test(w) ? 'happy' : /\?$/.test(w) ? 'ask' : undefined), name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2 + (m ? m[0].length : 0)))}; });
+    /* a mood in the middle of a line is a change of face: it gets a box, and a tap, of its own */ const parsed = lines.flatMap(l => { const i = l.indexOf(': '), [first, ...rest] = l.slice(i + 2).split(MID); return [l.slice(0, i + 2) + first, ...rest.map(r => l.slice(0, i + 2) + r)]; }).map(l => { const i = l.indexOf(': '), who = l.slice(0, i); const m = /^\((\w+)\) /.exec(l.slice(i + 2)), w = l.slice(i + 2); return {who, mood: m?.[1] || (who === 'note' ? undefined : /!/.test(w) && /\b[A-Z]{3,}\b/.test(w) ? 'loud' : /!/.test(w) ? 'happy' : /\?$/.test(w) ? 'ask' : undefined), name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2 + (m ? m[0].length : 0)))}; });
     if (this.dlg) { this.dlg.lines.push(...parsed); const old = this.dlg.end; if (end) this.dlg.end = () => { old?.(); end(); }; if (choices) this.dlg.choices = choices; return; }
     this.dlg = {lines: parsed, i: 0, end, choices}; this.emit('dlg');
   }
@@ -517,7 +518,7 @@ export class Game {
     const q = this.offerFrom(p.id), c: Choice[] = [];
     if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', as: 'star', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, as: 'star', go: () => this.startQuest(q.id)}, {label: 'Not just now.', as: 'bye', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!], undefined, choices(this, p))});
     if (p.shop) c.push({label: 'Show me what you sell.', as: 'shop', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
-    c.push(...watchWork(this, p), ...orchardWork(this, p), ...lostFor(this, p));
+    c.push(...watchWork(this, p), ...orchardWork(this, p), ...lostFor(this, p), ...treats(this, p));
     for (const [q2, a] of p.ask || []) if (!this.s.heard['ask:' + q2]) c.push({label: q2, as: 'new', go: () => { this.s.heard['ask:' + q2] = 1; this.openLines(a, undefined, choices(this, p)); }});
     if (p.star && !this.s.heard['star:' + p.id]) c.push({label: 'What do you make of us lot?', as: 'new', go: () => { this.s.heard['star:' + p.id] = 1; this.openLines(p.star!, undefined, choices(this, p)); }});
     return c;

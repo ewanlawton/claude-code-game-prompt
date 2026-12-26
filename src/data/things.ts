@@ -64,6 +64,7 @@ S('humstone','Humming stone','humstone','Listen','It hums when the wind crosses 
 S('seam','Sealed seam','seam','Break open','A wall of rock, bricked up from the outside. The hum is loudest here.',{w:3});
 S('orderbook','Order book','orderbook','Read','Bram’s order book. Forty years of nails, and one sword.');
 S('cauldron','Sorrel’s cauldron','cauldron','Make soup','Bubbling in a language you almost speak.');
+S('namebench','Your bench','namebench','Look at','It has your name on it.',{w:2, solid:false});
 S('feast','Feast table','feast','Look','Long enough for the whole town, and their grudges.',{w:4});
 S('noticeboard','Noticeboard','board','Read','Mostly lost kites.');
 S('tally','Tally wall','tally','Read','Thousands of little scratches, in fives.');
