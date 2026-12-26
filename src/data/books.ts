@@ -3,6 +3,13 @@
  *  then the pages, with --- between them. #note writes a page in the journal (see lore.ts). Facts must agree with LORE.md. */
 export type BookKind = 'book' | 'letter' | 'list' | 'notice' | 'scratch';
 export const KINDS: Record<BookKind, string> = {book: 'A book', letter: 'A letter', list: 'A list', notice: 'A notice', scratch: 'Something scratched here'};
+/** the second look at something to read: before you have read it, and after */
+export const BOOK_AGAIN: Record<BookKind, [string, string]> = {
+  book: ['The bookmark is a dried fish, very flat. It is a long way from the end.', 'You have read it. You left it a little straighter than you found it.'],
+  letter: ['It has been folded so often that it opens by itself.', 'You have read it. You fold it the way it was, and it knows.'],
+  list: ['Half of it is crossed out. The other half is underlined.', 'You have read it. You feel that you ought to buy something.'],
+  notice: ['There are four holes in the corners and only three pins.', 'You have read it. It would like you to have read it sooner.'],
+  scratch: ['You put a finger in the marks. They fit a nail. A finger is too big.', 'You have read it. You look round to see if anybody saw.']};
 const TEXT = `
 = leaflet | notice | So You Have Fallen | The council | landing:bookcase
 Welcome! You have fallen. This is normal. It is the only way in.

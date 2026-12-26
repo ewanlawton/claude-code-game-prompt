@@ -215,6 +215,8 @@ const LAID: Record<string, string> = {
   net_e: 'bigbed 1,1+2x2 #a86a5a, larder n4~, stove n5, pigbasket 5,2, cookery 4.5,3+2 3.1416 #8a7a5a, armchair w3 .6 #a86a5a, basket 2,3~',
   // a coat with forty pockets, and what goes in them
   west_b: 'cot 1,1x2 #5a7a8a, stove n2, trunk n3 #5a7a8a, pocketcoat n4, workbench 3.5,3+2, stool e2~ 0, papers w3~, foldscreen 1,3 0 #8fb0b8, hanging n3~ #5a7a8a',
+  // bread for everybody, and one chair that is hers
+  cottage: 'breadrack n1, dresser w2, bookpile n5, fireplace e2, supper 3,2 #d9793f, stool 2.1,2.8~ 0, stool 3.9,2.8~ 1, sack s1, sack s5, basket s4~, rug 3,2.5~ #d9793f',
   // one long room, one long game, and nobody has ever moved the pins
   west_e: 'cot 1,1x2 #8a5a7a, basket n2~, hanging n3~ #8a5a7a, dresser e1, skittles 4.2,2.9~ @.85, sidetable w3, stool 3,3.4~ 0, broom e3~',
   // seven hens. They came with the house, or it came with them

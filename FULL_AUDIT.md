@@ -21,7 +21,7 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Graphics | 17 | 7.4 | 9.1 |
 | Characters and animation | 72 | 6.6 | 8.6 |
 | Interface | 30 | 7.0 | 8.5 |
-| Sound and music | 59 | 6.8 | 6.8 |
+| Sound and music | 59 | 6.8 | 7.7 |
 | Reasons to keep playing | 91 | 6.8 | 7.4 |
 | First ten minutes | 8 | 7.5 | 8.9 |
 | Technical | 8 | 6.9 | 7.1 |
@@ -646,7 +646,7 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | area:Mill Hill | Mill Hill | 8 | 9 | r3_x_mill (art critic 3) | half-faded brick near camera (r3_d3_f) |
 | area:The Harbour | The Harbour | 7 | 9 | r3_d2_e/f, r3_d3_e: crane, rat in a hat, stilts over cloud (art critic 3) | nothing big |
 | area:High Town | High Town | 8 | 9 | r3_d2_a/b (art critic 3) | bunting hangs at hero's face height; Great Vane blocks the view |
-| area:Southbank | Southbank | 6.5 | 7.5 | r3_d2_h: wide sandy strip, two benches (art critic 3) | something to look at along the dry river |
+| area:Southbank | Southbank | 6.5 | 8 | a5_n4, a5_n5, a5_d3, a5_k3: cobbled square, well, two stalls, bunting, bridge; the night version is lovely. South of the square (a5_n5) it is two roofs and an empty lawn | a landmark of its own that shows above the roofs, and something on the lawn (a5_n5): drain works, washing, a boat mended on trestles |
 | area:The Barley Fields | The Barley Fields | 7.5 | 9 | r3_d3_h, r3_w_night2 (art critic 3) | chafflings vanish, gold on gold |
 | area:The Far Orchard | The Far Orchard | 5 | 8.5 | r3_d4_a (art critic 3) | more than trees and one track |
 | area:The Walled Patch | The Walled Patch | 7.5 | 9 | r3_d4_b, r3_mob_tatter (art critic 3) | Hold |
@@ -1136,7 +1136,7 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | gfx:sky | Sky and clouds | 7 | 9.5 | r3_w_dusk (art critic 3) | Hold |
 | gfx:light | Light and shadow | 8 | 9.5 | r3_n1_a/d (art critic 3) | High Town square is dim beside Old Town |
 | gfx:night | Night | 8 | 9.5 | r3_n1_a/d (art critic 3) | High Town square is dim beside Old Town |
-| gfx:cave | Caves | 7 | 7 | r3_c_j, r3_c_o (art critic 3) | see weakest 1 |
+| gfx:cave | Caves | 7 | 8.5 | a5_s1, a5_s2, a5_y3, a5_u2: violet rock, orange torch pools, blue pool and drops; reads at once. The near wall becomes a big flat navy slab over a third of the frame (a5_v1, a5_y3) | break up the near slab with a rock edge or rim light, and give the floor more than one brown |
 | gfx:trees | Trees | 8 | 9 | r3_d3_a (art critic 3) | conifers are smooth green cones close up |
 | gfx:rocks | Ore rocks | 8 | 9.5 | every ore its own shape and colour (art critic 3) | Hold |
 | gfx:plants | Herbs | 7.5 | 9 | Each herb has its own flower (ac_v6, ac_y2) | - |
@@ -1157,7 +1157,7 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 |---|---|---|---|---|---|
 | chr:choice | Character maker | 7.5 | 9 | 8 faces, 14 or more hair, 10+ tops, 10 boots, live thumbnails (art critic 3) | see weakest 5 |
 | chr:face | Faces | 6 | 9 | portraits, r3_np (art critic 3) | Hold |
-| chr:skin | Dark skin in shade | 6 | 8.5 | r3_g_ruddle: dark face under a brim goes nearly black (art critic 3) | more bounce light on faces |
+| chr:skin | Dark skin in shade | 6 | 8 | a5_p_winna1200, a5_p_dov1890, a5_p_orla1890: eyes, nose and mouth all readable on the three darkest people I checked. Dov at dusk is close to losing the jaw and cheek against dark wood | a little cool rim or fill light on faces at dusk and indoors |
 | chr:hair | Hair | 7 | 9.5 | r3_n3 (art critic 3) | Hold |
 | chr:gear | Gear showing on you | 8 | 9.5 | r3_gear: every tier has its own outline (art critic 3) | quiver through cape |
 | chr:town | Telling townsfolk apart | 7.5 | 9.5 | r3_np: 72 people, no two alike (art critic 3) | Hold |
@@ -1281,71 +1281,71 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| tune:cradle | cradle | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:town | town | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:woods | woods | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:quarry | quarry | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:cliff | cliff | 7.5 | 7.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:meadow | meadow | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:fields | fields | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:hill | hill | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:gate | gate | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:patch | patch | 7.5 | 7.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:high | high | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:harbour | harbour | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:west | west | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:heath | heath | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:deep | deep | 6.5 | 6.5 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:sky | sky | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
-| tune:boss | boss | 7 | 7 | Own tune and own instruments. | A stronger hook, and a page that collects tunes you have heard |
+| tune:cradle | cradle | 7 | 8 | A minor music-box waltz, only 3 rhythms in 16 bars, clear question (ends on B) and answer (ends on A), lift to G and F in the middle; suits a sleepy jail | the last four bars should bring the opening E-C-A back; it never returns whole |
+| tune:town | town | 7 | 8 | G waltz, D-B-D / G-E, 16 bars with a held rest at the end; the loudest tune (avg -25.6 dB) and 61% kept on a phone. No bar is ever repeated, so there is little to grab hold of | repeat bars 1-2 at bar 9 or 13 so that it has a hook; this is the tune heard most |
+| tune:woods | woods | 7 | 8 | E minor with a bright A major chord (C#) on a reed over a drone; sparse, 40 s, ends on an empty bar. Uneasy and right for the place | one odd event, such as a bar where only the drone answers the tune |
+| tune:quarry | quarry | 7 | 7 | D minor work song, strong lift-and-drop beat, good climb to G5 in the third phrase. Opening phrase sits at D4-A4 (294-440 Hz) with the drum lower still: only 29% kept, avg -33.7 dB, 8 dB under the town | put the lead up an octave in round one or double it above; give the drum a wooden knock that a phone can play |
+| tune:cliff | cliff | 7.5 | 9 | C with an F#, long notes, reaches B5 then stops on an unresolved D: "Nobody has written the last bar" and it is true | the lute round falls 6 dB; bring it up |
+| tune:meadow | meadow | 6.5 | 8.5 | F major, C-F-G-A comes three times and then arrives home; steps 76%, the easiest one to hum | a surprise in the second half; it is very polite |
+| tune:fields | fields | 7 | 7.5 | quick D reel on a reed, lively. 12 bars at 126 is a 17 s round | four to eight more bars; the shortest full tune in a place where people stay and fight |
+| tune:hill | hill | 7 | 8.5 | G with a sudden F chord in bar 2, and the last bar goes silent before the pick-up note, as its caption says | a louder answer in the lute round |
+| tune:gate | gate | 6.5 | 8.5 | slow A to E leap, used four times, once moved up to C-A; grand, lonely, 48 s | lute round falls 4 dB; the end should stay open more than it does |
+| tune:patch | patch | 7.5 | 6.5 | E and F side by side is properly weedy, but four bars (one empty) make a 12 s round; avg -36.5 dB, nearly the quietest | eight more bars: let the weeds answer. Raise it 5 dB |
+| tune:high | high | 6.5 | 8.5 | D major dance; F#-F#-G-A-D returns three times, climbs to B; the clearest hook in the game | 7 of 16 bars use one rhythm; change two |
+| tune:harbour | harbour | 7 | 8 | A minor shanty at 138, rolls well, leaps to B5 in the second half | 7 of 16 bars are short-short-long-long, the same cell as Hill, Fields and West End; it needs its own limp or a shouted note |
+| tune:west | west | 6.5 | 7 | gentle C major, pleasant. Shares most with the Harbour (10 bars of matching rhythm, 5 matching four-step shapes); 7 bars of the same cell | a rhythm of its own, say a dotted sway or the tune starting off the beat |
+| tune:heath | heath | 6.5 | 8.5 | D minor whistle, same question twice, and the second time the answer jumps up an octave (bar 10). Best single idea here | more air between phrases |
+| tune:deep | deep | 6.5 | 7 | 58 beats, 1.6 notes a bar, E-F wail over a drone; a mood more than a tune, which is fair in a hole. 37% kept, avg -36.5 dB: on a phone it nearly is not there | move the drone's upper notes over 500 Hz and raise it 5 dB |
+| tune:sky | sky | 7 | 8 | music box in D minor, two rising arcs to A5, left hanging; 29 s suits a fall | nothing it badly needs; a last chord that lands with you |
+| tune:boss | boss | 7 | 7.5 | E minor against F at 138, 4.2 notes a bar, biggest leaps, C6 at the top, busiest drum. No bar comes back, so it is urgent but hard to hum. It does not change when the boss does | a two-bar riff that returns, and a second layer or key lift when the boss changes phase |
 
 ### Sounds (39)
 **Theirs:** Every action has its own small, dry noise.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| fx:tap | tap | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:open | open | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:close | close | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:chop | chop | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:mine | mine | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:smith | smith | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:fall | fall | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:pop | pop | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:fish | fish | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:pick | pick | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:get | get | 6.5 | 6.5 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:cook | cook | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:hiss | hiss | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:swing | swing | 6.5 | 6.5 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:shoot | shoot | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:cast | cast | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:crit | crit | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:hit | hit | 6.5 | 6.5 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:block | block | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:miss | miss | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:ouch | ouch | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:die | die | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:windup | windup | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:slam | slam | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:glint | glint | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:eat | eat | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:coin | coin | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:equip | equip | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:drop | drop | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:level | level | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:quest | quest | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:starfall | starfall | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:pet | pet | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:rare | rare | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:badge | badge | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:gate | gate | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:death | death | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:whoosh | whoosh | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:boom | boom | 7 | 7 | Made in code, varies a little each time. | Checked on a real phone speaker |
-| fx:talk | People’s voices | 2 | 2 | Silence when anybody speaks. | A soft mumble in each person’s own pitch |
-| fx:creature | Creature noises | 4 | 4 | Shared "die" and "hit". | A squeak, a rustle, a drip of their own |
-| fx:place | Sounds of a place | 6 | 6 | Wind (there is none), birds, market. | Fire, hammer, hens as you walk past |
+| fx:tap | tap | 7 | 8.5 | 35 ms tick at 1240 Hz falling, 97% kept, -35 dB: dry, small, will not tire | a hair of pitch variation |
+| fx:open | open | 7 | 8 | breath and note going up; partner of close | a little change of pitch from one time to the next |
+| fx:close | close | 7 | 8 | the same going down; a true pair | the same as open |
+| fx:chop | chop | 7 | 8.5 | bite, then two wooden notes at 610 and 1490 Hz, pitch varies +-6% | a duller last stroke before the tree goes |
+| fx:mine | mine | 7 | 8.5 | bell at 1480, click, three chips scattered at random | richer ore should ring higher |
+| fx:smith | smith | 7 | 7.5 | anvil ring at 1060/2960 for 0.8 s, clearly metal; -20.8 dB, 8 dB over chop and mine and it repeats on every blow | drop it 5 dB and make every third blow lighter |
+| fx:fall | fall | 7 | 5 | a tree lands at -33 dB on a phone, softer than the axe (-29). 6% kept. There is no crack or creak while it topples | 0.6 s of creak and a crack at 800-2000 Hz as it goes, then a leafy crash |
+| fx:pop | pop | 7 | 6.5 | the firework: low thump plus a hiss; -32 dB, 27% kept, so on a phone only a faint "tss" | a short falling crackle at 1-3 kHz |
+| fx:fish | fish | 7 | 8 | splash then two little plinks upward; 97% kept | size of the splash by size of the fish |
+| fx:pick | pick | 7 | 6 | -38.9 dB, the quietest action, 60 ms: a rustle you will miss | twice the level and a stalk "snap" |
+| fx:get | get | 6.5 | 7.5 | two notes up (E5, B5), clear. Used for dodges, quest steps and made items as well, so it means little | keep it for one thing; give the dodge its own sound |
+| fx:cook | cook | 7 | 6 | half a second of plain high hiss | pops and spits at random over it: the fire recipe already does this |
+| fx:hiss | hiss | 7 | 6.5 | the same hiss, longer and 7 dB louder | a falling pitch and a last sputter |
+| fx:swing | swing | 6.5 | 7.5 | short rising rush, -31 dB, 91% kept | one per weapon weight |
+| fx:shoot | shoot | 7 | 8 | string note at 840 falling, then air | a little change from shot to shot |
+| fx:cast | cast | 7 | 7.5 | rising sweep 480-1250 with air; the four spells have their own landings, which is the good part | its own start for each spell |
+| fx:crit | crit | 7 | 8.5 | the ordinary blow plus a high ring; 3 dB over it and longer; you would know it blind | bigger gap between them for the mace |
+| fx:hit | hit | 6.5 | 8 | seven weapons by six materials, all distinct by nature; straw crackles, stone rings, the sword is bright. The bare mace blow is 40 ms and -28 dB | fists on fur (-32 dB) need 4 dB; swords on cloth and on fur are too close |
+| fx:block | block | 7 | 8.5 | wood clack with an iron ring; 97% kept | none urgent |
+| fx:miss | miss | 7 | 7.5 | 60 ms of falling air; honest and small | two or three versions |
+| fx:ouch | ouch | 7 | 8 | slap plus two mouth-like notes sliding down; clever and clear | always the same person; follow the player's body and voice |
+| fx:die | die | 7 | 7.5 | falling whistle then a small ghost note upward; and every beast adds its own last noise | the shared whistle on every kill will tire; cut its level by a third for small beasts |
+| fx:windup | windup | 7 | 8 | 1.7 s climbing growl with a 480-1320 Hz line a phone can carry; a real warning | end on a click at the moment to move |
+| fx:slam | slam | 7 | 5 | the boss's big hit measures -30.9 dB on a phone: softer than a coin (-26.4) or putting on a hat (-25.6). 8% kept; the deep thump makes the limiter push the rest down | halve the thump, add a crack at 900-1800 Hz and rubble twice as loud; aim for -20 dB |
+| fx:glint | glint | 7 | 7 | three-note sparkle, pretty; -18.8 dB, as loud as a level-up nearly, for a small bonus while gathering | down 6 dB |
+| fx:eat | eat | 7 | 7.5 | three crunches, each brighter, 96% kept | a gulp for drinks; soup should not crunch |
+| fx:coin | coin | 7 | 7 | two pings at 1900 and 2500; plainly money. One coin or a thousand sound alike | more pings for more money |
+| fx:equip | equip | 7 | 7.5 | cloth, a buckle ring and a knock | metal, leather and cloth versions |
+| fx:drop | drop | 7 | 7.5 | knock with a small bounce | none urgent |
+| fx:level | level | 7 | 9 | each of twelve skills has its own four-note call, brass and bells, 1.7 s, -17.5 dB, music bows out | longer version at 10, 20, 30 |
+| fx:quest | quest | 7 | 8 | 3.7 s brass tune with four chords and a sparkle; a proper reward. It also plays when a quest STARTS and when you leave the maker | a short questioning version for the start |
+| fx:starfall | starfall | 7 | 8.5 | long fall 2400 to 380 Hz, thud, three bells; you can see it | distance: quieter when far |
+| fx:pet | pet | 7 | 7.5 | two rising "oo" notes; cute | one per kind of pet |
+| fx:rare | rare | 7 | 8 | seven bright notes up in E, the loudest thing in the game (-15.3); it says "look!" | a last chord that hangs, so that it is an event and not a run of notes |
+| fx:badge | badge | 7 | 9 | the bell climbs a step with each of the nine badges; you hear your progress | the ninth should finish the tune |
+| fx:gate | gate | 7 | 8 | six notes stacked over 3.6 s with falling bells. The first second is all under 450 Hz, so a phone starts late | double the first three notes an octave up |
+| fx:death | death | 7 | 8.5 | four brass notes down in D minor, low chord, thud; short, sad, slightly pompous: right | none urgent |
+| fx:whoosh | whoosh | 7 | 6.5 | 1.6 s of filtered noise, no shape; used for all travel | a note inside it, and a different end for arriving |
+| fx:boom | boom | 7 | 7.5 | -24 dB, crack and rumble; carries much better than the slam | borrow it for the slam |
+| fx:talk | People’s voices | 2 | 6 | mumble pitched for man, woman, child, with real moods (sad is slower, scared is quicker). But -41 to -47 dB against the town tune's average of -26: under the music by 15 dB or more | four times louder, music down by half while a speech box is open, and steadier vowels so that it sounds like a mouth |
+| fx:creature | Creature noises | 4 | 7 | 19 voices, each with idle, hurt and dying; the cat, hen and door are plain in the sound pictures. The two crows, two hogs and two ghosts are near twins; hurt cries (-30 to -37) hide under the blow that causes them (-22 to -28) | delay the hurt cry by 80 ms and raise it 6 dB; give the big one of each pair a different rhythm, not only a lower note |
+| fx:place | Sounds of a place | 6 | 5.5 | good list: gulls, owl, doves, distant hammer, clocks, fires, stereo sides, floors that differ. But footsteps are -52 to -61 dB, crickets -49, creaks -52, bees -48: 20 dB and more under the music. No murmur in a crowded market, no cave drips, no leaves | footsteps up 15 dB, the rest up 8, a crowd murmur, a cave drip, and let the music rest now and then so that they get a turn |
 
 
 ## Reasons to keep playing
