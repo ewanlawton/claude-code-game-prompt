@@ -4,6 +4,13 @@
 
 This is a single-player game saved on the device. There is no server and no real multiplayer. Accounts exist on one phone only: they cannot be used on another phone, and a lost password cannot be reset. The other newcomers are computer characters.
 
+## Now: the full audit (started 26 December 2026)
+The live brief is `full-game-audit-prompt.md`, with the speech and lore rules of `critique-and-deepen-prompt.md` folded in. Both are kept out of this public repository.
+- The starting point is commit `56421ae` (build `stage1-g`), tagged `before-audit` on the build machine.
+- **Steps 1 to 3 done:** 1,001 things listed and scored in `FULL_AUDIT.md`. `npx tsx tools/audit.ts [changes.txt]` updates scores and fails if anything in the game has no line.
+- **Next:** `LORE.md`, then round 1.
+- **Rounds planned:** 1 broken things and the talk box. 2 speech for the main people. 3 the rest of the town, overheard talk, examine lines. 4 books, journal, secrets. 5 control and combat feel, skills and useless items. 6 rooms, pictures, movements, menus. 7 onwards: whatever scores lowest.
+
 ## Not proven yet
 - This build has not been run on a real iPhone. Speed, the on-screen keyboard over the login boxes, and how the films feel need checking there.
 - Tutorial time is worked out, not timed with a person: about 10 minutes if you read everything, plus about 15 seconds of falling and 20 seconds of farewell.

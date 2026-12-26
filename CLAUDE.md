@@ -3,7 +3,7 @@
 Original old-school 3D RPG for iPhone (landscape). TypeScript, Vite, Three.js. The owner does not code: use plain English.
 
 ## Read first
-At the start of every session and every round, re-read `evolve-the-game-prompt.md`, `EVOLVE.md` and `PROGRESS.md`. The prompt is the owner's brief. It stays out of this public repository, so a fresh copy may lack it: `EVOLVE.md` holds the goal, the rules and the scores.
+At the start of every session and every round, re-read `PROGRESS.md`, `FULL_AUDIT.md` (every thing in the game, scored) and `LORE.md` (the facts all speech must agree with), and the owner's briefs: `full-game-audit-prompt.md` (the live one), `critique-and-deepen-prompt.md` (how speech and lore must be written) and `evolve-the-game-prompt.md` (the look). The briefs stay out of this public repository, so a fresh copy may lack them: `FULL_AUDIT.md` and `EVOLVE.md` hold the goals, the rules and the scores.
 
 ## Layout
 - `src/sim` rules only, no graphics. `game.ts` fills `events`; screens read them. `bot.ts` is the robot player. `world.ts` holds the ground, gates and ladders. `debug.ts` is the test menu.
