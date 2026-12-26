@@ -13,7 +13,7 @@ Q. Is this a jail?  A. Please see page four.
 Page three. Things you may miss: your past, a hat. Things you will not need: your past.
 There is no page four. There is the neat edge of where a page four was.
 #cradle_leaflet
-= straw_book | book | Straw: A Life in Bedding | Hobb | landing:bookpile
+= straw_book | book | Straw: A Life in Bedding | Hobb | landing:bookpile:2
 Chapter one. Straw.
 Chapter two. More straw. You would be amazed how many give up before chapter two.
 ---
@@ -183,7 +183,7 @@ I eat the others. I am not daft. You have got to eat. But I say sorry, and I do 
 The last entry in the last volume is one line long, in a hand that shook.
 “I am sorry about what I said. Please may we have it back.”
 #night_hat
-= winds | book | A Field Guide to Winds | Maudie Gust | weatherw:bookcase
+= winds | book | A Field Guide to Winds | Maudie Gust | weatherw:bookpile
 THE SLAMMER. Doors, mostly. Means well.
 AUNT DRAUGHT. Always there. Never invited.
 THE HATTER. One big puff and away over the roofs, laughing.
@@ -197,7 +197,7 @@ C. Gone to lunch. A friend has sent for me. Do not touch my cup, I will want it.
 P.S. The friend is not somebody you know. I am not sure it is somebody I know. But they asked so nicely, Cuthbert, and nobody ever asks for rain.
 The ink has not dried. It has had years.
 #gerald_note
-= fogjar | notice | On the Jar | The Office of Fog | towerw:bookcase
+= fogjar | notice | On the Jar | The Office of Fog | towerw:longtable
 FOG. ONE JAR. LAST OF ITS KIND. DO NOT OPEN.
 Under that: “Opened. Sorry. T.F.”
 Under that: “It only looked round the room, and then it got back in.”
@@ -274,7 +274,7 @@ Watch, stopped. Mended. Clock, slow. Told it so. Clock, cuckoo. Cuckoo has moved
 Forty years back, in the father’s hand: “Clock, no maker’s name. Goes backwards. Goes very WELL backwards. Customer in a hood. To be collected when it gets to the end.”
 “Not repaired. I do not think it is broken.”
 #hood_clock
-= swan | scratch | A Page From a Sketch Book | Hedley | gardener:dresser
+= swan | scratch | A Page From a Sketch Book | Hedley | gardener:table
 A swan. A swan’s wing. Forty feathers, each with a number. A swan looking over her shoulder at somebody.
 ---
 On the back is a drawing of a hedge that is not a swan at all, by anybody’s measure. It has been drawn with much more care than the others. He has put in every lump.
@@ -303,7 +303,7 @@ DOV: 2. NED: 6, and a hat. MAGGS: 3, and a stool. ORLA: 41. (She says she is goo
 ---
 GERALD:
 There is no number beside it. There is not going to be.
-= knots | list | Knots | Twyla Knot | ropes:papers
+= knots | list | Knots | Twyla Knot | ropes:rack
 KNOTS I KNOW: one hundred and twelve.
 KNOTS I DO NOT: two.
 ---

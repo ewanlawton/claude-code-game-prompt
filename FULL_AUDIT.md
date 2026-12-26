@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1001 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1008 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -19,7 +19,7 @@ Everything in the playable test run, one line each: **1001 things**. The brief i
 | Lore and secrets | 38 | 5.6 | 5.6 |
 | The world | 326 | 6.6 | 6.6 |
 | Graphics | 17 | 7.4 | 7.4 |
-| Characters and animation | 64 | 6.9 | 6.9 |
+| Characters and animation | 71 | 6.6 | 7.0 |
 | Interface | 30 | 7.0 | 7.0 |
 | Sound and music | 59 | 6.8 | 6.8 |
 | Reasons to keep playing | 83 | 7.0 | 7.0 |
@@ -1066,6 +1066,13 @@ Everything in the playable test run, one line each: **1001 things**. The brief i
 | clip:peer | peer | 7 | 7 | Clear. | Fine |
 | clip:shrug | shrug | 7 | 7 | Clear. | Fine |
 | clip:thump | thump | 6 | 6 | So small they are lost at game distance. | Twice as big |
+| clip:talkHappy | Talking, happy | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkCross | Talking, cross | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkSad | Talking, sad | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkSly | Talking, sly | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkScared | Talking, scared | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:listenFold | Listening, arms folded | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:listenChin | Listening, hand on chin | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
 
 
 ## Interface

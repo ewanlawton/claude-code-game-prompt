@@ -4,7 +4,7 @@ import {TAG, Geo, GLOW, mesh, rand, reseed, shade} from './geo';
 import {bootGeo, capeGeo, charmGeo, forearm, G, hatGeo, held, shin, sleeve, thigh, torso} from './wear';
 import {BONES, bodyMesh, kitOf, skeleton} from './body';
 import {MODEL} from './models';
-import {WARES} from './wares';
+import {PANTRY} from './pantry'; import {WARES} from './wares';
 import {animate, creature, person} from './actors';
 import {PLAIN} from '../data/wardrobe';
 import {ITEMS} from '../data/items';
@@ -50,7 +50,7 @@ const SHAPE: Record<string, (a: string, b: string, id: string) => Geo> = {
   key: (a, b) => { const g = G().as('metal').tor(.11, .032, a, 0, .2, 0, 0, 0, 0, 13).cyl(.028, .028, .42, a, 0, -.12, 0, 0, 0, 0, 7).box(.12, .04, .035, a, .06, -.3, 0).box(.09, .04, .035, a, .045, -.22, 0); g.glow.ico(.045, b, 0, .2, 0, 1); return g.turn(0, .3, -.6); },
 };
 export const hasArt = (shape: string) => shape in SHAPE || ['sword', 'mace', 'axe', 'pick', 'rod', 'bow', 'staff', 'shield', 'arrow'].includes(shape);
-export function itemGeo(id: string): Geo { const it = ITEMS[id], [a, b = a] = it.c; reseed(id.length * 97 + id.charCodeAt(0)); const w = WARES[id]; if (w) return w(a, b); const f = SHAPE[it.shape]; return f ? f(a, b, id) : held(id)!; }
+export function itemGeo(id: string): Geo { const it = ITEMS[id], [a, b = a] = it.c; reseed(id.length * 97 + id.charCodeAt(0)); const w = WARES[id] || PANTRY[id]; if (w) return w(a, b); const f = SHAPE[it.shape]; return f ? f(a, b, id) : held(id)!; }
 /** an item lying on the ground */
 const lying = new Map<string, T.Mesh>();
 export function lootModel(id: string) { let m = lying.get(id); if (!m) { const g = itemGeo(id), s = ITEMS[id].shape; if (['sword', 'mace', 'axe', 'pick', 'rod', 'bow', 'staff', 'arrow'].includes(s)) g.turn(0, 1.57).turn(1.5, .4); else if (['plate', 'jerkin', 'robe', 'legs', 'cape', 'fish', 'cooked', 'feather', 'grain', 'herb', 'scroll', 'key'].includes(s)) g.turn(-1.35, .5); let lo = 9, r = 0; const all = [...g.p, ...(g.g?.p || [])]; for (let i = 0; i < all.length; i += 3) { lo = Math.min(lo, all[i + 1]); r = Math.max(r, Math.hypot(all[i], all[i + 2])); } const k = Math.min(1.15, .52 / r); g.move(0, -lo * k + .02, 0, k); m = mesh(g); lying.set(id, m); } return m.clone(); }

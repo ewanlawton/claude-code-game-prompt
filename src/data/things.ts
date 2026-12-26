@@ -1,4 +1,5 @@
 /** Trees, rocks, plants, enemies, recipes, spells, shops and drops. Change numbers here freely. */
+import {SECRETS} from './secrets';
 import {unitXp, type Skill} from '../sim/xp';
 import {ITEMS, type Item, type Style} from './items';
 
@@ -86,6 +87,7 @@ S('vane','The Great Vane','greatvane','Read','It points south. It has pointed so
 S('exhibit','Glass case','exhibit','Read','Something that fell. Do not lean on the glass.');
 S('ledger','Open book','orderbook','Read','Somebody left it open at the good bit.');
 /** something to read, kept on a piece of furniture: see books.ts */ S('book','Something to read','nothing','Read','Somebody has left it where you could reach it.',{solid:false});
+for (const s of SECRETS) S('odd_' + s.id, s.name, s.model, 'Look at', s.say[0].slice(6), {solid: !!s.solid});
 S('stores','Pim’s stores','stores','Look','One of everything, and a form to go with it.',{w:3});
 S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
@@ -133,7 +135,7 @@ for (const k in TELLS) MOBS[k].tell = TELLS[k];
 /** what each kind of weapon is good at, apart from hitting things */
 export const QUIRK: Record<string, [name: string, text: string]> = {sword: ['Riposte', 'When something misses you, your next blow cannot miss.'], mace: ['Stagger', 'A heavy hit can make your enemy lose a turn.'], bow: ['First arrow', 'The first arrow into an unhurt enemy hits half as hard again.'], staff: ['Weather', 'Gust shoves, Needlewind finds gaps, Hailburst slows, Thunderclap stuns.'], axe: ['Bite', 'Good against anything made of wood or straw.'], pick: ['Crack', 'Good against anything made of stone.'], fists: ['Nothing up your sleeve', 'Fast, free, and always with you.']};
 // ------------------------------------------------------------------ making things
-export interface Recipe { id: string; station: string; out: string; n?: number; use: [string, number][]; skill: Skill; level: number; xp: number; burn?: number }
+export interface Recipe { id: string; station: string; out: string; n?: number; use: [string, number][]; skill: Skill; level: number; xp: number; burn?: number; group?: string }
 export const RECIPES: Recipe[] = [];
 const R = (station: string, skill: Skill, out: string, level: number, xp: number, use: string, n = 1, burn?: number) => RECIPES.push({id: out, station, out, n, skill, level, xp, burn, use: use.split(',').map(u => { const [i, k] = u.split('*'); return [i, +(k || 1)] as [string, number]; })});
 R('furnace','smithing','ruddle_bar',1,14,'ruddle_ore*2'); R('furnace','smithing','greyvane_bar',8,34,'greyvane_ore*2'); R('furnace','smithing','hush_bar',18,62,'hush_ore*2');
@@ -146,6 +148,13 @@ R('cook','cooking','bread',1,13,'flour',1,.35); R('cook','cooking','dough',1,4,'
 R('cook','cooking','honeycake',12,44,'honeybulb,flour',1,.35); R('cook','cooking','duskwine',14,46,'duskberry*2',1,.25); R('cook','cooking','skypie',18,74,'raw_skate,flour,cloudsalt',1,.35);
 R('mill','cooking','flour',1,3,'barley*2');
 ([['twig_charm',1,'beam_log,twine'],['nettle_charm',4,'nettle*2,twine'],['kitestone_charm',7,'kitestone,twine*2'],['honey_charm',10,'honeybulb*2,kitestone,twine*2'],['hum_charm',13,'hum_quartz,twine*3'],['salt_charm',17,'cloudsalt*2,windwort,twine*3'],['lily_charm',21,'sorrowlily*2,hum_quartz,twine*3'],['sky_charm',24,'skyglass,starmoss,twine*4']] as [string, number, string][]).forEach(([o, l, u]) => R('loom','binding',o,l,Math.round(unitXp(l) * 2),u));
+// clothes, bows and staffs: what the good trees, bolts of cloth, bristles, gloam dust and walking straw are for
+([['larkhide_head',2,'cloth_bolt,hide'],['ash_bow',3,'gale_log,twine*2'],['larkhide_legs',4,'cloth_bolt,hide*2'],['larkhide_body',5,'cloth_bolt,hide*3'],['kiteweave_head',2,'cloth_bolt,feather*2'],['kiteweave_legs',4,'cloth_bolt,feather*4'],['kiteweave_body',5,'cloth_bolt*2,feather*4'],
+  ['wool_cape',3,'cloth_bolt,twine*2'],['sway_bow',8,'sway_log*3,twine*3'],['strider_boots',11,'landing_boots,straw*12,twine*2'],['kite_staff',12,'gale_log*2,kitestone*4,twine*2'],['harrier_head',13,'cloth_bolt,hide*3,windwort'],['harrier_legs',14,'cloth_bolt,hide*5,windwort'],['harrier_body',15,'cloth_bolt*2,hide*6,windwort*2'],
+  ['duskweave_head',13,'cloth_bolt,gloam*3,duskberry'],['duskweave_legs',14,'cloth_bolt,gloam*5,duskberry'],['duskweave_body',15,'cloth_bolt*2,gloam*6,duskberry*2'],['horn_bow',16,'horn_log*3,hide,twine*4'],['patch_cape',12,'cloth_bolt*3,twine*3'],['copper_bow',20,'copper_log*4,hide*2,twine*5'],['sky_staff',25,'sky_log*3,skyglass,gloam*4'],['thunder_bow',26,'thunder_log*4,hide*3,twine*6']] as [string, number, string][])
+  .forEach(([o, l, u]) => R('loom','binding',o,l,Math.round(unitXp(l) * (1.1 + u.split(',').reduce((a, x) => a + +(x.split('*')[1] || 1), 0) * .32)),u));
+/** so that a long list opens at the useful part */
+for (const r of RECIPES) r.group = r.station === 'anvil' ? (r.out.startsWith('ruddle') ? 'Ruddle' : r.out.startsWith('hush') ? 'Hushmetal' : 'Greyvane') : r.station === 'loom' ? (/charm$/.test(r.out) ? 'Charms' : /bow$|staff$/.test(r.out) ? 'Bows, staffs' : 'Clothes') : r.station === 'cook' ? (r.use[0][0].startsWith('raw_') && r.out !== 'skypie' ? 'Fish' : 'Other food') : '';
 export const STATION: Record<string, {title: string; verb: string}> = {furnace:{title:'Furnace',verb:'Smelt'},anvil:{title:'Anvil',verb:'Forge'},cook:{title:'Hearth',verb:'Cook'},loom:{title:'Binding loom',verb:'Bind'},mill:{title:'Millstone',verb:'Grind'}};
 
 // ------------------------------------------------------------------ spells

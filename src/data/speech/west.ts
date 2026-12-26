@@ -76,7 +76,7 @@ again You’re kneading that one flat.
 hi Come in, mind your head, they’re low today. They’re always low. It’s a sort of a joke we have.
 hi You’ve brought a draught in with you. No you haven’t. I always check.
 hi[done:mill] The mill! I saw it from the roof! I ran round the loft telling all of them! ...All the kites, I mean.
-hi[has:kite_ribbon] That’s a kite ribbon. Is there a name on it? ...Would you mind if I read it? Thank you.
+hi[has:kite_ribbon,!flag:edie] That’s a kite ribbon. Is there a name on it? ...Would you mind if I read it? Thank you.
 hi[has:feather] Galecrow, that. They’ve got the only wind there is, and they use it to steal sandwiches.
 hi[died] You went, and you came back down. I don’t know if that’s good luck or bad manners.
 hi[night] I sit up with them, some nights. Just so there’s a light on.
@@ -97,9 +97,14 @@ again It only goes round so many times, and then you’ve got to reel it in.
 - Winna’s Tom’s by the window, he liked a view. That’s the little Harrow boy, he’s on a red one. Top corner’s Brannagh’s mother. She’s waiting to go out over the water.
 >b You can’t keep them for ever.
 - (cross) What do you suggest? ...No. You’re right. I lie there and I think, what if it never comes back? What do I SAY to them all?
-? I found a ribbon, in the hills. [has:kite_ribbon]
+? I found a ribbon, in the hills. [has:kite_ribbon,!flag:edie] #kites_edie
+! take:kite_ribbon give:poppy_cape flag:edie
 - Can I see? The crows pull them off. ...Oh. Oh, that’s Edie Pike. That’s Morrow’s gran. I thought we’d lost which one was her.
-- (happy) That’s forty-one kites, and forty-one names. That’s the first time they’ve all been in. Thank you. I’m going to go up and tell her. #kites_edie
+- (happy) That’s forty-one kites, and forty-one names. That’s the first time they’ve all been in. Thank you. I’m going to go up and tell her.
+- Wait. Here. It’s good red silk, it was a sail once. It’s been folded up in there wanting to go somewhere. You go somewhere.
+? Another ribbon. The name has worn off. [has:kite_ribbon,flag:edie]
+! take:kite_ribbon coins:60
+- (quiet) Then I’ll keep it by. Somebody’s going to need one, one day. No, let me pay you for it. It’s worth something. That’s the whole point of it.
 ? Who taught you to make kites?
 - My mum did the frames, my dad did the tails, and I did the falling off roofs. They’re both upstairs. They’re on the same string. They’d have a fit if they weren’t.
 ? Is Granny Thimble a friend?

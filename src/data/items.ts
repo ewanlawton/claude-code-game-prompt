@@ -34,8 +34,11 @@ I('council_blade','Cradle blade','sword','#a9a39a #d8d2c6',8,'Council property. 
 I('nobody_blade','Nobody’s Blade','sword','#8fd0d6 #e6ffff',900,'Forty years late. It fits your hand exactly.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:11,pow:9}});
 // ---- ranged and magic
 I('ash_bow','Ash bow','bow','#c89a5a #efe0b8',40,'Creaks when it is thinking.',{eq:{slot:'weapon',style:'ranged',speed:4,range:6,acc:4,pow:3}});
-I('sway_bow','Swaybough bow','bow','#9dbb62 #efe0b8',220,'It bends and bends and never breaks.',{need:{aim:3},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:9,pow:6}});
-I('horn_bow','Hornbeam bow','bow','#7d5b3c #efe0b8',420,'Pulls like a stubborn door.',{need:{aim:14},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:13,pow:10}});
+I('sway_bow','Swaybough bow','bow','#9dbb62 #efe0b8',150,'It bends and bends and never breaks.',{need:{aim:3},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:9,pow:6}});
+I('horn_bow','Hornbeam bow','bow','#7d5b3c #efe0b8',340,'Pulls like a stubborn door.',{need:{aim:14},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:13,pow:10}});
+I('copper_bow','Copperleaf bow','bow','#a4532f #ffd9a0',560,'The string sings a little flat. It says that is the arrow’s fault.',{need:{aim:19},eq:{slot:'weapon',style:'ranged',speed:4,range:7,acc:17,pow:12}});
+I('thunder_bow','Thunder bow','bow','#4e4640 #ffe27a',980,'You hear it a moment after you see it.',{need:{aim:25},eq:{slot:'weapon',style:'ranged',speed:4,range:8,acc:20,pow:15}});
+I('sky_staff','Skyroot staff','staff','#4f7f86 #bff4ff',1100,'Let go, and it falls up. Hold on to it.',{need:{spellcraft:24},eq:{slot:'weapon',style:'magic',speed:5,range:7,acc:18,pow:13},fuel:'ember_mote'});
 I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell on a wizard. He took it as a sign.',{eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:4,pow:2},fuel:'mote'});
 I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7},fuel:'ember_mote'});
 I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. The Windfall staff burns these.',st);
@@ -73,10 +76,10 @@ const log = (id: string, n: string, c: string, v: number, d: string) => I(id, n,
 log('beam_log','Whitebeam log','#a98a62 #f0dcb0',4,'Pale, plain and everywhere.');
 log('gale_log','Gale ash log','#8d6a48 #e0c394',8,'Straight grained. Snaps if you insult it.');
 log('sway_log','Swaybough log','#8fa85a #e4efb4',14,'Bends like it is bowing to you.');
-log('horn_log','Hornbeam log','#6d5038 #d2ac7c',18,'Blunts axes for fun.');
-log('copper_log','Copperleaf log','#a4532f #f0a86a',30,'Warm to the touch, even in snow.');
-log('thunder_log','Thunder oak log','#4e4640 #c9b28a',46,'Struck by lightning so often it stopped noticing.');
-log('sky_log','Skyroot log','#4f7f86 #bfe8e0',70,'Its roots grow up. Nobody has asked it why.');
+log('horn_log','Hornbeam log','#6d5038 #d2ac7c',18,'Blunts axes for fun. Makes a bow that will not be told.');
+log('copper_log','Copperleaf log','#a4532f #f0a86a',30,'Warm to the touch, even in snow. A bow of it never goes stiff.');
+log('thunder_log','Thunder oak log','#4e4640 #c9b28a',46,'Struck by lightning so often it stopped noticing. Bows of it remember.');
+log('sky_log','Skyroot log','#4f7f86 #bfe8e0',70,'Its roots grow up. A staff of it weighs less than nothing.');
 // ---- stones
 I('kitestone','Kitestone','gem','#ffb84a #fff0c0',12,'Lighter than it should be.');
 I('hum_quartz','Hum quartz','gem','#b48ae0 #f0dcff',34,'Hold it to your ear. Somebody is muttering.');
@@ -97,12 +100,12 @@ I('twine','Vine twine','twine','#8fae4a #d8e39a',2,'Holds charms together. And t
 // ---- farm and kitchen
 I('barley','Barley','grain','#e0b450 #f6dc8a',2,'Whiskery.',st);
 I('flour','Barley flour','sack','#e8dcc0 #ffffff',5,'It gets everywhere. It is already in your ears.',st);
-I('cloth_bolt','Bolt of cloth','sack','#a43b5a #f0c8a0',26,'Good cloth. It fell off the back of a stall.');
+I('cloth_bolt','Bolt of cloth','sack','#a43b5a #f0c8a0',26,'Good cloth. A loom turns it into something with sleeves.');
 I('dough','Dough bait','bulb','#e6cfa0 #fff0d0',2,'Fish adore it. So does Pell.',st);
 I('feather','Crowkite feather','feather','#3f4a5a #8fa3ad',4,'Half feather, half paper.',st);
-I('straw','Enchanted straw','grain','#dcae4c #fff0a0',6,'Still trying to walk off.',st);
-I('hide','Hog bristle','feather','#6d4a3a #b58a6a',9,'Used for brushes, and for regrets.',st);
-I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow gives up.',st);
+I('straw','Enchanted straw','grain','#dcae4c #fff0a0',6,'Still trying to walk off. Stuff it in your boots and let it.',st);
+I('hide','Hog bristle','feather','#6d4a3a #b58a6a',9,'Tougher than thread. Good for sewing hide, and for brushes, and for regrets.',st);
+I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow gives up. Cloth soaks it up and goes dark.',st);
 const fish = (id: string, n: string, c: string, v: number, heal: number, d: string) => {
   I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});
 };

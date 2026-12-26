@@ -2,12 +2,13 @@
 import type {Pt} from '../sim/world';
 import {CHEQUER, COB, DIRT, FLAG, FLOOR, GRASS, GRAVEL, CAVE, kit, MEADOW, PATH, PLANK, STONE, STRAW, TILE, WATER, type MapPlan} from './mapkit';
 import {clutter, windreach} from './city';
-import {BOOKS} from './books';
+import {BOOKS} from './books'; import {SECRETS} from './secrets';
 export type {MapPlan} from './mapkit';
 const cache: Record<string, () => MapPlan> = {cradle, windreach};
 export const buildMap = (id: string) => shelve(cache[id]());
 /** puts every book, letter and scratching where books.ts says: on, in or under a piece of furniture */
-function shelve(p: MapPlan): MapPlan { for (const b of BOOKS) { const h = p.buildings.find(q => q.id === b.house); if (!h) continue; const d = p.decor.filter(d => d.m === b.on && d.x >= h.x - .5 && d.x < h.x + h.w - .5 && d.z >= h.z - .5 && d.z < h.z + h.d - .5)[b.n - 1]; if (d) p.objs.push({def: 'book', id: 'book_' + b.id, x: Math.round(d.x), z: Math.round(d.z)}); } return p; }
+function shelve(p: MapPlan): MapPlan { for (const b of BOOKS) { const h = p.buildings.find(q => q.id === b.house); if (!h) continue; const d = p.decor.filter(d => d.m === b.on && d.x >= h.x - .5 && d.x < h.x + h.w - .5 && d.z >= h.z - .5 && d.z < h.z + h.d - .5)[b.n - 1]; if (d) p.objs.push({def: 'book', id: 'book_' + b.id, x: Math.round(d.x), z: Math.round(d.z)}); }
+  for (const s of SECRETS) if ((s.map === 'cradle') === (p.w < 200)) p.objs.push({def: 'odd_' + s.id, id: 'odd_' + s.id, x: s.x, z: s.z, rot: s.rot || 0}); return p; }
 
 // =================================================================== the Cradle
 /** Where new arrivals learn the ropes. One road joins everything: Landing House, stores, camp and pond, kitchen,

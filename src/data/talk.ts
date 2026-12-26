@@ -8,11 +8,12 @@
  *  - (sad) My gran kept it.       they speak, in a mood if you like. * is what you notice. + is you
  *  >k That sounds lonely.         a reply: k kind, b blunt, c curious, h cheeky. What follows is their answer
  *  >>c Where did she go?          a reply to that answer
+ *  ! take:kite_ribbon give:poppy_cape coins:45 flag:x   what changes hands when that topic comes up. It can come up again
  *  Conditions, joined by commas, ! for not: done:mill on:mill lvl:mining:10 total:60 wear:tatter_hat hold:sword has:spark heard:odda.tally mood:2 cold kills:nibbler:5 died deaths:3 away pal rich poor night day flag:x manner:cheeky:6 lore:5 */
 import {TOWN} from './speech/town'; import {MARKET} from './speech/market'; import {HIGH} from './speech/high'; import {SOUTH} from './speech/south'; import {WEST} from './speech/west'; import {CRADLE} from './speech/cradle';
 export type Manner = 'kind'|'blunt'|'curious'|'cheeky';
 export interface Reply { m: Manner; t: string; say: string[]; lore: string[]; more: Reply[] }
-export interface Topic { id: string; q: string; when: string[]; say: string[]; lore: string[]; more: Reply[] }
+export interface Topic { id: string; q: string; when: string[]; say: string[]; lore: string[]; more: Reply[]; act?: string[] }
 export interface Talk { id: string; likes: string; hates: string; hi: {when: string[]; say: string[]}[]; bye: string[]; again: string[]; topics: Topic[] }
 /** the most letters in one box */ const BOX = 118;
 const M: Record<string, Manner> = {k: 'kind', b: 'blunt', c: 'curious', h: 'cheeky'};
@@ -27,6 +28,7 @@ export function parse(text: string): Record<string, Talk> {
     else if ((m = /^(bye|again) (.+)$/.exec(l))) { t[m[1] as 'bye'].push(m[2]); at = null; }
     else if ((m = /^\? (.+?)(?: \[(.+?)\])?((?: #\w+)*)$/.exec(l))) { const q = m[1], id = q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '_'); if (t.topics.some(x => x.id === id)) bad('the same topic twice'); const o: Topic = {id, q, when: when(m[2]), say: [], lore: m[3].split('#').map(x => x.trim()).filter(Boolean), more: []}; t.topics.push(o); at = o; r1 = null; }
     else if ((m = /^(>>?)([kbch]) (.+?)((?: #\w+)*)$/.exec(l))) { const r: Reply = {m: M[m[2]], t: m[3], say: [], lore: m[4].split('#').map(x => x.trim()).filter(Boolean), more: []}; if (m[1] === '>>') { if (!r1) bad('a reply to nothing'); r1!.more.push(r); } else { const top = t.topics[t.topics.length - 1]; if (!top || !at) bad('a reply to nothing'); top.more.push(r); r1 = r; } at = r; }
+    else if (l.startsWith('! ')) { const top = t.topics[t.topics.length - 1]; if (!at || at !== top) bad('a swap outside any topic'); top.act = l.slice(2).split(' '); }
     else if (/^[-*+=]/.test(l)) { if (!at) bad('a line outside any topic'); const q = /^(.+?)((?: #\w+)*)$/.exec(l)!; at!.lore.push(...q[2].split('#').map(x => x.trim()).filter(Boolean)); at!.say.push(...line(t.id, q[1])); }
     else bad('not understood');
   });

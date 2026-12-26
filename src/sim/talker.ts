@@ -40,7 +40,10 @@ const warm = (g: Game, id: string, n: number) => { g.s.mood[id] = Math.max(-3, M
 function replies(g: Game, p: Person, l: Reply[], back: () => Choice[]): Choice[] {
   return l.map(r => ({label: r.t, as: r.m, go: () => { const t = TALK[p.id]; g.s.manner[r.m] = (g.s.manner[r.m] || 0) + 1; if (r.m === t.likes) warm(g, p.id, 1); if (r.m === t.hates) warm(g, p.id, -1); learn(g, r.lore); g.openLines(r.say, undefined, r.more.length ? replies(g, p, r.more, back) : back()); }}));
 }
+/** things that change hands in a conversation */
+function swap(g: Game, act: string[]) { for (const a of act) { const [k, v, n = '1'] = a.split(':'); if (k === 'take') g.take(v, +n); else if (k === 'give') g.give(v, +n); else if (k === 'coins') { g.s.coins += +v; g.emit('sound', {s: 'coin'}); g.say(`You receive ${v} coins.`, 'loot'); } else if (k === 'flag') g.s.flags[v] = true; else throw Error('No such swap: ' + a); } }
 function ask(g: Game, p: Person, t: Topic, back: () => Choice[]): Choice { const k = p.id + '.' + t.id; return {label: t.q, as: g.s.heard[k] ? 'old' : 'new', go: () => {
+  if (t.act) { learn(g, t.lore); swap(g, t.act); return g.openLines(t.say, undefined, t.more.length ? replies(g, p, t.more, back) : back()); }
   const n = g.s.heard[k] = (g.s.heard[k] || 0) + 1, again = TALK[p.id].again; learn(g, t.lore);
   if (n > 2 && again.length) return g.openLines([`${p.id}: ${again[(n + t.q.length) % again.length]}`, ...(n % 2 ? [] : t.say.slice(-1))], undefined, back());
   g.openLines(t.say, undefined, t.more.length && n < 3 ? replies(g, p, t.more, back) : back()); }}; }
