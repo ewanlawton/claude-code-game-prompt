@@ -138,7 +138,7 @@ export class Game {
   /** A tap. `queue` adds it to the to-do list instead of replacing what you are doing. */
   act(target: Target, verb = 'main', queue = false) {
     if (this.dlg) return; const m = this.me; if (this.lesson() < 99 && this.astray(target, verb)) return;
-    if (target.k === 'npc' && verb === 'main' && m.last?.id === target.id && m.last.until > this.s.ticks && !this.pointing()) verb = 'rob';
+    if (target.k === 'npc' && verb === 'main' && m.last?.id === target.id && m.last.until > this.s.ticks && (this.pointing() as any)?.id !== target.id) verb = 'rob';
     const it: Intent = {target, verb};
     if (queue && (m.intent || m.path.length)) { if (m.queue.length < 6) m.queue.push(it); return; }
     // tapping a glinting tree or rock you are already working gives a bonus

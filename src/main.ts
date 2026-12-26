@@ -73,7 +73,7 @@ function tap(x: number, y: number) {
 }
 /** two people, or a person and their stall, right under one finger: ask which, instead of guessing */
 function crowded(x: number, y: number) {
-  if (game.me.fight || game.lesson() < 99) return false; const [a, b] = view.picks(x, y) as any[]; if (!b || a.d < .24 || b.d - a.d > .09) return false; const k = [a, b].map(p => p.target.k + (p.target.k === 'obj' ? (p.ent.def.steal || p.ent.def.shop || p.ent.def.station ? '+' : '') : '')).sort().join(); if (!/^(npc,npc|npc,obj\+)$/.test(k)) return false;
+  if (game.me.fight || game.lesson() < 99) return false; const [a, b] = view.picks(x, y) as any[]; if (!b || a.d < .24 || b.d - a.d > .09 || game.me.last?.id === a.target.id && game.me.last!.until > game.s.ticks) return false; const k = [a, b].map(p => p.target.k + (p.target.k === 'obj' ? (p.ent.def.steal || p.ent.def.shop || p.ent.def.station ? '+' : '') : '')).sort().join(); if (!/^(npc,npc|npc,obj\+)$/.test(k)) return false;
   const label = (p: any) => p.target.k === 'npc' ? 'Talk to ' + p.name : (p.ent.def.verb || 'Use') + ' ' + p.name.toLowerCase(); hud.menu('Which one?', [a, b].map(p => ({label: label(p), go: () => { game.act(p.target as Target, 'main'); sound.fx('tap'); hurry(); }})), x / hud.k, y / hud.k); sound.fx('open'); return true;
 }
 function walk(t: [number, number], x: number, y: number) { game.act({k: 'tile', x: t[0], z: t[1]}); if (x >= 0) hud.spot(x, y, '', false); sound.fx('tap'); hurry(); }
