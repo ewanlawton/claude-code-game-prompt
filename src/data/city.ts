@@ -216,8 +216,26 @@ const LAID: Record<string, string> = {
   // a coat with forty pockets, and what goes in them
   west_b: 'cot 1,1x2 #5a7a8a, stove n2, trunk n3 #5a7a8a, pocketcoat n4, workbench 3.5,3+2, stool e2~ 0, papers w3~, foldscreen 1,3 0 #8fb0b8, hanging n3~ #5a7a8a',
   // supper for eight, for a house of one
-  west_d: 'boxbed n1+2 #b86a4a, cookery n4+2 #b8946a, steamers e2, supper 2,3 #b86a4a, stool 1,3~ 0, stool 3,3~ 1, sack e3, larder w2~, basket 4,3~'};
+  west_d: 'boxbed n1+2 #b86a4a, cookery n4+2 #b8946a, steamers e2, supper 2,3 #b86a4a, stool 1,3~ 0, stool 3,3~ 1, sack e3, larder w2~, basket 4,3~',
+  // ---- shops and trades: each one has the things that only that trade has
+  // everything in its place, except whatever Gunnel lent to Fitch
+  tools: 'toolwall n1+2, shelf n3 tools, shelf n4 tools, handles 1,4, bookpile 2,4, sawhorse 4,4, broom w2~, ropecoil w3~',
+  // the stars are fakes, and they are what everybody comes in for
+  general: 'shelf n1 tins, bookcase n2, showcase n3+2 #2a3560, shelf n5 tins, sack w2, barrel e3, crate e4, basket e2~, broom w3~, ropecoil 4,4.4~',
+  clothes: 'hatstand n1, shelf n3 cloth, shelf n4 cloth, mannequin 4,3 -.7 #7a3f5a, mannequin 3,4 .4 #3f6f8f, papers s4~, rug 2.5,2.6~ #c99a3a, stool w2~, basket 2,3.5~',
+  bows: 'bowwall n1+2, shelf n3 arrows, target e3, arrowtub e2, bookpile s2~, ropecoil s1~',
+  magic: 'shelf n1 charms, candles n3, herbline w1+2~, globe w3, crystalball 3,3, scrolls e2, bookcase s1, rug 2,2~ #5a3f7a, stool 2,3.4~',
+  // nobody has ever bought the one with the nest in it. She will not sell it, that is why
+  armoury: 'dentrow e2+2, armour n1 crested, armour n2 dented, armour n5 copper, armour w2 leather, armour w4 nest, showcase s1+2 #8a2f2a, crate s3, barrel s5, spears e4, rug 3,3~ #a83a30, broom w3~, basket s4~',
+  candle: 'dipping n1+2, shelf n3 wax, candletable w2+2, stool 2.4,2~, candles e3, basket e2~',
+  gardener: 'cot 1,1x2 #5f7a4a, seedtrays n2+2, herbline n2+2~, stove n4, table 3,2, stool 4,2.3~, stool 2.2,2.2~, potswan 1,3, marrow 3,3, broom e3~',
+  cook2: 'shelf n1 pans, basket n2~, menuboard n3~, fryers e2+2, bigfish w2+2~, supper 1,3 #c9782a, stool 1,4.3~, stool 2,3~, barrel s5, pots s4, broom s1~',
+  // the smell is included
+  tannery: 'tanframe n1+2 #c49a6a, hides n3+2, tanframe n5+2 #8a5f3f, tanvat 1,3, tanvat 1,4, papers s2~, workbench 3.5,3+2, stool 5,3.4~, sack s6, mannequin s5 #7a5232, ropecoil w2~, broom s3~',
+  // the first oven is the small one. Nobody asks what happened to it
+  bakery: 'shelf n1 loaves, papers n2~, breadrack n5, oven e2+2, dough s1+2, sack s5, sack s4, basket s3~, stool 2,2.4~'};
 function laid(k: Kit) {
+  for (const [id, m, c] of [['guard', 'spears', ''], ['barracks', 'armour', 'leather'], ['smithy', 'armour', 'copper'], ['foundry', 'handles', '']]) { const b = k.buildings.find(q => q.id === id)!; for (const d of k.decor) if (d.m === 'armour' && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1) { d.m = m; d.c = c || undefined; } }
   // the homes with a book to find keep their places, but not everybody owns the same bed, fire and table
   for (const [id, swap] of Object.entries({net_a: {bed: 'cot #2f6f86', fireplace: 'stove', table: 'supper #4f86a0'}, west_a: {bed: 'cot #c99a3a', table: 'supper #5a7a4a', shelf: 'dresser'}, bank_c: {table: 'supper #5f7a4a', fireplace: 'stove'}, cottage2: {bed: 'cot #5f7a4a', fireplace: 'stove'}, rusk: {bed: 'cot #6a8a9a', washstand: 'trunk #4f6f86'}, west_e: {bed: 'cot #8a5a7a'}, farmhouse: {table: 'supper #a8703a', bed: 'cot #8a5a2c'}, net_d: {bed: 'cot #a8483a'}} as Record<string, Record<string, string>>)) { const b = k.buildings.find(q => q.id === id); if (b) for (const d of k.decor) if (swap[d.m] && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1) { const [m, c] = swap[d.m].split(' '); d.m = m; if (c) d.c = c; } }
   for (const [id, plan] of Object.entries(LAID)) {

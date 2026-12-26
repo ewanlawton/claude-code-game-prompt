@@ -204,3 +204,13 @@ it('a secret told to Lettie gets about, and only once', () => {
   g.s.flags.lettieTold = g.s.flags.lettieDoor = true; expect(topics(g, p).fresh).not.toContain(t); g.s.talked.fitch = 1; expect(greet(g, PERSON.fitch).join(' ')).toContain('queue');
 });
 it('what somebody does is told by the story, not read out by them', () => { for (const [id, t] of Object.entries(TALK)) expect(JSON.stringify(t).includes(': * '), id).toBe(false); expect(JSON.stringify(TALK.pell)).toContain('"note: Pell laughs'); });
+
+import {CHORD, NAMES, TUNES} from './audio/tunes'; import {VOICE} from './audio/noises'; import {World} from './sim/world'; import {MOBS as BEASTS} from './data/things';
+describe('sound', () => {
+  it('every tune adds up, has a name, and can be heard somewhere', () => {
+    for (const [id, u] of Object.entries(TUNES)) { for (const [ch, ph] of u.bars) { expect(CHORD[ch], id + ' ' + ch).toBeTruthy(); expect(ph.split(' ').reduce((a, n) => a + +n.split(':')[1], 0), `${id}: ${ph}`).toBe(u.beats); expect(ph).toMatch(/^((-|[a-g][#b]?\d):[\d.]+ ?)+$/); } }
+    expect(NAMES.map(n => n[0]).sort()).toEqual(Object.keys(TUNES).sort()); const seen = new Set<string>(['boss', 'sky']);
+    for (const m of ['cradle', 'windreach'] as const) { const w = new World(m); for (let x = 0; x < w.w; x += 2) for (let z = 0; z < w.h; z += 2) { const a = w.plan.area(x, z).id; const t = a.startsWith('cr_') ? 'cradle' : a; expect(TUNES[t], a).toBeTruthy(); seen.add(t); } } expect([...seen].sort()).toEqual(Object.keys(TUNES).sort());
+  });
+  it('every creature has a voice of its own', () => { for (const m of Object.values(BEASTS)) if (!m.loose) expect(VOICE[m.id], m.id).toBeTruthy(); });
+});

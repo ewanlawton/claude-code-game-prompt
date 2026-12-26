@@ -61,7 +61,6 @@ export const CITIZENS: Person[] = [
  chat:['hedley: That hedge used to be a swan. We disagreed. It’s a hedge now.','hedley: The fountain ran for a hundred years. On Monday it coughed, once, and stopped.'],mutter:['Up you come.','I’m not lost. I planted it.']},
 {id:'stint',name:'Crispin Stint',role:'collects what is due',mark:'trader',map,look:L('#e2d2c4','#6b6a70','slick','#3a3d48','#2a2c36',{build:'slim',fit:'coat',arms:'layer',low:'trousers',shoes:'buckled',boot:'#1c1a20',trim:'#8f94a4',face:'narrow',snout:'hooked',brows:'thin',lids:'narrow',mouth:'stern',hold:'quill',off:'ledger',age:.5}),day:[[0,180,76]],roam:0,
  hello:['stint: You are standing on a paved area. That is one coin. I will add it to the others.'],
- star:['stint: A Fallen. Then you owe for a roof. It does not matter that you have not hit one yet.'],
  chat:['stint: People say good morning. I ask them how good, and write it down.','stint: The fountain has stopped. So it is now the Dry Fountain Due. It is a coin more.','stint: I do not live here. I collect here.'],mutter:['Carried over.','Owing. Owing. Owing.']},
 {id:'perpetua',name:'Lady Perpetua Vale',role:'takes the air',mark:'villager',map,look:L('#f7dcc2','#ead9a8','halfup','#7a5aa0','#5a4470',{sex:'f',build:'slim',fit:'dress',arms:'bell',low:'long',shoes:'curled',trim:'#e8c878',cape:'#c9b0e0',face:'oval',snout:'sharp',brows:'arched',lids:'almond',mouth:'pursed',mark:'spot'}),day:[[0,152,68]],walk:[[152,68],[162,66],[157,63],[147,71],[157,76]],
  hello:['perpetua: I am taking the air. Somebody should. It is only standing about.'],

@@ -557,7 +557,7 @@ again No. And no again, which I am not charging for.
 - The one in the square curtsies. She owes for the dress. The one with the drains pays me in washers. He thinks that I will mind. I weigh them.
 - The one with the lamp gave me a poem. I have valued it. He owes me for the reading.
 ? You want something from me. [heard:tansy.who_are_the_quiet_ones_at_the_back,!flag:toldStint,!flag:keptQuiet] #small_stint
-- There are eleven in this town who fell, and never signed for it. Somebody buys them drinks. Sixty coins for where.
+- There are people in this town who fell, and never signed for it. Somebody buys them drinks. Sixty coins for where.
 >b The Dry Dock. The back wall.
 ! coins:60 flag:toldStint
 - There. That was not difficult. It never is.
