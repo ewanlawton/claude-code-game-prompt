@@ -29,3 +29,7 @@ At the start of every session and every round, re-read `PROGRESS.md`, `FULL_AUDI
 ## Checks
 - `npm test` rules, content, saving, every quest. `npm run playthrough 1 2 3` robot runs. `npm run xp` levelling speed. `npx tsx tools/rooms.ts <ids>` draws a room as letters, `tools/icons.cjs` photographs every item picture.
 - `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps; `FROM` and `UNTIL` split it: use 6, 11, 16, 21, three at a time, as each run stops after 72 seconds) and `node tools/desktop.cjs [keys|save]` (mouse, keys, dragging, opening a real save from the last version, `tools/old-save.json`).
+- Quest steps may have `alts: {flag: {...}}`, which replace parts of the step once a `pick` has set the flag. Read steps through `stepOf`, never from the list directly.
+- Talk conditions also include `feat:ID` and `echo:FLAG` (somebody has already greeted you about that flag).
+- Street cries are in `src/data/cries.ts`. A new person needs some.
+- `node tools/hear.cjs fx1|fx2|hits|beasts|tunes` measures sounds as a phone would play them (dev server running, Playwright on `NODE_PATH`).

@@ -218,6 +218,14 @@ const LAID: Record<string, string> = {
   // supper for eight, for a house of one
   west_d: 'boxbed n1+2 #b86a4a, cookery n4+2 #b8946a, steamers e2, supper 2,3 #b86a4a, stool 1,3~ 0, stool 3,3~ 1, sack e3, larder w2~, basket 4,3~',
   // ---- shops and trades: each one has the things that only that trade has
+  // a drawer for every wind there ever was, and somebody has been trying to make one with a bellows
+  weatherw: 'cardindex n1+2, kiteframe n4, bellows e2, desk 2,3+2, stool 2.5,4.1~ 0, bookpile 1,5, windsock 5,5, hanging w2~ #2f6fa0, papers s1~, rug 3,5~ #2f6fa0',
+  // all the rain that is left, in jars, and a seat by the stove to look at it from
+  weathere: 'rainjars n1+2, umbrellas n3, stove n5, readtable 2,3, stool 1,3.2~ 0, stool 3,3.2~ 1, raingauge 5,5, basket s1~, papers e3~, scarf w2~, rug 3,5~ #5f7f9a',
+  // the Office of Fog is one jar, one chair and one sheet that nobody lifts
+  towerw: 'readtable 1,1, sheeted 3,1, stool 2,1.3~ 0, candles e3, hanging w3~ #8fa0b0, rug 2,2.5~ #8fa0b0',
+  // somebody sleeps up here in case one falls, and has worn out the floor by the glass
+  towere: 'cot 1,1x2 #2f3f7a, scope 3,1, scrolls e3, papers w3~, stool 2,1.4~ 0, rug 2,2.6~ #2f3f7a',
   // everything in its place, except whatever Gunnel lent to Fitch
   tools: 'toolwall n1+2, shelf n3 tools, shelf n4 tools, handles 1,4, bookpile 2,4, sawhorse 4,4, broom w2~, ropecoil w3~',
   // the stars are fakes, and they are what everybody comes in for

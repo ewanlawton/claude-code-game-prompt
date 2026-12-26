@@ -101,3 +101,9 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **Stint's price is real:** sixty coins for a list of names, ninety to buy it back, and three people treat you differently either way. It is not a quest.
 - **Two High Town lawns** hold the Wind Garden and the First Dent. The museum says the first of the Fallen landed there. Oswin and others say it was a cow. Nobody will ever be told which.
 
+## Added in audit round 3
+- **Quests can fork without changing length.** A step's `pick` sets a flag, and later steps swap their words and jobs through `alts`. The number of steps never changes, so old saves still fit.
+- **A secret is never the first answer.** The first question gets a dodge or a lie. The second needs you to have asked, and to be liked.
+- **People only know what they could know.** A line about what you told somebody needs that telling to have happened (`echo:` for a greeting, `heard:` for a topic).
+- **Sound is judged on a phone's speaker,** which plays almost nothing below 450 Hz. Every low thud carries two short notes above it. Check with `tools/hear.cjs`.
+- **A blow is two sounds:** what you hit with, and what you hit (`strike` in `audio.ts`, `STUFF` in `noises.ts`).

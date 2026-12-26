@@ -15,6 +15,11 @@ Made from the full audit.
 - **Crispin Stint** pays for a list of names. People remember if you sell him one.
 - **Sound:** every creature has a voice, floors have footsteps, fires crackle as you pass. Twenty tunes, with a page that collects them. There is no wind on land any more, because there is no wind.
 - **Charms** each do something of their own, such as stinging back or keeping a spell from costing motes.
+- **Sounds you can hear on a phone.** The old thuds were too low for a small speaker, which threw nearly all of them away. Sword, mace, axe, pick, bow, staff and fists each land differently now, and differently again on straw, stone, cloth, water and iron.
+- **Two quests fork halfway:** how the soup gets taught, and how the empty cell gets opened. People remember which.
+- **Secrets take a second question,** and somebody who likes you.
+- **Shops with something of their own:** six foods that are each sold in one place.
+- **More to overhear:** everybody has several things to mutter, and says them all before saying one again.
 - **Look twice.** Everything has something new to notice the second and third time.
 - **People passing by** say something about your cape, your pet, your cooking or what you did. Once each.
 - **Pockets:** everybody worth robbing has one odd thing in theirs. Six people can be asked about it.
