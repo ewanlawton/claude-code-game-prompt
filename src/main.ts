@@ -46,7 +46,7 @@ const fingers = new Map<number, Finger>(); let pinch = 0, turnedBy = 0;
 canvas.addEventListener('pointerdown', e => {
   if (e.button === 2) { sound.start(); if (mode === 'play') { const p = hud.toStage(e.clientX, e.clientY); hud.closeMenu(); options(p.x, p.y); hud.armed = true; } return; }
   sound.start(); if (mode !== 'play') return; const p = hud.toStage(e.clientX, e.clientY), f: Finger = {...p, sx: p.x, sy: p.y, at: performance.now(), moved: false, dead: false, hold: 0}; fingers.set(e.pointerId, f); pinch = 0; try { canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
-  if (document.getElementById('menu')) { hud.closeMenu(); f.dead = true; return; } f.hold = window.setTimeout(() => { if (!f.moved && !f.dead) { f.dead = true; options(p.x, p.y); } }, 400);
+  if (document.getElementById('menu')) { hud.closeMenu(); f.dead = true; return; } f.hold = window.setTimeout(() => { f.hold = window.setTimeout(() => { /* a second look: after a hiccup the finger may already be up */ if (!f.moved && !f.dead && fingers.get(e.pointerId) === f) { f.dead = true; options(p.x, p.y); } }, 20); }, 380);
 });
 canvas.addEventListener('pointermove', e => {
   const f = fingers.get(e.pointerId); if (!f) return; const p = hud.toStage(e.clientX, e.clientY), dx = p.x - f.x, dy = p.y - f.y;
