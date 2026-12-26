@@ -3,7 +3,8 @@ import {VISIONS} from '../data/lore';
 import {HAIRS, LEGS, SKINS, TOPS} from '../data/wardrobe';
 import {BUNDLE_BEATS, DAY_TICKS, DEATH_COIN_LOSS, STACK_MAX} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
-import {MARKS, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
+import {aFoe} from '../data/fallen';
+import {MARKS, MARKUP, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
 import {PEOPLE, PERSON, SIGNS, SIGNS_MORE, SIGNS_SINCE, type Person} from '../data/people'; import {POCKET} from '../data/pockets';
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
@@ -125,7 +126,7 @@ export class Game {
   spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
   // shops
   /** shopkeepers who like you take a tenth off, and ones who cannot stand you put it back on */
-  price(shop: string, id: string) { const v = item(id).value, k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -1 ? Math.ceil(v * 1.1) : v; }
+  price(shop: string, id: string) { const v = Math.ceil(item(id).value * (MARKUP[id] || 1)), k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -1 ? Math.ceil(v * 1.1) : v; }
   /** what a thing is, less what everybody else would see and more what you did to it */
   described(id: string) { const f = this.s.flags; if (id === 'nobody_blade') return item(id).desc + (f.bladeNobody ? ' “NOBODY” is cut in it, very small.' : f.bladeName ? ` “${this.s.name}” is cut in it, small and deep.` : f.bladeRoom ? ' There is a space on it, a hand’s width, for a name.' : ''); return item(id).desc; }
   sellPrice(id: string, shop = 'general') { return Math.max(item(id).value ? 1 : 0, Math.floor(item(id).value * (shop === 'general' ? GENERAL_RATE : SELL_RATE))); }
@@ -412,12 +413,15 @@ export class Game {
     for (const [id, a, z, tier] of d.drops) if (this.rnd() < TIER[tier] * (/rare/.test(tier) && this.wears('sky_charm') ? 1.25 : 1)) { this.spill(id, a + Math.floor(this.rnd() * (z - a + 1)), b.x, b.z); if (tier === 'rare' || tier === 'very rare') { this.say(`${tier === 'rare' ? 'Rare' : 'VERY RARE'} drop: ${item(id).name}!`, 'rare'); this.emit('rare', {id, tier}); } }
     this.befriend('kill:' + d.id); count(this, d.id); this.done(); this.sig(`kill:${d.id}:${style}`); if (style === 'ranged' && !this.penned()) this.sig(`kill:${d.id}:safe`);
   }
-  private hurt(n: number, by: string) { const s = this.s; if (!n) this.me.wary = true; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n, by}); if (s.hp <= 0) this.die(by); }
+  /** you came close to losing in this fight, and have been told so */ private scare = false;
+  /** what a new level in a fighting skill really did for you, in one plain line */
+  felt(k: Skill) { const l = this.lvl(k); if (k === 'vigour') return `Health ${this.maxHp() - 2} → ${this.maxHp()}`; const st = (Object.keys(WEAPON_SKILL) as Style[]).find(q => WEAPON_SKILL[q] === k); if (st) return `Best hit ${this.maxHit(st)}`; if (k !== 'guard') return ''; const m = this.mobs.find(m => m.uid === this.me.fight)?.def || Object.values(MOBS).filter(m => !m.boss && !m.loose && m.level <= l + 3).sort((a, b) => b.level - a.level)[0], c = Math.round((1 - this.mobChance(m)) * 100); return `${m.name}s now miss you ${c} times in 100`; }
+  private hurt(n: number, by: string) { const s = this.s; if (!n) this.me.wary = true; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n, by}); if (s.hp > this.maxHp() * .5) this.scare = false; else if (n && s.hp > 0 && s.hp <= this.maxHp() * .16 && !this.scare) { this.scare = true; this.emit('close', {}); } if (s.hp <= 0) this.die(by); }
   die(by: string) {
     /* gear, tools, food and quest things stay with you. A quarter of your coins, and whatever you had gathered or found, stays where you fell until you go back for it */
     const s = this.s, loss = Math.floor(s.coins * DEATH_COIN_LOSS), goods: [string, number][] = []; s.coins -= loss; s.bag.forEach((b, i) => { if (!b || !this.spoils(b.id)) return; const had = goods.find(q => q[0] === b.id); if (had) had[1] += b.n; else goods.push([b.id, b.n]); s.bag[i] = null; }); const before = s.bundle; this.loot = this.loot.filter(l => l.id !== 'bundle'); if (loss || goods.length) { s.bundle = {map: s.map, x: this.me.x, z: this.me.z, until: s.ticks + BUNDLE_BEATS, coins: loss, goods}; this.layBundle(); } else s.bundle = null; s.deaths++; s.fell = {t: s.ticks, by: by || ''}; s.hp = this.maxHp(); this.stop(); this.making = null;
     const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.mobs.forEach(b => { b.on = false; b.tele = undefined; if (!b.dead) { b.hp = b.def.hp; b.x = b.home[0]; b.z = b.home[1]; b.trail = []; } });
-    this.emit('death', {by, loss, goods: goods.length, before: !!before}); this.say(`${by} got the better of you. ${s.bundle ? 'Your bundle is lying where you fell. You have 15 minutes to fetch it.' : 'You wake at the Lantern Stone.'}`, 'warn'); this.safe = s.ticks + 10;
+    this.emit('death', {by, loss, goods: goods.length, list: goods, nth: s.deaths, before: !!before}); this.say(`${aFoe(by)} got the better of you. ${s.bundle ? 'Your bundle is lying where you fell. You have 15 minutes to fetch it.' : 'You wake at the Lantern Stone.'}`, 'warn'); this.safe = s.ticks + 10;
   }
   /** is this the sort of thing that spills when you fall? Not what you wear, wield, eat, burn for spells or need for a quest */
   private spoils(id: string) { const d = item(id); return !d.eq && !d.tool && !d.key && !d.food && !d.perk && !/mote$/.test(id); }

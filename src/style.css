@@ -253,7 +253,7 @@ h3.near{margin:8px 2px 4px;font-size:17px}
 /* what you cannot do yet is still worth reading: only its picture goes pale, and its button sinks */
 .spells button.dim{opacity:1;background:#0a1322a0;border-image-source:var(--dent)}.spells button.dim .ic{opacity:.5}.spells button.dim b{color:#b9c4d4}.spells button.dim small{color:#e0b25a}
 /* a finger needs a taller row than a mouse does. Long lists keep the short ones so they fit */
-#menu button{min-height:42px;font-size:17px}#menu:has(button:nth-of-type(6)) button{min-height:37px;padding-top:6px;padding-bottom:6px}
+#menu button{min-height:42px;font-size:17px}#menu .opts{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#menu.many{max-width:520px}#menu.many .opts{display:grid;grid-template-columns:1fr 1fr;gap:3px}#menu.many .opts button{margin:0;min-height:42px;font-size:15.5px;padding:5px 9px;text-align:left}
 .large #track{font-size:17.5px!important;max-width:226px!important}.large #track small{font-size:16px!important}.large #menu button{font-size:19.5px}.large .spells b{font-size:14.5px!important}.large .bub{font-size:20.5px}.large #log{font-size:18.5px}
 .spells button{grid-template-columns:24px minmax(0,1fr)!important}.spells .ic{width:24px!important;height:24px!important}
 
@@ -261,4 +261,11 @@ h3.near{margin:8px 2px 4px;font-size:17px}
 /* a word from somebody who has been keeping an eye on you */
 .vouch{display:flex;gap:10px;align-items:center;margin-top:7px;padding-top:7px;border-top:1px solid #d9a24a55;text-align:left}.vouch .niche{width:56px;height:56px;flex:none}.vouch p{margin:0;font-size:15.5px;line-height:1.14}.vouch b{display:block;color:var(--gold);font:700 16px/1.1 Grenze}.winned .vouch{display:none}
 /* nobody talks over you while you choose your face */
-#hud:has(#make) .fl{display:none!important}
+#hud:has(#make) .fl,#hud:has(#title) .fl{display:none!important}
+.btn.bad{background:linear-gradient(#b5392c,#7c1f18);color:#fff;text-shadow:0 1px 2px #3a0a06}.note.sure{margin:12px 0 7px;font-size:16px;color:var(--ink)}.door .link[data-a=back]{color:#ffd98a}
+.at-door .pair .btn{flex:1;padding-left:4px;padding-right:4px}
+.over.lost{background:radial-gradient(circle at 28% 50%,#4a1c1e,#160a14 55%,#07060c);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:26px;transition:opacity .4s;animation:fadein .6s;padding:0 calc(var(--L) + 14px)}.lost .who{flex:none;width:210px;height:230px;display:grid;place-items:center;position:relative}.lost .who:before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(#ff6a3a3d,#0000 66%);animation:beat 1.6s infinite}.lost .who img{position:relative;width:210px;filter:drop-shadow(0 0 18px #ff6a3a88)}.lost .tale{max-width:390px;text-align:left}.lost h2{font-size:40px;line-height:1;color:#ff8f6e;text-shadow:0 3px 0 #3a0a08,0 0 26px #ff4a2a66}.lost p{font-size:18px;line-height:1.2;margin-top:4px}.lost .q1{padding:0;margin-left:0;color:#ffe08a;font-style:italic}.lost .kept{font-size:15.5px;color:#cbd6e4;margin-top:7px}.lost small{display:block;font-size:14px;color:#a9b4c6;margin-top:5px}.lost .btn{margin-top:11px;min-width:190px}.spill{display:flex;gap:5px;margin-top:4px;align-items:center}.spill span{position:relative;width:38px;height:38px;border-radius:7px;background:#0008;display:grid;place-items:center}.spill span>*:first-child{width:32px;height:32px}.spill u{position:absolute;right:2px;bottom:0;font:800 12px 'Alegreya Sans';text-decoration:none;color:#ffe25a;text-shadow:0 1px 2px #000}.spill em{font-size:14px;color:#a9b4c6}
+.tell #log{opacity:0!important;pointer-events:none;transition:opacity .15s}
+.row small.does{color:#ffe08a}.cell.scale{position:relative}.cell.scale small{position:absolute;left:0;right:0;bottom:1px;font:800 10.5px/1 'Alegreya Sans';text-align:center;color:var(--ink);text-shadow:0 1px 2px #000,0 0 3px #000}.cell.scale .ic{margin-top:-7px}
+.large .qs button span{font-size:18.5px;line-height:1.05}.large .qs button small{font-size:15px}.large .qs .giv{flex:none}.large #menu.many .opts button{font-size:17px}.large .dt p,.large .cap{font-size:16.5px}
+.banner.level .felt{color:#9be38a;font-weight:800}

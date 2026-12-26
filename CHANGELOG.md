@@ -1,5 +1,18 @@
 # Changelog
 
+## Audit round 3, second half
+- A double tap on "Start a new game" can no longer wipe a character. The safe answer sits where the first button was, the other is red, and "Bring back" swaps you with the last character you put away.
+- Losing a fight has its own card: who beat you, a dry line about it, what you kept, what is lying out there, and one button. It waits for you.
+- Shops never pay you to stand still: what you can buy, make and sell always costs more than it earns (tested).
+- Hold menus always show Cancel; long ones use two columns; doubles are gone; a person who walks off while you hold still gets their menu.
+- Leaves part round whatever you are fighting. Creatures win the tap over trees. The log steps aside while red squares are showing.
+- "Carry on as ..." is the big button and goes straight in.
+- Level-up cards say what the level did: "Health 32 to 34", "Gloamlings now miss you 26 times in 100".
+- The mill has its moment: the camera lifts to the sails as they start to turn.
+- Recipes read "2 kitestones (none)" instead of "0/2", and say what a charm does.
+- Woods have a floor: leaf litter, less grass, and ferns where trees stand close.
+- The museum shows the right thing in each case; the four bigger creatures have bodies of their own; Southbank has what the river left behind; fishing, stealing and eating are properly acted out.
+
 ## Next build (being made)
 Made from the full audit.
 

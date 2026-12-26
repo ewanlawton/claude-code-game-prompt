@@ -43,3 +43,9 @@ export function farewell(v: Scene, C: {x: number; z: number}, beat: {badge(i: nu
 export function arrival(v: Scene, done: () => void): Show {
   const {x, z} = v.g.me, y = v.h(x, z), beam = halo('#fff0c0', 5); v.s.add(beam); v.cheer(x, z, '#ffe9b0'); const s: Show = {t: 0, me: 'float', at: new T.Vector3(x, y + .4, z), frame(dt) { s.t += dt; const t = s.t, k = ease(t / 1.5), z2 = ease((t - .8) / 2.3), p = v.me.root.position; p.set(x, y + (1 - k) * .75, z); s.me = t < 1.35 ? 'float' : 'idle'; beam.position.set(x, y + 1, z); beam.material.opacity = 1 - k; v.yaw = mix(-.5, 0, z2); v.pitch = mix(.4, .66, z2); v.dist = mix(5.2, 11, z2); s.at.y = y + .4 * (1 - z2); if (t < 1.2 && Math.random() < .3) v.aura(x, z, '#ffe08a', 2); if (t > 3.2) { beam.removeFromParent(); v.show = null; done(); } }}; return s;
 }
+/** the mill turns for the first time in years: up from your boots to the sails, a long look, and back */
+export function turning(v: Scene, sound: (s: string) => void, done: () => void): Show {
+  const p = v.me.root.position, o = v.g.world.objs.find(q => q.def.id === 'windarm')!, X = o.x + 2, Z = o.z + 4, Y = v.h(X, o.z + 5) + 4.6, [y0, p0, d0] = [v.yaw, v.pitch, v.dist], home = Math.atan2(Math.sin(y0), Math.cos(y0)); v.yaw = home; v.spin = 0; let creak = -1;
+  const s: Show = {t: 0, me: 'idle', at: p.clone(), frame(dt) { s.t += dt; const t = s.t, k = ease(t / 1.7) * (1 - ease((t - 4.6) / 1.2)); s.at.set(mix(p.x, X, k), mix(p.y, Y, k), mix(p.z, Z, k)); v.yaw = mix(home, .22, k); v.pitch = mix(p0, .1, k); v.dist = mix(d0, 12.5, k); if (t > .9 && t > creak + 1.15 && t < 4.6) { creak = t; sound(t < 2 ? 'chop' : 'whoosh'); } if (t > 5.9) { v.yaw = y0; v.pitch = p0; v.dist = d0; v.show = null; done(); } },
+    who: id => Math.hypot(v.g.npcs.find(n => n.p.id === id)!.x - X, v.g.npcs.find(n => n.p.id === id)!.z - Z) < 11 && s.t > 1.6 ? 'cheer' : null}; return s;
+}

@@ -21,7 +21,7 @@ rock('kite_rock','Kitestone rock',4,'kitestone','#ffb84a',9,'Amber specks. They 
 rock('grey_rock','Greyvane rock',8,'greyvane_ore','#8fc4dc',12,'Pale blue lines, all pointing one way. You look that way. It is only a hill.');
 rock('hum_rock','Hum quartz rock',12,'hum_quartz','#b48ae0',18,'It is humming a tune you nearly know.');
 rock('salt_rock','Cloudsalt rock',16,'cloudsalt','#e6f6fa',18,'A cloud sat here too long and left a ring.');
-rock('hush_rock','Hushmetal rock',20,'hush_ore','#5a5fb0',24,'Dull violet. You cannot hear yourself inspect it.');
+rock('hush_rock','Hushmetal rock',18,'hush_ore','#5a5fb0',24,'Dull violet. You cannot hear yourself inspect it.');
 rock('sky_rock','Skyglass rock',24,'skyglass','#6fd0e0',50,'A slab of trapped sky. There is a very small bird in it, a long way off.');
 /** herbs need no skill: anybody can pick them */
 const plant = (id: string, name: string, item: string, c: string, shape: number, look: string, respawn = 22) => O({id, name, kind:'plant', verb:'Pick', model:'plant', c: c.split(' '), shape, item, lasts: 1, respawn, look, solid: false});
@@ -141,7 +141,7 @@ export const QUIRK: Record<string, [name: string, text: string]> = {sword: ['Rip
 export interface Recipe { id: string; station: string; out: string; n?: number; use: [string, number][]; skill: Skill; level: number; xp: number; burn?: number; group?: string }
 export const RECIPES: Recipe[] = [];
 const R = (station: string, skill: Skill, out: string, level: number, xp: number, use: string, n = 1, burn?: number) => RECIPES.push({id: out, station, out, n, skill, level, xp, burn, use: use.split(',').map(u => { const [i, k] = u.split('*'); return [i, +(k || 1)] as [string, number]; })});
-R('furnace','smithing','ruddle_bar',1,14,'ruddle_ore*2'); R('furnace','smithing','greyvane_bar',8,34,'greyvane_ore*2'); R('furnace','smithing','hush_bar',18,62,'hush_ore*2');
+R('furnace','smithing','ruddle_bar',1,14,'ruddle_ore*2'); R('furnace','smithing','greyvane_bar',8,34,'greyvane_ore*2'); R('furnace','smithing','hush_bar',16,62,'hush_ore*2');
 ([['ruddle',1],['greyvane',8],['hush',18]] as [string, number][]).forEach(([m, L]) => { const k = unitXp(L) * 1.7;
   ([['sword',0,1],['arrow',1,1],['axe',2,1],['pick',2,1],['mace',3,2],['helm',3,1],['shield',4,2],['greaves',5,2],['plate',6,3]] as [string, number, number][]).forEach(([p, d, bars]) =>
     R('anvil','smithing',m+'_'+p, L + d, Math.round(k * bars), m+'_bar*'+bars + (p === 'arrow' ? ',beam_log' : ''), p === 'arrow' ? 15 : 1)); });
@@ -213,6 +213,13 @@ export const MARKS: Record<string, Mark> = {
 export const STUN = 8;
 /** The general store takes anything, for a little less. Everybody else only wants what belongs in their shop, and pays properly for it */
 export const SELL_RATE = .55, GENERAL_RATE = .4;
+/** Shops know what their materials turn into. Buying everything, making something and selling it must never pay: only gathering does.
+ *  So any material that would pay is marked up until it does not, with room to spare for a shopkeeper who likes you. */
+export const MARKUP: Record<string, number> = {};
+{ const base = new Set(Object.values(SHOPS).flatMap(s => s.stock)), price = (i: string) => base.has(i) ? ITEMS[i].value! * (MARKUP[i] || 1) : Infinity;
+  for (let round = 0, again = true; again && round < 200; round++) { again = false; const cost: Record<string, number> = {}, from: Record<string, string[]> = {}; for (const i of base) { cost[i] = price(i); from[i] = [i]; }
+    for (let k = 0; k < 5; k++) for (const r of RECIPES) { const c = r.use.reduce((a, [i, n]) => a + (cost[i] ?? Infinity) * n, 0) / (r.n || 1); if (c < (cost[r.out] ?? Infinity)) { cost[r.out] = c; from[r.out] = r.use.flatMap(([i]) => from[i]); } }
+    for (const r of RECIPES) { const c = r.use.reduce((a, [i, n]) => a + (cost[i] ?? Infinity) * n, 0); if (c < Math.floor(ITEMS[r.out].value! * SELL_RATE) * (r.n || 1) * 1.22) { again = true; /* the dearest part goes up, so string stays cheap */ const top = r.use.reduce((a, b) => cost[a[0]] * a[1] >= cost[b[0]] * b[1] ? a : b)[0], parts = [...new Set(from[top])], most = Math.max(...parts.map(price)); for (const i of parts) if (price(i) >= most * .5) MARKUP[i] = (MARKUP[i] || 1) * 1.05; } } } }
 const METAL = /^(ruddle|greyvane|hush)_/, WANTS: Record<string, (i: Item) => boolean> = {
   tools: i => !!i.tool || i.shape === 'log' || i.id === 'twine', smith: i => ['ore', 'bar'].includes(i.shape) && i.id !== 'star_fragment' || METAL.test(i.id) && !['arrow', 'axe', 'pick'].includes(i.shape) || i.shape === 'sword' || i.id === 'miner_lamp',
   food: i => !!i.food || ['flour', 'dough', 'barley'].includes(i.id), clothes: i => ['cape', 'boots', 'cap', 'jerkin', 'robe', 'wizhat'].includes(i.shape) || /^(larkhide|harrier|kiteweave|duskweave)_/.test(i.id) || ['cloth_bolt', 'hide', 'twine', 'feather'].includes(i.id),

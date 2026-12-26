@@ -169,3 +169,5 @@ K('hum_core','Tuned quartz','gem','#b48ae0 #ffffff','Dorrit tuned it by shouting
 K('cell_key','Humming key','key','#c79a45 #b48ae0','It pulls towards the guardhouse.');
 K('page_scrap','Scrap of a page','scroll','#f6ead0 #5a3820','“They will look the sa—” and then it is torn.');
 export const item = (id: string) => { const i = ITEMS[id]; if (!i) throw Error('No such item: ' + id); return i; };
+/** “two ruddle bars”, “three bolts of cloth”, but still “two vine twine” */
+export const several = (id: string, n: number) => { const t = item(id).name.toLowerCase(); return n === 1 || /(ore|twine|barley|salt|straw|dust|wort|mint|flour|dough|herring|sprat|minnow|skate|pike|eel|moonfin|moss|milk|s)$/.test(t) ? `${n} ${t}` : /^bolt /.test(t) ? `${n} ${t.replace('bolt', 'bolts')}` : /(y)$/.test(t) ? `${n} ${t.slice(0, -1)}ies` : `${n} ${t}s`; };

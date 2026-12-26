@@ -81,7 +81,7 @@ const SCALE = [.7, .8, .8, .62, .5, .7, .4, .55, .8, 1.3, 1.1, 1.6, 2, .5, .6, .
 /** how strongly each surface's painted detail shows: low is smooth and calm, high is rugged */
 const DEEP = [.5, .62, .7, .4, .62, .7, .5, .8, .7, .45, .4, .55, .3, .62, .72, .8, .6];
 /** anything between the camera and this spot thins out, so trees and roofs never hide the player */
-export const PEEK = {eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}, /** 1 when the screen can blend see-through things smoothly, 0 when it has to use dots */ fine: {value: 1}};
+export const PEEK = {/** what you are fighting, or heading for: leaves part for it too. w is 1 while there is one */ foe: {value: new T.Vector4()}, eye: {value: new T.Vector3()}, foc: {value: new T.Vector3()}, on: {value: 0}, /** 1 when the screen can blend see-through things smoothly, 0 when it has to use dots */ fine: {value: 1}};
 export const time = {value: 0};
 /** 0 while the world is drawn, so that people and creatures can be told apart and inked; 1 for pictures */
 export const TAG = {value: 0};
@@ -146,10 +146,10 @@ const LEAFY = `vec4 mvPosition = vec4(position, 1.); { vec3 w = (modelMatrix * v
 export const FULL = {blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.ZeroFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor} as const;
 export const LEAF = new T.MeshLambertMaterial({vertexColors: true, alphaTest: .42, alphaToCoverage: true, ...FULL});
 LEAF.onBeforeCompile = s => {
-  Object.assign(s.uniforms, {time, sprays: {value: sprays()}, pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on, pA: PEEK.fine, cloud: AIR.cloud, rim: AIR.rim});
+  Object.assign(s.uniforms, {time, pFoe: PEEK.foe, sprays: {value: sprays()}, pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on, pA: PEEK.fine, cloud: AIR.cloud, rim: AIR.rim});
   s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 card; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform float time, cloud; ${NOISE}`).replace('#include <project_vertex>', LEAFY + ' vWP = (modelMatrix * vec4(position, 1.)).xyz; vSun = mix(1., drift(vWP.xz, time), cloud);');
-  s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', WRAP).replace('#include <common>', '#include <common>\nuniform sampler2D sprays; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; float keep = 1.;').replace('#include <color_fragment>', `#include <color_fragment>
-{ vec4 t = texture2D(sprays, vCard); float lod = max(0., log2(max(length(dFdx(vCard)), length(dFdy(vCard))) * 512.)); diffuseColor.rgb *= .62 + t.r * .62; diffuseColor.a = t.a * (1. + lod * .22); if (pOn > .5) { ${THIN} } }`).replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
+  s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', WRAP).replace('#include <common>', '#include <common>\nuniform sampler2D sprays; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform vec4 pFoe; uniform float pOn, pA; float keep = 1.;').replace('#include <color_fragment>', `#include <color_fragment>
+{ vec4 t = texture2D(sprays, vCard); float lod = max(0., log2(max(length(dFdx(vCard)), length(dFdy(vCard))) * 512.)); diffuseColor.rgb *= .62 + t.r * .62; diffuseColor.a = t.a * (1. + lod * .22); if (pOn > .5) { ${THIN} } if (pFoe.w > .01) { float was = keep; keep = 1.; ${THIN.replace(/pFoc/g, 'pFoe.xyz')} keep = min(was, mix(1., keep, pFoe.w)); } }`).replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
 if (keep < .99) { float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { diffuseColor.a *= clamp(keep + (th - .5) * .24, 0., 1.); if (diffuseColor.a < .05) discard; } else if (th > keep) discard; }`).replace('#include <opaque_fragment>', `outgoingLight -= reflectedLight.directDiffuse * (1. - vSun) * .42;
 #if NUM_DIR_LIGHTS > 0
 { vec3 V = normalize(vViewPosition); outgoingLight += diffuseColor.rgb * directionalLights[0].color * pow(saturate(dot(-V, directionalLights[0].direction) * .5 + .5), 3.) * .1; }
