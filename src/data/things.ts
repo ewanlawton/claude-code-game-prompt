@@ -9,7 +9,7 @@ export const OBJ: Record<string, ObjDef> = {};
 const O = (d: ObjDef) => { OBJ[d.id] = {solid: true, w: 1, d: 1, ...d}; };
 const tree = (id: string, name: string, level: number, item: string, c: string, shape: number, look: string, lasts = 5) => O({id, name, kind:'tree', verb:'Chop', model:'tree', c: c.split(' '), shape, skill:'woodcutting', level, item, xp: unitXp(level), lasts, respawn: 24 + level * 2, look});
 tree('whitebeam','Whitebeam',1,'beam_log','#7fa648 #a98a62',0,'Soft pale wood. Snaps when bent. Falls over if you are short with it.');
-tree('galeash','Gale ash',5,'gale_log','#5c8c3c #7a5233',1,'Straight and strong. Too proud to bend. It has never had to.');
+tree('galeash','Gale ash',5,'gale_log','#5c8c3c #7a5233',1,'Straight and strong. The shipwrights tied a ribbon round every one they wanted.');
 tree('swaybough','Swaybough',6,'sway_log','#b3c95a #8fa85a',2,'It bows to you. There is no wind. The wood bends like rope!',9);
 tree('hornbeam','Hornbeam',10,'horn_log','#4a7a3a #5b4636',3,'Hard as iron, and about as chatty.');
 tree('copperleaf','Copperleaf',15,'copper_log','#d5843a #6d4426',4,'The leaves chime when they touch. Nothing has touched them for a while.');
@@ -46,7 +46,7 @@ spot('pike_f','Gale pike',20,'pike','Bait with a feather. Keep your fingers.','f
 spot('moonfin_f','Moonfin',24,'moonfin','Bait with a feather. Whisper.','feather');
 // stations and scenery you can use or inspect
 const S = (id: string, name: string, model: string, verb: string, look: string, x: Partial<ObjDef> = {}) => O({id, name, kind: x.station || x.shop ? 'station' : 'special', model, verb, look, ...x});
-S('furnace','Furnace','furnace','Smelt','Hot enough to have opinions.',{station:'furnace',w:2,d:2});
+S('furnace','Furnace','furnace','Smelt','Somebody has toasted a bun on the lid. The shape of it is still there.',{station:'furnace',w:2,d:2});
 S('anvil','Anvil','anvil','Forge','Dented in all the right places.',{station:'anvil'});
 S('trough','Quenching trough','trough','Use','Hisses when it is happy.');
 S('hearth','Hearth','hearth','Cook','Something is always nearly burning here.',{station:'cook'});
@@ -72,7 +72,7 @@ S('celldoor','The old cell door','olddoor','Examine','A cell door, bolted to the
 S('watergate','The Water Gate','watergate','Examine','Shut since the river left. Whichever side the water is on, it is not this one.',{w:7,d:2});
 S('barricade','Road barricade','barricade','Examine','Closed by order of the council. Something about the bridge.',{w:5});
 S('arrivals','Book of arrivals','orderbook','Read','The newest line is yours. The ink is still wet.');
-S('grave','Small stone','grave','Read','A small stone.');
+S('grave','Small stone','grave','Read','Only the Fallen get a stone. It is no bigger than a loaf.');
 S('kitepole','Kite pole','kitepole','Look','No wind down here, so somebody has nailed the kite up.');
 S('scratches','Scratched names','tally','Read','Centuries of names. Some are crossed out. One just says “AGAIN?”');
 S('portal','Council circle','circle','Look','The mages stand here to send you out. Nobody has ever been sent in.',{solid:false,w:3,d:3});
@@ -84,7 +84,7 @@ stall('stall_fish','Fish stall','stallfish','fish',17,15,[['raw_herring',1],['ra
 stall('stall_gem','Charm stall','stallgem','gems',23,34,[['kitestone',2],['hum_quartz',1],['cloudsalt',1]],'It twinkles. So does Isolde, until you touch something.');
 stall('stall_pie','Pie stall','stallpie','pie',12,14,[['skypie',1],['bread',1]],'Every pie has a face. Some of the faces are worried.');
 stall('stall_flower','Flower stall','stallflower','flower',5,9,[['bellmint',2],['sorrowlily',1],['windwort',1]],'It smells of spring, and slightly of wasp.');
-stall('stall_rope','Rope stall','stallrope','rope',6,10,[['twine',3]],'Fourteen kinds of string. The sign says forty-one.');
+stall('stall_rope','Rope stall','stallrope','rope',6,10,[['twine',3]],'Fourteen kinds of string. The sign says fifteen.');
 stall('stall_smoke','Smoked fish stall','stallsmoke','smoke',15,14,[['herring',1],['skate',1]],'You will smell of this until Thursday.');
 S('vane','The Great Vane','greatvane','Read','It points south. Ask anybody how long for. Then ask somebody else.',{w:3,d:3});
 S('exhibit','Glass case','exhibit','Read','Something that fell. Do not lean on the glass.');
@@ -95,7 +95,7 @@ S('stores','Pim’s stores','stores','Look','One of everything, and a form to go
 S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
 S('hoard','River chest','hoard','Open','Whatever the river was saving up for.');
-S('gate','Gate','gate','Look','It opens when you are ready. It is a very judgemental gate.',{gate:true});
+S('gate','Gate','gate','Look','It opens when you are ready. The latch is worn thin, but only on this side.',{gate:true});
 S('ladder_down','Ladder','ladderdown','Climb down','Dark, and smelling of hot metal.');
 S('ladder_up','Ladder','ladderup','Climb up','Daylight, at the top.');
 S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose one.',{station:'cook',w:2});

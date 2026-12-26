@@ -12,3 +12,15 @@ export const BADGES: Badge[] = [
   {id: 'wren', name: 'Paper badge', did: 'Cast a spell', c: ['#6a4fb0', '#cfe0ff'], art: 'bird'},
 ];
 export const BADGE_IDS = BADGES.map(b => b.id);
+/** what a tutor says if you stop to chat when you have something else to do. The box in the corner says what it is */
+export const NUDGE: Record<string, string> = {
+  hobb: 'You’ve got a job on, though. It’s in the box in the corner. I’d love a box in the corner.',
+  pim: 'Haven’t you a form to be getting on with? You have. I filled in the top of it for you.',
+  ash: 'You are meant to be somewhere. The birds have noticed.',
+  marl: 'Go and do your next bit, my friend. I’ll keep something warm. I keep everything warm.',
+  maud: 'But don’t let me hold you up! There’s a list! We’re all so fond of the list!',
+  gritta: 'Now stop chatting! You’ve WORK to do! So have I! Isn’t it GRAND?',
+  brock: 'That’s your rest over. Box in the corner. Next line. Go.',
+  tibb: 'You are out of order! Not rude. Out of ORDER. There is an order. You are not in it.',
+  wren: 'You’ve got somewhere to be. I mustn’t keep you. That’s... I really mustn’t.',
+};

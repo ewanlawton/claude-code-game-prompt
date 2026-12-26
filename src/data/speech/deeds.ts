@@ -78,7 +78,7 @@ hi[done:tatter] You have fought an exhibit, and did you keep a straw, just the o
 hi[cold] WHO ASKED YOU? ...Stand over there. A bit further. That will do.
 hi[done:tatter] They say it hit you with a rake. DID IT RING? WHAT NOTE?
 hi[done:blade] BRAM FINISHED IT? WITH THOSE HANDS? I shall send him a cake, and no card. He’d only be embarrassed.
-? How is Pauline? [mood:2,heard:hilda.where_are_your_daughters]
+? How is Pauline? [mood:2,heard:hilda.you_havent_got_any_daughters]
 - Married well. He is in saddles. I have had a letter. I wrote it myself, and I was still pleased for her.
 >k I should like to meet her.
 - (quiet) So should I. She has my chin, I think. I have got rather fond of her. ...WOULD SHE LIKE ME, DO YOU THINK?
@@ -109,7 +109,7 @@ hi[done:clouds] Heard about your supper! A whole herring boat’s worth, and Tan
 - (scared) You will NOT! ...What would she do, d’you think? With her face? What would it do?
 >k Send her a pie.
 - (happy) A pie. Ha. I’ll say it’s from the ship. She can’t be cross with a ship.
-? You’ve got nine tickets left over. [pocket:orla,heard:orla.who_was_aboard_that_night]
+? You’ve got nine tickets left over. [pocket:orla,heard:orla.how_many_got_on_captain]
 - (cross) You’ve had your hand in my COAT? I’ve thrown men off a pier for that! We haven’t even got a pier!
 - (quiet) They paid for both ways. That’s what gets me. You don’t buy a return if you’re not coming back.
 >c What names were on them?
@@ -182,7 +182,7 @@ hi[done:clouds] I had a bit of your pie on Tuesday. I was on duty, so I ate it a
 hi[cold] Keep to the path, would you? They can feel feet that don’t like them.
 hi[done:soup] You’ve been picking for Sorrel. I can tell, you pinch at the joint. Most folk pull. Most folk are thugs.
 hi[done:clouds] I did the table flowers for your supper. Nobody noticed. That’s right, that is. If they notice, you’ve overdone it.
-? Would you ever cut another swan? [mood:2,heard:hedley.what_happened_to_the_swan]
+? Would you ever cut another swan? [mood:2,heard:hedley.it_was_a_good_swan_wasnt_it]
 - I’ve still got the wire for the neck. It’s on a nail. I don’t look at it. I know which nail.
 - (sad) I cut that neck first, you know. I thought, if the neck goes, I shan’t mind the rest.
 >k Mabel would want to see it.
@@ -462,7 +462,7 @@ hi[path:blade] You have hit. A great many things. I have been counting. From up 
 hi[cold] You stand. Like a door. Good day.
 hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long. To be wrong!
 hi[done:tatter] It threw. A scythe? At what range? No. Don’t tell me. I’ll only want. To see it.
-? Would you go up on the wall with me? [heard:nock.is_there_anything_youre_afraid_of,mood:2] #small_nock
+? Would you go up on the wall with me? [heard:nock.whos_that_up_on_the_range_being_you,mood:2] #small_nock
 - No. (quiet) ...I went last night. When nobody could. See me.
 - I counted the steps. I shut my eyes at nine. I sat down at the top. With my back to. All of it.
 >k What was it like?
@@ -618,6 +618,7 @@ hi[manner:cheeky:12] Here comes trouble. I’ve had to put the good spoons up. N
 >h She says that your pie’s dry.
 - (laugh) She does NOT! She has three slices and she wraps up a fourth! ...That isn’t it, though, is it? Never mind. Eat.
 @@bram
+hi[flag:cellHammer] You took a HAMMER to it. You could have had a key. ...Hm. That’s a four.
 hi[path:hands] Show me your hands. ...Hm. That’s a blister. That’s a burn. THAT’S a proper one. You can stop calling yourself new.
 hi[cold] Hm. ...That was the seventh one.
 hi[flag:bladeName,hold:nobody_blade] Edge is good. Name’s holding. ...I practised it first. On a spoon. Had to look up how you spell it.
@@ -675,6 +676,7 @@ hi[done:clouds] They asked ME to lend the bunting! For the SUPPER! I didn’t ev
 - I could just walk off the cliff! Lovely view! Very quick!
 @@ilse
 hi[cold] Stand where I can see you. ...Fine. Now stand where I can’t.
+hi[flag:cellHammer] There’s a dent in my floor the shape of Dorrit’s hammer. I’ve decided that I like it. I’ve put a plant next to it.
 hi[flag:hidIlse] You folded that paper before the end. Eleven years of corridor, I know what a folded paper looks like. Tell me when you can. I’ll be up.
 ? There was more on that paper. [flag:hidIlse]
 - * You unfold it. She reads the other half. She reads it standing perfectly straight.
@@ -683,6 +685,13 @@ hi[flag:hidIlse] You folded that paper before the end. Eleven years of corridor,
 - (laugh) I kept a knocking door under my rug for years. ...Thank you, though. I’ve not been spared anything in a long time.
 >c Which one do you think I am?
 - I think you’re the one that came back and told me. That’s neither. They’ll have to add a line.
+? What is the council so afraid of? [heard:ilse.there_was_more_on_that_paper]
+- Two of you. One mends it, one ends it, and you couldn’t pick them out of a line. So they do nothing, to all of you, very politely.
+- (cross) I did it too. I kept you in the dark because somebody told me one of you was a match.
+>k And now?
+- (happy) Now I open windows. It’s surprising how much of the job that is.
+>c What if it’s me?
+- Then you’ll have a town full of people who’ve seen you carry fish. That’s a hard thing to end.
 hi[flag:toldIlse] You read me all of it. You could have stopped at the good half. I’ve slept twice since. Two whole nights. (happy) It was horrible. I had dreams.
 hi[done:mill] There’s wind on the wall walk. An inch of it. I took my helmet off. If anybody asks, I was scratching.
 hi[done:tatter] Clean job in that field. Jory’s sleeping. I walked past at three to check. I was up anyway.
@@ -694,6 +703,7 @@ hi[done:clouds] I did the ROLLS for that supper! Did you see? With the MILL! The
 hi[done:stones] Dorrit came up and stood under the sails with her good ear out. She said “THAT’S a noise.” Nicest thing she’s ever said about anything!
 @@dorrit
 hi[cold] What? NO. I heard you. I’m using the other ear.
+hi[flag:cellHammer] BERTHA’S back on her hook. She’s been telling the other hammers. They’re all being very NICE to her.
 hi[flag:holeOpen] I put a lamp by that hole. It was OUT this morning. So I filled it. It was out, and it was POLISHED.
 hi[flag:holeShut] It’s bricked. I did it by myself, by lamp. I’d run one brick short. There was one ON THE STEP, when I turned round.
 hi[done:blade] Hollow ORE, that sword. I dug it. He’s been looking at my ore on that wall for forty years, and he never SAID.
@@ -739,6 +749,9 @@ hi[flag:toastMe] “To the cook.” Hm. I didn’t laugh. That was wind. ...Ther
 hi[done:clouds] Your supper blocked every drain from the bridge to the bakery. Herring bones. I was out till dawn. (cross) It was very good herring.
 hi[done:stones] That hum was in my pipes, you know. Every pipe. I’d just learned to sleep to it. Typical.
 @@fitch
+hi[flag:soupTeach] Smooth good, spotty bad! I haven’t forgotten! I told it to a cow!
+hi[flag:soupSpotted] They were NOT freckles. Sorrel’s got me looking at stems until Thursday. I can see stems when I shut my eyes.
+hi[flag:soupAlone] (quiet) I’ve still got the bucket. Nothing’s happened to it. You can check.
 hi[flag:lettieDoor] Lettie says you get the door dream as well! She told the whole queue! I thought it was only me! ...Are your boots in it?
 hi[cold] Did I do something? I probably did something. I’ll put it back.
 hi[flag:soupFitch] She gave me the cup. I didn’t spill it. (quiet) I had hold of somebody’s sleeve. That’s all there was. I keep holding on to my own, to see if it was mine.

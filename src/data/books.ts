@@ -110,7 +110,7 @@ Hm (short): yes. Hm (long): no. Hm (up at the end): the customer is an idiot.
 Hm (twice): the customer is a rich idiot. Hm (at the fire): it is going well, and do not say so.
 ---
 Hm (with his back turned): his hands are bad today.
-Nine of them, worked out over forty years by somebody with a stone chisel for a pencil. The ninth only says: “I know this one.”
+Nine of them, worked out over most of a lifetime by somebody with a stone chisel for a pencil. The ninth only says: “I know this one.”
 #small_hms
 = toolnames | list | Register of Tools | Gunnel Tooke | tools:bookpile
 SUSAN, hammer. Sings.

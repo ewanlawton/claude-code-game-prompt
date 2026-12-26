@@ -170,5 +170,12 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 - One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get”, and they looked round at my trees, and they said, “Oh. They’re all STRAIGHT.”
 - (sad) Thirty years I’ve waited for somebody to say that. I’d got nothing ready for afterwards. I gave them a pear.
 ? What do you do of an evening?
-- Look at the trees. Thirty-six. I had a wife who liked them in a circle. ...I’ve kept one. Round the back. It’s only a small circle. #small_wilmot
+- Look at the trees. Thirty-six. All straight.
+>b Thirty-seven. I counted.
+- (cross) Thirty-six. And a mistake.
+>k That sounds peaceful.
+- It’s quiet. I never said peaceful.
+? What’s round the back, Wilmot? [heard:wilmot.what_do_you_do_of_an_evening,mood:1] #small_wilmot
+- * He looks at your feet, to see how you stand on grass.
+- I had a wife who liked them in a circle. ...I’ve kept one. It’s only a small circle.
 `;

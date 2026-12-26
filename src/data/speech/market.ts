@@ -63,7 +63,15 @@ again Told you. It hasn’t grown back.
 - He says it “got away from him”. A man who can do feathers doesn’t let a thing get away from him. I’ve not worked out if I’m touched or furious.
 >k He did it for you.
 - Then he’s a fool. ...Prunes lovely, though.
-? Something’s wrong between you and Odda. #page_mabel
+? Something’s wrong between you and Odda.
+- Wrong? Nothing’s wrong. She’s got her door and I’ve got my hedge.
+>b You don’t look at the inn when you go past it.
+- There’s a draught comes off it. ...There used to be.
+>k I’m sorry. I’ll leave it.
+- (quiet) You don’t have to leave it. Just don’t prune it.
+>c Is it about the tally?
+- (cross) It’s a very long tally, is all I’ll say. It’s gone round the corner of the door.
+? What would you say to Odda, if you could? [heard:mabel.somethings_wrong_between_you_and_odda,mood:1] #page_mabel
 - She counts them. Every one. Four thousand. And I look at that doorframe and I think: it’s DONE, Odda.
 - (cross) Number 311 saved a CAT. That’s it. World saved. Nobody said how big. We could all stop looking up and do the garden. ...I can’t tell her that. It’s her whole door.
 >k She’d want to know.
@@ -99,7 +107,7 @@ again That is in the book. Page four. It is also on pages five to ninety.
 - * He writes something down. He underlines it. It appears to be you.
 ? Two of the stones hum? #ways_hum
 - The ninth and the thirty-first. At dusk. I put it in the report, and in the morning the page was blank. Same page, and no page torn out.
-- So now I do not write it down. I hum back. It seems only polite.
+- So now I do not write it down. I hum back. I am told that I am flat.
 >c What does it hum?
 - Four tunes, one after another. Then a gap, the same length as a tune. I have caught myself leaving room for it.
 ? What day is it?
@@ -358,9 +366,17 @@ again You’ve. Heard it.
 - Then it’s a very. Expensive stick. Go and fetch it.
 >c Why do you stop halfway?
 - I hold my breath to shoot. Twenty years of it. Now I do it when I. Buy fish.
-? Is there anything you’re afraid of? #small_nock
+? Is there anything you’re afraid of?
 - No. Who’s been. Talking?
-- (cross) So I pay a boy. To stand up on the range. And say he’s me. That’s called. Delegation.
+>b Nobody. You’ve gone white.
+- That’s flour.
+>k There’s no shame in it.
+- (cross) In what? I didn’t say. There was an it.
+>h Is it spiders?
+- I LIKE. Spiders.
+? Who’s that up on the range, being you? [heard:nock.is_there_anything_youre_afraid_of,mood:1] #small_nock
+- (cross) A boy. I pay him. To stand up there. And say he’s me. That’s called. Delegation.
+- (quiet) I can hit a moth. At night. It’s ladders. I can’t do. Ladders.
 >k That’s nothing to be ashamed of.
 - My mother was wall guard. My grandmother was wall guard. I’ve been on that wall. Once. On my hands and knees.
 >b Then don’t go up.
@@ -599,7 +615,7 @@ again I gave you the wrong answer last time. I’ll give you the other wrong one
 >c What’s your earliest memory?
 - Falling off that oak. Or somebody small falling PAST it. In the dark. With a light on. I’ve never been sure which of us said “ow”.
 ? Do you get it wrong on purpose? [mood:2] #small_barnaby
-- * He looks left. He looks right. For a moment his face is very clear, and rather younger.
+- * He waits until Ada has gone past. For a moment his face is very clear, and rather younger.
 - (sly) Course I do. When you get it right, folk say “mm”. When you get it wrong, they sit down next to you and explain.
 >k I like sitting here either way.
 - (happy) Do you? Then I’ll get one right for you. It’s going to be a nice evening. ...There. Took it out of me, that did.
@@ -694,15 +710,21 @@ again Repeat the question, by all means. That is how one gets an average.
 - I have dropped a tough thing. I dropped a cobbler’s anvil. It was not tough afterwards.
 >h Maybe we bounce.
 - I had a grant for that. It was a very happy summer.
-? Can you tell where the next one will land? #fall_map
-- No! Certainly not. Nobody could.
+? Can you tell where the next one will land?
+- No! Certainly not. Nobody could. The wind alone... there is no wind. Nobody could.
 >b You’re lying.
-- (scared) ...To the very chimney. Every one, for six years. I have a map. I stood in Hollis’s lane the night before his chimney, with a blanket, and I lost my nerve, and I went home.
+- (cross) I am ROUNDING.
+>c What’s that map, then?
+- This? It is a chart of pies.
+>k All right. I believe you.
+- * He breathes out, in four equal parts.
+? Tell me about the map, Doctor. [heard:ferrow.can_you_tell_where_the_next_one_will_land,mood:1] #fall_map
+- (scared) ...To the very chimney. Every one, for six years. I stood in Hollis’s lane the night before his, with a blanket, and I lost my nerve, and I went home.
 >c What would happen if people knew?
 - They would put up a net, or a wall, or a cannon. I have met people. I thought it best that only I should feel sick about it.
 >k That’s a lot to carry.
 - (sad) It is a lot to calculate. I know what I did. She was very polite about the chimney.
-? Where will the next one land?
+? Where will the next one land? [heard:ferrow.tell_me_about_the_map_doctor]
 - * He looks at his map. He folds it up, small, then smaller.
 - Not on anybody. That is all I am prepared to say. Somebody has left a haystack there. It was not me. It never is. #fall_hay
 ? You don’t like Brother Lumen.

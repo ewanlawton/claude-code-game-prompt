@@ -8,7 +8,7 @@ import {PEOPLE, PERSON, SIGNS, SIGNS_SINCE, type Person} from '../data/people'; 
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
-import {BADGE_IDS} from '../data/badges';
+import {CRIES} from '../data/cries'; import {BADGE_IDS, NUDGE} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {AGAIN} from '../data/looks'; import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
@@ -446,7 +446,7 @@ export class Game {
     const s = this.s, m = this.me, w = this.world;
     for (const b of this.mobs) {
       b.trail = []; b.act = 'idle'; const d = b.def;
-      if (b.when) { const [q, st] = b.when.split(':'), h = !(s.quests[q] && !s.quests[q].done && s.quests[q].s === +st); if (h !== b.hidden) { b.hidden = h; b.hp = d.hp; b.dead = 0; b.on = !h; b.x = b.home[0]; b.z = b.home[1]; } if (h) continue; }
+      if (b.when) { const [q, st] = b.when.split(':'), h = !(s.quests[q] && !s.quests[q].done && s.quests[q].s === +st); if (h !== b.hidden) { b.hidden = h; b.hp = d.id === 'doorkeeper' && s.flags.cellHammer ? Math.round(d.hp * .82) : d.hp; /* Bertha got there first */ b.dead = 0; b.on = !h; b.x = b.home[0]; b.z = b.home[1]; } if (h) continue; }
       if (d.loose) continue;
       if (b.dead) { if (s.ticks >= b.dead) { b.dead = 0; b.hp = d.hp; b.x = b.home[0]; b.z = b.home[1]; b.swings = 0; b.stage = 0; this.emit('spawn', {uid: b.uid}); } continue; }
       const dist = cheb(b.x, b.z, m.x, m.z), far = cheb(m.x, m.z, b.home[0], b.home[1]) > (d.boss ? 9 : 12);
@@ -495,7 +495,7 @@ export class Game {
       if (seat && n.x === seat.x && n.z === seat.z) { n.path = []; n.goal = key; if (n.hold > 0) n.hold--; else n.face = seat.face; continue; }
       if (n.hold > 0) { n.hold--; continue; }
       if (n.p.stall && !n.path.length && !this.abed()) { n.turn = (n.turn ?? 8) - 1; if (n.turn <= 0) { n.back = !n.back; n.turn = n.back ? 8 + Math.floor(this.rnd() * 5) : 10 + Math.floor(this.rnd() * 8); } if (n.x === tx && n.z === tz) n.face = n.back ? Math.PI : -.45; /* beside the stall, half towards it */ }
-      const eve = !seat && this.abed() ? EVENING[n.p.id] : undefined; if (eve && n.x === tx && n.z === tz) { n.path = []; n.goal = key; n.face = Math.atan2(eve[2] - n.x, eve[3] - n.z); if (n.p.mutter && this.rnd() < .005) this.emit('bubble', {id: n.p.id, text: n.p.mutter[Math.floor(this.rnd() * n.p.mutter.length)]}); continue; }
+      const eve = !seat && this.abed() ? EVENING[n.p.id] : undefined; if (eve && n.x === tx && n.z === tz) { n.path = []; n.goal = key; n.face = Math.atan2(eve[2] - n.x, eve[3] - n.z); this.cry(n, .005); continue; }
       if (eve && !n.path.length && (n.goal === undefined || this.s.ticks % 6 === 0)) n.goal = -1; /* try again if somebody was in the way */
       if (n.p.walk && !seat && !eve) { if (n.goal !== undefined) { n.goal = undefined; n.path = []; } if (n.path.length) { /* on the way */ } else if ((n.rest = (n.rest ?? Math.floor(this.rnd() * 12)) - 1) <= 0) { n.stop = ((n.stop ?? 0) + 1) % n.p.walk.length; const [a, b] = n.p.walk[n.stop]; n.path = this.world.path(n.x, n.z, (x, z) => x === a && z === b, [a, b]) || []; n.rest = 5 + Math.floor(this.rnd() * 14); } else { if (n.p.mark === 'warden' && this.s.ticks % 6 === 0) n.face += this.rnd() < .5 ? 1.2 : -1.2; continue; } } else
       if (!n.path.length && !seat && this.s.ticks % 20 === 0 && cheb(n.x, n.z, tx, tz) > (n.p.roam || 0) + 1) n.goal = -1; /* stuck behind somebody: set off again */
@@ -503,7 +503,7 @@ export class Game {
       if (n.path.length) { if (this.s.ticks % 2 && !seat) continue; const [x, z] = n.path[0], home = !eve && !!EVENING[n.p.id] && this.hour() < 9 && !!this.world.buildingAt(n.x, n.z); if (seat || eve || home ? this.me.x === x && this.me.z === z : taken(x, z)) { /* at the supper, and when an inn turns out in the morning, people squeeze past each other */ if ((n.wait = (n.wait || 0) + 1) < 3) continue; n.wait = 0; const end = n.path[n.path.length - 1], d = DIRS.find(([a, b]) => (n.x + a !== x || n.z + b !== z) && this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); /* step round them */ if (!d || n.path.length < 2) { n.path = []; continue; } n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; n.path = this.world.path(n.x, n.z, (p, q) => p === end[0] && q === end[1], end) || []; continue; } n.wait = 0; n.path.shift(); n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
       const r = n.p.roam || 0;
       if (r && this.rnd() < .07) { const [a, b] = DIRS[Math.floor(this.rnd() * 4)]; if (cheb(n.x + a, n.z + b, tx, tz) <= r && !taken(n.x + a, n.z + b) && this.world.canStep(n.x, n.z, a, b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)) { n.face = Math.atan2(a, b); n.trail = [[n.x, n.z], [n.x + a, n.z + b]]; n.x += a; n.z += b; } }
-      else if (n.p.mutter && this.rnd() < .008) this.emit('bubble', {id: n.p.id, text: n.p.mutter[Math.floor(this.rnd() * n.p.mutter.length)]});
+      else this.cry(n, .008);
     }
   }
   private tickWorld() { this.tickMake(); const t = this.s.ticks; if (t % 10 === 0) { if (this.s.bundle && this.s.bundle.until <= t) { this.s.bundle = null; this.say('Your bundle is gone. Something out there is better off.', 'warn'); } this.loot = this.loot.filter(l => l.until > t); if (t % 60 === 0) for (const o of this.world.objs) if (o.alts && this.rnd() < .25 && !(this.me.intent?.target.k === 'obj' && this.me.intent.target.id === o.id)) { this.moveSpot(o); this.emit('node', {id: o.id}); } } for (const o of this.world.objs) if (o.out === t) this.emit('node', {id: o.id}); }
@@ -532,7 +532,7 @@ export class Game {
       const lack = st.take && Object.entries(st.take).find(([i, n]) => this.count(i) < n); if (lack) { this.say(`${p.name} needs ${lack[1]} × ${item(lack[0]).name}.`, 'warn'); break; }
       this.s.quests[q.id].c['talk:' + p.id] = 1; this.checkSteps(); return; }
     if (called(this, p)) return;
-    const say = greet(this, p), tutor = this.lesson() < 99 && BADGE_IDS.includes(p.id); this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; this.s.met[p.id] = this.s.ticks; this.openLines(tutor ? [...say, `${p.id}: But you want the mainland, so: ${this.stepOf(QUEST.cradle).log}`] : say, undefined, choices(this, p));
+    const say = greet(this, p), tutor = this.lesson() < 99 && BADGE_IDS.includes(p.id); this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; this.s.met[p.id] = this.s.ticks; this.openLines(tutor ? [...say, `${p.id}: ${NUDGE[p.id]}`] : say, undefined, choices(this, p));
   }
   private lastLine?: Dialogue['lines'][0];
   /** what they need, and what they sell */
@@ -548,7 +548,12 @@ export class Game {
 
   // ---------------------------------------------------------------- quests
   active() { return QUESTS.filter(q => this.s.quests[q.id] && !this.s.quests[q.id].done); }
-  stepOf(q: Quest) { return q.steps[this.s.quests[q.id].s]; }
+  /** something somebody says to nobody: all of theirs, in a shuffled order, before any of it comes round again, and never two close together */
+  private cry(n: Npc, odds: number) { if (this.rnd() >= odds || !n.p.mutter) return; const c = this.cried.get(n.p.id) || {t: -99, left: [] as string[]}; if (this.s.ticks - c.t < 45) return; if (!c.left.length) c.left = [...n.p.mutter, ...CRIES[n.p.id] || []].map(l => [this.rnd(), l] as [number, string]).sort((a, b) => a[0] - b[0]).map(x => x[1]); c.t = this.s.ticks; this.cried.set(n.p.id, c); this.emit('bubble', {id: n.p.id, text: c.left.pop()!}); }
+  private cried = new Map<string, {t: number; left: string[]}>();
+  stepOf(q: Quest): Step { const st = q.steps[this.s.quests[q.id].s]; if (st.alts) for (const f in st.alts) if (this.s.flags[f]) { let m = this.forks.get(st); if (!m) this.forks.set(st, m = {}); return m[f] ||= {...st, ...st.alts[f], alts: undefined}; } return st; }
+  /** steps as they are after a choice you made, kept so that the same step is always the same object */
+  private forks = new Map<Step, Record<string, Step>>(); /** the quest waiting for you to decide something: it does not move on until you have */ private asking = '';
   startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } if (q.tutorial) this.applyFlags(true); this.checkSteps(); }
   goalKey = (g: Goal) => 'ev' in g ? g.ev : 'talk' in g ? 'talk:' + g.talk : '';
   progress(q: Quest, g: Goal): [number, number] {
@@ -570,10 +575,10 @@ export class Game {
   }
   private sigNear() { if (this.world.plan.under) this.sig(this.world.under(this.me.x, this.me.z) ? 'below' : 'above'); for (const q of this.active()) for (const g of this.stepOf(q).goals) if ('ev' in g && g.ev.startsWith('near:')) { const [x, z] = g.ev.slice(5).split(',').map(Number); if (cheb(this.me.x, this.me.z, x, z) <= 1) this.sig(g.ev); } }
   private checking = false;
-  checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
+  checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => q.id !== this.asking && this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
   private finishStep(q: Quest) {
     const S = this.s, qs = S.quests[q.id], st = this.stepOf(q); if (st.take) for (const i in st.take) this.take(i, st.take[i]);
-    if (st.say) { if (st.pick) { /* a real choice: what you decide is kept, and people bring it up */ const done = (p: Pick) => { if (st.pick!.some(x => S.flags[x.flag])) return false; S.flags[p.flag] = true; S.manner[p.as] = (S.manner[p.as] || 0) + 1; for (const i in p.give || {}) this.give(i, p.give![i]); this.emit('flags', {}); return true; }; this.openLines(st.say, () => { done(st.pick![0]); }, st.pick.map(p => ({label: this.fill(p.t), as: p.as as any, go: () => { if (done(p)) this.openLines(p.say); }}))); } else this.openLines(st.say); } if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
+    if (st.say) { if (st.pick) { /* a real choice: what you decide is kept, and people bring it up */ const done = (p: Pick) => { if (st.pick!.some(x => S.flags[x.flag])) return false; S.flags[p.flag] = true; S.manner[p.as] = (S.manner[p.as] || 0) + 1; for (const i in p.give || {}) this.give(i, p.give![i]); this.emit('flags', {}); this.asking = ''; return true; }; this.asking = q.id; this.openLines(st.say, () => { done(st.pick![0]); }, st.pick.map(p => ({label: this.fill(p.t), as: p.as as any, go: () => { if (done(p)) this.openLines(p.say); }}))); } else this.openLines(st.say); } if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
     qs.s++; qs.c = {}; qs.t = S.ticks; if (qs.s >= q.steps.length) qs.done = true;
     if (st.badge && !S.badges.includes(st.badge)) { S.badges.push(st.badge); this.emit('badge', {id: st.badge}); }
     if (st.flag) { S.flags[st.flag] = true; this.applyFlags(); }

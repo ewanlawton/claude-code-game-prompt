@@ -12,13 +12,13 @@ const st = {stack: true};
 // ---- metals, weapons, armour (three Windreach tiers)
 /** every piece says something of its own. Hushmetal eats sound: it says so in ten ways */
 const PIECE: Record<string, Record<string, string>> = {
-  bar: {ruddle: 'Ready for the anvil, and a bit nervous about it.', greyvane: 'Put it down and it turns to face the wind. It faces south.', hush: 'You put it down. You are fairly sure you put it down.'},
+  bar: {ruddle: 'Ready for the anvil. There is a thumbprint in one corner, from when it was soft.', greyvane: 'Put it down and it turns to face the wind. It faces south.', hush: 'You put it down. You are fairly sure you put it down.'},
   sword: {ruddle: 'Quick and honest. Goes the colour of a sunset if you forget to oil it.', greyvane: 'It wants to be pointing at something. Give it something.', hush: 'It does not ring. People look down, and are surprised.'},
   mace: {ruddle: 'Slow, but it makes its point.', greyvane: 'All the weight is at the clever end.', hush: 'The loudest thing about it is the other person.'},
   helm: {ruddle: 'Keeps your thoughts in. Smells of somebody else’s.', greyvane: 'There is a slot to see through and a dent to be proud of.', hush: 'Inside it you can hear yourself blink.'},
   plate: {ruddle: 'Heavy, and worth it. You may not be able to sit.', greyvane: 'Polished until it shows you what you look like. Sorry.', hush: 'You could fall down a flight of stairs in this and wake nobody.'},
   greaves: {ruddle: 'They clank when you sneak. They clank when you think about sneaking.', greyvane: 'Knees not included. Bring your own.', hush: 'You will keep checking that you are walking.'},
-  shield: {ruddle: 'Point the flat side at the problem.', greyvane: 'Somebody has scratched “THIS WAY OUT” on the back.', hush: 'Things hit it and look embarrassed.'},
+  shield: {ruddle: 'Point the flat side at the problem.', greyvane: 'Somebody has scratched “THIS WAY OUT” on the back.', hush: 'Things hit it, and you have to look to find out.'},
   axe: {ruddle: 'For trees. Mostly.', greyvane: 'It finds the grain by itself. You are really just there to hold it.', hush: 'The tree does not hear it coming. Neither does the squirrel.'},
   pick: {ruddle: 'Pointed at both ends, for indecisive miners.', greyvane: 'Dorrit says it listens. She says you should, too.', hush: 'Swing it, and the only sound is the rock changing its mind.'},
   arrow: {ruddle: 'Pointy end first. Three in five come back.', greyvane: 'Flies straight. Straighter than you do. Three in five come back.', hush: 'Nobody hears it leave. Three in five come back, just as quietly.'}};
@@ -104,7 +104,7 @@ I('skyglass','Skyglass','gem','#6fd0e0 #ffffff',110,'A window with no house.');
 const herb = (id: string, n: string, sh: string, c: string, v: number, d: string, x: Partial<Item> = {}) => I(id, n, sh, c, v, d, x);
 herb('bellmint','Bellmint','herb','#77ab4c #e9d4f5',4,'Rings very faintly when picked.');
 herb('nettle','Stoutnettle','herb','#4f8038 #cfe07a',6,'Rude to touch. Lovely in broth.');
-herb('honeybulb','Honeybulb','bulb','#e8b53a #fff0b0',10,'Sweet, sticky and full of opinions about bees.',{food:3});
+herb('honeybulb','Honeybulb','bulb','#e8b53a #fff0b0',10,'Sweet and sticky. Two bees will follow you home and wait outside.',{food:3});
 herb('dreamparsley','Dream parsley','herb','#6fae8e #ffffff',9,'Smooth stems. Smells of a house you do not know.');
 herb('liarparsley','Liar’s parsley','herb','#7fae5e #b05a8a',1,'Spotted stems. It is lying about being parsley.',{poison:6});
 herb('duskberry','Duskberry','berry','#6a4a9a #a98ad8',14,'Only ripe when nobody is watching.',{food:5});

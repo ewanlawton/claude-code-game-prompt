@@ -179,7 +179,7 @@ again No. Still no.
 >k You pour it every night.
 - (cross) Cups get poured. Cups get washed. Nan comes in at eleven to walk him home, and there’s been a drink out of it. That’s bar work. #gerald_tansy
 >b You drink it yourself.
-- * She looks at you for as long as it takes to dry one glass.
+- * She hangs up a glass. She takes it down and hangs it one hook to the left.
 - I don’t even like stout.
 ? What’s the trouble with Orla?
 - Talks. Never stops. Fills a room up with it.

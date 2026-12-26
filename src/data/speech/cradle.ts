@@ -185,14 +185,19 @@ bye Take a bird. They’re only paper. They only bite a bit.
 bye Look up, sometimes. I always meant there to be more sky in it.
 again I said something about that. Did I say too much? I usually do.
 again Same, I’m afraid. I’m always the same.
-? Did you make these walls? #cradle_weave
+? Did you make these walls?
+- (quiet) They’re very good walls. Everybody says. Nobody’s ever got out. In. Nobody’s ever got IN.
+>k They’re beautiful.
+- (sad) Yes. That’s the worst of it.
+>c Where’s the door?
+- “Later.” They said later. ...Would you like a bird?
+>b You built a cage.
+- * She folds a bird, very small, and then smaller.
+? Who asked you for the walls? [heard:wren.did_you_make_these_walls,mood:1] #cradle_weave
 - (sad) They said, “The old walls have gone thin. Something to keep them safe.” I was twenty-six. I asked the trees so nicely. It took ten days, and I sang to them.
 - And I stood back, and I thought, it’s the best thing I’ll ever do. And then I saw that there wasn’t a door. I’d asked about the door. They’d said “later”.
 >k You didn’t know.
 - I knew by the Thursday.
->b You built a cage.
-- * She nods. She has had it said to her before, by herself.
-- Yes.
 >c Could you unmake them?
 - (scared) Shh. ...They’ve stopped listening to me. I ask, and they only hold on tighter. I think they’ve got frightened of what’s outside. I think somebody told them.
 ? What are the paper birds?
@@ -288,7 +293,7 @@ hi Still here? So am I. It creeps up on you. You sit down for a minute.
 hi Budge up. There’s a bit of sun on this end.
 bye Go on, then. Write, will you? They all say they will.
 bye I’ll be here. I’ll be exactly here.
-again You asked me that. Forty years ago, I think. You were taller.
+again You asked me that. A good while ago, I think. You were taller.
 again It hasn’t got any truer.
 ? You were called worthy? #cradle_mossop
 - 3,551. All nine badges. They’d the pedestal ready, and a bit of cake. I said, “I’ll just get my breath.” I sat down there. That’s the dent.

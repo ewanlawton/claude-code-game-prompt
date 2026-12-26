@@ -19,7 +19,7 @@ export const BENCH = {id: 'namebench', who: 'grudge', cost: 750, ask: 'Would you
   made: ['grudge: It’s by the Lantern Stone. I’ve spelt it how it SOUNDS.', 'grudge: It’s level. It’s the only level thing in this town. (quiet) ...I sat on it. To check. For an hour.'],
   look: 'note: “{name} SAT HERE.” You have not, yet. The wood is warm: somebody has. In very small letters, underneath: “It is a good one. H.G.”'};
 /** what other people say once it is there */
-export const BENCHED: Record<string, string> = {posy: 'There is a BENCH with your name on! I sat on it officially!', garrick: 'I’ve moved in on your bench. I’m keeping it warm. It’s nearly a job.', pell: 'I jumped OFF your bench! Eleven times! It did not break!', lettie: 'I’ve washed your bench, dear.', tobin: 'I inspected your bench. It’s not a bridge. But I inspected it.'};
+export const BENCHED: Record<string, string> = {posy: 'There is a BENCH with your name on! I sat on it officially!', garrick: 'I’ve moved in on your bench. I’m keeping it warm. It’s nearly a job.', pell: 'I jumped OFF your bench! Nine times! It did not break!', lettie: 'I’ve washed your bench, dear.', tobin: 'I inspected your bench. It’s not a bridge. But I inspected it.'};
 /** buttons that fell out of the sky, for the museum */
 export const BUTTONS_FOR = {who: 'basil', n: 5, coins: 40, ask: 'I have five of the buttons that fell.', say: [
   ['basil: FIVE! And all from the same coat! Look: the same thread!', 'basil: So there is a coat up there, coming undone. (quiet) I hope that somebody is all right.'],

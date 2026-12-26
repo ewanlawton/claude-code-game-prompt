@@ -28,7 +28,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 | About 200 | High Town was built, with the wall, the Great Vane and the Weather House. Two hundred clerks. | All of it. Three clerks now |
 | 100 | The fountain was piped from the river. | Dry fountain |
 | 40 | **The Year of the Hood.** One hooded visitor, one night: ordered a sword, left a box at the bank, took a room and did not sleep in it. In the morning the quarry was humming. | Order book, the box, the sword, Dorrit's good ear |
-| 40 | Old Mossop (number 3,551) fell, was called worthy, and sat down for a minute. | Mossop |
+| about 40 | Old Mossop (number 3,551) fell, was called worthy, and sat down for a minute. | Mossop |
 | 11 to 0 before she left | Ilse worked nights at the Cradle and heard the knocking. She left with the door. | The door under her rug |
 | The Still Night | The wind stopped, the river left "like a plug", every kite came down, and something big landed in the hollow. All before breakfast. | Everything. See mystery 5 |
 | Nine days later | The keeper of the Heath station wrote "Wind was STOPPED" and went up to the Cradle to ask. | The log. There is no Day 10 |
@@ -170,11 +170,13 @@ The last step of each quest asks one question. The answer is kept as a flag, and
 | Ringing Stones | Leave the hollow open (with a lamp), or brick it up again | `holeOpen`, `holeShut` |
 | A Blade for Nobody | What is cut in the blade | `bladeNobody`, `bladeName`, `bladeRoom` |
 | Fishing the Clouds | Who the town drinks to | `toastRiver`, `toastWind`, `toastMe` |
+| Bitter Soup, halfway | Fitch wants to help with the parsley. Teach him the stems (he picks two good ones), say no (you pick all four), or send him off (one is a liar, and Sorrel’s memory comes out in spots) | `soupTeach`, `soupAlone`, `soupSpotted` |
 | Bitter Soup | Who gets the last cup. A sleeve is all anybody ever remembers | `soupFitch`, `soupMe`, `soupAway` |
 | Something in the Grain | A new scarecrow, or an empty post | `newCrow`, `noCrow` |
+| The Empty Cell, halfway | Have a key made, or borrow Dorrit’s hammer Bertha (no forging; the Doorkeeper starts with a dent, and is hurt about it) | `cellKey`, `cellHammer` |
 | The Empty Cell | Read Ilse all of the scrap, or only the kind half | `toldIlse`, `hidIlse` |
 
-**Eleven and forty are clues.** Eleven belongs to the clocks, the hooded passengers, the counting sheep, the mill turning backwards, Ilse's doors and years, and the Fallen who live here. Forty belongs to the Year of the Hood and the kites. Do not use either number for anything else.
+**Eleven and forty are clues.** Eleven belongs to the clocks, the hooded passengers, the counting sheep, the mill turning backwards, Ilse's doors and years, and the Fallen who live here. Forty belongs to the Year of the Hood (the sword, the box, the room, Bram waiting) and the kites. Mossop only says "long before you". Do not use either number for anything else.
 
 ## 9. Things in the world that prove it
 The worn doorframe at the inn. The patch on the mill. Forty-one kites. A whole town of boots over doors. Gerald's cup. Two cups on Drizzle's desk. The clocks. The chalk marks at the harbour. A crate for Warehouse Two. The five-armed orrery. Fresh flowers on 311.

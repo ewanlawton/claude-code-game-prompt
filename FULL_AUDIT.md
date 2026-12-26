@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1152 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1159 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -13,14 +13,14 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | The rhythm | 5 | 7.0 | 7.6 |
 | Skills and levels | 26 | 6.6 | 8.1 |
 | Combat | 44 | 7.2 | 8.0 |
-| Quests | 13 | 6.5 | 8.4 |
-| Items, drops and shops | 176 | 6.6 | 7.9 |
-| Speech and characters | 97 | 5.1 | 8.0 |
+| Quests | 13 | 6.5 | 8.3 |
+| Items, drops and shops | 182 | 6.6 | 8.2 |
+| Speech and characters | 98 | 5.1 | 8.5 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 450 | 6.4 | 7.7 |
+| The world | 450 | 6.4 | 7.9 |
 | Graphics | 17 | 7.4 | 8.4 |
 | Characters and animation | 72 | 6.6 | 8.3 |
-| Interface | 30 | 7.0 | 7.7 |
+| Interface | 30 | 7.0 | 7.8 |
 | Sound and music | 59 | 6.8 | 6.8 |
 | Reasons to keep playing | 90 | 6.8 | 7.3 |
 | First ten minutes | 8 | 7.5 | 8.6 |
@@ -227,24 +227,24 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| quest:cradle | The Cradle (tutorial) | 7.5 | 8 | Hobb's book of clothes and "4,112" set the joke at once | Fewer lines that only teach |
-| quest:mill | The Mill That Stopped | 7 | 7 | "Look over three different kinds of tree", buy axe, chop, return. Ending choice (brake or clatter) is the best part | Put the "somebody stopped it" find in the middle |
-| quest:stones | Ringing Stones | 7.5 | 7 | The same errand in rock. Dorrit carries it | One thing goes wrong because of me |
-| quest:blade | A Blade for Nobody | 8.5 | 8.5 | Heat, three hammer blows, quench before it cools. I dawdled and got "gone sulky. Heat it again." | No sign of time left (pa_k2). Let the blade or a bar fade from white to red |
-| quest:clouds | Fishing the Clouds | 6 | 8.5 | The body is catch 3, buy dough, catch 4, cook 6. The feast is wonderful: the table fills, neighbours walk over with forks, Hollis smiles, you choose the toast (pa_fe2-4, pa_fg1) | A twist in the middle |
-| quest:soup | Bitter Soup | 7.5 | 8.5 | "There was a door. And we locked it behind us." / "...It was knocking, dear." Then who drinks the last cup | Hold |
-| quest:tatter | Something in the Grain | 7.5 | 8.5 | "Night-night," says the straw. But Jory explains it flat: "It must have soaked something up. All those people, lying there, trying to remember" | Cut the explanation |
-| quest:cell | The Empty Cell | 8 | 9 | "The last hinge says, quite clearly, 'sorry'." / reading Ilse only the good half: "You fold paper very neatly." | "(quiet)" is in the middle of the best line of that ending |
+| quest:cradle | The Cradle (tutorial) | 7.5 | 8.5 | "Then you stay for supper." Fast, funny (story critic 3) | Stitched line |
+| quest:mill | The Mill That Stopped | 7 | 8.5 | Finger dents in the arm; a tree that bows (story critic 3) | - |
+| quest:stones | Ringing Stones | 7.5 | 8.5 | You tread on the wonder and stop it. Best joke in the game (story critic 3) | - |
+| quest:blade | A Blade for Nobody | 8.5 | 9.5 | "Hair brown. Tunic teal. Will not know me when they arrive." (story critic 3) | - |
+| quest:clouds | Fishing the Clouds | 6 | 8 | Hollis's single "ha" (story critic 3) | The middle is plain errands |
+| quest:soup | Bitter Soup | 7.5 | 7.5 | "And we locked it behind us." Great end on a shopping list (story critic 3) | Let the parsley matter |
+| quest:tatter | Something in the Grain | 7.5 | 9 | "I thought, it's only straw." (story critic 3) | - |
+| quest:cell | The Empty Cell | 8 | 8.5 | The lie to Ilse, and that she knew (story critic 3) | Too much carrying from person to person |
 
 ### Quests as a whole
 **Theirs:** Same.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| qst:choice | Choices | 2 | 9 | Toast, scarecrow post: small, personal | - |
-| qst:after | What changes afterwards | 4 | 9 | The feast table stays laid (pa_cr3); Wilmot grumbles about "that racket", then admits he likes the mill | - |
-| qst:log | Quest list and notes | 7.5 | 8.5 | Portrait, "Teaches Woodcutting", one bold next step (pa_x5) | Side jobs are missing |
-| qst:reward | Rewards | 7 | 8.5 | XP, coins, pies, hat; clear card | Wax seal covers the title: "[seal]shing the Clouds" (pa_fg3) |
+| qst:choice | Choices | 2 | 7.5 | Seven good questions, every one at or next to the last scene (story critic 3) | One choice in the middle of a quest that changes how it is done |
+| qst:after | What changes afterwards | 4 | 9 | Lines, boards, lamp, brake, new scarecrow (partly file) (story critic 3) | - |
+| qst:log | Quest list and notes | 7.5 | 8 | Clear short steps (story critic 3) | - |
+| qst:reward | Rewards | 7 | 8 | Nobody's Blade with your own cut on it (story critic 3) | - |
 | qst:arrow | Arrows and hints | 7 | 8.5 | Trail, edge arrow and star never lost me | Watch and pear jobs get neither |
 
 
@@ -404,31 +404,37 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | item:hook_arrow | Hook arrow | - | 8.5 | Its own picture (ic.png). “Twine on one end, regret on the other. Whatever it hits comes on slower.” | A second use, or a story |
 | item:stillpear | Stillpear | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 | item:peartart | Pear tart | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
+| item:carrot | Pointing carrot | - | 8 | Points at somebody; clear at bag size (ic.png) | - |
+| item:whelks | Jar of whelks | - | 8 | A button in the jar; clear at bag size (ic.png) | - |
+| item:hardtack | Ship’s biscuit | - | 8 | Stack of three, holes in; clear at bag size (ic.png) | - |
+| item:daypie | Pie of the day | - | 8 | A question mark in the crust; clear at bag size (ic.png) | - |
+| item:smokecheese | Smoked cheese | - | 8 | A wedge cut out on a board; clear at bag size (ic.png) | - |
+| item:starbun | Dropped bun | - | 8 | Star shaped, on a plate; clear at bag size (ic.png) | - |
 
 ### Shops (20)
 **Theirs:** A shop has a person, a speciality and a reason to walk there. Stock runs out and prices move.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| shop:general | Hask’s Honest Goods | 7.5 | 7.5 | 10 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:tools | Tooke’s Tools | 6.5 | 6.5 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:smith | Tuck’s Smithy | 7 | 7 | 11 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:general | Hask’s Honest Goods | 7.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: star fragment | Stock that changes with the day |
+| shop:tools | Tooke’s Tools | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: worn and greyvane tools | Stock that changes with the day |
+| shop:smith | Tuck’s Smithy | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: swords and maces | Stock that changes with the day |
 | shop:food | Crumb’s Stall | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
-| shop:clothes | Stitch and Sons (no Sons) | 6.5 | 6.5 | 11 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:bows | The Long Shot | 6.5 | 6.5 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:magic | Mote and Candle | 7 | 7 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:clothes | Stitch and Sons (no Sons) | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: strider boots, harrier jerkin | Stock that changes with the day |
+| shop:bows | The Long Shot | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: every bow | Stock that changes with the day |
+| shop:magic | Mote and Candle | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ember motes | Stock that changes with the day |
 | shop:veg | Barrow’s Barrow | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
-| shop:cloth | Weft’s Cloth | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:fish | Low Tide Fish | 6.5 | 6.5 | 7 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:cloth | Weft’s Cloth | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: the Drownlands cape | Stock that changes with the day |
+| shop:fish | Low Tide Fish | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: jar of whelks | Stock that changes with the day |
 | shop:cart | Anything, Once | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
-| shop:armour | Dent and Daughters | 6.5 | 6.5 | 10 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:ship | The Becalmed Ship | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:pie | Suet’s Pies | 6.5 | 6.5 | 5 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:flower | Bloom’s Blooms | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:rope | The Loose End | 6.5 | 6.5 | 7 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:smoke | Brine’s Smokery | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:foundry | Cinder Yard | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:bakery | The Second Oven | 6.5 | 6.5 | 5 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:armour | Dent and Daughters | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: hush helm and shield | Stock that changes with the day |
+| shop:ship | The Becalmed Ship | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ship’s biscuit | Stock that changes with the day |
+| shop:pie | Suet’s Pies | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: pie of the day, a different day each time | Stock that changes with the day |
+| shop:flower | Bloom’s Blooms | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: bellmint and lilies | Stock that changes with the day |
+| shop:rope | The Loose End | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: straw | Stock that changes with the day |
+| shop:smoke | Brine’s Smokery | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: smoked cheese | Stock that changes with the day |
+| shop:foundry | Cinder Yard | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: greyvane ore and bar | Stock that changes with the day |
+| shop:bakery | The Second Oven | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: dropped bun | Stock that changes with the day |
 | shop:gems | The Bright Tray | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 
 ### Bank, bag and money
@@ -452,109 +458,110 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| npc:odda | Odda Fenn, innkeeper | 7 | 9.5 | "Four of them saved room for pudding." On coming back: "You're back, 4,112. I like it when a number comes back." (sb_14) | One moment where she is wrong about somebody |
-| npc:bram | Bram Tuck, smith | 7 | 9 | "Hm. Buying, selling, or standing in my light?" plus the chalk list of his nine Hms, read in his smithy | Dorrit's "I know this one" should change something between them |
-| npc:pell | Pell, aged ten | 6.5 | 9 | "He was going to write as soon as he got anywhere. So he hasn't got anywhere yet." Portrait falls with the line (sb_05) | Let me really send the letter I promise |
-| npc:sorrel | Mother Sorrel, forager | 7.5 | 8.5 | "I remember being cross about it."; "I say you're tired. Both can be true." | Two of five or six kind older women; see weakest no. 7 |
-| npc:juno | Juno Farthing, traveller with things to sell | 7 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
-| npc:corvin | Corvin Hask, shopkeeper | 7 | 9 | "Don't touch, they're drying." (sb_15) | The nine-year search needs an ending |
-| npc:ilse | Warden Ilse, guard captain | 7 | 8.5 | "Rocks taught me that."; "Pell has never fallen off ANYTHING."; "They got to Reed." | Hold |
-| npc:tamsin | Tamsin Vane, miller | 5.5 | 8.5 | "One of your lot fell through my roof... Very polite", then the roof topic: "sat down in the hopper, and said 'excuse me'" | One telling |
-| npc:dorrit | Dorrit Slate, quarrywoman | 7.5 | 8.5 | "Rocks taught me that."; "Pell has never fallen off ANYTHING."; "They got to Reed." | Hold |
+| npc:odda | Odda Fenn, innkeeper | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
+| npc:bram | Bram Tuck, smith | 7 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
+| npc:pell | Pell, aged ten | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:sorrel | Mother Sorrel, forager | 7.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:juno | Juno Farthing, traveller with things to sell | 7 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
+| npc:corvin | Corvin Hask, shopkeeper | 7 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
+| npc:ilse | Warden Ilse, guard captain | 7 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
+| npc:tamsin | Tamsin Vane, miller | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:dorrit | Dorrit Slate, quarrywoman | 7.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:wick | Wick Marrow, cloud fisher | 7.5 | 9 | "Shh. They can hear you being impatient." / "Hollis's teeth! He has some!" | One mark printed as words in his herring line |
-| npc:jory | Jory Stook, farmer | 7 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
-| npc:nettie | Nettie Crumb, food seller | 5.5 | 8.5 | "WHERE? Oh, that's only how the crust cracks! ...TURN IT OVER." | Hold |
+| npc:jory | Jory Stook, farmer | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
+| npc:nettie | Nettie Crumb, food seller | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
 | npc:perrin | Perrin Stitch, tailor | 5.5 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
 | npc:gunnel | Gunnel Tooke, toolseller | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
 | npc:quill | Abacus Quill, banker | 5.5 | 8.5 | "nothing, nothing, nothing, and then a bucket."; "You make a dent. Somebody is slowing you down." | Hold |
-| npc:lumen | Brother Lumen, star-worshipper | 7 | 9 | "O radiant one! O tumbling light! O... you have some straw in your hair." | His jars should do something once, in front of you |
-| npc:grudge | Hollis Grudge, sick of all this | 7.5 | 9 | "Oh good. Another drop." / "I've got an ELBOW joint, with feelings." | Tell the chimney once, not as his standard answer and again as a topic |
-| npc:fitch | Fitch, Starfallen no. 4,098 | 7.5 | 9 | "I ate somebody's LIGHT." / "Six out of ten. Bit waxy." | Nothing much; keep him rare |
-| npc:posy | Posy Larch, official welcomer | 6.5 | 8 | "There is no puddle! One day there will be, and you will be ready!" but her "Where is everything?" is three boxes of plain directions (sb_07) | Give the directions in her own trouble |
+| npc:lumen | Brother Lumen, star-worshipper | 7 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:grudge | Hollis Grudge, sick of all this | 7.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
+| npc:fitch | Fitch, Starfallen no. 4,098 | 7.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:posy | Posy Larch, official welcomer | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
 | npc:aldo | Aldo Finn, ferryman, resting | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
 | npc:mabel | Mabel Fenn, gardener | 5.5 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
-| npc:tobin | Tobin Rusk, bridge inspector | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
-| npc:winna | Winna Sedge, keeps the chapel | 5.5 | 8.5 | "I remember being cross about it."; "I say you're tired. Both can be true." | Two of five or six kind older women; see weakest no. 7 |
-| npc:kip | Kip, aged eight | 5.5 | 8.5 | "Rocks taught me that."; "Pell has never fallen off ANYTHING."; "They got to Reed." | Hold |
+| npc:tobin | Tobin Rusk, bridge inspector | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:winna | Winna Sedge, keeps the chapel | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:kip | Kip, aged eight | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
 | npc:hettie | Hettie Barrow, vegetable seller | 5.5 | 8 | "A turnip that looks like Hollis! Not for sale, the turnip." Very good. Cabbage joke told twice | One telling |
 | npc:osric | Osric Weft, cloth merchant | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
 | npc:morrow | Morrow Pike, fishmonger | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
 | npc:isolde | Isolde Bright, charm seller | 5.5 | 8.5 | "And then the thing you were afraid of sees somebody who's..." Later she speaks whole tidy sentences: "Corvin wept. He wept on MY stall. I've kept the hanky." | Rewrite the later lines as halves |
 | npc:nock | Tamar Nock, bowyer | 5.5 | 9 | "So I pay a boy. To stand up on the range. And say he's me." (sb_21). Knowable with the name hidden | A payoff on the wall |
-| npc:sable | Sable Wickham, candle witch | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
+| npc:sable | Sable Wickham, candle witch | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
 | npc:reed | Constable Reed, of the Watch | 5.5 | 9 | "Paperwork with legs on."; "Gravedigger's boy, me. In a town that sends its dead up on KITES." | Muddle asks after Tilda; no reply lets me say I know her |
-| npc:muddle | Constable Muddle, of the Watch | 5.5 | 9 | "Paperwork with legs on."; "Gravedigger's boy, me. In a town that sends its dead up on KITES." | Muddle asks after Tilda; no reply lets me say I know her |
+| npc:muddle | Constable Muddle, of the Watch | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
 | npc:ada | Ada Penn, has errands | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
 | npc:garrick | Garrick Moss, between jobs | 5.5 | 9 | "...Is there pudding?"; "Best breakfast I've ever had." | Hold |
-| npc:lettie | Lettie Crane, washes everything | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
-| npc:barnaby | Old Barnaby, remembers it differently | 5.5 | 9 | "...Is there pudding?"; "Best breakfast I've ever had." | Hold |
+| npc:lettie | Lettie Crane, washes everything | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:barnaby | Old Barnaby, remembers it differently | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
 | npc:col | Col Harrow, field hand | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
 | npc:bess | Bess Tiller, field hand | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
-| npc:ferrow | Doctor Ferrow, studies the falling | 5.5 | 8.5 | "nothing, nothing, nothing, and then a bucket."; "You make a dent. Somebody is slowing you down." | Hold |
-| npc:almira | Almira Stand, Keeper of the Weather | 6.5 | 7.5 | Before: "It came at closing time... I did not read it". After: "It came with the biscuits, on a Monday... There was a hood." | Pick one paper |
-| npc:fallow | Tibb Fallow, Clerk of Fog | 4.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:maudie | Maudie Gust, Clerk of Gusts | 7 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
+| npc:ferrow | Doctor Ferrow, studies the falling | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
+| npc:almira | Almira Stand, Keeper of the Weather | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:fallow | Tibb Fallow, Clerk of Fog | 4.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
+| npc:maudie | Maudie Gust, Clerk of Gusts | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:cuthbert | Cuthbert Moll, Clerk of Drizzle | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
 | npc:ottilie | Ottilie Spine, librarian | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
-| npc:basil | Basil Knapp, keeper of fallen things | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
+| npc:basil | Basil Knapp, keeper of fallen things | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
 | npc:hilda | Dame Hilda Dent, armourer | 5.5 | 7.5 | Confesses she has no daughters; as a friend, says "MARVELLOUS! All three!" and confesses again, "nineteen years ago" for nine | One confession |
-| npc:ambrose | Ambrose Tick, clockmaker | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
-| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
+| npc:ambrose | Ambrose Tick, clockmaker | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
 | npc:magda | Magda Suet, pie seller | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
 | npc:fenwick | Fenwick Bloom, flower seller | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
 | npc:decimal | Decimal Quill, banker, the smaller branch | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
 | npc:brisk | Sergeant Brisk, of the Wall Watch | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
 | npc:dobbs | Constable Dobbs, of the Watch | 5.5 | 7 | Same question twice in one list (sb_62); then he says "(happy)" aloud (sb_63) | Both fixed he is an 8.5: "I ate it at attention" is lovely |
-| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:perpetua | Lady Perpetua Vale, takes the air | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
-| npc:oswin | Oswin Tape, measures things | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
+| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:perpetua | Lady Perpetua Vale, takes the air | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
+| npc:oswin | Oswin Tape, measures things | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
 | npc:brannagh | Salt Brannagh, harbourmaster | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
 | npc:twyla | Twyla Knot, rope seller | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
 | npc:ned | Ned Brine, smokes fish | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
 | npc:maggs | Cinder Maggs, runs the foundry | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
 | npc:willa | Willa Madder, dyer | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:tansy | Big Tansy, keeps the Dry Dock | 5.5 | 8.5 | Greeting to somebody rude: "No." But she confesses she drinks Gerald's cup, then says "Gerald." when asked who drinks it | Make the second topic start from the confession |
+| npc:tansy | Big Tansy, keeps the Dry Dock | 5.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
 | npc:dov | Dov Hawser, docker | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:nan | Nan Tarry, mends nets | 7 | 9.5 | "They've gone to such a lot of trouble. How could I tell them? It'd break their hearts." (text) | One mark printed as words in her supper greeting |
+| npc:nan | Nan Tarry, mends nets | 7 | 10 | "They've gone to such a lot of trouble. How could I tell them? It'd break their hearts." (story critic 3) | - |
 | npc:sizzle | Osbert Sizzle, fries things | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| npc:minnow | Minnow, aged nine, dock pirate | 5.5 | 7.5 | Whistle told two ways: Nan with "potato on her hands", then Nan "with her coat on over her nightie" and every lamp lit | Keep the potato |
+| npc:minnow | Minnow, aged nine, dock pirate | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:plod | Hob Plod, stablehand | 5.5 | 7 | "He was called Admiral" and "He'll be busy. It's the quarter end." Later the horse is "she" and has never written | One horse |
-| npc:una | Una Crust, baker | 5.5 | 8.5 | "I woke up in the straw, and the only thing I knew in the world was how much salt." Then "Does Nettie know?" exists twice and the second has her deny it all: "I'm from Greater Loaf" | Remove the second one |
+| npc:una | Una Crust, baker | 5.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
+| npc:stint | Crispin Stint, collects | - | 9 | “I had a pleasant childhood. I have simply never liked anybody.” (story critic 3) | - |
 | npc:ivo | Ivo Loft, kite maker | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| npc:thimble | Granny Thimble, owns the chickens | 5.5 | 7 | "One of you fell on the henhouse. Six eggs, all at once." Next answer: "One came through my henhouse. Six eggs in one go." (sb_68, sb_69) | Merge; and she never followed the hen |
+| npc:thimble | Granny Thimble, owns the chickens | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:wilmot | Wilmot Harrowgate, farmer | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 8.5 | "Nobody gets missed! ...One did." / "Do you know how tiring it is, being charming to someone, in case?" | Maud says "more than four hundred"; the journal says "four thousand" |
-| cnpc:maud | Councillor Maud, of the council | 5.5 | 8.5 | "Nobody gets missed! ...One did." / "Do you know how tiring it is, being charming to someone, in case?" | Maud says "more than four hundred"; the journal says "four thousand" |
-| cnpc:pim | Quartermaster Pim, hands out trousers | 7 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:ash | Trainer Ash, trees and fish | 5 | 7.5 | Teach first, people second | One want each, seen in the lesson |
-| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 7.5 | Teach first, people second | One want each, seen in the lesson |
-| cnpc:marl | Trainer Marl, cooking | 5 | 7.5 | Teach first, people second | One want each, seen in the lesson |
-| cnpc:brock | Trainer Brock, fighting | 7.5 | 7.5 | Teach first, people second | One want each, seen in the lesson |
-| cnpc:tibb | Clerk Tibb, vault clerk | 4 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:wren | Mage Wren, grew the walls, folds the birds | 7 | 8.5 | Mossop: "If you wait until you're ready, there's a chair." Tansel: "There's always a hair on the pillow." | Hold |
-| cnpc:new1 | Dob, newcomer | 5 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:new2 | Una, newcomer | 5 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:new3 | Osk, newcomer | 5 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:new4 | Tansel, newcomer | 6.5 | 8.5 | Mossop: "If you wait until you're ready, there's a chair." Tansel: "There's always a hair on the pillow." | Hold |
-| cnpc:new5 | Birdie, newcomer | 5 | 8 | Short and distinct enough | Dob and Birdie could swap lines |
-| cnpc:new6 | Old Mossop, never left | 7 | 8.5 | Mossop: "If you wait until you're ready, there's a chair." Tansel: "There's always a hair on the pillow." | Hold |
+| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:maud | Councillor Maud, of the council | 5.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:pim | Quartermaster Pim, hands out trousers | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
+| cnpc:ash | Trainer Ash, trees and fish | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:marl | Trainer Marl, cooking | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:brock | Trainer Brock, fighting | 7.5 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
+| cnpc:tibb | Clerk Tibb, vault clerk | 4 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
+| cnpc:wren | Mage Wren, grew the walls, folds the birds | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
+| cnpc:new1 | Dob, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new2 | Una, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new3 | Osk, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new4 | Tansel, newcomer | 6.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new5 | Birdie, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new6 | Old Mossop, never left | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
 
 ### Talking as a whole
 **Theirs:** Click through, pick a reply, and the replies are half the fun.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| say:replies | What you can say | 3 | 8 | Up to four replies, each with its own colour edge, and "liked that" appears by the name (sb_08, sb_12). But one good answer rarely changes the next line | Replies that carry a fact I learned elsewhere |
-| say:repeat | Hearing it again | 3 | 8.5 | Every person says "again" in their own way: "You asked that at the same speed as last time. Interesting." | Fix the double topics |
-| say:notice | Noticing you | 3 | 8.5 | Una: "Is that one of mine? ...It's got my thumb in it." Thimble's later "Your herring was dry. I had five." (text) | Marks shown as words in about ten of these |
-| say:gossip | Gossip | 4 | 8 | Good, and mostly true | More that points at a place |
-| say:each | People talking to each other | 1 | 8 | "THIEF! STOP! ...Has he got it?" / "You're waving at him, love." / "I'm waving in a FURY." (sb_75, sb_77) | Replies are cut off by the top of the screen; half the exchange is lost |
-| say:mob | Creatures making themselves heard | 3 | 3 | Only Old Tatter speaks. | A line or a noise where it is funny or unsettling |
-| say:face | Portrait while talking | 6 | 8.5 | Pell's face falls, Una winces; but Hollis scowls through "*is briefly seen smiling*" (sb_46) | Make him smile. It is the joke |
-| say:box | Talk box | 6 | 8 | Clean, readable, never covers a face. "(happy)" printed as words (sb_63, sb_65) | Fix; then 9 |
+| say:replies | What you can say | 3 | 8.5 | Four tempers of reply, often funny ("Return to sender." / "Oh dear. Yes. With claws.") (story critic 3) | I never felt a cost for a blunt one in play (the file has cold greetings for repeat offenders); show one sooner |
+| say:repeat | Hearing it again | 3 | 7.5 | "How are things?" gives one flat line; "You were saying..." is an odd label for "ask again" (story critic 3) | Rename it; stop small talk repeating a topic's joke (Brock) |
+| say:notice | Noticing you | 3 | 9 | Quests and choices noticed in play (deaths, hats and skills in the file); Tamsin, Bram, Jory, Ilse and Fitch all had new openings and topics (story critic 3) | Fix the two choice slips below |
+| say:gossip | Gossip | 4 | 9 | Everybody has a view of two or three others, and they disagree (Clerk Tibb and Tibb Fallow each say the other is the copy) (story critic 3) | More gossip that is wrong |
+| say:each | People talking to each other | 1 | 9 | "I'm waving in a FURY." (file) "I can tie a knot that's never been undone." / "Where is it?" / "...I'm wearing it." (story critic 3) | More that changes after quests; most of it is timeless |
+| say:mob | Creatures making themselves heard | 3 | 8 | "The last hinge says, quite clearly, 'sorry'." "Night-night," says the straw (story critic 3) | Not judged for common beasts |
+| say:face | Portrait while talking | 6 | 8.5 | Clear portrait, short boxes, big reply buttons (s3_7, s3_8) (story critic 3) | - |
+| say:box | Talk box | 6 | 8.5 | Clear portrait, short boxes, big reply buttons (s3_7, s3_8) (story critic 3) | - |
 | say:turn | Turning to face you, gestures | 6 | 9 | Everybody turned to face me, camera moves in, listener glows | Hold |
-| say:leave | Leaving | 7.5 | 8.5 | One tap; a goodbye line floats after you: "Mind the turnip!" | Hold |
-| say:near | Remarks as you pass | 5 | 8 | "Slug forty-one." "Breathe out..." | Fewer at once in the market |
+| say:leave | Leaving | 7.5 | 9 | Goodbye is always there (story critic 3) | - |
+| say:near | Remarks as you pass | 5 | 7.5 | Single street cries come round fast: "It twinkles for YOU." five times in one round of the town (game sped up) (story critic 3) | Three or four more cries each for Isolde, Posy, Ivo, Sable, Odda |
 
 
 ## Lore and secrets
@@ -571,7 +578,7 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | sign:sign_heath | signpost: heath | 7 | 7 | 1 page. “THE HEATH. Old weather station, closed for repairs. The repairs were also...” | Changes after the quest it belongs to |
 | sign:board2 | board2 | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
 | sign:board3 | board3 | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:vane | vane | 7 | 8.5 | "WHEN IT TURNS, SO WILL WE." Somebody has added a small drawing of a chicken. | Hold |
+| sign:vane | vane | 7 | 7.5 | Same words on all three looks (story critic 3) | Change the board after quests |
 | sign:ex_boot | museum: boot | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
 | sign:ex_spoon | museum: spoon | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
 | sign:ex_hat | museum: hat | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
@@ -587,7 +594,7 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | sign:sign_meadow | signpost: meadow | 7 | 7 | 1 page. “SORREL’S MEADOW. Not everything with leaves is lunch.” | Changes after the quest it belongs to |
 | sign:sign_field | signpost: field | 7 | 7 | 1 page. “BARLEY FIELDS. Beware of the crop.” | Changes after the quest it belongs to |
 | sign:sign_south | signpost: south | 7 | 7 | 1 page. “SOUTH: The Water Gate, the Drownlands, and wet socks.” | Changes after the quest it belongs to |
-| sign:board | board | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
+| sign:board | board | 7 | 7.5 | Same words on all three looks (story critic 3) | Change the board after quests |
 | sign:grave1 | grave1 | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
 | sign:grave2 | grave2 | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
 | sign:sign_sink | signpost: sink | 7 | 7 | 1 page. “SINKHOLE. Where the river went. Climb down at your own risk, and up at...” | Changes after the quest it belongs to |
@@ -598,16 +605,16 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| lore:history | History you can uncover | 4 | 8.5 | People disagree about the Still Night in character | The narrator must not say "ten years" |
-| lore:prophecy | The prophecy | 5 | 8.5 | "They will look the sa—" | The scrap's own description quotes other words (weakest no. 9) |
-| lore:fallen | How people feel about the Fallen | 5 | 7.5 | Best theme, most repeated joke (weakest no. 3) | Half as many polite landings |
-| lore:books | Real books and letters | 3 | 9.5 | Hms list, house rules, pew scratches, each on its own kind of page (sb_25, sb_28) | Hold |
-| lore:journal | Somewhere to keep what you learn | 1 | 9 | Sorted by question, "Hardly anybody has been asked yet." 8 of 233 (sb_30) | Show when two notes disagree |
-| lore:region | The other three regions | 4 | 9 | Kites for the dead; boots over doors; cousin's letters from the other lands | Let me carry one letter to its owner |
-| lore:secret | Secrets nobody points to | 4 | 9 | Ankle-high door: "Behind the letterbox there is a very small post. All of it is for next door." Found and read in play | Hold |
-| lore:daily | Daily life: food, feast days, burial, games, swearing | 4 | 9 | Kites for the dead; boots over doors; cousin's letters from the other lands | Let me carry one letter to its owner |
-| lore:proof | Things in the world that prove the stories | 5 | 9 | Kites for the dead; boots over doors; cousin's letters from the other lands | Let me carry one letter to its owner |
-| lore:examine | Examine lines on things | 4 | 9 | "The sash says WELCOMER. The stitching is her own." (sb_79) | Hold |
+| lore:history | History you can uncover | 4 | 9 | People, books, stones and scratches disagree in useful ways (story critic 3) | - |
+| lore:prophecy | The prophecy | 5 | 8.5 | At least six readings, Almira's best ("The WIND falls") (story critic 3) | The scrap itself is the plainest idea in the game |
+| lore:fallen | How people feel about the Fallen | 5 | 9.5 | Drop, jetsam, overboard, lantern, evidence, dues (story critic 3) | - |
+| lore:books | Real books and letters | 3 | 9.5 | "Notice of Return... Across it, in flour, with a finger: NO." (story critic 3) | - |
+| lore:journal | Somewhere to keep what you learn | 1 | 8 | Puts rival answers side by side (s3_31); 116 of 242 notes by the end (story critic 3) | Some notes solve things for you |
+| lore:region | The other three regions | 4 | 8.5 | The chair facing the water; "Am I late?" (story critic 3) | A few plain facts about trade and food |
+| lore:secret | Secrets nobody points to | 4 | 9 | Hand in the wall, Warehouse Two, the warm bench at night (story critic 3) | Some reward nothing but a mood |
+| lore:daily | Daily life: food, feast days, burial, games, swearing | 4 | 9 | Bread is broken, never cut; the dead wait for a wind to fly on (story critic 3) | - |
+| lore:proof | Things in the world that prove the stories | 5 | 9 | Boots nailed to posts, a scrape where somebody knelt at the grate, the chair down the river hole (story critic 3) | - |
+| lore:examine | Examine lines on things | 4 | 8.5 | "ONE (1) SENSE OF PURPOSE. OUT OF STOCK." (story critic 3) | Far too many objects with feelings |
 
 
 ## The world
@@ -1017,16 +1024,16 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | obj:eel_f | Lantern eels | 7 | 8 | Clear round fish signs | Little in the water itself |
 | obj:pike_f | Gale pike | 7 | 8 | Clear round fish signs | Little in the water itself |
 | obj:moonfin_f | Moonfin | 7 | 7 | “Moonfin, level 24. Bait with a feather. Whisper.” | A second line when you look again |
-| obj:furnace | Furnace | 6.5 | 8.5 | Read instantly | - |
-| obj:anvil | Anvil | 6.5 | 8.5 | Read instantly | - |
-| obj:trough | Quenching trough | 6.5 | 6.5 | “Hisses when it is happy.” | A second line when you look again |
-| obj:hearth | Hearth | 6.5 | 8.5 | Read instantly | - |
+| obj:furnace | Furnace | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
+| obj:anvil | Anvil | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
+| obj:trough | Quenching trough | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
+| obj:hearth | Hearth | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
 | obj:loom | Binding loom | 6.5 | 6.5 | “For tying protective charms. The knots do most of the work.” | A second line when you look again |
 | obj:millstone | Millstone | 6.5 | 6.5 | “Turns barley into flour, when the mill is turning.” | A second line when you look again |
-| obj:bankbox | Bank chest | 6.5 | 6.5 | “Deep enough to lose a cousin in.” | A second line when you look again |
+| obj:bankbox | Bank chest | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
 | obj:counter | Counter | 6.5 | 6.5 | “Polished by elbows.” | A second line when you look again |
 | obj:lantern | Lantern Stone | 7.5 | 9 | Strong shapes | - |
-| obj:mirror | Tall mirror | 6.5 | 6.5 | “Perrin says it adds nothing. Perrin is being kind.” | A second line when you look again |
+| obj:mirror | Tall mirror | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:sign | Signpost | 6.5 | 5.5 | "White crust: cloudsalt. Level 16." / "Good for twine." / "A signpost." | A line each |
 | obj:windarm | Windmill arm | 6.5 | 6.5 | “One great arm has snapped clean through.” | A second line when you look again |
 | obj:vice | Bending post | 6.5 | 6.5 | “Clamp a log in and lean on it. That is the whole test.” | A second line when you look again |
@@ -1036,14 +1043,14 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | obj:cauldron | Sorrel’s cauldron | 6.5 | 8.5 | Read instantly | - |
 | obj:feast | Feast table | 6.5 | 9 | As above | - |
 | obj:noticeboard | Noticeboard | 6.5 | 6.5 | “Mostly lost kites.” | A second line when you look again |
-| obj:tally | Tally wall | 5.5 | 5.5 | “Thousands of little scratches, in fives.” | Its own shape: four books and two tally walls share models |
-| obj:celldoor | The old cell door | 7.5 | 7.5 | “A cell door, bolted to the guardhouse floor and used as a rug-holder. It is locked.” | A second line when you look again |
+| obj:tally | Tally wall | 5.5 | 9 | Second and third looks are clues (story critic 3) | - |
+| obj:celldoor | The old cell door | 7.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:watergate | The Water Gate | 6.5 | 9 | Strong shapes | - |
-| obj:barricade | Road barricade | 6.5 | 9 | Strong shapes | - |
-| obj:arrivals | Book of arrivals | 5.5 | 5.5 | “The newest line is yours. The ink is still wet.” | Its own shape: four books and two tally walls share models |
-| obj:grave | Small stone | 6.5 | 6.5 | “A small stone.” | A second line when you look again |
-| obj:kitepole | Kite pole | 6.5 | 6.5 | “No wind down here, so somebody has nailed the kite up.” | A second line when you look again |
-| obj:scratches | Scratched names | 5.5 | 5.5 | “Centuries of names. Some are crossed out. One just says “AGAIN?”” | Its own shape: four books and two tally walls share models |
+| obj:barricade | Road barricade | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
+| obj:arrivals | Book of arrivals | 5.5 | 9 | Second and third looks are clues (story critic 3) | - |
+| obj:grave | Small stone | 6.5 | 6.5 | "A small stone." "It says nothing more." from the general line (story critic 3) | Never let a grave fall back to this |
+| obj:kitepole | Kite pole | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
+| obj:scratches | Scratched names | 5.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:portal | Council circle | 6.5 | 6.5 | “The mages stand here to send you out. Nobody has ever been sent in.” | A second line when you look again |
 | obj:stall_veg | Vegetable stall | 6.5 | 6.5 | “Everything on it was in the ground this morning.” | A second line when you look again |
 | obj:stall | Bread stall | 6.5 | 6.5 | “Smells of flatbread and gossip.” | A second line when you look again |
@@ -1057,29 +1064,29 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | obj:vane | The Great Vane | 7.5 | 9 | Strong shapes | - |
 | obj:exhibit | Glass case | 6.5 | 6.5 | “Something that fell. Do not lean on the glass.” | A second line when you look again |
 | obj:ledger | Open book | 5.5 | 5.5 | “Somebody left it open at the good bit.” | Its own shape: four books and two tally walls share models |
-| obj:stores | Pim’s stores | 6.5 | 6.5 | “One of everything, and a form to go with it.” | A second line when you look again |
+| obj:stores | Pim’s stores | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:altar | Altar | 6.5 | 6.5 | ““For whoever is up there.” Someone has crossed out “whoever”.” | A second line when you look again |
-| obj:mural | Old painting | 6.5 | 5.5 | A grey slab standing off the cave wall with a flat pasted star and door (ac_x3) | Paint it on the rock itself, larger, cracked, lit |
-| obj:hoard | River chest | 6.5 | 6.5 | “Whatever the river was saving up for.” | A second line when you look again |
-| obj:gate | Gate | 6.5 | 6.5 | “It opens when you are ready. It is a very judgemental gate.” | A second line when you look again |
+| obj:mural | Old painting | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
+| obj:hoard | River chest | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
+| obj:gate | Gate | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
 | obj:ladder_down | Ladder | 6.5 | 6.5 | “Dark, and smelling of hot metal.” | A second line when you look again |
 | obj:ladder_up | Ladder | 6.5 | 6.5 | “Daylight, at the top.” | A second line when you look again |
-| obj:range | Kitchen range | 6.5 | 8.5 | Read instantly | - |
-| obj:dummy | Straw dummy | 6.5 | 6.5 | “It has seen things. Mostly sticks.” | A second line when you look again |
+| obj:range | Kitchen range | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
+| obj:dummy | Straw dummy | 6.5 | 8 | Good, but one joke in nine coats (story critic 3) | - |
 | obj:pear_tree | Pear tree | - | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
-| obj:oldpost | The empty post | - | 9 | Strong shapes | - |
+| obj:oldpost | The empty post | - | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:book | Something to read | - | 7 | vane states "It has pointed south for ten years" as plain fact | "The sign says ten years. The sign has been corrected." |
 | obj:odd_grate | Iron grating | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_warmbench | Bench | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_two | Brass plate | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
+| obj:odd_warmbench | Bench | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
+| obj:odd_two | Brass plate | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_lump | Lump under a blanket | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
 | obj:odd_candle | Candle | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
 | obj:odd_pear | Leaning pear tree | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_mabels | Hedge, clipped | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_handgap | Gap in the woven wall | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_holechair | A chair | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
-| obj:odd_smalldoor | Very small door | - | 9 | Seen. "If found, you have found my shoe. Fitch." It says "in the long grass"; it lies on bare path | Move the shoe |
-| obj:odd_fitchshoe | A shoe | - | 9 | Seen. "If found, you have found my shoe. Fitch." It says "in the long grass"; it lies on bare path | Move the shoe |
+| obj:odd_mabels | Hedge, clipped | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
+| obj:odd_handgap | Gap in the woven wall | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
+| obj:odd_holechair | A chair | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
+| obj:odd_smalldoor | Very small door | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
+| obj:odd_fitchshoe | A shoe | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_fieldman | Scarecrow | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
 | obj:namebench | The bench with your name on it | 0 | 8 | Appears by the Lantern Stone once you have paid Hollis 750 coins | Somebody sitting on it now and then |
 
@@ -1091,7 +1098,7 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | life:day | Day and night | 8 | 9.5 | Yellow windows, warm pools under lamps, fireflies, lit Weather House front (ac_hours) | Dawn and midday look alike |
 | life:star | Falling sparks | 7.5 | 7.5 | Now and then something falls and people deny it. | Fine |
 | life:cart | The travelling seller | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
-| life:events | Small events | 4 | 4 | Only the two above. | A dozen: a hen loose, an argument, a kite nobody flew |
+| life:events | Small events | 4 | 8.5 | (file) "One sock. I've washed it... to be sure." (story critic 3) | - |
 | life:animals | Hens, cats, sheep | 6.5 | 8.5 | Black and white sheep, white hens, tabby and ginger cats (ac_y1, ac_y2) | Sheep legs are stubs when running |
 | life:walk | People walking about | 7 | 9 | Streets always hold people doing things | People overlap when crowded |
 | life:empty | Empty or pointless space | 6 | 7.5 | Rooms with bare middles, lawns between houses | See weakest list |
@@ -1228,13 +1235,13 @@ Everything in the playable test run, one line each: **1152 things**. The brief i
 | ui:gear | Worn things | 7.5 | 9 | Body, slots, numbers on one screen | - |
 | ui:skills | Skills | 7.5 | 8.5 | Twelve at a glance, tap for the guide | - |
 | ui:style | Fighting styles | 7 | 7 | Bottom row half cut (pa_r10) | Fit it without scrolling |
-| ui:spells | Spells | 7 | 6.5 | Ten pictures with only a mote count; no names. One tap casts and spends at once. The description box is cut mid-line (pa_sp1) | Name under each; first tap reads, second casts |
+| ui:spells | Spells | 7 | 8.5 | Name, cost or level under each; the box below says what it does and that you need a staff (u0) | See each spell once before you learn it |
 | ui:quests | Quests | 7.5 | 8 | Quests, Paths, Finds, Journal together | Side jobs missing |
 | ui:finds | Book of Finds | 7.5 | 9 | 134 things, silhouettes, "In order of how sorry you will be" | - |
 | ui:shop | Shop | 6 | 9 | Portrait, big pictures, clear prices | - |
-| ui:bank | Bank | 6.5 | 6.5 | Two grids. | Sort, put all |
+| ui:bank | Bank | 6.5 | 8.5 | Five tabs, store bag, store worn, 1/5/10/All (u3) | Drag to arrange |
 | ui:make | Making | 6.5 | 8.5 | You see yourself working beside the list | XP per item |
-| ui:map | Drawn map | 6 | 6.5 | Tap a shop to walk there is a brilliant idea. But the list is hidden below the fold and is 36 unsorted rows: "Hearth, Hearth, Bank chest, Furnace, Anvil" (pa_map2); the "Near me / Whole land" tabs scroll away | Pictures on the map itself, nearest first |
+| ui:map | Drawn map | 6 | 8.5 | Shop pictures on the map, opens near you, list nearest first, drag to look round (u1) | Names of streets when close up |
 | ui:mini | Little map | 7.5 | 9 | Icons for shops, trail, heading | - |
 | ui:orbs | Health and motes | 7.5 | 7.5 | Clear. | Low-health warning |
 | ui:log | Messages | 6.5 | 4 | See Broken 1 | Fix |

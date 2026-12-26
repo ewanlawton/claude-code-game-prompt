@@ -92,7 +92,7 @@ again Hm. Same as last time.
 - (laugh) Ha.
 - * It is the loudest noise he has ever made that was not a hammer.
 ? How long have you had this forge?
-- Forty years mine. Thirty-one my father’s. Before that a duck pond.
+- Since my father’s knees went. He had it thirty-one years. Before that it was a duck pond.
 - (sad) No one after. I’ve asked. Tamsin’s lad went to High Town to do hinges.
 >k Somebody will come.
 - They’ll need to like being hot, and tired, and right about something nobody notices. It’s a short list.
@@ -108,7 +108,7 @@ again Hm. Same as last time.
 - (happy) That was nearly a six. Six is “good weld”. You keep practising.
 ? The one who brings your ore. What’s she like?
 - Loud.
-- She brings the ore herself. She could send the cart. Forty years, she’s never sent the cart. I don’t know what that means and I’m not going to ask.
+- She brings the ore herself. She could send the cart. Not once has she sent the cart. I don’t know what that means and I’m not going to ask.
 ? Is Maggs a better smith than you?
 - Cinder Maggs makes ship’s anchors by shouting at them. She’s got no eyebrows and no patience. Hm.
 - Yes. At anchors.
@@ -140,7 +140,7 @@ bye Race you to nowhere!
 again You asked me that ALREADY. Are chosen ones allowed to forget things? I’ll check.
 again Is this a test? I’m good at tests. I said the same thing last time, on purpose.
 ? What happened to the last chosen one?
-- Which one? The one with the ladder, the one who cried, or the one who said he’d send me a letter?
+- Which one? I’ve told four hundred and six! The one with the ladder, the one who cried, or the one who said he’d send me a letter?
 - (sad) He was called Aubrey. He was going to write as soon as he got anywhere. So he hasn’t got anywhere yet. That’s all.
 >k I’ll write to you.
 - They all say that. But you said it straight away, and you didn’t look at your feet. ...I’ll do you a list of things to put in it.
@@ -391,7 +391,7 @@ again Asked twice. That’s either an interrogation or you’re lonely. Go and s
 ? Do you trust Councillor Maud?
 - (cross) She smiles with all the doors shut.
 - She’s frightened. I’ve seen her check a sleeping person’s hands. I never found out for what.
-? What did you mean, looking the same? [done:cell]
+? What did you mean, looking the same? [done:cell,flag:toldIlse]
 - The scrap says two of you will come. One mends it, one ends it, and they’ll look alike. So the council does nothing, to all of you, very politely.
 - (cross) I did it too. Eleven years. I kept you all in the dark because somebody told me one of you was a match.
 >k And now?
@@ -461,7 +461,7 @@ bye GO CAREFUL. Rocks don’t.
 again I HEARD YOU THE FIRST TIME. That’s a treat for me, so I’ll let you off.
 again SAME ANSWER. Rocks don’t change their minds and neither do I.
 ? How did you lose the ear?
-- Boredom. I used to lean that side of my head on the wall and LISTEN. Forty years of it.
+- Boredom. I used to lean that side of my head on the wall and LISTEN. Every shift. It wore down.
 - Everyone thinks it was the HAMMERS. I LET them. You can’t go telling people a hill talked your ear off.
 >b That’s an odd thing to lean on.
 - (laugh) YOU SHOULD HAVE MET MY HUSBAND.
@@ -484,9 +484,9 @@ again SAME ANSWER. Rocks don’t change their minds and neither do I.
 ? You and Bram...
 - WHAT?
 >h You and BRAM.
-- (cross) I HEARD YOU. I take him ore. He says Hm. It’s a perfectly good forty years, and I won’t have it poked.
+- (cross) I HEARD YOU. I take him ore. He says Hm. It’s a perfectly good arrangement, and I won’t have it poked.
 >k He notices, you know. That you bring it yourself.
-- * She is silent for as long as it takes to swallow. A pebble falls somewhere, embarrassed.
+- * She opens her mouth to shout, and nothing comes out. You both hear a pebble land, a long way down.
 - ...DID HE SAY THAT? No. Don’t tell me. Did he?
 ? Did you see the carving properly? [done:stones] #fall_carving
 - I went back. ON MY OWN. There’s a row at the bottom, small. Little people with their arms up. Not falling. HOLDING THE OTHERS’ FEET.
@@ -792,8 +792,14 @@ again The holy question returns. I had only just put it away.
 - The first thing a Starfallen touches is straw. I have a jar from each landing. Four hundred jars. My landlady has used the word “mice”.
 - (scared) If you put your ear to the jars at night they are not quite silent. I had supposed it was mice.
 ? Are you ever unsure?
-- (shout) NEVER! My faith is a mighty tower upon a...
-- (quiet) Every night. About four. I lie there and I think, what if they are only people, and it hurt?
+- (shout) NEVER! My faith is a mighty tower upon a mighty hill!
+- * Some straw falls out of his sleeve. He puts his foot on it.
+>k You could tell me, if you were.
+- (quiet) Could I? ...No. No, no. Mighty tower! Good day to your elbow!
+>b Towers fall down.
+- This one has a great deal of straw round the bottom.
+? Do you sleep well, Brother? [heard:lumen.are_you_ever_unsure,mood:1]
+- (quiet) Until about four. Then I lie there and I think, what if they are only people, and it hurt?
 >k It didn’t hurt.
 - * He takes your hand in both of his and forgets, for once, to check the elbow.
 - (happy) Thank you. Four thousand of you, and I never dared ask.
@@ -844,16 +850,22 @@ again I’ve answered that. What d’you want, a leaflet?
 - It’s a noun. It’s only rude when I say it. So that’s most of the time.
 >h What’s a good one called?
 - ...A neighbour. There’s been about three.
-? Who puts the flowers on 311? #page_hollis
-- (cross) How should I know? Some soft idiot. I expect they’ve got their reasons. I expect it’s nobody’s business who pays Fenwick for lilies.
+? Who puts the flowers on 311?
+- (cross) How should I know? Some soft idiot. I expect it’s nobody’s business who pays Fenwick for lilies.
 >b It’s you.
+- (cross) I was walking PAST. With lilies.
+>k It’s a good thing to do, whoever it is.
+- (cross) It’s littering.
+>c Do you think 311 was the one?
+- Ask somebody with an opinion. I’ve only got drains.
+? About those lilies, Hollis... [heard:grudge.who_puts_the_flowers_on_311,mood:1] #page_hollis
 - * He looks at the sky, the ground, and a very interesting drain.
 - He got the cat down. Then the branch went. All those pages about saving the world, and he had one go at it, and it was somebody’s CAT. That’ll do me.
 >k It’s a good thing to do.
 - (cross) I’ll have you know I resent every petal.
 >c Do you think he was the one?
 - I think he was enough. There’s a few of us think so. Nobody ever said how BIG a world.
-? Do you mend the graves too? [heard:grudge.who_puts_the_flowers_on_311]
+? Do you mend the graves too? [heard:grudge.about_those_lilies_hollis]
 - Frost gets in the letters. You’ve got to re-cut them. It’s only basic maintenance.
 - (cross) At night, because folk TALK. “Ooh, Hollis has got a heart.” I’ve got a CHISEL. ...Number one’s the hard one. Whoever took that name off went deep. They meant it.
 ? What have you got against Lumen?
@@ -901,7 +913,7 @@ again I’ve only got the one answer for that and you’ve seen it.
 - I give most of it back. I gave Mrs Dill her own hat, three times. She’s started thanking me.
 >c Were you a thief before?
 - (sad) That’s the thing. My hands know something and they won’t tell me.
-? Are you scared of the prophecy? [done:cell]
+? Are you scared of the prophecy? [done:cell,flag:toldIlse]
 - (scared) “They will look the same.” What if they look like ME? I set fire to a POND once! A pond!
 >k If you end the world, it’ll be by accident.
 - That’s NOT BETTER! ...It’s a bit better.
@@ -910,6 +922,15 @@ again I’ve only got the one answer for that and you’ve seen it.
 - Then you’ll have to stop me. You would, wouldn’t you? You’d be nice about it.
 >h The world would trip over first.
 - (laugh) Ha! Yeah. Yeah, it would. Thanks. I’m going to go and sit on something low.
+? Did Ilse tell you what the scrap says? [done:cell,flag:hidIlse]
+- (happy) “Shall save the world!” That’s all GOOD! It could be me! I’d need different shoes.
+>k It could be you.
+- * He goes and looks at himself in a puddle. He comes back with one wet foot.
+- (quiet) You looked at the ground, when you said that. I do that when I’ve broken something.
+>b There’s more. I didn’t read it out.
+- Is it the bad half? ...Don’t tell me. I’d tell someone. I’d tell the first person I SAW.
+>h They mean somebody taller.
+- (laugh) Everyone’s taller when I’m lying down!
 ? Where should I go for a quiet sit?
 - There’s a boat with Aldo in it. He never asks you anything. He charges you a coin and gives it back. I think it’s about something.
 

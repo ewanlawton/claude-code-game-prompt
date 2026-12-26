@@ -23,7 +23,7 @@ fall_pear The Far Orchard | One pear tree leans toward the Cradle with its arms 
 fall_pear2 The Far Orchard | I tried to shake hands with it. It threw a pear at me.
 = living Who stayed?
 living_fitch Fitch | A year ago Fitch fell over Posy’s basket and decided to save the world tomorrow.
-living_una Una Crust | Una landed in the straw like me, and all she knew was how much salt. There are no aunties. Do not tell Nettie. (Nettie knows.)
+living_una Una Crust | Una landed in the straw like me, and all she knew was how much salt. There are no aunties. She made me promise not to tell Nettie.
 living_roof Tamsin | One of us went through the mill roof and mended it with a door. The council’s cart came for her. She said she would send the rope back.
 living_reed Reed | Three of us have papers. A few more change the subject. Reed has not asked, because he is tired, not cruel.
 living_tansy Tansy | There is a table at the back of the Dry Dock where nobody asks you your number.
@@ -60,7 +60,7 @@ page_lunch The Prophecy Explained | He asked the Cradle to show him page thirty.
 = knock What is knocking?
 knock_dream Fitch | He dreams of a door with light underneath it, and somebody’s feet. The feet have his boots on.
 knock_corridor Sorrel | A long corridor. Lanterns, none of them flickering. We queued in twos. Somebody held her hand.
-knock_hymns Sorrel | She has not told Winna that the hymns are about HER corridor.
+knock_hymns Sorrel | She hears Winna’s hymns through the wall. She knew one of them before Winna had finished it.
 knock_winna Winna | Thirty-one hymns, and all of them end “and then they shut the door”. Winna always stops before the last note.
 knock_32 Winna’s new hymn | “And somebody left the door...” She cannot finish the line. She wants to know who the somebody was.
 knock_pew Under a pew | Cut deep, long ago: “IT WAS NOT THE WIND WE SHUT OUT.”
@@ -87,7 +87,7 @@ still_almira Almira | Tuesday. She is keeping Tuesday’s desk open.
 still_jory Jory | This spring. The scarecrow’s coat was flapping, and then it was not.
 still_thimble Granny Thimble | This spring. “I know when my own SPRING was.”
 still_cuthbert Cuthbert | It must be this spring. It is a very large box of tea.
-still_odda Odda | Ten years. A hundred and forty marks on the door since.
+still_odda Odda | Ten years. A hundred and thirty marks on the door since.
 still_maggs Maggs | Ten years of trying to melt the same lump.
 still_ambrose Ambrose | Forty minutes. He may be reading the wrong clock.
 still_barnaby Barnaby | Before the pie. There has only ever been the one pie.
@@ -122,7 +122,7 @@ gerald_nan Nan | She knows. She has always known. “They’ve gone to such a lo
 gerald_whistle Minnow | She has his whistle. She found it on the bottom step, dry. She goes to Nan’s door with it every Sunday.
 gerald_tilda Wick | His sister Tilda kept the weather station. “Not stopped, Wick. BEEN stopped.” Nine days later she went up to the Cradle.
 gerald_ladder Twyla | She made Tilda a ladder of sixty rungs. The Watch brought back three. Cut, from above.
-gerald_letter Muddle | Muddle carries half a letter: “Dear Tilda, about the bucket.” She does not know any Tilda. I do.
+gerald_letter Muddle | Muddle carries half a letter: “Dear Tilda, about the bucket.” She has asked everybody. Nobody answers to Tilda.
 gerald_lights Granny Thimble | There is a candle in the empty station. It says goodnight twice, the way Tilda did.
 gerald_rain Cuthbert | Rain went to lunch. He said a friend had sent for him. Cuthbert has not touched his pen.
 gerald_passengers Orla | Eleven hooded passengers. In the morning the cabins were empty, and bolted on the inside.
@@ -143,7 +143,7 @@ cradle_jail Hobb | It is a welcome centre. The bars are for the ivy.
 cradle_nights Ilse | Eleven years of nights, in a corridor with twelve doors. Eleven doors. She said eleven.
 cradle_early Ilse | She once looked at a wall for as long as it took a quiet boy to reach the gate. She still watches the road for him.
 cradle_maud Maud | She has been charming to four thousand of us, in case. She is afraid of being wrong about me.
-cradle_mossop Old Mossop | Forty years ago they checked his hands, and said “it might be this one”. So he sat down.
+cradle_mossop Old Mossop | Long before me, they checked his hands, and said “it might be this one”. So he sat down.
 cradle_names Una Crust | When you leave, your name goes back on the list. “It was only ever a lend.”
 cradle_names2 Pim | He picks our names off the list he uses for trousers. There have been nine Unas.
 cradle_beds Tansel | Thirty cottages, eleven people, and every bed turned down. There is always a hair on the pillow.
@@ -169,7 +169,7 @@ hollow_bricks Dorrit | It was bricked up from outside, by somebody careful. A br
 tatter_straw Jory | He was stuffed with straw from the cells. Every bed. Every night. What they would have cried into.
 tatter_jory Jory | He talked about doors, and lanterns, and somebody’s little one he had promised to be back for. Jory told him about turnips.
 tatter_pell Pell | He knew Pell’s name without being told it. He said it like somebody who used to say it.
-tatter_brother The barley field | I gave the scarecrow the straw heart. He took his hat off to me. He had forty years of wages in it.
+tatter_brother The barley field | I gave the scarecrow the straw heart. He took his hat off to me. All his wages were in it. Nobody had told him what they were for.
 == Stillwind
 = kites What happens to the dead?
 kites_winna Winna | They go up. Each one is sewn to a kite with their name on the ribbon, and let go in a good wind. There has not been a wind.
@@ -184,7 +184,7 @@ ways_bread Nettie | Never cut a loaf. It lets the wind out. Break it, and give a
 ways_rude Posy | Do not whistle indoors. Do not point at the vane. Never say “well, blow me”, above all at a wedding.
 ways_drop Kip | The game of Drop. If you are it, you lie on your back and say “where am I”. We are said to be very good at it.
 ways_rhyme Kip | “One shut the door and one had the key, how many knocks till they let out me?” You stop at three. After three it is not you counting.
-ways_hum Tobin | Two stones of the bridge hum at dusk: four tunes, then a gap as long as a tune. He hums back. It is only polite.
+ways_hum Tobin | Two stones of the bridge hum at dusk: four tunes, then a gap as long as a tune. He hums back. He has been told that he is flat.
 ways_motes Sable | A mote is a mouthful of real wind. There are two hundred bottles left, and no more being made.
 ways_vane Muddle | Behind the Great Vane there is a grating. It breathes in. All night. Never out.
 ways_twitch Dobbs | The vane twitched, on a Friday, like a dog’s ear. Then it went back quickly, as if it had been caught.
@@ -237,7 +237,7 @@ small_sash Perrin | Posy sewed the sash herself. One simply never says a bad wor
 small_posy Posy | One of us once stood by her gate for an hour, saying “hello?”, and nobody came out. So now somebody comes out.
 small_perpetua High Town | Lady Perpetua has one dress and an empty box. Lettie puts in a stitch each week. The bank carries the box as if it were heavy.
 small_swan Mabel | She saw Hedley’s swan. It had FEATHERS. On the Friday it was square.
-small_swan2 Hedley | He cut his swan down so that she would not see it. She has seen it. Neither of them knows. I do.
+small_swan2 Hedley | He cut his swan down so that she would not see it. She has not mentioned it.
 small_pie Magda and Hettie | Hettie fills the pies. Magda is a lid woman, and she must never be told what is in them.
 small_skate Morrow | He tells the skate about his day. She looks as if she thinks he did his best.
 small_nock Tamar Nock | The best shot in the city is afraid of ladders. She pays a boy to be her, on the wall.
@@ -259,7 +259,7 @@ small_willa Willa | One thimble of the old sky blue. It moved my hair.
 small_margaret Granny Thimble | Margaret the hen goes to the empty weather station each night. Somebody there brushes her.
 small_wilmot Wilmot | Thirty-six straight trees in front. Round the back, a small circle, because she liked them in a circle.
 small_gloves Corvin’s notes | The star he sold was warm. She had grey gloves, and thanked him as if it were a kitten.
-small_hms Smithy wall | Somebody has listened to Bram for forty years, and written down all nine of his “Hm”s.
+small_hms Smithy wall | Somebody has listened to Bram for most of a lifetime, and written down all nine of his “Hm”s.
 small_sleeve Perrin, not sent | He wrote down that the cloth is Osric’s, and the finest he ever cut. He will never post it.
 small_sketch Hedley’s sketch book | He has drawn Mabel’s hedge more carefully than any of his swans. He put in every lump.
 small_eggs Granny Thimble’s egg book | Margaret has never laid an egg. When she was shown one, she laughed.

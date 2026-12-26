@@ -242,15 +242,21 @@ bye Dismissed, dear. Mind the cart.
 bye ELBOWS? ...That’s better.
 again Asked, answered and polished, dear.
 again DO I LOOK LIKE AN ECHO? ...LIKE AN ECHO?
-? Where are your daughters? #small_hilda
+? Where are your daughters?
 - Out with the cart. Testing. Marvellous girls. DID SOMEBODY SAY SOMETHING?
 >c What are their names?
 - (scared) Their... yes. Well. There’s... Greaves. And... Pauline.
->b You haven’t got any daughters.
+>b Which one made this shield?
+- The left one.
+>h They must take after you.
+- (happy) Image of me! Both of them! One a bit more than the other!
+? You haven’t got any daughters. [heard:hilda.where_are_your_daughters,mood:1] #small_hilda
 - * She polishes a breastplate that is already a mirror. The cart, at the back, rolls forward a foot on its own.
 - (laugh) HA! All these years, and nobody’s ever ASKED! It’s the floor. It slopes. I told Basil about Pauline’s wedding, and he bought her a spoon.
->h They must take after you.
-- (laugh) They do. Flat out, and no brakes.
+>k I won’t tell anybody.
+- Tell them what? We’re short-staffed, that’s all. We’ve always been short-staffed.
+>h How was the wedding?
+- (laugh) Lovely! Very quiet!
 ? How do I choose armour?
 - WHAT’S HITTING YOU? If it’s teeth or clubs, wear metal. If it’s arrows, wear metal and move. Magic goes through metal like a rumour. Wear cloth and look sorry.
 ? Has Bram ever said more than “Hm”?
@@ -274,16 +280,18 @@ bye Goodbye. You will forget your glove.
 bye Until just now, then.
 again You did ask. From my side, you are still asking.
 again The answer was correct twice, that day.
-? Why do the clocks all disagree? #night_clocks
+? Why do the clocks all disagree?
 - Because I asked them to.
->c Why?
-- (quiet) On the Still Night they stopped. Sixty clocks. All of them, at the same minute. Eleven minutes to four. I heard them NOT tick. It is a very large sound.
-- When they started again I set each one differently. So that nobody would come in, and look round, and say: “Oh. They all agree.”
+>c Why would you do that?
+- If sixty clocks agreed, nobody would need to ask me the time. I should have to close.
 >b That’s dishonest.
 - It is a kindness with springs in it.
 >h Do you ever win an argument?
 - Once. I was early for it.
-? What is eleven minutes to four?
+? That’s not why the clocks disagree. [heard:ambrose.why_do_the_clocks_all_disagree,mood:1] #night_clocks
+- (quiet) On the Still Night they stopped. Sixty clocks. All of them, at the same minute. Eleven minutes to four. I heard them NOT tick. It is a very large sound.
+- When they started again I set each one differently. So that nobody would come in, and look round, and say: “Oh. They all agree.”
+? What is eleven minutes to four? [heard:ambrose.thats_not_why_the_clocks_disagree]
 - When they began again it was four exactly. Nobody was awake. I believe I am the only person in this city who knows that it is eleven minutes later than it should be. #night_eleven
 >c Where did the eleven minutes go?
 - That is the right question. I have the feeling that somebody is using them.
@@ -317,11 +325,17 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 - Ladder! Somebody’s ladder! I’ll not go up another. I came down it with my boots in my teeth and a whole street clapping.
 >k You must miss the sea.
 - (scared) I can still feel it in my knees. ...DRINK! Who’s for a drink!
-? Who was aboard that night? [heard:orla.how_does_a_ship_end_up_in_a_street] #gerald_passengers
+? Who was aboard that night? [heard:orla.how_does_a_ship_end_up_in_a_street]
 - (quiet) Crew of nine. Same nine I had in the morning.
 >c And the passengers?
+- Passengers? Who said passengers? (laugh) Have a biscuit!
+>h You counted on your fingers, just then.
+- * She puts both hands in her pockets. One of them goes on counting.
+>b You’re hiding something.
+- I’m hiding a SHIP! In a STREET! I’m doing it very badly!
+? How many got on, Captain? [heard:orla.who_was_aboard_that_night,mood:1] #gerald_passengers
 - * The big voice goes out of her, all at once, as if somebody had pulled a plug.
-- Eleven. Took them on at the coast. Paid in advance. Never took their hoods down. All they wanted was to be here by morning.
+- Twenty got on. Nine crew, and eleven who paid in advance and never took their hoods down. All they wanted was to be here by morning.
 - In the morning the cabins were empty, the beds were made, and the doors were bolted. On the inside. I’ve never told that one for a stool.
 >b You lost them?
 - (sad) I counted them aboard. You count them off again. That’s the job. It’s the ONLY job.
@@ -499,10 +513,16 @@ bye Go round, not across. She’s only small, that path.
 bye Mind the edges.
 again Told you that. Give it time. It’s got to root.
 again You’ve been over that bit. It’s starting to show.
-? What happened to the swan? #small_swan2
+? What happened to the swan?
 - Got away from me. Had to square it off.
 >c Fenwick says it was beautiful.
-- It was. I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers since we were young.
+- Fenwick talks to tulips.
+>k It must have been hard to cut it.
+- It’s a hedge. It grows back. ...That’s the trouble with it.
+>b You don’t make mistakes.
+- * He finds a leaf that is out of line. It is not out of line.
+? It was a good swan, wasn’t it? [heard:hedley.what_happened_to_the_swan,mood:1] #small_swan2
+- I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers since we were young.
 >k That was a kind thing.
 - It was only a hedge. She’d have come up here, and looked, and said “lovely”. I couldn’t have stood it.
 >b You should have kept it.
@@ -538,7 +558,7 @@ again No. And no again, which I am not charging for.
 - No. I find that people leave quite quickly.
 >c Who is it for?
 - The account has a name on it. I was told that I need not read it out. So I have not read it out.
-? What would it cost to forget that page? [flag:toldStint,!flag:toldMended,!coins:90]
+? What would it cost to forget that page? [flag:toldStint,!flag:toldMended,!coins:90,echo:toldStint]
 - Ninety coins. You have not got ninety coins. I have been able to hear that since you came round the corner.
 ? There must be something that you love.
 - No.
@@ -570,7 +590,7 @@ again No. And no again, which I am not charging for.
 - That is not one of the forms.
 >c What happens when you find them?
 - They sign. Then they owe. Then they are somebody’s. It is much tidier.
-? Give me that page back. [flag:toldStint,!flag:toldMended,coins:90]
+? Give me that page back. [flag:toldStint,!flag:toldMended,coins:90,echo:toldStint]
 - Certainly. Sixty for the page. Twenty for my trouble. Ten, because you look upset.
 >b Take it. All ninety.
 ! coins:-90 flag:toldMended
@@ -609,7 +629,12 @@ again Again? How energetic.
 ? What is in your box at the bank?
 - The family silver.
 >c Abacus says it weighs nothing.
-- (sad) It is very GOOD silver. ...My grandmother sold it. One keeps up the box.
+- (cross) It is very GOOD silver.
+>k I won’t ask.
+- No. One doesn’t. ...How restful you are.
+? May I carry your box for you? [heard:perpetua.what_is_in_your_box_at_the_bank,mood:1]
+- * She looks to see whether you are laughing at her. You are not.
+- (sad) You would manage it with one finger. My grandmother sold the silver. One keeps up the box.
 ? Tell me about the Glasslands. #lands_glass
 - My cousin Araminta married a man there. She writes: “Everything breaks. Bring socks.” One is not to raise one’s voice after dark. The ground rings.
 - In the last letter she said that it had started to ring back. One supposes she meant it kindly.
