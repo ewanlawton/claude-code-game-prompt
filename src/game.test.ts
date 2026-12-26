@@ -214,7 +214,7 @@ describe('sound', () => {
   });
   it('every creature has a voice of its own', () => { for (const m of Object.values(BEASTS)) if (!m.loose) expect(VOICE[m.id], m.id).toBeTruthy(); });
 });
-import {AGAIN} from './data/looks'; import {POCKET} from './data/pockets'; import {REMARKS} from './data/remarks'; import {SIGNS_SINCE} from './data/people'; import {POWER} from './data/items'; import {OBJ as THINGS} from './data/things';
+import {AGAIN} from './data/looks'; import {POCKET} from './data/pockets'; import {REMARKS} from './data/remarks'; import {WATCH, watchWork, count} from './sim/watch'; import {SIGNS_SINCE} from './data/people'; import {POWER} from './data/items'; import {OBJ as THINGS} from './data/things';
 describe('second looks and charms', () => {
   it('everything has something new to notice the second time', () => {
     for (const id of Object.keys(AGAIN)) expect(THINGS[id] || BEASTS[id], id).toBeTruthy(); for (const [id, l] of Object.entries(AGAIN)) for (const x of l) { expect(x.length, id + ': ' + x).toBeLessThan(142); expect(x).toMatch(/[.?!”]$/); }
@@ -231,5 +231,20 @@ describe('second looks and charms', () => {
     const g = new Game(newSave(), rng(5)); g.enter('windreach', [94, 73]); for (const p of PEOPLE) g.s.talked[p.id] = 1; g.s.gear.cape = {id: 'poppy_cape', n: 1}; const said = new Set<string>(); let twice = false;
     for (let i = 0; i < 1500; i++) { if (!g.me.path.length && !g.me.ahead.length) g.act({k: 'tile', x: 94 + (i % 4 < 2 ? 5 : -5), z: 73 + i % 3 * 2}); g.tick(); for (const e of g.events.splice(0)) if (e.t === 'bubble' && REMARKS.some(r => r.say.includes(e.text))) { if (said.has(e.text)) twice = true; said.add(e.text); } }
     expect(said.size).toBeGreaterThan(0); expect(twice).toBe(false);
+  });
+  it('every choice in a quest can be made, is kept, and is only made once', () => {
+    const g = ready(7); let n = 0; for (const q of QUESTS) q.steps.forEach((st, at) => { if (!st.pick) return; st.pick.forEach((p, i) => { n++; g.s.quests[q.id] = {s: at, c: {}, t: 0, done: false} as any; g.tracked = q.id; for (const x of st.pick!) delete g.s.flags[x.flag]; g.closeDlg(); (g as any).finishStep(q);
+      while (g.dlg && g.dlg.i < g.dlg.lines.length - 1) g.next(); expect(g.dlg?.choices?.length, q.id).toBe(st.pick!.length); g.choose(i); expect(st.pick!.filter(x => g.s.flags[x.flag]).map(x => x.flag), q.id).toEqual([p.flag]); expect(g.dlg?.lines.length, p.flag).toBeGreaterThanOrEqual(p.say.length); g.closeDlg(); expect(st.pick!.filter(x => g.s.flags[x.flag]).length).toBe(1); }); });
+    expect(n).toBeGreaterThan(5);
+  });
+  it('the Watch pays what it said it would', () => {
+    for (const id of WATCH) { const g = ready(8); const ask = () => watchWork(g, PERSON[id]); ask()[0].go(); const b = g.s.bounty!; expect(b.of).toBeGreaterThan(5); const was = g.s.coins; for (let i = 0; i < b.of; i++) count(g, b.mob); g.closeDlg(); ask()[0].go(); expect(g.s.coins - was).toBe(b.coins); expect(g.s.bounty).toBeFalsy(); g.closeDlg(); ask()[0].go(); expect(g.s.bounty!.mob, 'the same job twice').not.toBe(b.mob); }
+  });
+  it('a shopkeeper who likes you charges less, and one who does not charges more', () => {
+    const g = ready(9); for (const p of PEOPLE.filter(p => p.shop && p.map === 'windreach')) { const dear = g.stock(p.shop!).filter(i => ITEMS[i].value! >= 20); for (const i of dear) { g.s.mood[p.id] = 0; const flat = g.price(p.shop!, i); g.s.mood[p.id] = 3; const kind = g.price(p.shop!, i); g.s.mood[p.id] = -3; expect(kind, p.id).toBeLessThan(flat); expect(g.price(p.shop!, i), p.id).toBeGreaterThan(flat); expect(kind, 'buy cheap, sell dear').toBeGreaterThan(g.sellPrice(i, p.shop!)); } }
+  });
+  it('a good strike on the dial pays, and a bad one costs you nothing but your swing', () => {
+    const run = (hit: boolean | null) => { const g = ready(10); g.s.bag.fill(null); g.add('ruddle_ore', 2); const at = g.world.objs.find(o => o.def.station === 'furnace')!, [x, z] = g.world.around(at, 1).find(([x, z]) => !g.world.block[g.world.i(x, z)]) || [at.x, at.z + 1]; g.me.x = x; g.me.z = z; const xp = g.s.xp.smithing; g.make('ruddle_bar', 1); if (hit !== null) g.strike(hit); for (let i = 0; i < 12; i++) g.tick(); return [g.count('ruddle_bar'), g.s.xp.smithing - xp, g.count('ruddle_ore')]; };
+    const [a, b, c] = [run(true), run(null), run(false)]; expect(a[0]).toBe(1); expect(b[0]).toBe(1); expect(c[0]).toBe(1); expect(a[1]).toBeGreaterThan(b[1]); expect(a[2]).toBeGreaterThan(b[2]); expect(c[1]).toBe(b[1]);
   });
 });

@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1111 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1152 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -14,10 +14,10 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | Skills and levels | 26 | 6.6 | 8.1 |
 | Combat | 44 | 7.2 | 8.0 |
 | Quests | 13 | 6.5 | 8.4 |
-| Items, drops and shops | 176 | 6.6 | 7.5 |
+| Items, drops and shops | 176 | 6.6 | 7.9 |
 | Speech and characters | 97 | 5.1 | 8.0 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 409 | 6.4 | 7.6 |
+| The world | 450 | 6.4 | 7.7 |
 | Graphics | 17 | 7.4 | 8.4 |
 | Characters and animation | 72 | 6.6 | 8.3 |
 | Interface | 30 | 7.0 | 7.7 |
@@ -257,51 +257,51 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 |---|---|---|---|---|---|
 | item:ruddle_ore | Ruddle ore | 7 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_bar | Ruddle bar | 6 | 9 | Colour and shape both change by metal | - |
-| item:ruddle_sword | Ruddle sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
-| item:ruddle_mace | Ruddle mace | 6.5 | 6.5 | Looks like a wooden club | Bigger flanged head |
+| item:ruddle_sword | Ruddle sword | 6.5 | 8.5 | Its own picture (ic.png). “Quick and honest. Goes the colour of a sunset if you forget to oil it.” | A second use, or a story |
+| item:ruddle_mace | Ruddle mace | 6.5 | 8.5 | Its own picture (ic.png). “Slow, but it makes its point.” | A second use, or a story |
 | item:ruddle_helm | Ruddle helm | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_plate | Ruddle plate | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_greaves | Ruddle greaves | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_shield | Ruddle shield | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:ruddle_axe | Ruddle axe | 6.5 | 6.5 | Same brown stick, tiny head | Turn the head side-on, make it twice as big |
+| item:ruddle_axe | Ruddle axe | 6.5 | 8.5 | Its own picture (ic.png). “For trees. Mostly.” | A second use, or a story |
 | item:ruddle_pick | Ruddle pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:ruddle_arrow | Ruddle arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:ruddle_arrow | Ruddle arrow | 6.5 | 8 | Its own picture (ic.png). “Pointy end first. Three in five come back.” Used in 1 thing you can make. | Shape that differs more from its neighbours |
 | item:greyvane_ore | Greyvane ore | 7 | 9 | Colour and shape both change by metal | - |
 | item:greyvane_bar | Greyvane bar | 7 | 9 | Colour and shape both change by metal | - |
-| item:greyvane_sword | Greyvane sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
-| item:greyvane_mace | Greyvane mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:greyvane_sword | Greyvane sword | 6.5 | 8.5 | Its own picture (ic.png). “It wants to be pointing at something. Give it something.” | A second use, or a story |
+| item:greyvane_mace | Greyvane mace | 6.5 | 8.5 | Its own picture (ic.png). “All the weight is at the clever end.” | A second use, or a story |
 | item:greyvane_helm | Greyvane helm | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:greyvane_plate | Greyvane plate | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:greyvane_greaves | Greyvane greaves | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:greyvane_shield | Greyvane shield | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:greyvane_axe | Greyvane axe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:greyvane_axe | Greyvane axe | 6.5 | 8.5 | Its own picture (ic.png). “It finds the grain by itself. You are really just there to hold it.” | A second use, or a story |
 | item:greyvane_pick | Greyvane pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:greyvane_arrow | Greyvane arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:greyvane_arrow | Greyvane arrow | 6.5 | 8 | Its own picture (ic.png). “Flies straight. Straighter than you do. Three in five come back.” Used in 1 thing you can make. | Shape that differs more from its neighbours |
 | item:hush_ore | Hushmetal ore | 7 | 9 | Colour and shape both change by metal | - |
 | item:hush_bar | Hushmetal bar | 6 | 9 | Colour and shape both change by metal | - |
-| item:hush_sword | Hushmetal sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
-| item:hush_mace | Hushmetal mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:hush_sword | Hushmetal sword | 6.5 | 8.5 | Its own picture (ic.png). “It does not ring. People look down, and are surprised.” | A second use, or a story |
+| item:hush_mace | Hushmetal mace | 6.5 | 8.5 | Its own picture (ic.png). “The loudest thing about it is the other person.” | A second use, or a story |
 | item:hush_helm | Hushmetal helm | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:hush_plate | Hushmetal plate | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:hush_greaves | Hushmetal greaves | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:hush_shield | Hushmetal shield | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:hush_axe | Hushmetal axe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:hush_axe | Hushmetal axe | 6.5 | 8.5 | Its own picture (ic.png). “The tree does not hear it coming. Neither does the squirrel.” | A second use, or a story |
 | item:hush_pick | Hushmetal pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:hush_arrow | Hushmetal arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
-| item:worn_axe | Worn axe | 7 | 6.5 | Same brown stick, tiny head | Turn the head side-on, make it twice as big |
+| item:hush_arrow | Hushmetal arrow | 6.5 | 8 | Its own picture (ic.png). “Nobody hears it leave. Three in five come back, just as quietly.” | Shape that differs more from its neighbours |
+| item:worn_axe | Worn axe | 7 | 8.5 | Its own picture (ic.png). “Older than you. Then again, you cannot be sure.” | A second use, or a story |
 | item:worn_pick | Worn pickaxe | 7 | 9 | Colour and shape both change by metal | - |
-| item:line_rod | Line rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
-| item:kite_rod | Kite rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
-| item:gale_rod | Gale rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
-| item:council_blade | Cradle blade | 8 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
+| item:line_rod | Line rod | 7 | 8.5 | Its own picture (ic.png). “A stick, a string and some patience.” | A second use, or a story |
+| item:kite_rod | Kite rod | 7 | 8.5 | Its own picture (ic.png). “The kite carries the hook out to the clouds.” | A second use, or a story |
+| item:gale_rod | Gale rod | 7 | 8.5 | Its own picture (ic.png). “Braced with greyvane. Does not mind a storm.” | A second use, or a story |
+| item:council_blade | Cradle blade | 8 | 8 | Its own picture (ic.png). “Council property. They will not want it back.” | Shape that differs more from its neighbours |
 | item:nobody_blade | Nobody’s Blade | 8.5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:ash_bow | Ash bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
-| item:sway_bow | Swaybough bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
-| item:horn_bow | Hornbeam bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:ash_bow | Ash bow | 7 | 8.5 | Its own picture (ic.png). “Creaks when it is thinking.” | A second use, or a story |
+| item:sway_bow | Swaybough bow | 7 | 8.5 | Its own picture (ic.png). “It bends and bends and never breaks.” | A second use, or a story |
+| item:horn_bow | Hornbeam bow | 7 | 8.5 | Its own picture (ic.png). “Pulls like a stubborn door.” | A second use, or a story |
 | item:wind_staff | Windfall staff | 7 | 8 | Heads differ | - |
 | item:kite_staff | Kitestone staff | 7 | 8 | Heads differ | - |
-| item:mote | Air mote | 7 | 7 | “A pinch of bottled breeze. The Windfall staff burns these.” Fuels a staff. 3 coins | Somebody in town has an opinion about it |
-| item:ember_mote | Ember mote | 7 | 7 | “The last warm bit of a very old fire. The Kitestone staff burns these.” Fuels a staff. 5 coins | Somebody in town has an opinion about it |
+| item:mote | Air mote | 7 | 8 | Its own picture (ic.png). “A pinch of bottled breeze. The Windfall staff burns these.” | Shape that differs more from its neighbours |
+| item:ember_mote | Ember mote | 7 | 8 | Its own picture (ic.png). “The last warm bit of a very old fire. The Kitestone staff burns these.” | Shape that differs more from its neighbours |
 | item:larkhide_head | Larkhide cap | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:larkhide_body | Larkhide jerkin | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:larkhide_legs | Larkhide trousers | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
@@ -314,7 +314,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | item:duskweave_head | Duskweave hat | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:duskweave_body | Duskweave robe | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:duskweave_legs | Duskweave skirts | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
-| item:newcomer_tunic | Newcomer’s tunic | 7 | 7 | “Cut just as you drew it in the arrivals book.” Worn or held, a quest wants it. 2 coins | Somebody in town has an opinion about it |
+| item:newcomer_tunic | Newcomer’s tunic | 7 | 8 | Its own picture (ic.png). “Cut just as you drew it in the arrivals book.” | Shape that differs more from its neighbours |
 | item:landing_boots | Landing boots | 7 | 9 | Capes recolours, but clean | - |
 | item:strider_boots | Strider boots | 7 | 9 | Capes recolours, but clean | - |
 | item:wool_cape | Wool cape | 7 | 9 | Capes recolours, but clean | - |
@@ -341,67 +341,67 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | item:copper_log | Copperleaf log | 5 | 9 | Seven different barks | - |
 | item:thunder_log | Thunder oak log | 5 | 9 | Seven different barks | - |
 | item:sky_log | Skyroot log | 5 | 9 | Seven different barks | - |
-| item:kitestone | Kitestone | 7 | 7 | “Lighter than it should be.” Made into 2 things, a quest wants it. 12 coins | Somebody in town has an opinion about it |
-| item:hum_quartz | Hum quartz | 7 | 7 | “Hold it to your ear. Somebody is muttering.” Made into 2 things. 34 coins | Somebody in town has an opinion about it |
-| item:cloudsalt | Cloudsalt | 7 | 7 | “Clouds, once they settle down.” Made into 2 things. 28 coins | Somebody in town has an opinion about it |
+| item:kitestone | Kitestone | 7 | 8.5 | Its own picture (ic.png). “Lighter than it should be.” Used in 3 things you can make. | A second use, or a story |
+| item:hum_quartz | Hum quartz | 7 | 8.5 | Its own picture (ic.png). “Hold it to your ear. Somebody is muttering.” Used in 2 things you can make. | A second use, or a story |
+| item:cloudsalt | Cloudsalt | 7 | 8.5 | Its own picture (ic.png). “Clouds, once they settle down.” Used in 2 things you can make. | A second use, or a story |
 | item:skyglass | Skyglass | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:bellmint | Bellmint | 7 | 7 | “Rings very faintly when picked.” Made into 1 things, a quest wants it. 4 coins | Somebody in town has an opinion about it |
-| item:nettle | Stoutnettle | 7 | 7 | “Rude to touch. Lovely in broth.” Made into 2 things, a quest wants it. 6 coins | Somebody in town has an opinion about it |
-| item:honeybulb | Honeybulb | 7 | 7 | “Sweet, sticky and full of opinions about bees.” Made into 2 things, eaten. 10 coins | Somebody in town has an opinion about it |
-| item:dreamparsley | Dream parsley | 7 | 7 | “Smooth stems. Smells of a house you do not know.” A quest wants it. 9 coins | Somebody in town has an opinion about it |
-| item:liarparsley | Liar’s parsley | 7 | 7 | “Spotted stems. It is lying about being parsley.” A joke, and a good one. 1 coins | Somebody in town has an opinion about it |
-| item:duskberry | Duskberry | 7 | 7 | “Only ripe when nobody is watching.” Made into 1 things, eaten. 14 coins | Somebody in town has an opinion about it |
-| item:windwort | Windwort | 7 | 7 | “Grows sideways out of spite.” Made into 1 things. 18 coins | Somebody in town has an opinion about it |
-| item:sorrowlily | Sorrow lily | 6 | 6 | “It droops because it knows.” Drawn as a blue onion; Made into 1 things. 26 coins | Its own picture |
-| item:starmoss | Starmoss | 7 | 7 | “Glows where something once landed.” Made into 1 things. 40 coins | Somebody in town has an opinion about it |
-| item:twine | Vine twine | 7 | 7 | “Holds charms together. And trousers.” Made into 9 things. 2 coins | Somebody in town has an opinion about it |
-| item:barley | Barley | 6 | 6 | “Whiskery.” Nearly the same as straw; Made into 1 things. 2 coins | Its own picture |
-| item:flour | Barley flour | 7 | 7 | “It gets everywhere. It is already in your ears.” Made into 4 things. 5 coins | Somebody in town has an opinion about it |
-| item:cloth_bolt | Bolt of cloth | 5 | 5 | “Good cloth. It fell off the back of a stall.” No use at all but selling. 26 coins | A real use |
-| item:dough | Dough bait | 7 | 7 | “Fish adore it. So does Pell.” A quest wants it, bait. 2 coins | Somebody in town has an opinion about it |
-| item:feather | Crowkite feather | 7 | 7 | “Half feather, half paper.” Bait. 4 coins | Somebody in town has an opinion about it |
-| item:straw | Enchanted straw | 4 | 4 | “Still trying to walk off.” Nearly the same as barley; No use at all but selling. 6 coins | Its own picture, a real use |
-| item:hide | Hog bristle | 5 | 5 | “Used for brushes, and for regrets.” No use at all but selling. 9 coins | A real use |
-| item:gloam | Gloam dust | 4 | 4 | “What is left when a shadow gives up.” Same picture as an air mote; No use at all but selling. 10 coins | Its own picture, a real use |
+| item:bellmint | Bellmint | 7 | 8 | Its own picture (ic.png). “Rings very faintly when picked.” Used in 1 thing you can make. | Shape that differs more from its neighbours |
+| item:nettle | Stoutnettle | 7 | 8 | Its own picture (ic.png). “Rude to touch. Lovely in broth.” Used in 2 things you can make. | Shape that differs more from its neighbours |
+| item:honeybulb | Honeybulb | 7 | 8.5 | Its own picture (ic.png). “Sweet, sticky and full of opinions about bees.” Used in 2 things you can make. | A second use, or a story |
+| item:dreamparsley | Dream parsley | 7 | 8 | Its own picture (ic.png). “Smooth stems. Smells of a house you do not know.” | Shape that differs more from its neighbours |
+| item:liarparsley | Liar’s parsley | 7 | 8 | Its own picture (ic.png). “Spotted stems. It is lying about being parsley.” | Shape that differs more from its neighbours |
+| item:duskberry | Duskberry | 7 | 8.5 | Its own picture (ic.png). “Only ripe when nobody is watching.” Used in 4 things you can make. | A second use, or a story |
+| item:windwort | Windwort | 7 | 8.5 | Its own picture (ic.png). “Grows sideways out of spite.” Used in 4 things you can make. | A second use, or a story |
+| item:sorrowlily | Sorrow lily | 6 | 8.5 | Its own picture (ic.png). “It droops because it knows.” Used in 1 thing you can make. | A second use, or a story |
+| item:starmoss | Starmoss | 7 | 8.5 | Its own picture (ic.png). “Glows where something once landed.” Used in 1 thing you can make. | A second use, or a story |
+| item:twine | Vine twine | 7 | 8 | Its own picture (ic.png). “Holds charms together. And trousers.” Used in 19 things you can make. | Shape that differs more from its neighbours |
+| item:barley | Barley | 6 | 8.5 | Its own picture (ic.png). “Whiskery.” Used in 1 thing you can make. | A second use, or a story |
+| item:flour | Barley flour | 7 | 8 | Its own picture (ic.png). “It gets everywhere. It is already in your ears.” Used in 5 things you can make. | Shape that differs more from its neighbours |
+| item:cloth_bolt | Bolt of cloth | 5 | 8.5 | Its own picture (ic.png). “Good cloth. A loom turns it into something with sleeves.” Used in 14 things you can make. | A second use, or a story |
+| item:dough | Dough bait | 7 | 8 | Its own picture (ic.png). “Fish adore it. So does Pell.” | Shape that differs more from its neighbours |
+| item:feather | Crowkite feather | 7 | 8.5 | Its own picture (ic.png). “Half feather, half paper.” Used in 3 things you can make. | A second use, or a story |
+| item:straw | Enchanted straw | 4 | 8.5 | Its own picture (ic.png). “Still trying to walk off. Stuff it in your boots and let it.” Used in 1 thing you can make. | A second use, or a story |
+| item:hide | Hog bristle | 5 | 8 | Its own picture (ic.png). “Tougher than thread. Good for sewing hide, and for brushes, and for regrets.” Used in 10 things you can make. | Shape that differs more from its neighbours |
+| item:gloam | Gloam dust | 4 | 8.5 | Its own picture (ic.png). “What is left when a shadow gives up. Cloth soaks it up and goes dark.” Used in 5 things you can make. | A second use, or a story |
 | item:raw_sprat | Raw cistern sprat | 7 | 9 | Outline changes each time | - |
-| item:sprat | Cistern sprat | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:sprat | Cistern sprat | 6 | 8.5 | Its own picture (ic.png). “Small, brown and still resigned. Heals 4.” | A second use, or a story |
 | item:raw_minnow | Raw wisp minnow | 7 | 9 | Outline changes each time | - |
-| item:minnow | Wisp minnow | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:minnow | Wisp minnow | 6 | 8.5 | Its own picture (ic.png). “Now mostly toast, with a face. Heals 6.” | A second use, or a story |
 | item:raw_herring | Raw drift herring | 7 | 9 | Outline changes each time | - |
-| item:herring | Drift herring | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:herring | Drift herring | 6 | 8.5 | Its own picture (ic.png). “Crisp outside. Inside, it still tastes of being up high. Heals 9.” | A second use, or a story |
 | item:raw_skate | Raw cloud skate | 6 | 9 | Outline changes each time | - |
-| item:skate | Cloud skate | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:skate | Cloud skate | 6 | 8.5 | Its own picture (ic.png). “The only dinner you could post under a door. Heals 12.” | A second use, or a story |
 | item:raw_eel | Raw lantern eel | 7 | 9 | Outline changes each time | - |
-| item:eel | Lantern eel | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:eel | Lantern eel | 6 | 8.5 | Its own picture (ic.png). “It has stopped glowing. You will, a bit. Heals 15.” You notice twice as many glints for three minutes. | A second use, or a story |
 | item:raw_pike | Raw gale pike | 7 | 9 | Outline changes each time | - |
-| item:pike | Gale pike | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:pike | Gale pike | 6 | 8.5 | Its own picture (ic.png). “It is your turn to bite. Heals 18.” Hit harder for two minutes. | A second use, or a story |
 | item:raw_moonfin | Raw moonfin | 7 | 9 | Outline changes each time | - |
-| item:moonfin | Moonfin | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
+| item:moonfin | Moonfin | 6 | 8.5 | Its own picture (ic.png). “Eat it quietly. It feels like getting away with something. Heals 22.” Hit straighter for two minutes, and notice more glints. | A second use, or a story |
 | item:burnt | Burnt offering | 6 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:bread | Flatbread | 6 | 6 | “Flat on purpose. Heals 5.” Same picture as honey cake; Eaten. 7 coins | Its own picture |
-| item:broth | Nettle broth | 6 | 6 | “Green, and good for you. Heals 10.” Same bowl as three others; Eaten. 22 coins | Its own picture |
-| item:honeycake | Honey cake | 6 | 6 | “Heals 13, and most sulks.” Same picture as flatbread; Eaten. 40 coins | Its own picture |
-| item:skypie | Sky pie | 6 | 6 | “Fish, flour and altitude. Heals 20.” A pie drawn as a bowl of soup; Eaten. 75 coins | Its own picture |
-| item:duskwine | Duskberry cordial | 6 | 6 | “Heals 16. Nobody ever drinks just one.” A cordial drawn as a bowl of soup; Eaten. 60 coins | Its own picture |
-| item:star_fragment | “Genuine” star fragment | 7 | 7 | “Painted gravel. The paint is still wet.” A joke, and a good one. 1 coins | Somebody in town has an opinion about it |
-| item:starglass | Fallen glimmer | 5 | 5 | “A real one. Corvin must never find out.” Same star picture as two others; Rare, but only good for selling. 1500 coins | Its own picture, something to do with it that you would tell a friend about |
-| item:spark | Cooling spark | 5 | 5 | “It fell a long way to be in your pocket. Tap it to cup it in your...” Same star picture as two others; Rare, but only good for selling. 60 coins | Its own picture, something to do with it that you would tell a friend about |
+| item:bread | Flatbread | 6 | 8.5 | Its own picture (ic.png). “Flat on purpose. Heals 5.” | A second use, or a story |
+| item:broth | Nettle broth | 6 | 8.5 | Its own picture (ic.png). “Green, and good for you. Heals 10.” Warm all the way through: better armour for a minute. | A second use, or a story |
+| item:honeycake | Honey cake | 6 | 8.5 | Its own picture (ic.png). “Heals 13, and most sulks.” Glints turn up twice as often for two minutes. | A second use, or a story |
+| item:skypie | Sky pie | 6 | 8.5 | Its own picture (ic.png). “Fish, flour and altitude. Heals 20.” Better armour for two minutes. | A second use, or a story |
+| item:duskwine | Duskberry cordial | 6 | 8.5 | Its own picture (ic.png). “Heals 16. Nobody ever drinks just one.” Hit harder and straighter for two minutes. | A second use, or a story |
+| item:star_fragment | “Genuine” star fragment | 7 | 8.5 | Its own picture (ic.png). “Painted gravel. The paint is still wet.” | A second use, or a story |
+| item:starglass | Fallen glimmer | 5 | 8 | Its own picture (ic.png). “A real one. Corvin must never find out.” | Shape that differs more from its neighbours |
+| item:spark | Cooling spark | 5 | 8.5 | Its own picture (ic.png). “It fell a long way to be in your pocket. Tap it to cup it in your hands.” | A second use, or a story |
 | item:straw_heart | Straw heart | 5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:kite_ribbon | Lost kite ribbon | 5 | 5 | “Somebody’s name is written on it, smudged.” Drawn as a coil of rope; Rare, but only good for selling. 45 coins | Its own picture, something to do with it that you would tell a friend about |
-| item:hum_note | Hum rubbing | 7 | 7 | “A rubbing of the carving in the sealed seam.” A quest wants it | Somebody in town has an opinion about it |
-| item:star_blank | Unfinished sword | 7 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
-| item:hot_blank | Glowing sword | 7 | 7 | “White hot. Get it to the anvil!” A quest wants it | Somebody in town has an opinion about it |
-| item:drawn_blank | Shaped sword | 7 | 7 | “Shaped and still hot. Quench it!” A quest wants it | Somebody in town has an opinion about it |
-| item:memory_soup | Memory soup | 6 | 6 | “Do not drink it. You have little enough to remember.” Same bowl as three others; A quest wants it | Its own picture |
-| item:tally_page | Odda’s first page | 7 | 7 | “Line one has a number, but no tick and no name.” A quest wants it | Somebody in town has an opinion about it |
-| item:hum_core | Tuned quartz | 6 | 6 | “Dorrit tuned it by shouting at it.” Same as plain hum quartz; A quest wants it | Its own picture |
-| item:cell_key | Humming key | 7 | 7 | “It pulls towards the guardhouse.” A quest wants it | Somebody in town has an opinion about it |
-| item:page_scrap | Scrap of a page | 6 | 6 | Quotes words the quest scrap does not contain | Same words |
-| item:copper_bow | Copperleaf bow | - | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
-| item:thunder_bow | Thunder bow | - | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:kite_ribbon | Lost kite ribbon | 5 | 8.5 | Its own picture (ic.png). “Somebody’s name is written on it, smudged.” | A second use, or a story |
+| item:hum_note | Hum rubbing | 7 | 8 | Its own picture (ic.png). “A rubbing of the carving in the sealed seam.” | Shape that differs more from its neighbours |
+| item:star_blank | Unfinished sword | 7 | 8 | Its own picture (ic.png). “Bram has dusted it every day for forty years.” | Shape that differs more from its neighbours |
+| item:hot_blank | Glowing sword | 7 | 8 | Its own picture (ic.png). “White hot. Get it to the anvil!” | Shape that differs more from its neighbours |
+| item:drawn_blank | Shaped sword | 7 | 8 | Its own picture (ic.png). “Shaped and still hot. Quench it!” | Shape that differs more from its neighbours |
+| item:memory_soup | Memory soup | 6 | 8.5 | Its own picture (ic.png). “Do not drink it. You have little enough to remember.” | A second use, or a story |
+| item:tally_page | Odda’s first page | 7 | 8 | Its own picture (ic.png). “Line one has a number, but no tick and no name.” | Shape that differs more from its neighbours |
+| item:hum_core | Tuned quartz | 6 | 8.5 | Its own picture (ic.png). “Dorrit tuned it by shouting at it.” | A second use, or a story |
+| item:cell_key | Humming key | 7 | 8.5 | Its own picture (ic.png). “It pulls towards the guardhouse.” | A second use, or a story |
+| item:page_scrap | Scrap of a page | 6 | 8 | Its own picture (ic.png). ““They will look the sa—” and then it is torn.” | Shape that differs more from its neighbours |
+| item:copper_bow | Copperleaf bow | - | 8.5 | Its own picture (ic.png). “The string sings a little flat. It says that is the arrow’s fault.” | A second use, or a story |
+| item:thunder_bow | Thunder bow | - | 8.5 | Its own picture (ic.png). “You hear it a moment after you see it.” | A second use, or a story |
 | item:sky_staff | Skyroot staff | - | 8 | Heads differ | - |
-| item:gloam_arrow | Gloam arrow | - | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
-| item:hook_arrow | Hook arrow | - | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:gloam_arrow | Gloam arrow | - | 8.5 | Its own picture (ic.png). “Very quiet. It goes round armour rather than through it.” | A second use, or a story |
+| item:hook_arrow | Hook arrow | - | 8.5 | Its own picture (ic.png). “Twine on one end, regret on the other. Whatever it hits comes on slower.” | A second use, or a story |
 | item:stillpear | Stillpear | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 | item:peartart | Pear tart | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 
@@ -873,72 +873,113 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:greatvane | greatvane | 7 | 9 | Clear, characterful, right size | Small polish |
 | decor:exhibit | exhibit | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:windsock | Windsock | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
-| decor:readtable | Reading table | - | 6 | New. “Four books, all open at the same page. It is blank.” | Not judged by fresh eyes yet |
+| decor:readtable | Reading table | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Four books, all open at the same page. It is blank.” | Something small to do with it, or a second look |
 | decor:raingauge | Rain gauge | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
 | decor:shipwheel | Ship’s wheel | - | 9 | Clear, characterful, right size | Small polish |
 | decor:figurehead | Figurehead | - | 9 | Clear, characterful, right size | Small polish |
-| decor:hammock | Hammock | - | 6 | New. “It is swinging, just a little. There is no wind.” | Not judged by fresh eyes yet |
-| decor:dentrow | Dented helmets | - | 6 | New. “Each has a label. “Goat.” “Goat.” “Low door.” “Goat, but he was asking for it.”” | Not judged by fresh eyes yet |
-| decor:scales | Scales | - | 6 | New. “A heap of coins on one side, one button on the other. The button is winning.” | Not judged by fresh eyes yet |
+| decor:hammock | Hammock | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It is swinging, just a little. There is no wind.” | Something small to do with it, or a second look |
+| decor:dentrow | Dented helmets | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “Each has a label. “Goat.” “Goat.” “Low door.” “Goat, but he was asking for it.”” | Something small to do with it, or a second look |
+| decor:scales | Scales | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “A heap of coins on one side, one button on the other. The button is winning.” | Something small to do with it, or a second look |
 | decor:clockwall | Clocks | - | 5.5 | Edge-on and floating | Back wall |
-| decor:gears | Gears | - | 6 | New. “Left over from putting a clock back together. The clock goes better without them.” | Not judged by fresh eyes yet |
+| decor:gears | Gears | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Left over from putting a clock back together. The clock goes better without them.” | Something small to do with it, or a second look |
 | decor:umbrellas | Umbrella stand | - | 9 | Clear, characterful, right size | Small polish |
-| decor:marbles | Marbles | - | 6 | New. “The big one is winning.” | Not judged by fresh eyes yet |
-| decor:scarf | Scarf | - | 6 | New. “It was going to be a scarf. She has not been able to find the end of it, and has stopped l” | Not judged by fresh eyes yet |
+| decor:marbles | Marbles | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The big one is winning.” | Something small to do with it, or a second look |
+| decor:scarf | Scarf | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It was going to be a scarf. She has not been able to find the end of it, and has stopped looking.” | Something small to do with it, or a second look |
 | decor:rainjars | Jars of rain | - | 9 | Clear, characterful, right size | Small polish |
-| decor:birdcage | Birdcage | - | 6 | New. “The door is wired open. There is fresh seed in the bowl, and one blue feather.” | Not judged by fresh eyes yet |
-| decor:tinytown | A very small Stillwind | - | 6 | New. “Every house is in it, and Number 5 as well. You bend down to look in its window. Somebody ” | Not judged by fresh eyes yet |
-| decor:cake | Cake | - | 6 | New. “Nine candles, never lit. The glass is dusted every week. The cake is not mentioned.” | Not judged by fresh eyes yet |
+| decor:birdcage | Birdcage | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The door is wired open. There is fresh seed in the bowl, and one blue feather.” | Something small to do with it, or a second look |
+| decor:tinytown | A very small Stillwind | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Every house is in it, and Number 5 as well. You bend down to look in its window. Somebody ought to dust in there.” | Something small to do with it, or a second look |
+| decor:cake | Cake | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Six candles, never lit. The glass is dusted every week. The cake is not mentioned.” | Something small to do with it, or a second look |
 | decor:bunk | Bunk | - | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:coatpegs | Coat pegs | - | 6 | New. “Five pegs and four coats. Nobody has hung anything on the middle one.” | Not judged by fresh eyes yet |
-| decor:dipping | Candle rack | - | 6 | New. “Eighteen candles, by smell: beeswax, honey, rose, rain, and one that somebody has labelled” | Not judged by fresh eyes yet |
-| decor:seedtrays | Seed trays | - | 6 | New. “Labelled YES, NO and WE SHALL SEE.” | Not judged by fresh eyes yet |
-| decor:potswan | Hedge in a pot | - | 6 | New. “It is a swan. It is so much a swan that you feel you ought to give it bread.” | Not judged by fresh eyes yet |
-| decor:bigcrate | Chained crate | - | 6 | New. “DO NOT OPEN. Under that: “I mean it, Dov.” There is a breathing hole.” | Not judged by fresh eyes yet |
-| decor:sheeted | Something under a sheet | - | 6 | New. “It is as tall as you are. One stone foot sticks out. It was the left one yesterday.” | Not judged by fresh eyes yet |
+| decor:coatpegs | Coat pegs | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Five pegs and four coats. Nobody has hung anything on the middle one.” | Something small to do with it, or a second look |
+| decor:dipping | Candle rack | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Eighteen candles, by smell: beeswax, honey, rose, rain, and one that somebody has labelled “Tuesday”.” | Something small to do with it, or a second look |
+| decor:seedtrays | Seed trays | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Labelled YES, NO and WE SHALL SEE.” | Something small to do with it, or a second look |
+| decor:potswan | Hedge in a pot | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It is a swan. It is so much a swan that you feel you ought to give it bread.” | Something small to do with it, or a second look |
+| decor:bigcrate | Chained crate | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “DO NOT OPEN. Under that: “I mean it, Dov.” There is a breathing hole.” | Something small to do with it, or a second look |
+| decor:sheeted | Something under a sheet | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It is as tall as you are. One stone foot sticks out. It was the left one yesterday.” | Something small to do with it, or a second look |
 | decor:kegs | Kegs | - | 9 | Clear, characterful, right size | Small polish |
 | decor:bigfish | A very big fish | - | 9 | Clear, characterful, right size | Small polish |
-| decor:ingots | Bars | - | 6 | New. “Stacked while still warm. You can feel it on your shins.” | Not judged by fresh eyes yet |
+| decor:ingots | Bars | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Stacked while still warm. You can feel it on your shins.” | Something small to do with it, or a second look |
 | decor:dyelines | Dyed cloth | - | 9 | Clear, characterful, right size | Small polish |
-| decor:netloom | Net | - | 6 | New. “There is a hole in it the size of a person. She is mending round it.” | Not judged by fresh eyes yet |
-| decor:boatbed | Boat bed | - | 6 | New. “He says he cannot sleep on land. He has never been off it.” | Not judged by fresh eyes yet |
-| decor:shells | Shells | - | 6 | New. “You hold one to your ear. It is not the sea. It is somebody humming.” | Not judged by fresh eyes yet |
-| decor:lobsterpot | Lobster pot | - | 6 | New. “The lobster is a pet. It is called Dinner, so that nobody gets attached.” | Not judged by fresh eyes yet |
-| decor:chalkline | Chalk line | - | 6 | New. “It goes across the floor, up the wall and over the ceiling. One sock lies across it, like ” | Not judged by fresh eyes yet |
-| decor:pigbasket | Pig | - | 6 | New. “Asleep. It has the best place by the fire, and a blanket with its name on. The name is Mot” | Not judged by fresh eyes yet |
+| decor:netloom | Net | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “There is a hole in it the size of a person. She is mending round it.” | Something small to do with it, or a second look |
+| decor:boatbed | Boat bed | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “He says he cannot sleep on land. He has never been off it.” | Something small to do with it, or a second look |
+| decor:shells | Shells | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “You hold one to your ear. It is not the sea. It is somebody humming.” | Something small to do with it, or a second look |
+| decor:lobsterpot | Lobster pot | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The lobster is a pet. It is called Dinner, so that nobody gets attached.” | Something small to do with it, or a second look |
+| decor:chalkline | Chalk line | - | 7.5 | Reads at a glance (catalogue pictures k1–k3). Says “It goes across the floor, up the wall and over the ceiling. One sock lies across it, like an army.” | Something small to do with it, or a second look |
+| decor:pigbasket | Pig | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Asleep. It has the best place by the fire, and a blanket with its name on. The name is Mother.” | Something small to do with it, or a second look |
 | decor:hens | Hens | - | 9 | Clear, characterful, right size | Small polish |
-| decor:pocketcoat | Coat of pockets | - | 6 | New. “Eight pockets on the outside. There is a carrot in one and a letter in another. Something ” | Not judged by fresh eyes yet |
+| decor:pocketcoat | Coat of pockets | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Eight pockets on the outside. There is a carrot in one and a letter in another. Something in the third is asleep.” | Something small to do with it, or a second look |
 | decor:kiterack | Kites | - | 9 | Clear, characterful, right size | Small polish |
-| decor:kiteframe | Unfinished kite | - | 6 | New. “It wants its last corner. The silk for it is on the table, cut out, and there is dust on i” | Not judged by fresh eyes yet |
-| decor:steamers | Steamers | - | 6 | New. “Six baskets. The lid lifts by itself, breathes out, and sits down again.” | Not judged by fresh eyes yet |
-| decor:skittles | Skittle alley | - | 6 | New. “The house was built round it. There is a small sad hole in the end wall.” | Not judged by fresh eyes yet |
+| decor:kiteframe | Unfinished kite | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It wants its last corner. The silk for it is on the table, cut out, and there is dust on it.” | Something small to do with it, or a second look |
+| decor:steamers | Steamers | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Six baskets. The lid lifts by itself, breathes out, and sits down again.” | Something small to do with it, or a second look |
+| decor:skittles | Skittle alley | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The house was built round it. There is a small sad hole in the end wall.” | Something small to do with it, or a second look |
 | decor:saddles | Saddles | - | 6 | "Three saddles and one horse." The point of that stable is that there is no horse | "Three saddles. No horse. Plod is an optimist." |
-| decor:hides | Hides | - | 6 | New. “Two, stretched to dry. The smell introduces itself.” | Not judged by fresh eyes yet |
+| decor:hides | Hides | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “Two, stretched to dry. The smell introduces itself.” | Something small to do with it, or a second look |
 | decor:breadrack | Bread | - | 9 | Clear, characterful, right size | Small polish |
-| decor:fruitladder | Picking ladder | - | 6 | New. “Three legs, so that it can stand up to a pear tree without asking for help.” | Not judged by fresh eyes yet |
-| decor:fruitcrate | Crate of pears | - | 6 | New. “Every pear faces the same way. He has done that on purpose.” | Not judged by fresh eyes yet |
-| decor:fruitpress | Cider press | - | 6 | New. “Big wooden screw, stone tub. The last drops smell of autumn, and slightly of shouting.” | Not judged by fresh eyes yet |
-| decor:beehive | Beehive | - | 6 | New. “It hums, a bit flat. You put your ear to it, and it stops.” | Not judged by fresh eyes yet |
-| decor:maptable | Table of maps | - | 6 | New. “The land from above, with little brass weights on it. One of the weights is a boot.” | Not judged by fresh eyes yet |
+| decor:fruitladder | Picking ladder | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “Three legs, so that it can stand up to a pear tree without asking for help.” | Something small to do with it, or a second look |
+| decor:fruitcrate | Crate of pears | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Every pear faces the same way. He has done that on purpose.” | Something small to do with it, or a second look |
+| decor:fruitpress | Cider press | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Big wooden screw, stone tub. The last drops smell of autumn, and slightly of shouting.” | Something small to do with it, or a second look |
+| decor:beehive | Beehive | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It hums, a bit flat. You put your ear to it, and it stops.” | Something small to do with it, or a second look |
+| decor:maptable | Table of maps | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The land from above, with little brass weights on it. One of the weights is a boot.” | Something small to do with it, or a second look |
 | decor:bridgemodel | Model bridge | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
-| decor:parcels | Parcels | - | 6 | New. “Five, tied up with red string. They are all addressed to next week.” | Not judged by fresh eyes yet |
-| decor:easel | Painting | - | 6 | New. “The view from the hill, half done. There is a small red figure in it. You look out of the ” | Not judged by fresh eyes yet |
-| decor:faces | Vegetables on cushions | - | 6 | New. “Four of them, with faces. They grew like that. The Baron does not care for you.” | Not judged by fresh eyes yet |
-| decor:bootrow | Boots | - | 6 | New. “Very big ones underneath, and on top the same boots, smaller.” | Not judged by fresh eyes yet |
+| decor:parcels | Parcels | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Five, tied up with red string. They are all addressed to next week.” | Something small to do with it, or a second look |
+| decor:easel | Painting | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The view from the hill, half done. There is a small red figure in it. You look out of the window. There is not.” | Something small to do with it, or a second look |
+| decor:faces | Vegetables on cushions | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Four of them, with faces. They grew like that. The Baron does not care for you.” | Something small to do with it, or a second look |
+| decor:bootrow | Boots | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Very big ones underneath, and on top the same boots, smaller.” | Something small to do with it, or a second look |
 | decor:stationwall | Weather station walls | 0 | 8 | Broken walls of split stone with a doorway, seen on the Heath | A fresh look from an artist |
 | decor:stationmast | Weather station mast | 0 | 8 | Leaning mast with a stopped wind cup | A fresh look |
 | decor:stationbed | The keeper’s bed | 0 | 8.5 | “There is a dent in the pillow. A fresh one.” | A fresh look |
 | decor:stationdesk | The keeper’s desk | 0 | 8 | Desk with a log and a candle | A fresh look |
-| decor:tavtable | Tavern table | - | 8 | New. Seen in its room | A fresh eye |
-| decor:settle | Settle | - | 8 | New. Seen in its room | A fresh eye |
-| decor:bellows | Bellows | - | 8 | New. Seen in its room | A fresh eye |
-| decor:coalheap | Coal heap | - | 8 | New. Seen in its room | A fresh eye |
-| decor:quench | Quenching trough | - | 8 | New. Seen in its room | A fresh eye |
-| decor:manger | Manger | - | 8 | New. Seen in its room | A fresh eye |
-| decor:cardtable | Card table | - | 8 | New. Seen in its room | A fresh eye |
-| decor:footlocker | Footlocker | - | 8 | New. Seen in its room | A fresh eye |
-| decor:cargo | Cargo | - | 8 | New. Seen in its room | A fresh eye |
-| decor:bladewall | Wall of blades | - | 8 | New. Seen in its room | A fresh eye |
+| decor:tavtable | Tavern table | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Four places, two suppers, and a hand of cards that nobody is winning.” | Something small to do with it, or a second look |
+| decor:settle | Settle | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “High at the back, to keep the draught off and the gossip in.” | Something small to do with it, or a second look |
+| decor:bellows | Bellows | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It breathes out when you lean on it. So does Bram.” | Something small to do with it, or a second look |
+| decor:coalheap | Coal heap | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It was a forest once. It is having a hard time.” | Something small to do with it, or a second look |
+| decor:quench | Quenching trough | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The water goes in blue and comes out brown and cross.” | Something small to do with it, or a second look |
+| decor:manger | Manger | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Full, in case he changes his mind about accountancy.” | Something small to do with it, or a second look |
+| decor:cardtable | Card table | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Three hands dealt. Two chairs. The Watch takes turns at being short.” | Something small to do with it, or a second look |
+| decor:footlocker | Footlocker | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Socks, a bun, and a whistle with a cork in it.” | Something small to do with it, or a second look |
+| decor:cargo | Cargo | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Roped, labelled, and going nowhere until there is a river.” | Something small to do with it, or a second look |
+| decor:bladewall | Wall of blades | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Six of them, not sharpened yet. The last one is still warm.” | Something small to do with it, or a second look |
+| decor:cookery | Worktop | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Somebody has stopped in the middle of a carrot.” | Something small to do with it, or a second look |
+| decor:larder | Onions and herbs | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “You sneeze. The garlic does not care.” | Something small to do with it, or a second look |
+| decor:chopblock | Chopping block | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Half a pumpkin and a cleaver. The pumpkin has given up.” | Something small to do with it, or a second look |
+| decor:piebench | Pies, cooling | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Six pies and a gap. Marl knows. Marl always knows.” | Something small to do with it, or a second look |
+| decor:facewall | Faces | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “One scrap of paper for every person who came through. Red wool from each to where they landed.” | Something small to do with it, or a second look |
+| decor:cardindex | Little drawers | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “One for everybody. The open one has a name on the front and nothing inside.” | Something small to do with it, or a second look |
+| decor:lectern | The big book | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Today’s page has one line on it, and it is you.” | Something small to do with it, or a second look |
+| decor:spears | Spears | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Polished on Tuesdays. Never once pointed at anybody.” | Something small to do with it, or a second look |
+| decor:cot | Iron bed | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It squeaks when you look at it.” | Something small to do with it, or a second look |
+| decor:stove | Stove | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The kettle is nearly there. It has been nearly there since you came in.” | Something small to do with it, or a second look |
+| decor:supper | Table for two | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Two plates. One of them never needs washing.” | Something small to do with it, or a second look |
+| decor:windrose | The Wind Garden | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “Four socks on four poles, one for each wind. All four winds are out.” | Something small to do with it, or a second look |
+| decor:firstdent | The First Dent | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “The plate says: “HERE LANDED THE FIRST.” Underneath, small and scratched: “or a cow”.” | Something small to do with it, or a second look |
+| decor:handles | Barrel of handles | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Forty handles and no heads. Somewhere there is a barrel of heads.” | Something small to do with it, or a second look |
+| decor:kitemast | The Mast | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Every kite in the West End used to go up from here. Ivo still oils the pulley, every morning.” | Something small to do with it, or a second look |
+| decor:trunk | Trunk | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Half packed. Or half unpacked. There is dust on both halves.” | Something small to do with it, or a second look |
+| decor:boxbed | Box bed | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “A bed in a cupboard. Warm, dark, and nobody can see you not getting up.” | Something small to do with it, or a second look |
+| decor:gallery | Pictures | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Six small views. Every one has the river in it, with the water still there.” | Something small to do with it, or a second look |
+| decor:spinwheel | Spinning wheel | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It goes round once by itself, to be polite.” | Something small to do with it, or a second look |
+| decor:armchair | Armchair | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It has taken the shape of somebody who is not you.” | Something small to do with it, or a second look |
+| decor:bigbed | Bed for two | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Only one side of it is ever slept in.” | Something small to do with it, or a second look |
+| decor:foldscreen | Folding screen | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “A sunrise, painted by somebody who gets up late.” | Something small to do with it, or a second look |
+| decor:tub | Tin bath | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Still warm. The duck is not pleased to see you.” | Something small to do with it, or a second look |
+| decor:toolwall | Wall of tools | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Every tool has a painted shadow to go home to. One shadow is empty. It says FITCH.” | Something small to do with it, or a second look |
+| decor:showcase | Glass case | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Everything in it has its own cushion. You do not have your own cushion.” | Something small to do with it, or a second look |
+| decor:mannequin | Tailor’s dummy | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Half a coat, and more pins than a hedgehog.” | Something small to do with it, or a second look |
+| decor:bowwall | Bows on pegs | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Four bows, longest first, and a card on the empty peg: BACK SOON. The card is dusty.” | Something small to do with it, or a second look |
+| decor:arrowtub | Tub of arrows | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Points down. You check twice.” | Something small to do with it, or a second look |
+| decor:herbline | Drying herbs | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “Sleep, sneeze, soup, and one that nobody has labelled.” | Something small to do with it, or a second look |
+| decor:candletable | Lit candles | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Fifteen on the go, to see which gives up first. There is a chart.” | Something small to do with it, or a second look |
+| decor:marrow | Prize marrow | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “FIRST PRIZE, nine years running. The other entry was a slightly smaller marrow, from the same garden.” | Something small to do with it, or a second look |
+| decor:menuboard | Menu | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “FISH. FISH, LARGE. PEAR (IN BATTER). Two more have been crossed out, and one of them was SOUP.” | Something small to do with it, or a second look |
+| decor:fryers | Fryers | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “It hisses at you. Osbert says that it hisses at everybody.” | Something small to do with it, or a second look |
+| decor:tanframe | Stretched hide | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Pulled so flat that you could play it. Somebody has.” | Something small to do with it, or a second look |
+| decor:tanvat | Tanning vat | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “You look in. You will not be doing that again.” | Something small to do with it, or a second look |
+| decor:oven | The second oven | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Brick, hot, and very well behaved. That is because of what happened to the first one.” | Something small to do with it, or a second look |
+| decor:dough | Rising dough | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “It is under a cloth. It is not under control.” | Something small to do with it, or a second look |
+| decor:cutface | Cut stone | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “They took the hill away in slices, like a cake. The ferns are putting it back.” | Something small to do with it, or a second look |
+| decor:spoil | Spoil heap | - | 8 | Reads at a glance (catalogue pictures k1–k3). Says “What is left when you take the useful bits out of a hill.” | Something small to do with it, or a second look |
+| decor:blockstack | Dressed stone | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “Cut, squared and paid for. Nobody ever came to collect the wall.” | Something small to do with it, or a second look |
+| decor:windhorn | The Ear | - | 8.5 | Reads at a glance (catalogue pictures k1–k3). Says “The Weather House built it to listen for wind. Put your own ear to the small end and you can hear breathing. It stops when you do.” | Something small to do with it, or a second look |
 
 ### Things you can use (80)
 **Theirs:** Same.
