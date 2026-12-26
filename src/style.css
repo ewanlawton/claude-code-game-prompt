@@ -175,3 +175,10 @@ label.sl{display:flex;align-items:center;gap:9px;margin:1px 4px 5px}label.sl spa
 /* several quests at once: a star marks the one the arrow follows */
 .qr{display:flex;gap:4px}.qr button:first-child{flex:1;min-width:0}.qr small{display:block;font-size:12.5px;color:var(--soft)}.qs .fol{width:36px;flex:none;padding:0;justify-content:center;background:#0a1322a0}.qs .fol:before{content:none}.qs .fol .ic{width:22px;height:22px;filter:grayscale(1) brightness(.7)}.qs .fol.on{background:#f0a53a55}.qs .fol.on .ic{filter:none}.qs button.lead{box-shadow:0 0 0 1.5px #ffd24a}.fw{width:100%;margin-top:7px}
 #talk h3,.parch#talk h3{color:#ffd98a!important}.two button{white-space:nowrap;padding:0 2px;font-size:15px;min-width:0}.qs .fol.on .ic{filter:sepia(1) saturate(5) hue-rotate(-12deg) brightness(1.05)}
+/* names and coins in shops, prices on the bag while you trade, a key for the map */
+.wares{grid-template-columns:repeat(4,1fr)!important}.wares .cell.price{height:76px;padding-top:0}.wares .cell.price .it{width:38px;height:38px}.wares u{position:absolute;left:1px;right:1px;top:38px;font:600 12px/12px 'Alegreya Sans';text-decoration:none;text-align:center;color:#dbe6f2;text-shadow:0 1px 1px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wares .cell.price b{display:flex;justify-content:center;align-items:center;gap:2px}.wares .cell.price b .ic{width:14px;height:14px}
+.cell s{position:absolute;right:1px;bottom:1px;padding:0 4px;border-radius:3px;background:#f0dcae;color:#5a2a10;font:700 11.5px/13px 'Alegreya Sans';text-decoration:none}
+.dk{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 1px 9px;box-shadow:0 0 0 1.5px #2a190e;vertical-align:middle}.dk:first-child{margin-left:2px}
+.sk{height:52px}.sk .md{width:37px;height:37px;left:2px;top:0}.sk .ic{left:5px;top:3px;width:31px;height:31px}.sk span{font-size:12.5px;bottom:0}.total,.purse{align-items:center}
+.qr small{font-size:13px;line-height:13px;margin-top:1px}
+#talk .niche{z-index:1}

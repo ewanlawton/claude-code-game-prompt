@@ -23,6 +23,8 @@ export class Geo {
   /** leaf cards */
   get leaves() { return this.f ||= new Cards(); }
   /** the surface used from here on */
+  /** thin tall things (posts, bunting, the great vane) never melt away in front of you: half a lamp looks worse than a whole one */
+  whole() { for (const g of [this, this.g]) if (g) g.l = g.l.map(l => l < 50 ? l + 100 : l); return this; }
   as(s: Surface) { this.lay = LAY[s]; return this; }
   /** faces that meet at less than this angle (a cosine) are shaded as one smooth surface */
   soft(c: number) { this.fix(); this.crease = c; return this; }
@@ -84,7 +86,7 @@ export const time = {value: 0};
 /** 0 while the world is drawn, so that people and creatures can be told apart and inked; 1 for pictures */
 export const TAG = {value: 0};
 /** light that every surface shares: the bright rim from the sky, and the shadows of passing clouds */
-export const AIR = {rim: {value: new T.Color('#9fc4e8')}, cloud: {value: 0}, sun: {value: new T.Color('#fff1d2')}};
+export const AIR = {rim: {value: new T.Color('#9fc4e8')}, cloud: {value: 0}, sun: {value: new T.Color('#fff1d2')}, /** 0 at noon, 1 when the lamps are lit: windows are glass by day and warm by night */ lit: {value: 1}};
 export const NOISE = `float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
 float fb(vec2 p){ return vn(p) * .5 + vn(p * 2.1 + 7.) * .3 + vn(p * 4.3 + 3.) * .2; }
@@ -98,8 +100,9 @@ export const WRAP = T.ShaderChunk.lights_lambert_pars_fragment.replace('saturate
 /** the light on blades of grass does not depend on which side of them you see */
 export const FLAT = T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
 const THIN = `{ vec3 d = pFoc - pEye, w = vWP - pEye; float t = dot(w, d) / dot(d, d); if (t < .86) { float r = length(w - d * clamp(t, 0., 1.)) / (1.1 + 1.1 * max(t, 0.)); keep = smoothstep(.72, 1.06, r); keep = min(keep, smoothstep(.47, .6, length(w) / length(d))); keep = max(keep, smoothstep(.2, -.1, vWP.y - pFoc.y)); } }`;
-/** lamps and embers thin out with whatever holds them */
-GLOW.onBeforeCompile = s => { Object.assign(s.uniforms, {pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on}); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform vec3 pEye, pFoc; uniform float pOn;').replace('#include <color_fragment>', `#include <color_fragment>\nif (pOn > .5) { float keep = 1.; ${THIN} if (keep < .5) discard; }`); };
+/** lamps and embers thin out with whatever holds them. A lit window is told by its colour (PANE): by day it shows the sky instead */
+export const PANE = '#dca14c'; const PC = new T.Color(PANE), DAYPANE = `{ vec3 pc = vColor.rgb; if (distance(pc, vec3(${PC.r.toFixed(4)}, ${PC.g.toFixed(4)}, ${PC.b.toFixed(4)})) < .035) diffuseColor.rgb = mix(mix(vec3(.10, .21, .34), vec3(.30, .47, .60), clamp(sin(vWP.y * 2.6 + vWP.x * 1.7 + vWP.z * 1.7) * 1.4 + .3, 0., 1.)), diffuseColor.rgb, lit); STAINED }`;
+GLOW.onBeforeCompile = s => { Object.assign(s.uniforms, {pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on, lit: AIR.lit}); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lay; varying float vLay; varying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvLay = lay; vWP = (modelMatrix * vec4(transformed, 1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLay; varying vec3 vWP; uniform vec3 pEye, pFoc; uniform float pOn, lit;').replace('#include <color_fragment>', `#include <color_fragment>\n${DAYPANE.replace('STAINED', '')}\nif (pOn > .5) { float keep = 1.; ${THIN} if (vLay > 50.) keep = 1.; if (keep < .5) discard; }`); };
 /** which walls of a house stay up while you are inside: the ones furthest from the camera. `box` is the house: width, depth, height of the walls */
 export interface Walls { k: {value: number}; up: {value: T.Vector4}; box: {value: T.Vector3} }
 const STAY = `float stay = 0.; if (vOP.y < wBox.z + .015) { if (abs(vOP.z) < .36) stay = max(stay, wUp.x); if (abs(vOP.z - wBox.y) < .36) stay = max(stay, wUp.y); if (abs(vOP.x) < .36) stay = max(stay, wUp.z); if (abs(vOP.x - wBox.x) < .36) stay = max(stay, wUp.w); }`, MINE = 'if (vLay > 50.) stay = 0.;';
@@ -110,7 +113,7 @@ const surface = (peek: boolean, roof?: Walls) => (s: any) => { if (roof) Object.
 precision highp sampler2DArray; uniform sampler2DArray surf; varying float vLay; varying vec3 vOP; varying vec3 vWP; varying float vSun; uniform vec3 pEye, pFoc, rim; uniform float pOn, pA; ${roof ? 'uniform float roofK; uniform vec4 wUp; uniform vec3 wBox;' : ''} const float SC[17] = float[17](${SCALE.map(n => n.toFixed(2)).join(',')}); const float DEEP[17] = float[17](${DEEP.map(n => n.toFixed(2)).join(',')});`).replace('#include <color_fragment>', `#include <color_fragment>
 int L = int(mod(vLay + .5, 100.));
 ${roof ? `if (roofK < .995) { ${STAY} ${MINE} float rk = max(roofK, stay), th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); float ke = rk + (th - .5) * .2 * step(rk, .99); if (pA > .5) { if (ke < .04) discard; diffuseColor.a = clamp(ke, 0., 1.); } else if (th > rk) discard; }` : ''}
-${peek ? `if (pOn > .5) { float keep = 1.; ${THIN} float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { keep += (th - .5) * .24 * step(keep, .99); if (keep < .05) discard; diffuseColor.a = keep; } else if (th > keep) discard; }` : ''}
+${peek ? `if (pOn > .5) { float keep = 1.; ${THIN} ${roof ? '' : 'if (vLay > 50.) keep = 1.;'} float th = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if (pA > .5) { keep += (th - .5) * .24 * step(keep, .99); if (keep < .05) discard; diffuseColor.a = keep; } else if (th > keep) discard; }` : ''}
 { vec3 dx = dFdx(vOP), dy = dFdy(vOP), n = cross(dx, dy); vec3 a = abs(n); vec2 uv, gx, gy;
 if (L == 7 || L == 8 || L == 15) { n = normalize(n); vec3 t = abs(n.y) > .98 ? vec3(1., 0., 0.) : normalize(vec3(n.z, 0., -n.x)), b = cross(n, t); if (b.y < 0.) b = -b; uv = vec2(dot(vOP, t), dot(vOP, b)); gx = vec2(dot(dx, t), dot(dx, b)); gy = vec2(dot(dy, t), dot(dy, b)); }
 else if (a.y > a.x && a.y > a.z) { uv = vOP.xz; gx = dx.xz; gy = dy.xz; } else if (a.x > a.z) { uv = vOP.zy; gx = dx.zy; gy = dy.zy; } else { uv = vOP.xy; gx = dx.xy; gy = dy.xy; }
@@ -126,7 +129,7 @@ MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false
 /** people: the same surface with a painted picture on it */
 export const folk = (map: T.Texture) => { const m = new T.MeshLambertMaterial({vertexColors: true, map}); m.onBeforeCompile = BODY.onBeforeCompile; m.customProgramCacheKey = () => 'folk'; m.userData.folk = true; return m; };
 /** one for each roof, because a roof melts away as a whole when it would hide you */
-export const roofGlow = (w: Walls) => { const m = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true}); m.customProgramCacheKey = () => 'roofglow'; m.onBeforeCompile = s => { Object.assign(s.uniforms, {roofK: w.k, wUp: w.up, wBox: w.box}); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP = position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP; uniform float roofK; uniform vec4 wUp; uniform vec3 wBox;').replace('#include <color_fragment>', `#include <color_fragment>\nif (roofK < .55) { ${STAY} if (stay < .5) discard; }`); }; return m; };
+export const roofGlow = (w: Walls) => { const m = new T.MeshBasicMaterial({toneMapped: false, vertexColors: true}); m.customProgramCacheKey = () => 'roofglow'; m.onBeforeCompile = s => { Object.assign(s.uniforms, {roofK: w.k, wUp: w.up, wBox: w.box, lit: AIR.lit}); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP = position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP; uniform float roofK; uniform vec4 wUp; uniform vec3 wBox; uniform float lit;').replace('#include <color_fragment>', `#include <color_fragment>\n${DAYPANE.replace(/vWP/g, 'vOP').replace('STAINED', 'else diffuseColor.rgb *= mix(.6, 1., lit);')}\nif (roofK < .55) { ${STAY} if (stay < .5) discard; }`); }; return m; };
 export const roofMat = (k: Walls) => { const m = new T.MeshLambertMaterial({vertexColors: true, alphaToCoverage: true}); m.onBeforeCompile = surface(false, k); m.customProgramCacheKey = () => 'roof'; return m; };
 /** cave walls: cut low between you and the camera, so the near side of a cave never hides anything */
 export const CAVE = new T.MeshLambertMaterial({vertexColors: true, side: T.DoubleSide}); CAVE.customProgramCacheKey = () => 'cave';

@@ -5,7 +5,7 @@ const DARK = '#50351f', PALE = '#a87a45', WOOD = '#74502f';
 const G = () => new Geo(), W = () => new Geo().as('wood');
 /** a market stall three tiles wide: turned posts, a counter with a cloth, and a striped awning with a scalloped edge */
 function booth(a: string, b: string, cloth: string, sold: (g: Geo) => void, bare: boolean) {
-  const g = W(); for (const x of [-.42, 2.42]) { g.tube([[x, 0, .5, .055], [x, 2.02, .5, .045]], DARK, 6).tube([[x, 0, -.5, .055], [x, 2.42, -.5, .045]], DARK, 6); g.box(.07, .07, 1.05, DARK, x, 2.2, 0, -.38); } g.box(2.9, .07, .07, DARK, 1, 2.02, .5).box(2.9, .07, .07, DARK, 1, 2.42, -.5);
+  const g = W(); for (const x of [-.42, 2.42]) { g.tube([[x, 0, .5, .055], [x, 2.02, .5, .045]], DARK, 6).tube([[x, 0, -.5, .055], [x, 2.42, -.5, .045]], DARK, 6); g.box(.06, .06, 1.04, DARK, x, 2.17, 0, .33); } g.box(2.9, .07, .07, DARK, 1, 2.02, .5).box(2.9, .07, .07, DARK, 1, 2.42, -.5);
   g.as('boards').box(2.78, .74, .74, PALE, 1, .4, 0).as('wood').box(2.96, .07, .92, shade(PALE, 1.12), 1, .81, 0).box(2.84, .08, .8, DARK, 1, .06, 0);
   // the cloth over the front, in soft folds
   g.as('cloth').soft(.3); const N = 14; for (let i = 0; i < N; i++) { const x0 = -.44 + i * 2.88 / N, x1 = x0 + 2.88 / N, z = (j: number) => .475 + (j % 2 ? .05 : 0), y = (j: number) => .36 + Math.abs(Math.sin(j * .9)) * .07; g.quad([x0, y(i), z(i) + .03, 0], [x1, y(i + 1), z(i + 1) + .03, 0], [x1, .85, .47, 0], [x0, .85, .47, 0], cloth).quad([x0, .852, .47], [x1, .852, .47], [x1, .852, -.1], [x0, .852, -.1], shade(cloth, 1.12)); }
