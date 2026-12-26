@@ -45,7 +45,7 @@ Object.assign(CLIP, {
   listenFold: make(6, {rx: -.55, ro: .12, ri: .95, rf: -1.75, lx: -.6, lo: .12, li: .95, lf: -1.7, fr: .4, fl: .4, ln: -.02}, [[0, {hz: .05}], [.3, {hz: .1, hx: .05, bx: -.02}], [.36, {hx: .16, hz: .08}], [.42, {hx: .02}], [.7, {hz: -.06, hy: .3, bx: .02}], [.85, {hy: .32, hx: -.06}], [1, {hz: .05}]]),
   listenChin: make(5.6, {rx: -1.0, ro: .06, ri: .62, rf: -2.12, lx: -.5, lo: .05, li: 1.0, lf: -1.35, fr: .5, fl: .5}, [[0, {hx: .06, hz: .1}], [.35, {hx: .0, hz: .14, hy: .1}], [.4, {hx: .14, hz: .12}], [.46, {hx: .02, hz: .1}], [.75, {hx: -.08, hy: -.16, hz: 0}], [1, {hx: .06, hz: .1}]]),
 });
-export const SPEAK: Record<string, string> = {happy: 'talkHappy', laugh: 'talkHappy', cross: 'talkCross', shout: 'talkCross', sad: 'talkSad', sly: 'talkSly', scared: 'talkScared', quiet: 'talkSly'};
+export const SPEAK: Record<string, string> = {happy: 'talkHappy', laugh: 'talkHappy', cross: 'talkCross', shout: 'talkCross', sad: 'talkSad', sly: 'talkSly', scared: 'talkScared', quiet: 'talkSly', loud: 'talkHappy'};
 CLIP.make = CLIP.cook; CLIP.eat = make(.9, {fr: .9, lx: -.1}, [[0, {rx: -.5, ri: .4, rf: -1.6}], [.35, {rx: -.95, ro: .1, ri: .75, rf: -2.25, hx: .12, jaw: 1}], [.6, {rx: -.95, ro: .1, ri: .75, rf: -2.2, hx: .06}], [1, {rx: -.5, ri: .4, rf: -1.5}]], true);
 /* one blow for each kind of weapon. Every one of them lands at about a quarter of a second, when the number, the sound and the sparks are shown */
 Object.assign(CLIP, {

@@ -1,3 +1,4 @@
+import {VISIONS} from './data/lore';
 import {FEATS, INBOOK, PALS} from './data/finds';
 import {describe, expect, it} from 'vitest';
 import {SAVE_VERSION} from './config';
@@ -20,6 +21,14 @@ describe('combat', () => {
 });
 describe('drops', () => {
   it('every drop is a real item, and rates match the tiers', () => { for (const m of Object.values(MOBS)) for (const [id, a, b, t] of m.drops) { expect(ITEMS[id], id).toBeTruthy(); expect(a).toBeLessThanOrEqual(b); expect(TIER[t]).toBeGreaterThan(0); } expect(TIER.rare).toBeLessThan(TIER.uncommon); expect(TIER['very rare']).toBeLessThan(TIER.rare); });
+});
+describe('spells, arrows and small things', () => {
+  const at = (x = 94, z = 82) => { const g = new Game(newSave()); g.s.made = true; g.enter('windreach', [x, z]); g.s.xp.spellcraft = g.s.xp.cooking = g.s.xp.aim = 60000; g.give('mote', 200); g.give('wind_staff', 1); g.equip(g.s.bag.findIndex(b => b?.id === 'wind_staff')); return g; };
+  it('Come Here fetches what is lying about, and costs nothing when there is nothing', () => { const g = at(), n = g.count('mote'); g.cast('fetch'); expect(g.count('mote')).toBe(n); g.spill('bread', 1, g.me.x + 4, g.me.z); g.spill('hide', 1, g.me.x - 3, g.me.z); g.cast('fetch'); expect(g.count('hide')).toBe(1); expect(g.loot.length).toBe(0); expect(g.count('mote')).toBeLessThan(n); });
+  it('Warm Hands cooks one raw thing', () => { const g = at(); g.cast('warm'); g.give('raw_sprat', 2); g.cast('warm'); expect(g.count('raw_sprat')).toBe(1); expect(g.count('sprat')).toBe(1); });
+  it('Listening Wind knows of something, until everything is found', () => { const g = at(); expect(g.untold()).toBeTruthy(); for (const o of g.world.objs) { if (o.def.id === 'book') g.s.heard['book:' + o.id.slice(5)] = 1; if (o.def.id.startsWith('odd_')) g.s.heard['odd:' + o.def.id.slice(4)] = 1; } expect(g.untold()).toBeNull(); });
+  it('arrows come back out of whatever you shot', () => { const g = at(); g.give('ash_bow', 1); g.give('ruddle_arrow', 400); g.equip(g.s.bag.findIndex(b => b?.id === 'ash_bow')); g.equip(g.s.bag.findIndex(b => b?.id === 'ruddle_arrow')); g.s.xp.guard = g.s.xp.vigour = 9e6; g.s.hp = 99; let back = 0; for (let k = 0; k < 6; k++) { const m = g.mobs.find(m => m.def.id === 'wharfrat' && !m.dead)!; g.me.x = m.x; g.me.z = m.z - 3; const q = g.s.gear.quiver!.n; for (let i = 0; i < 80 && !m.dead; i++) { if (!g.me.fight) g.act({k: 'mob', id: m.uid}); g.tick(); g.s.hp = 99; } const used = q - g.s.gear.quiver!.n, l = g.loot.filter(l => l.id === 'ruddle_arrow').reduce((a, l) => a + l.n, 0); expect(l).toBeLessThanOrEqual(used); back += l; g.loot = []; } expect(back).toBeGreaterThan(0); });
+  it('a fallen glimmer shows you all of its pictures, and is not used up', () => { const g = at(); g.give('starglass', 1); for (let i = 0; i < VISIONS.length + 1; i++) { g.useSlot(g.s.bag.findIndex(b => b?.id === 'starglass')); expect(g.dlg).toBeTruthy(); g.stop(); g.dlg = null; } expect(g.count('starglass')).toBe(1); });
 });
 describe('conversations', () => {
   const g0 = ready(), who = PEOPLE.map(p => p.id), boxes = (t: Talk) => [...t.hi.flatMap(h => h.say), ...t.bye, ...t.again, ...t.topics.flatMap(x => [...x.say, ...x.more.flatMap(function all(r: Reply): string[] { return [...r.say, ...r.more.flatMap(all)]; })])];

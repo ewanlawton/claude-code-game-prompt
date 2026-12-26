@@ -264,3 +264,13 @@ for (const raw of TEXT.split('\n')) {
   if ((m = /^== (.+)$/.exec(l))) SUBJECTS.push(m[1]); else if ((m = /^= (\w+) (.+)$/.exec(l))) PAGES.push({id: m[1], subject: SUBJECTS[SUBJECTS.length - 1], title: m[2], notes: []});
   else if ((m = /^(\w+) (.+?) \| (.+)$/.exec(l))) { const p = PAGES[PAGES.length - 1], n = {id: m[1], page: p.id, who: m[2], text: m[3]}; if (LORE_ID[n.id]) throw Error('Journal: the same note twice, ' + n.id); p.notes.push(n); LORE_ID[n.id] = n; } else throw Error('Journal: not understood, ' + l);
 }
+
+/** What a real fallen glimmer shows you, one look at a time, in this order. Pictures only: it never says what they mean. */
+export const VISIONS: string[][] = [
+  ['note: You hold it up to one eye. It is warm. There is a very small window in it.', 'note: Rain, falling upwards. Somebody on stilts looks round, as if you had tapped on the glass.'],
+  ['note: A cage swinging in the dark, with a light in it. A hand comes round the light to keep the wind off.', 'note: There is wind there. You had forgotten what it did to sleeves.'],
+  ['note: A table, laid for five. Four chairs are pulled out. Something has been put on the fifth, so that nobody sits there.', 'note: It is a hat. It is not a hat you know.'],
+  ['note: A man in a hood, writing, with his back to you. He stops. He covers the page with his arm, like a boy at school.', 'me: ...I was not going to copy it.', 'note: His shoulders move. You think he laughed.'],
+  ['note: Straw. A square of light, high up. Somebody small is knocking on a wall, four times, to see if anybody knocks back.', 'note: You find that you have tapped on the glass. Four times.'],
+  ['note: Your own face, very close, looking in.', 'note: You blink. It takes a moment longer than you do.'],
+  ['note: Nothing. A bit of yellow glass, and your thumb.', 'note: You are putting it away when it gives one small kick, like something asleep.']];

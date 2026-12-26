@@ -301,7 +301,7 @@ hi Come in, come in! Touch nothing! It’s not that it’s fragile. It’s that 
 hi[died] Good heavens, you were dead! Would you say our lantern oil had anything to do with it? Would you say it in writing?
 hi[rich] (happy) Do I hear jingling? I do hear jingling. Sit! Have the good stool!
 hi[poor] Ah. You’ve brought your personality. Lovely. We don’t take those.
-hi[wear:starglass] (scared) Where did you... that’s REAL. Put it away. Put it AWAY, somebody will compare it with mine.
+hi[has:starglass] (scared) Where did you... that’s REAL. Put it away. Put it AWAY, somebody will compare it with mine.
 hi[found:star_fragment] That’s a genuine... I mean, that’s one of ours! Definitely! They all look like that!
 bye Come again! Tell your friends! Tell the ones with purses first!
 bye No refunds! Soft landings!

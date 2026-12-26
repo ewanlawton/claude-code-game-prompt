@@ -197,7 +197,7 @@ C. Gone to lunch. A friend has sent for me. Do not touch my cup, I will want it.
 P.S. The friend is not somebody you know. I am not sure it is somebody I know. But they asked so nicely, Cuthbert, and nobody ever asks for rain.
 The ink has not dried. It has had years.
 #gerald_note
-= fogjar | notice | On the Jar | The Office of Fog | towerw:longtable
+= fogjar | notice | On the Jar | The Office of Fog | towerw:readtable
 FOG. ONE JAR. LAST OF ITS KIND. DO NOT OPEN.
 Under that: “Opened. Sorry. T.F.”
 Under that: “It only looked round the room, and then it got back in.”
@@ -317,7 +317,7 @@ I put my finger in to see where it went. It took me a good while to get it back.
 ---
 42. I told him about my mum. Just talking, while I banked the fire. I am not saying anything. But there was a drip. It ran UP the wall.
 #night_drip
-= dyes | list | Colours, for Moods | Willa Madder | dyer:papers
+= dyes | list | Colours, for Moods | Willa Madder | dyer:shelf
 MONDAY GREY. PUDDLE. SORRY BROWN. A RED YOU WILL REGRET. OTHER PEOPLE’S YELLOW.
 ---
 SKY BLUE, THE OLD ONE. I had it off the actual sky. You hang white wool on the top line, on a day with a big wind in it, and you go in and have your tea and you do not look.
@@ -329,7 +329,7 @@ Thread. Lamp oil. Two herring.
 ---
 On the other side: “If they ask, he likes the tail end. Remember to complain about his boots.”
 #gerald_list
-= friedletter | letter | What Is Left of a Letter | Osbert’s mother | cook2:papers
+= friedletter | letter | What Is Left of a Letter | Osbert’s mother | cook2:basket
 “...and wear the thick ones, because of your feet, love. Now sit down, because there is something I ought to have told you when you were small. You were not born in the ordinary way, Osbert. One night there was a great bang in the yard, and”
 ---
 The rest is batter.

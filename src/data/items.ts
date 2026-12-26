@@ -23,7 +23,7 @@ for (const [m, M, c, lvl, t] of METALS) {
   I(m+'_shield', M+' shield', 'shield', c, 36*v|0, 'Point the flat side at the problem.', {need: guard, eq:{slot:'shield',vm:[0,4,7,12][t],vr:[0,4,7,12][t],vg:1}});
   I(m+'_axe', M+' axe', 'axe', c, 28*v|0, 'For trees. Mostly.', {need:{woodcutting:[0,3,8,18][t]}, tool:{kind:'axe',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
   I(m+'_pick', M+' pickaxe', 'pick', c, 28*v|0, 'Pointed at both ends, for indecisive miners.', {need:{mining:[0,3,8,18][t]}, tool:{kind:'pick',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
-  I(m+'_arrow', M+' arrow', 'arrow', c, Math.max(2,2*v|0), 'Pointy end first.', {...st, need: lvl > 1 ? {aim: lvl} : {}, eq:{slot:'quiver',pow:[0,2,5,9][t]}});
+  I(m+'_arrow', M+' arrow', 'arrow', c, Math.max(2,2*v|0), 'Pointy end first. Three in five come back.', {...st, need: lvl > 1 ? {aim: lvl} : {}, eq:{slot:'quiver',pow:[0,2,5,9][t]}});
 }
 I('worn_axe','Worn axe','axe','#9b8a78 #c2b4a2',4,'Older than you. Then again, you cannot be sure.',{tool:{kind:'axe',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
 I('worn_pick','Worn pickaxe','pick','#9b8a78 #c2b4a2',4,'The handle remembers many hands.',{tool:{kind:'pick',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
@@ -105,6 +105,8 @@ I('dough','Dough bait','bulb','#e6cfa0 #fff0d0',2,'Fish adore it. So does Pell.'
 I('feather','Crowkite feather','feather','#3f4a5a #8fa3ad',4,'Half feather, half paper.',st);
 I('straw','Enchanted straw','grain','#dcae4c #fff0a0',6,'Still trying to walk off. Stuff it in your boots and let it.',st);
 I('hide','Hog bristle','feather','#6d4a3a #b58a6a',9,'Tougher than thread. Good for sewing hide, and for brushes, and for regrets.',st);
+I('gloam_arrow','Gloam arrow','arrow','#5a4a86 #d7a9e8',14,'Very quiet. It goes round armour rather than through it.',{...st,need:{aim:12},eq:{slot:'quiver',pow:5,acc:9}});
+I('hook_arrow','Hook arrow','arrow','#c9a25a #7a4a2a',12,'Twine on one end, regret on the other. Whatever it hits comes on slower.',{...st,need:{aim:6},eq:{slot:'quiver',pow:2}});
 I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow gives up. Cloth soaks it up and goes dark.',st);
 const fish = (id: string, n: string, c: string, v: number, heal: number, d: string) => {
   I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});

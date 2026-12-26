@@ -13,7 +13,7 @@ export interface Person { id: string; name: string; role: string; map: 'cradle'|
 const L = (skin: string, hair: string, style: Look['style'], top: string, leg: string, x: Partial<Look> = {}): Look => ({skin, hair, style, top, leg, ...x});
 export const PEOPLE: Person[] = [
 // ------------------------------------------------------------------ Stillwind
-{id:'odda',name:'Odda Fenn',role:'innkeeper',mark:'villager',map:'windreach',look:L('#d99c6c','#b9b2a6','crown','#8a3f4c','#4a3a34',{apron:'#efe4cc',sex:'f',build:'stout',fit:'dress',arms:'rolled',trim:'#e8c878',face:'round',mouth:'smile',lids:'gentle',mark:'blush',snout:'button',hold:'mug',shoes:'buckled'}),day:[[6,88,66],[14,88,71],[16,88,66]],roam:1,
+{id:'odda',name:'Odda Fenn',role:'innkeeper',mark:'villager',map:'windreach',look:L('#d99c6c','#b9b2a6','crown','#8a3f4c','#4a3a34',{apron:'#efe4cc',sex:'f',build:'stout',fit:'dress',arms:'rolled',trim:'#e8c878',face:'round',mouth:'smile',lids:'gentle',mark:'blush',snout:'button',hold:'mug',shoes:'buckled'}),day:[[6,88,65],[14,88,71],[16,88,65]],roam:1,
  hello:['odda: Welcome to the Last Landing, number 4,112. Wipe your feet.'],
  star:['odda: I keep a tally of every Starfallen who walks in. Four thousand, one hundred and twelve.','me: How many saved the world?','odda: Four of them saved room for pudding.'],
  chat:['odda: Beds are two coins. Lying awake wondering who you are is free.','odda: My grandmother kept the tally before me. Her grandmother before that. Nobody has reached a last page.','odda: Number 3,512 ate nine pies and wept. Lovely lad. We had to let out the chair.'],
@@ -39,7 +39,7 @@ chat:['juno: I walk the same road both ways. It has not been the same road for y
 star:['juno: I have met nine of you, on nine roads. Every one asked me the same question.','juno: You have not asked it yet. When you do, come back. I have been working on the answer.'],
 after:{cell:['juno: So the old door knew you. Doors usually do. It is people who pretend.']},
 mutter:['Anything! Once!','Gone by dark, and so am I.','That one is not cursed. That one is a bit cursed.']},
-{id:'corvin',name:'Corvin Hask',role:'shopkeeper',mark:'trader',map:'windreach',look:L('#edc09a','#2e2622','slick','#6a4a8a','#c9bda0',{hat:'topper',hatc:['#4a3266','#e8b84a'],build:'slim',k:1.05,fit:'coat',arms:'long',low:'striped',shoes:'buckled',boot:'#2e2622',trim:'#e8b84a',fuzz:'handle',face:'narrow',snout:'sharp',brows:'arched',mouth:'grin',lids:'almond',hold:'cane'}),day:[[6,99,67]],roam:1,shop:'general',
+{id:'corvin',name:'Corvin Hask',role:'shopkeeper',mark:'trader',map:'windreach',look:L('#edc09a','#2e2622','slick','#6a4a8a','#c9bda0',{hat:'topper',hatc:['#4a3266','#e8b84a'],build:'slim',k:1.05,fit:'coat',arms:'long',low:'striped',shoes:'buckled',boot:'#2e2622',trim:'#e8b84a',fuzz:'handle',face:'narrow',snout:'sharp',brows:'arched',mouth:'grin',lids:'almond',hold:'cane'}),day:[[6,99,66]],roam:1,shop:'general',
  hello:['corvin: Welcome, welcome! Genuine star fragments, fresh from the sky! Don’t touch, they’re drying.'],
  star:['corvin: I adore the Starfallen. You arrive with no memory and a purse of coins. What isn’t to love?'],
  chat:['corvin: Every fragment comes with a certificate. Every certificate comes with a small smudge.','corvin: Refunds? Of course! In principle!','corvin: Motes for your spells, twine for your charms, gravel for your dreams.'],
@@ -49,7 +49,7 @@ mutter:['Anything! Once!','Gone by dark, and so am I.','That one is not cursed. 
  star:['ilse: I worked at the Cradle for eleven years. Then I didn’t. That’s all I say about that.'],
  chat:['ilse: The road south stays shut until I say otherwise.','ilse: Help people here. Properly. I watch who does, and who only wants thanking.','ilse: You sleep well? Good. Someone should.'],
  after:{cell:['ilse: I should have opened it years ago. Thank you for doing what I couldn’t.']},mutter:['...eleven years...','Move along.']},
-{id:'tamsin',name:'Tamsin Vane',role:'miller',mark:'farmhand',map:'windreach',look:L('#edc09a','#d9a441','twin','#e6dcc4','#6b7a8a',{sex:'f',build:'average',fit:'overalls',arms:'rolled',low:'trousers',shoes:'ankle',trim:'#4f7f86',hat:'scarf',hatc:['#4f7f86','#f3ead6'],face:'heart',mark:'freckles',mouth:'full',lids:'round',off:'loaves'}),day:[[6,116,58],[20,118,60]],roam:2,
+{id:'tamsin',name:'Tamsin Vane',role:'miller',mark:'farmhand',map:'windreach',look:L('#edc09a','#d9a441','twin','#e6dcc4','#6b7a8a',{sex:'f',build:'average',fit:'overalls',arms:'rolled',low:'trousers',shoes:'ankle',trim:'#4f7f86',hat:'scarf',hatc:['#4f7f86','#f3ead6'],face:'heart',mark:'freckles',mouth:'full',lids:'round',off:'loaves'}),day:[[6,116,57],[20,118,60]],roam:2,
  hello:['tamsin: You’ll have to shout. Oh, wait. You won’t. The mill has stopped.'],
  star:['tamsin: One of your lot fell through my roof in spring. Very polite. Fixed the hole, badly.'],
  chat:['tamsin: Up on the hill there’s a bit of a breeze. Down in town there’s none at all. We don’t discuss it.','tamsin: If you sneeze in here, sneeze outwards. I lost a whole Thursday to one sneeze.'],

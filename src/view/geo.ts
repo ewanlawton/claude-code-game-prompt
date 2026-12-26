@@ -139,7 +139,9 @@ CAVE.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentSh
 /** the vertex half of every leaf card: turns it to face you, twists it, and lets the wind move it */
 const LEAFY = `vec4 mvPosition = vec4(position, 1.); { vec3 w = (modelMatrix * vec4(position, 1.)).xyz; float kd = floor(card.w), tw = fract(card.w); float gu = vn(w.xz * .16 + vec2(time * .42, time * .26)); mvPosition.xz += (vec2(gu - .4, sin(time * 1.3 + w.x) * .12) * .16 + sin(time * 2.6 + tw * 40.) * .012) * smoothstep(.3, 2.5, w.y - (modelMatrix * vec4(0., 0., 0., 1.)).y + 2.); mvPosition = modelViewMatrix * mvPosition; float a = (kd == 0. || kd == 3. ? tw * 6.283 : (tw - .5) * .7) + (gu - .5) * .3; vec2 c = card.xy * card.z * (kd == 2. ? vec2(.55, 1.5) : vec2(1.)); if (kd == 2.) c.y -= card.z * 1.2; mvPosition.xy += mat2(cos(a), sin(a), -sin(a), cos(a)) * c; mvPosition.z += card.z * .25; vCard = (card.xy * .5 + .5 + vec2(mod(kd, 2.), floor(kd * .5))) * .5; } gl_Position = projectionMatrix * mvPosition;`;
 /** leaf cards */
-export const LEAF = new T.MeshLambertMaterial({vertexColors: true, alphaTest: .42, alphaToCoverage: true});
+/** thin edges must not leave a hole in the picture's see-through channel, or the outline pass draws ink round them */
+export const FULL = {blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.ZeroFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor} as const;
+export const LEAF = new T.MeshLambertMaterial({vertexColors: true, alphaTest: .42, alphaToCoverage: true, ...FULL});
 LEAF.onBeforeCompile = s => {
   Object.assign(s.uniforms, {time, sprays: {value: sprays()}, pEye: PEEK.eye, pFoc: PEEK.foc, pOn: PEEK.on, pA: PEEK.fine, cloud: AIR.cloud, rim: AIR.rim});
   s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 card; varying vec2 vCard; varying vec3 vWP; varying float vSun; uniform float time, cloud; ${NOISE}`).replace('#include <project_vertex>', LEAFY + ' vWP = (modelMatrix * vec4(position, 1.)).xyz; vSun = mix(1., drift(vWP.xz, time), cloud);');
