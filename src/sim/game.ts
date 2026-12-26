@@ -307,7 +307,7 @@ export class Game {
     const m = this.me, s = this.s, w = this.world, d = cheb(n.x, n.z, m.x, m.z); if (s.ticks > n.chase! || d > 14 || s.ticks < this.safe) { n.chase = undefined; n.goal = undefined; n.path = []; this.say(`${n.p.name} gives up. For now.`); return false; }
     if (d > 1) { const p = w.path(n.x, n.z, (x, z) => cheb(x, z, m.x, m.z) <= 1, [m.x, m.z]) || [], at: Pt = [n.x, n.z]; n.trail = [at]; for (let i = 0; i < 2 && p.length; i++) { const [x, z] = p.shift()!; if (this.npcs.some(o => o !== n && o.x === x && o.z === z) && (i === 1 || p.length < 1)) break; n.face = Math.atan2(x - n.x, z - n.z); n.x = x; n.z = z; n.trail.push([x, z]); } return true; }
     n.face = Math.atan2(m.x - n.x, m.z - n.z); if (s.ticks % 3) return true; n.blows = (n.blows || 0) + 1; this.emit('cuff', {id: n.p.id}); this.hurt(Math.min(1 + Math.floor(this.rnd() * 3), s.hp - 1), n.p.name);
-    if (n.blows >= 3 || s.hp <= 2) { const f = Math.min(60, Math.ceil(s.coins * .08)); s.coins -= f; n.chase = undefined; n.goal = undefined; n.hold = 6; this.emit('bubble', {id: n.p.id, text: 'Let that be a lesson.'}); this.say(f ? `You are fined ${f} coins.` : 'You are let off with a very hard stare.', 'warn'); this.emit('sound', {s: 'coin'}); }
+    if (n.blows >= 3 || s.hp <= 2) { const f = Math.min(60, Math.ceil(s.coins * .08)); s.coins -= f; n.chase = undefined; n.goal = undefined; n.hold = 6; this.emit('bubble', {id: n.p.id, text: 'Let that be a lesson.'}); this.say(f ? `You are fined ${f} coin${f === 1 ? '' : 's'}.` : 'You are let off with a very hard stare.', 'warn'); this.emit('sound', {s: 'coin'}); }
     return true;
   }
 

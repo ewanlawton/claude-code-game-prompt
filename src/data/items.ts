@@ -112,7 +112,7 @@ const fish = (id: string, n: string, c: string, v: number, heal: number, d: stri
   I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});
 };
 const eaten = (id: string, perk: Perk) => { ITEMS[id].perk = perk; };
-fish('sprat','Cistern sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.');
+fish('sprat','Pond sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.');
 fish('minnow','Wisp minnow','#bfe0ea #ffffff',5,6,'Mostly fog, with a face.');
 fish('herring','Drift herring','#8fc3d6 #f2f7f3',9,9,'Swims in shoals above the barley.');
 fish('skate','Cloud skate','#c9b6d6 #f4eaf8',20,12,'Flat, so the wind goes over it.');
