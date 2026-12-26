@@ -9,22 +9,22 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Category | Things | Average, start | Average, now |
 |---|---|---|---|
-| Movement and controls | 19 | 6.9 | 8.0 |
-| The rhythm | 5 | 7.0 | 7.6 |
-| Skills and levels | 26 | 6.6 | 8.1 |
-| Combat | 44 | 7.2 | 8.1 |
-| Quests | 13 | 6.5 | 8.3 |
-| Items, drops and shops | 182 | 6.6 | 8.2 |
+| Movement and controls | 19 | 6.9 | 8.4 |
+| The rhythm | 5 | 7.0 | 8.5 |
+| Skills and levels | 26 | 6.6 | 8.4 |
+| Combat | 44 | 7.2 | 7.9 |
+| Quests | 13 | 6.5 | 8.5 |
+| Items, drops and shops | 182 | 6.6 | 8.3 |
 | Speech and characters | 98 | 5.1 | 8.5 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
 | The world | 450 | 6.4 | 8.1 |
 | Graphics | 17 | 7.4 | 9.1 |
 | Characters and animation | 72 | 6.6 | 8.6 |
-| Interface | 30 | 7.0 | 9.1 |
+| Interface | 30 | 7.0 | 8.5 |
 | Sound and music | 59 | 6.8 | 6.8 |
-| Reasons to keep playing | 90 | 6.8 | 7.3 |
-| First ten minutes | 8 | 7.5 | 8.6 |
-| Technical | 8 | 6.9 | 6.9 |
+| Reasons to keep playing | 90 | 6.8 | 7.4 |
+| First ten minutes | 8 | 7.5 | 8.9 |
+| Technical | 8 | 6.9 | 7.1 |
 
 ## What the standard has that we lack
 **Add now**
@@ -61,14 +61,14 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ctl:tap | Tap response | 7.5 | 8.5 | Every tap on ground, stall or person was taken at once; yellow tile and little-map flag appear | Hard to fault; see ctl:crowd |
-| ctl:mark | Where you tapped | 7.5 | 9 | Yellow tile, white outline on the thing tapped, flag on the little map (pa_dg_2, pa_ch1) | Stay visible under trees and roofs |
-| ctl:refuse | A tap that cannot work | 6 | 6.5 | No axe: she walks to the tree, stands there, and one small line says "You need an axe for that" bottom left (pa_ch0). It is invisible if messages were muted (see Broken 1) | Say it over her head, with a head-shake |
-| ctl:route | Finding the way | 8 | 7.5 | Long walks across the market and round house walls never stuck. But the Map's "Furnace" button walks you behind the smithy (pa_fu2, pa_fz) | Shortcuts must end where you can use the thing |
-| ctl:doors | Going into houses | 7.5 | 9 | Roofs melt, doors open by themselves, furnace reached through the smithy door in one tap | Nothing much |
-| ctl:run | Running | 7.5 | 8 | Always runs, no stamina to nurse. Pleasant on a phone, but one less decision | Give running some small choice or reward |
-| ctl:walk | Walking one or two tiles | 7.5 | 8.5 | One and two tile steps land exactly, even in a dodge | - |
-| ctl:crowd | Tapping in a crowd | 6 | 7 | "Which one? Cook hearth / Talk to Hollis Grudge" is excellent (pa_ck). But I vanished behind Nettie's stall crowd (pa_fu1), and tapping a stall when I meant the ground opened a shop (pa_gc) | Show your own outline through people and stalls |
+| ctl:tap | Tap response | 7.5 | 8.5 | walks at once, even on a slow machine (player critic 3) | nothing solid between finger and target |
+| ctl:mark | Where you tapped | 7.5 | 9 | gold square, flag on the ground and on the little map (p3_20) (player critic 3) | mark hidden by near trees |
+| ctl:refuse | A tap that cannot work | 6 | 8.5 | "They have no use for that here. Mote and Candle would buy it." (player critic 3) | "You need Woodcutting 5" eight times running, with no other way offered |
+| ctl:route | Finding the way | 8 | 8.5 | through doors, gates and ladders, never stuck (player critic 3) | player ends up standing inside Gunnel's plank and chairs (p3_77) |
+| ctl:doors | Going into houses | 7.5 | 9 | roof melts, tap a room and you go in (player critic 3) | the plank above |
+| ctl:run | Running | 7.5 | 9 | runs by itself, no energy, with a joke to explain it (player critic 3) | Hold |
+| ctl:walk | Walking one or two tiles | 7.5 | 9 | next tile is a walk; taught in step 1 (player critic 3) | Hold |
+| ctl:crowd | Tapping in a crowd | 6 | 7 | in the woods a tap on a whitebeam hit the gale ash in front; a tap on a thornback hit a tree (player critic 3) | creatures beat trees; canopy never takes a tap |
 | ctl:follow | Talking to somebody who is walking | 7 | 9 | Tapped Constable Reed while he was walking; I caught him and he stopped to talk (pa_re) | - |
 | ctl:queue | Doing one thing then another | 7 | 7 | Hold, then "then". Nobody is told about it. | Teach it once, in passing |
 
@@ -77,14 +77,14 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ctl:spin | Turning the view | 7.5 | 8.5 | Drag turns and tilts; compass snaps back to north | - |
+| ctl:spin | Turning the view | 7.5 | 9 | one-finger drag, compass resets it (player critic 3) | Hold |
 | ctl:pinch | Zooming | 7.5 | 7.5 | Two fingers, smooth. | Remember your favourite distance indoors and out |
 | ctl:compass | Compass | 7.5 | 8.5 | Drag turns and tilts; compass snaps back to north | - |
-| ctl:hold | Hold for options | 6.5 | 9 | Garrick at a stall gives Talk, Pickpocket, Look at, Trade, Steal (needs level 3), Look over, Walk here (pa_zc). Better than the standard on a phone | Fix the odd highlight on item menus: "Look **at**" (pa_co1) |
+| ctl:hold | Hold for options | 6.5 | 8 | "Steal from vegetable stall (needs level 3)" is excellent (player critic 3) | Cancel falls off the screen on long lists (p3_q0); "Look" and "Look over" the same kite pole |
 | ctl:looks | Examining the scenery | 2 | 9 | "Awake, technically." "Hisses when it is happy." | Same line shows twice at once, top card and message box (pa_k3) |
-| ctl:left | Left-handed layout | 7.5 | 8 | Everything flips properly (pa_lg1-5) | Settings text squashes to four lines with larger text (pa_lh1) |
+| ctl:left | Left-handed layout | 7.5 | 9.5 | everything mirrors, talk box too (p3_r0, r1) (player critic 3) | Hold |
 | ctl:portrait | Phone held upright | 7 | 7 | Turns the picture round. | Fine |
-| ctl:minitap | Tapping the little map | 7.5 | 8 | It set me walking | - |
+| ctl:minitap | Tapping the little map | 7.5 | 9 | tap the star, she goes (player critic 3) | Hold |
 | ctl:pc | Mouse and keys | 7 | 7 | Works, hover text shown. | Not the main game |
 
 
@@ -95,11 +95,11 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| beat:tick | The 0.6 s beat | 8 | 9 | Wind-ups, swings and gathering all count in the same beats; the dodge is a fair 3 to 4 beats | - |
-| beat:glint | Glints while gathering | 7.5 | 5.5 | The idea is great: "Perfect timing! You find a bit extra", +5% streak. But on ruddle, the first rock everyone mines, I could not see it. Four pictures inside the window show nothing (pa_gm1-4); one shows a few pale specks (pa_gl1) | A big, bright glint that reads on orange, plus a sound |
-| beat:relax | Half-watching | 7 | 8.5 | Mining hops rock to rock until the bag is full | Pears stop dead after three with no word (pa_or3). Hop to the next tree |
-| beat:focus | Concentrating | 6 | 8.5 | Dodge, then "wide open! Hit it now!", then a 13 (pa_bu1) | See the glint |
-| beat:queue | Eating and swapping between blows | 6.5 | 6.5 | Works, but nothing teaches it or shows it worked. | A tiny flash when you act on the beat |
+| beat:tick | The 0.6 s beat | 8 | 9 | blows, food and warnings share one count (player critic 3) | Hold |
+| beat:glint | Glints while gathering | 7.5 | 8.5 | star on the trunk, tap for extra (p3_25) (player critic 3) | small behind leaves |
+| beat:relax | Half-watching | 7 | 9 | chops tree after tree until the bag fills (player critic 3) | Hold |
+| beat:focus | Concentrating | 6 | 8 | glints and red squares reward attention (player critic 3) | ordinary fights below level 7 offer nothing to do |
+| beat:queue | Eating and swapping between blows | 6.5 | 8 | tapping the heart fed me mid-fight without losing the target (player critic 3) | show the next bite is waiting |
 
 
 ## Skills and levels
@@ -109,44 +109,44 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| skill:might | Might | 7 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
-| skill:guard | Guard | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
-| skill:aim | Aim | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
-| skill:spellcraft | Spellcraft | 7 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
-| skill:vigour | Vigour | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
-| skill:woodcutting | Woodcutting | 7 | 8.5 | Six trees to level 20, an axe step about every ten levels, perks to 96 | - |
-| skill:mining | Mining | 7 | 8.5 | 1 to 4 in one bag of ore, rocks refill fast | Visible glint |
-| skill:fishing | Fishing | 7.5 | 8.5 | Name and red "level 20" over each spot in the clouds (pa_fi1); bait matters | A livelier bite |
-| skill:thieving | Thieving | 7 | 8 | Good ladder of pockets and stalls; being watched matters | Hold, then menu, for every single pocket. A second tap should repeat |
-| skill:smithing | Smithing | 6 | 8 | Tabs per metal, red for what you lack | The recipe never says how much XP it gives |
-| skill:cooking | Cooking | 6.5 | 8 | Hearth list with Fish and Other food tabs (pa_ck2) | - |
-| skill:binding | Binding | 5.5 | 7.5 | Long, useful list | Its guide shows seven charms twice (Broken 4) |
+| skill:might | Might | 7 | 8 | levels come fast, weapon has a trick (player critic 3) | see sword balance below |
+| skill:guard | Guard | 6.5 | 7.5 | level-up joke, more health (player critic 3) | never felt either one save me |
+| skill:aim | Aim | 6.5 | 8 | levels come fast, weapon has a trick (player critic 3) | see sword balance below |
+| skill:spellcraft | Spellcraft | 7 | 8.5 | 1 to 6 in one nibbler and seven chafflings, spells that do odd jobs (player critic 3) | too clearly the best style |
+| skill:vigour | Vigour | 6.5 | 7.5 | level-up joke, more health (player critic 3) | never felt either one save me |
+| skill:woodcutting | Woodcutting | 7 | 8.5 | 1 to 3 in about two minutes, new axe, new trees, powers between (player critic 3) | first quest locks twice, at 3 and at 5 |
+| skill:mining | Mining | 7 | 8.5 | guide full from 1 to 100 (p3_A1 to A3) (player critic 3) | line the ore up with Smithing |
+| skill:fishing | Fishing | 7.5 | 8 | fish pictured over each spot (p3_33) (player critic 3) | something to do while waiting |
+| skill:thieving | Thieving | 7 | 6.5 | menu shows level needed; holding on villagers opened talk instead of the menu in several tries (my slow machine may be to blame), so I never picked a pocket (player critic 3) | check the hold on people who walk |
+| skill:smithing | Smithing | 6 | 8 | clear anvil by metal (p3_45) (player critic 3) | nothing new between 14 and 18; hushmetal bars open at 18 but the ore needs Mining 20 |
+| skill:cooking | Cooking | 6.5 | 8.5 | fish, bakes and drinks with short powers (player critic 3) | Hold |
+| skill:binding | Binding | 5.5 | 9 | charms, clothes and bows, using every other skill's leftovers (player critic 3) | say what a charm does on the recipe card |
 
 ### How it feels to gain
 **Theirs:** Each skill has a ladder of unlocks, a lazy way and a fast way, and something another skill needs. Early levels take seconds, later ones take evenings, and each level is announced to the world.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| xp:drops | XP drops | 7.5 | 7 | Icons and numbers float up, but three at once pile into an unreadable knot by the target panel (pa_il6, pa_f10) | Stack them in a column |
-| xp:bar | Skill bar while training | 7.5 | 9 | "Mining 3, 3 to go, +5%" exactly when wanted | - |
-| xp:levelup | Level-up | 7 | 7.5 | Rays, sparks and a dry joke. But in a fight the card sits on the target and my head for about two seconds (pa_f5, pa_f8, pa_f12). I read "Somebody, somewhere, updates a ledger" for Mining, Might, Aim and Vigour in one sitting | Move it aside in combat; a fresh line per skill |
-| xp:early | Early levels | 7.5 | 9 | A new level every few minutes in everything | - |
-| xp:late | Late levels | 5 | 7.5 | Read, not played. Level 20 needs 15,944 XP and new things in this land stop in the mid twenties | More to do at 20 to 25 |
-| xp:feed | Skills feeding each other | 6.5 | 9 | Ore to bar to pickaxe to better ore; whitebeam log for arrows; pears to tarts | - |
-| xp:guide | Skill guide | 6 | 8 | Shows perks to 96 and "The road to 100", honest that later lands are closed. Superb content | Two narrow columns, words over five lines, "Next" printed on top of the name (pa_sk, pa_dg0) |
+| xp:drops | XP drops | 7.5 | 8 | rise beside the target (player critic 3) | land on top of the enemy card; Spellcraft shows twice, "3" and "45" (p3_y20) |
+| xp:bar | Skill bar while training | 7.5 | 9 | "7 to go" counts actions, not XP (player critic 3) | Hold |
+| xp:levelup | Level-up | 7 | 9 | ring of light, new item shown, "You could take the stairs. There are no stairs." (player critic 3) | talk cut across my Woodcutting 3 |
+| xp:early | Early levels | 7.5 | 9 | a level every minute or so (player critic 3) | Hold |
+| xp:late | Late levels | 5 | 8 | powers and named metals to 100 (player critic 3) | above 26 there is nothing yet to use them on |
+| xp:feed | Skills feeding each other | 6.5 | 9 | hog bristle, gloam, twine and logs all go into the loom (player critic 3) | Hold |
+| xp:guide | Skill guide | 6 | 9.5 | "What it opens / How to train", next one in orange (player critic 3) | Hold |
 
 ### Making things (53 recipes)
 **Theirs:** Pick a thing, pick how many, watch it happen, hear it happen.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| rec:furnace | Smelting: 3 bars | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
-| rec:swords | Forging swords and maces: 6 | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
-| rec:armour | Forging armour: 12 | 6 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
-| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
-| rec:fish | Cooking fish: 7 | 6.5 | 6.5 | All cooked fish are the same orange fish. | Each plate its own dish |
-| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 8.5 | Pear tart taught by Wilmot | - |
-| rec:charms | Binding charms: 8 | 5.5 | 5.5 | Numbers go up, nothing else changes. | A real choice between them |
+| rec:furnace | Smelting: 3 bars | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:swords | Forging swords and maces: 6 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:armour | Forging armour: 12 | 6 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:fish | Cooking fish: 7 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:charms | Binding charms: 8 | 5.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
 
 
 ## Combat
@@ -156,27 +156,27 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| cmb:splat | Hits and misses | 7.5 | 9 | Red hits, blue 0, orange big hits. Reads at a glance | - |
-| cmb:hp | Health and danger | 7 | 8.5 | Name, level, bar, "weak to magic", red outline | Panel covers a tall enemy |
-| cmb:triangle | Swords, bows, magic | 7.5 | 8.5 | Taught in one sentence; weakness always shown | - |
-| cmb:style | Fighting styles | 6.5 | 8 | Forceful, Even, Careful, each with its XP | The bottom row is cut off on opening the panel (pa_r10) |
-| cmb:food | Eating in a fight | 7 | 7 | Costs a beat. | Show the heal over your head |
-| cmb:tells | Red ground to dodge | 8 | 9 | Tatter: red grid, "Tap clear ground!", dodge, opening (pa_bt_1-4). Better taught than in the standard | Ordinary creatures lack that banner. The hog's red tiles hide under the hog and me, and the warning is a small line in the corner (pa_dg_1) |
-| cmb:safespot | Shooting over fences | 7.5 | 9 | The rat cage lesson: "That is not cheating. That is being the one who goes home." | - |
-| cmb:loot | Loot on the ground | 7 | 7 | Coins jump to you. But barley dropped in a barley field cannot be seen (pa_f7) | A name or glow on anything dropped |
-| cmb:death | Losing | 7 | 6.5 | Lost 6 of my 68 coins, kept everything, woke at full health with a feat (pa_de1). Friendly, but it is a free ride home | A small real cost, such as going back to fetch something |
-| cmb:reason | A reason to fight each creature | 6 | 9 | Hog dropped a Harrier cap on its first death; the Watch pays for gloamlings | - |
-| cmb:multi | Being ganged up on | 6.5 | 7 | Two hogs and two gloamlings came at once, but overlapping bodies made it hard to see who was hitting me | Mark every attacker |
+| cmb:splat | Hits and misses | 7.5 | 9 | red, blue zero, big orange, clear at a glance (player critic 3) | Hold |
+| cmb:hp | Health and danger | 7 | 8.5 | number turns red and heart glows at 2 (p3_d3) (player critic 3) | warn sooner than that |
+| cmb:triangle | Swords, bows, magic | 7.5 | 7 | weakness on every enemy card (player critic 3) | 7 of 14 mainland creatures are weak to magic, 5 to bows, 2 to blades |
+| cmb:style | Fighting styles | 6.5 | 8.5 | one tidy tab, weapon trick explained (player critic 3) | Hold |
+| cmb:food | Eating in a fight | 7 | 8.5 | tap the heart to eat (player critic 3) | Hold |
+| cmb:tells | Red ground to dodge | 8 | 8.5 | red squares, count of dots, plain words (p3_n7) (player critic 3) | message box covers the squares |
+| cmb:safespot | Shooting over fences | 7.5 | 9 | taught with a joke: "That is not cheating. That is going home." (player critic 3) | Hold |
+| cmb:loot | Loot on the ground | 7 | 7.5 | names on the ground, rare card (player critic 3) | names print over each other (p3_b1, b4) |
+| cmb:death | Losing | 7 | 6 | bundle, 15 minutes, quarter of coins (player critic 3) | no moment, no list of what you lost |
+| cmb:reason | A reason to fight each creature | 6 | 8.5 | every creature drops something a recipe wants (player critic 3) | Hold |
+| cmb:multi | Being ganged up on | 6.5 | 7 | nibblers pile on the same spot and hide each other (p3_j4) (player critic 3) | spread them out |
 
 ### What weapons are good at
 **Theirs:** Weapons differ in speed and habit, and people have favourites.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| quirk:sword | Sword: Riposte | 7.5 | 9 | "Riposte" flashes and hits | - |
+| quirk:sword | Sword: Riposte | 7.5 | 8.5 | "Riposte" pops up (player critic 3) | Hold |
 | quirk:mace | Mace: Stagger | 7.5 | 7.5 | Can cost them a turn. | Fine |
-| quirk:bow | Bow: First arrow | 7 | 8.5 | "First arrow", 6 damage | - |
-| quirk:staff | Staff: Weather | 7.5 | 9 | "Shoved" pushes them off; the best feeling weapon | - |
+| quirk:bow | Bow: First arrow | 7 | 9 | "First arrow" 5 on an 8-health nibbler (player critic 3) | Hold |
+| quirk:staff | Staff: Weather | 7.5 | 8.5 | Gust shoves it back (player critic 3) | Hold |
 | quirk:axe | Axe: Bite | 6.5 | 6.5 | Good against wood and straw. | Say so in the fight |
 | quirk:pick | Pickaxe: Crack | 6.5 | 6.5 | Good against stone. | Say so in the fight |
 | quirk:fists | Fists | 6.5 | 6.5 | You can punch a turtle. | People comment |
@@ -186,7 +186,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| spell:gust | Gust | 7 | 8.5 | Cheap, knocks back, mote counter on screen | - |
+| spell:gust | Gust | 7 | 8.5 | shove and cost are clear (player critic 3) | Hold |
 | spell:needle | Needlewind | 7 | 7 | Finds gaps. | Louder look |
 | spell:hail | Hailburst | 7.5 | 7.5 | Slows. | Fine |
 | spell:thunder | Thunderclap | 7.5 | 7.5 | Stuns. | Fine |
@@ -202,21 +202,21 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mob:cagerat | Cage rat | 7.5 | 9 | r3_c_i, r3_c_c/m (art critic 3) | Hold |
-| mob:paperbird | Paper bird | 8 | 9 | r3_c_i, r3_c_c/m (art critic 3) | Hold |
-| mob:nibbler | Nibbler | 8 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
-| mob:chaffling | Chaffling | 7.5 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
-| mob:crowkite | Crowkite | 7.5 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
+| mob:cagerat | Cage rat | 7.5 | 8.5 | each teaches one thing (player critic 3) | Hold |
+| mob:paperbird | Paper bird | 8 | 8.5 | each teaches one thing (player critic 3) | Hold |
+| mob:nibbler | Nibbler | 8 | 8.5 | big ears, clear job (player critic 3) | harmless in ones |
+| mob:chaffling | Chaffling | 7.5 | 8.5 | "They look sad if you're slow" (player critic 3) | Hold |
+| mob:crowkite | Crowkite | 7.5 | 9 | dive line you can sidestep (player critic 3) | Hold |
 | mob:gloamling | Gloamling | 7 | 9 | r3_d3_c (art critic 3) | Hold |
 | mob:dripling | Dripling | 8 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
-| mob:bramblehog | Bramble hog | 7.5 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
+| mob:bramblehog | Bramble hog | 7.5 | 7.5 | charge is good (player critic 3) | fights happen inside trees (p3_c1 to c4) |
 | mob:stoneback | Stoneback | 8 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
 | mob:wharfrat | Wharf rat | 7.5 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
 | mob:galecrow | Gale crow | 7 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
-| mob:thornback | Thornback hog | 6.5 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
+| mob:thornback | Thornback hog | 6.5 | 7.5 | charge is good (player critic 3) | fights happen inside trees (p3_c1 to c4) |
 | mob:mossback | Mossback | 7.5 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
 | mob:longshade | Long shadow | 7 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
-| mob:tatter | Old Tatter (boss) | 8 | 9.5 | r3_mob_tatter (art critic 3) | Hold |
+| mob:tatter | Old Tatter (boss) | 8 | 8 | great shape, voice and half-way change (player critic 3) | I stood still, took the rakes and won |
 | mob:doorkeeper | The Doorkeeper (boss) | 8 | 9 | r3_z_door2: a walking padlock, wonderful idea (art critic 3) | metal looks soft and out of focus beside the crisp hero |
 
 
@@ -227,8 +227,8 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| quest:cradle | The Cradle (tutorial) | 7.5 | 8.5 | "Then you stay for supper." Fast, funny (story critic 3) | Stitched line |
-| quest:mill | The Mill That Stopped | 7 | 8.5 | Finger dents in the arm; a tree that bows (story critic 3) | - |
+| quest:cradle | The Cradle (tutorial) | 7.5 | 9 | 28 short steps, nine badges, one lesson each (player critic 3) | skills and quest list are interrupted by talk the moment you open them |
+| quest:mill | The Mill That Stopped | 7 | 8.5 | post breaks, tree bows, finger marks on the arm, a choice at the end (player critic 3) | arrows wrong twice; sails turn off-screen |
 | quest:stones | Ringing Stones | 7.5 | 8.5 | You tread on the wonder and stop it. Best joke in the game (story critic 3) | - |
 | quest:blade | A Blade for Nobody | 8.5 | 9.5 | "Hair brown. Tunic teal. Will not know me when they arrive." (story critic 3) | - |
 | quest:clouds | Fishing the Clouds | 6 | 8 | Hollis's single "ha" (story critic 3) | The middle is plain errands |
@@ -241,11 +241,11 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| qst:choice | Choices | 2 | 7.5 | Seven good questions, every one at or next to the last scene (story critic 3) | One choice in the middle of a quest that changes how it is done |
+| qst:choice | Choices | 2 | 8.5 | clatter or brake (player critic 3) | Hold |
 | qst:after | What changes afterwards | 4 | 9 | Lines, boards, lamp, brake, new scarecrow (partly file) (story critic 3) | - |
-| qst:log | Quest list and notes | 7.5 | 8 | Clear short steps (story critic 3) | - |
-| qst:reward | Rewards | 7 | 8 | Nobody's Blade with your own cut on it (story critic 3) | - |
-| qst:arrow | Arrows and hints | 7 | 8.5 | Trail, edge arrow and star never lost me | Watch and pear jobs get neither |
+| qst:log | Quest list and notes | 7.5 | 9 | portraits, "Start here", steps struck through (player critic 3) | finished quests sit above open ones |
+| qst:reward | Rewards | 7 | 9 | bow, arrows, 650 XP, wax seal (player critic 3) | Hold |
+| qst:arrow | Arrows and hints | 7 | 6.5 | gold path is lovely when right (player critic 3) | see weak things 2 and 3 |
 
 
 ## Items, drops and shops
@@ -263,7 +263,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | item:ruddle_plate | Ruddle plate | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_greaves | Ruddle greaves | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_shield | Ruddle shield | 6.5 | 9 | Colour and shape both change by metal | - |
-| item:ruddle_axe | Ruddle axe | 6.5 | 8.5 | Its own picture (ic.png). “For trees. Mostly.” | A second use, or a story |
+| item:ruddle_axe | Ruddle axe | 6.5 | 9 | earned, useful, wanted by somebody (player critic 3) | Hold |
 | item:ruddle_pick | Ruddle pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:ruddle_arrow | Ruddle arrow | 6.5 | 8 | Its own picture (ic.png). “Pointy end first. Three in five come back.” Used in 1 thing you can make. | Shape that differs more from its neighbours |
 | item:greyvane_ore | Greyvane ore | 7 | 9 | Colour and shape both change by metal | - |
@@ -296,7 +296,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | item:council_blade | Cradle blade | 8 | 8 | Its own picture (ic.png). “Council property. They will not want it back.” | Shape that differs more from its neighbours |
 | item:nobody_blade | Nobody’s Blade | 8.5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
 | item:ash_bow | Ash bow | 7 | 8.5 | Its own picture (ic.png). “Creaks when it is thinking.” | A second use, or a story |
-| item:sway_bow | Swaybough bow | 7 | 8.5 | Its own picture (ic.png). “It bends and bends and never breaks.” | A second use, or a story |
+| item:sway_bow | Swaybough bow | 7 | 9 | earned, useful, wanted by somebody (player critic 3) | Hold |
 | item:horn_bow | Hornbeam bow | 7 | 8.5 | Its own picture (ic.png). “Pulls like a stubborn door.” | A second use, or a story |
 | item:wind_staff | Windfall staff | 7 | 8 | Heads differ | - |
 | item:kite_staff | Kitestone staff | 7 | 8 | Heads differ | - |
@@ -314,7 +314,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | item:duskweave_head | Duskweave hat | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:duskweave_body | Duskweave robe | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:duskweave_legs | Duskweave skirts | 6.5 | 6.5 | named skirts, worn as a skirt, drawn as trousers (art critic 3) | redraw |
-| item:newcomer_tunic | Newcomer’s tunic | 7 | 8 | Its own picture (ic.png). “Cut just as you drew it in the arrivals book.” | Shape that differs more from its neighbours |
+| item:newcomer_tunic | Newcomer’s tunic | 7 | 7 | Pim: "One tunic, beige"; I put on a pink ball gown (player critic 3) | change the joke or the gown |
 | item:landing_boots | Landing boots | 7 | 9 | Capes recolours, but clean | - |
 | item:strider_boots | Strider boots | 7 | 9 | Capes recolours, but clean | - |
 | item:wool_cape | Wool cape | 7 | 9 | Capes recolours, but clean | - |
@@ -326,14 +326,14 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | item:miner_lamp | Lampcap | 8 | 9 | Capes recolours, but clean | - |
 | item:forager_hood | Sorrel’s hood | 6 | 9 | Capes recolours, but clean | - |
 | item:tatter_hat | Old Tatter’s hat | 8 | 9 | Capes recolours, but clean | - |
-| item:twig_charm | Twig charm | 7 | 9 | Nine different pendants | - |
-| item:nettle_charm | Nettle charm | 7 | 9 | Nine different pendants | - |
-| item:kitestone_charm | Kitestone ward | 7 | 9 | Nine different pendants | - |
-| item:honey_charm | Honeybulb charm | 7 | 9 | Nine different pendants | - |
-| item:hum_charm | Hum charm | 7 | 9 | Nine different pendants | - |
-| item:salt_charm | Cloudsalt ward | 7 | 9 | Nine different pendants | - |
-| item:lily_charm | Sorrow charm | 7 | 9 | Nine different pendants | - |
-| item:sky_charm | Skyglass ward | 7 | 9 | Nine different pendants | - |
+| item:twig_charm | Twig charm | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:nettle_charm | Nettle charm | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:kitestone_charm | Kitestone ward | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:honey_charm | Honeybulb charm | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:hum_charm | Hum charm | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:salt_charm | Cloudsalt ward | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:lily_charm | Sorrow charm | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
+| item:sky_charm | Skyglass ward | 7 | 8.5 | each has its own power; nettle's "Stung 4" seen working, the rest only read (player critic 3) | "armour 9/9/10" needs three little pictures |
 | item:beam_log | Whitebeam log | 7 | 9 | Seven different barks | - |
 | item:gale_log | Gale ash log | 7 | 9 | Seven different barks | - |
 | item:sway_log | Swaybough log | 7 | 9 | Seven different barks | - |
@@ -387,7 +387,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | item:starglass | Fallen glimmer | 5 | 8 | Its own picture (ic.png). “A real one. Corvin must never find out.” | Shape that differs more from its neighbours |
 | item:spark | Cooling spark | 5 | 8.5 | Its own picture (ic.png). “It fell a long way to be in your pocket. Tap it to cup it in your hands.” | A second use, or a story |
 | item:straw_heart | Straw heart | 5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:kite_ribbon | Lost kite ribbon | 5 | 8.5 | Its own picture (ic.png). “Somebody’s name is written on it, smudged.” | A second use, or a story |
+| item:kite_ribbon | Lost kite ribbon | 5 | 9 | earned, useful, wanted by somebody (player critic 3) | Hold |
 | item:hum_note | Hum rubbing | 7 | 8 | same scroll, different ink (art critic 3) | own shapes |
 | item:star_blank | Unfinished sword | 7 | 8 | Its own picture (ic.png). “Bram has dusted it every day for forty years.” | Shape that differs more from its neighbours |
 | item:hot_blank | Glowing sword | 7 | 8 | Its own picture (ic.png). “White hot. Get it to the anvil!” | Shape that differs more from its neighbours |
@@ -417,7 +417,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | shop:general | Hask’s Honest Goods | 7.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: star fragment | Stock that changes with the day |
-| shop:tools | Tooke’s Tools | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: worn and greyvane tools | Stock that changes with the day |
+| shop:tools | Tooke’s Tools | 6.5 | 9 | keeper's face, big prices, unwanted items greyed (player critic 3) | show the level needed; I bought an axe I could not use |
 | shop:smith | Tuck’s Smithy | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: swords and maces | Stock that changes with the day |
 | shop:food | Crumb’s Stall | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 | shop:clothes | Stitch and Sons (no Sons) | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: strider boots, harrier jerkin | Stock that changes with the day |
@@ -425,7 +425,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | shop:magic | Mote and Candle | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ember motes | Stock that changes with the day |
 | shop:veg | Barrow’s Barrow | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 | shop:cloth | Weft’s Cloth | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: the Drownlands cape | Stock that changes with the day |
-| shop:fish | Low Tide Fish | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: jar of whelks | Stock that changes with the day |
+| shop:fish | Low Tide Fish | 6.5 | 9 | keeper's face, big prices, unwanted items greyed (player critic 3) | show the level needed; I bought an axe I could not use |
 | shop:cart | Anything, Once | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
 | shop:armour | Dent and Daughters | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: hush helm and shield | Stock that changes with the day |
 | shop:ship | The Becalmed Ship | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ship’s biscuit | Stock that changes with the day |
@@ -442,13 +442,13 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| itm:bag | Bag of 28 | 7.5 | 9 | One tap to wield, Tidy, bulk Drop | - |
-| itm:bank | Bank | 6.5 | 8 | 1, 5, 10, All, "Put it all in". Very quick (pa_ba) | No search, tabs or chosen amount. "Put it all in" gives no way to keep your tools |
-| itm:prices | Prices | 6.5 | 8 | Shops say who will buy a thing: "Tooke's Tools would buy it" | - |
-| itm:rare | Rare drops | 7 | 8.5 | Purple "Rare find" card with the item turning (pa_dg0) | It covered the panel I was reading |
-| itm:compare | Better or worse arrows on gear | 7 | 9.5 | Two items side by side, every number with +1 or =, "Turns you to shooting", Wield button (pa_co4). Beats the standard | - |
-| itm:death | What you lose | 7 | 6 | See cmb:death | - |
-| itm:sinks | Things to spend on | 5.5 | 6.5 | By the feast I had 450 to 1,000 coins and nothing I ached for | One dear, desirable thing on show early |
+| itm:bag | Bag of 28 | 7.5 | 9.5 | 28 spaces, count under the map, Tidy, Drop (player critic 3) | Hold |
+| itm:bank | Bank | 6.5 | 9 | 1/5/10/All, Store bag, shelves by kind (player critic 3) | Hold |
+| itm:prices | Prices | 6.5 | 7.5 | buy 28, sell 15, shown on your own items (player critic 3) | see broken 3 |
+| itm:rare | Rare drops | 7 | 9 | full purple card for the kite ribbon, and Muddle told me whom to give it to (player critic 3) | Hold |
+| itm:compare | Better or worse arrows on gear | 7 | 8.5 | full table with green and red arrows (p3_w0) (player critic 3) | reach it from the item card and the shop |
+| itm:death | What you lose | 7 | 7 | tools and gear kept (player critic 3) | say so |
+| itm:sinks | Things to spend on | 5.5 | 7.5 | cart of the day, 2,400-coin cape (player critic 3) | Hold |
 
 
 ## Speech and characters
@@ -1226,36 +1226,36 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ui:title | Title | 8 | 9.5 | r3_title (art critic 3) | Hold |
+| ui:title | Title | 8 | 8.5 | handsome, own style (player critic 3) | returning guest gets the smallest button |
 | ui:login | Log in and account | 7 | 9.5 | r3_title (art critic 3) | Hold |
-| ui:maker | Arrivals book | 7 | 8.5 | r3_n1 (art critic 3) | see weakest 5 |
-| ui:quest | Quest box | 5 | 8.5 | four guides at once (r3_d2_h) (art critic 3) | drop one |
-| ui:tabs | Tab buttons | 7.5 | 9.5 | all (art critic 3) | Hold |
-| ui:bag | Bag | 7.5 | 9.5 | r3_u_* (art critic 3) | Hold |
-| ui:gear | Worn things | 7.5 | 9.5 | r3_u_* (art critic 3) | Hold |
-| ui:skills | Skills | 7.5 | 9.5 | r3_u_* (art critic 3) | Hold |
-| ui:style | Fighting styles | 7 | 9.5 | r3_u_* (art critic 3) | Hold |
-| ui:spells | Spells | 7 | 9.5 | r3_u_* (art critic 3) | Hold |
-| ui:quests | Quests | 7.5 | 8 | r3_u_quests (art critic 3) | see weakest 6 |
-| ui:finds | Book of Finds | 7.5 | 9.5 | r3_v_finds (art critic 3) | Hold |
-| ui:shop | Shop | 6 | 9 | r3_v_shop (art critic 3) | "Dame" |
-| ui:bank | Bank | 6.5 | 9 | r3_v_bank0, r3_ra_smith_0 (art critic 3) | bank shows only 15 items at once |
-| ui:make | Making | 6.5 | 9 | r3_v_bank0, r3_ra_smith_0 (art critic 3) | bank shows only 15 items at once |
-| ui:map | Drawn map | 6 | 8.5 | r3_v_map (art critic 3) | Old Town is a heap of dots; the whole land does not fit |
-| ui:mini | Little map | 7.5 | 9.5 | all (art critic 3) | Hold |
-| ui:orbs | Health and motes | 7.5 | 9.5 | all (art critic 3) | Hold |
-| ui:log | Messages | 6.5 | 8.5 | box covers a quarter of the play area (art critic 3) | smaller, or fewer lines |
-| ui:toast | Cards that pop up | 4 | 9.5 | r3_y_quest, r3_z_hold (art critic 3) | Hold |
-| ui:float | Words over heads | 6.5 | 8.5 | r3_d1_a (art critic 3) | fade the far ones |
+| ui:maker | Arrivals book | 7 | 9 | live figure, "Surprise me", good names (player critic 3) | empty squares look unfinished |
+| ui:quest | Quest box | 5 | 8 | says exactly what to do (player critic 3) | gold arrow is drawn over its words (p3_h0, i0) |
+| ui:tabs | Tab buttons | 7.5 | 8.5 | eight big buttons (player critic 3) | column hides what the arrow points at |
+| ui:bag | Bag | 7.5 | 9 | big, clear, one tap (player critic 3) | Hold |
+| ui:gear | Worn things | 7.5 | 9 | live figure and totals (player critic 3) | scales button has no label |
+| ui:skills | Skills | 7.5 | 9 | big, clear, one tap (player critic 3) | Hold |
+| ui:style | Fighting styles | 7 | 9 | big, clear, one tap (player critic 3) | Hold |
+| ui:spells | Spells | 7 | 9 | big, clear, one tap (player critic 3) | Hold |
+| ui:quests | Quests | 7.5 | 8.5 | four parts in one place (player critic 3) | Hold |
+| ui:finds | Book of Finds | 7.5 | 9 | 135 things as shadows (player critic 3) | Hold |
+| ui:shop | Shop | 6 | 9 | above (player critic 3) | Hold |
+| ui:bank | Bank | 6.5 | 9 | above (player critic 3) | Hold |
+| ui:make | Making | 6.5 | 8 | clear (player critic 3) | covers the quest box and half your work |
+| ui:map | Drawn map | 6 | 8.5 | near and whole land, tap to walk (player critic 3) | Old Town is a pile of icons on the big view |
+| ui:mini | Little map | 7.5 | 9 | path, shops, facing (player critic 3) | Hold |
+| ui:orbs | Health and motes | 7.5 | 9 | tap to eat (player critic 3) | Hold |
+| ui:log | Messages | 6.5 | 7.5 | says useful things (player critic 3) | pops up over the fight |
+| ui:toast | Cards that pop up | 4 | 7.5 | good cards (player critic 3) | cover the first reply (p3_71b); "Paid by the Watch" came late, over my bag |
+| ui:float | Words over heads | 6.5 | 8 | town chatter is funny (player critic 3) | runs under the top bar |
 | ui:names | Names over heads | 7 | 8.5 | r3_d1_a (art critic 3) | fade the far ones |
-| ui:settings | Settings | 6.5 | 9 | r3_lo_set2 (art critic 3) | say what Low does |
-| ui:font | Lettering | 8 | 9.5 | all (art critic 3) | Hold |
-| ui:size | Button size | 7.5 | 9 | Buttons about 38 to 50 px; no mis-taps | - |
+| ui:settings | Settings | 6.5 | 7 | left-handed, trail, roofs, save code (player critic 3) | erase button; see broken 1 |
+| ui:font | Lettering | 8 | 8 | readable (player critic 3) | "Larger text" does not enlarge the quests list |
+| ui:size | Button size | 7.5 | 9 | thumbs fit (player critic 3) | Hold |
 | ui:icons | Button pictures | 7.5 | 9.5 | all (art critic 3) | Hold |
-| ui:hold | Hold menu | 7.5 | 9.5 | r3_y_quest, r3_z_hold (art critic 3) | Hold |
+| ui:hold | Hold menu | 7.5 | 8 | above (player critic 3) | Hold |
 | ui:area | Place names | 8 | 9.5 | all (art critic 3) | Hold |
-| ui:defeat | Defeat screen | 7.5 | 8 | r3_z_die0-2: a fall, then red text in the log (art critic 3) | one moment of its own |
-| ui:done | Quest finished screen | 8 | 9.5 | r3_y_quest, r3_z_hold (art critic 3) | Hold |
+| ui:defeat | Defeat screen | 7.5 | 4 | never saw one in three deaths (player critic 3) | make one |
+| ui:done | Quest finished screen | 8 | 9 | wax seal, "Lovely" (player critic 3) | Hold |
 
 
 ## Sound and music
@@ -1339,11 +1339,11 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| goal:short | Something for the next five minutes | 7.5 | 9 | Paths: "Cook 5 fish 3/5" | - |
-| goal:mid | Something for this evening | 6.5 | 8.5 | Next tool, next tree, Watch jobs | - |
-| goal:long | Something for this month | 5.5 | 8 | "The Water Gate wants Fighting Level 25 and 3 other skills at 25", and a star at 100. A great wall to push on | Land behind it is closed, so the climb ends |
-| goal:book | Book of Finds | 7.5 | 9 | Finds, 234 journal notes, feats, friends | - |
-| goal:show | Showing off | 5 | 5 | Pets and capes. No one to see them. | Townsfolk react |
+| goal:short | Something for the next five minutes | 7.5 | 9 | Paths: "Defeat 5 nibblers", tap the box, get paid (player critic 3) | Hold |
+| goal:mid | Something for this evening | 6.5 | 8.5 | seven quests, Watch jobs, next metal (player critic 3) | jobs need an arrow |
+| goal:long | Something for this month | 5.5 | 8 | 200-hour levels, 242 notes, 135 finds (player critic 3) | nothing to spend high levels on yet |
+| goal:book | Book of Finds | 7.5 | 9 | above (player critic 3) | Hold |
+| goal:show | Showing off | 5 | 6.5 | capes and feats (player critic 3) | nobody to show, no picture to share |
 
 ### Path goals (22)
 **Theirs:** Small tasks with rewards that teach you the land.
@@ -1468,14 +1468,14 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| first:fall | The fall | 8.5 | 9.5 | Strong logo; crash into hay is a great opening | - |
-| first:maker | Making yourself | 7.5 | 7.5 | Fast, or as long as you like. | Fine |
-| first:minute | Fun in the first minute | 7 | 9 | Moving within a minute, badge within three | - |
-| first:text | Too much text | 6 | 8.5 | Short lines | A few tutorial panels are covered by a talk box the moment they open |
-| first:lost | Getting lost | 8.5 | 9.5 | Never lost once in 28 steps. Better than the standard | - |
-| first:farewell | The farewell | 8.5 | 9.5 | Nine badges light up one by one, then the market from a beam of light (pa_au, pa_r2) | - |
-| first:arrive | Arriving in Stillwind | 7 | 9.5 | Nine badges light up one by one, then the market from a beam of light (pa_au, pa_r2) | - |
-| first:next | Knowing what next | 7 | 6 | Freed, I got three different "firsts": the box says Catch 6 fish, and "Bram Tuck needs help"; the quest list says "Start here" on the Mill; Posy says to look at Paths (pa_r7, pa_r8) | One voice, one first step |
+| first:fall | The fall | 8.5 | 9 | on the ground in about ten seconds (player critic 3) | Hold |
+| first:maker | Making yourself | 7.5 | 9 | above (player critic 3) | Hold |
+| first:minute | Fun in the first minute | 7 | 9 | first joke before the first tap (player critic 3) | Hold |
+| first:text | Too much text | 6 | 8.5 | two or three lines at a time (player critic 3) | Maud still runs to six |
+| first:lost | Getting lost | 8.5 | 8 | box, arrow, map star (player critic 3) | paper bird pen hidden behind a tree and the buttons (p3_57) |
+| first:farewell | The farewell | 8.5 | 9.5 | nine badges, nine tutors, group cheer (player critic 3) | Hold |
+| first:arrive | Arriving in Stillwind | 7 | 9 | light, name, crowd (player critic 3) | Hold |
+| first:next | Knowing what next | 7 | 9 | "Tamsin Vane needs somebody's help, 35 paces north-east" (player critic 3) | Hold |
 
 
 ## Technical
@@ -1486,9 +1486,9 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | tech:fps | Speed | 7 | 7 | 450,000 triangles in the market, 800,000 on shadow frames. Never run on a real iPhone. | Proved on the owner’s phone |
-| tech:load | Loading | 7.5 | 7.5 | One page of 2.5 MB. | Fine |
-| tech:save | Saving | 8.5 | 8.5 | Constant, survives reopening, old saves open. | Fine |
-| tech:mid | Closing halfway | 8 | 8 | Tested every 400 beats. | Mid-talk too |
+| tech:load | Loading | 7.5 | 8.5 | fine on a slow machine (player critic 3) | Hold |
+| tech:save | Saving | 8.5 | 9 | reload mid-fight: same tile, same 7 health; mid-cooking: 2 cooked, 18 raw kept (player critic 3) | Hold |
+| tech:mid | Closing halfway | 8 | 8.5 | above, and closing panels mid-make is safe (player critic 3) | erase button |
 | tech:battery | Battery | 6 | 6 | Unmeasured. | A calmer mode when idle |
 | tech:dup | Two people, one identity | 3 | 3 | Both Tibbs share the id "tibb", so meeting one counts as meeting the other. | Fixed, with a test |
 | tech:tests | Automatic tests | 8 | 8 | 63 pass. | Tests for speech and lore |
