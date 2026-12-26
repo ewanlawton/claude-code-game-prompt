@@ -193,3 +193,4 @@ it('a secret told to Lettie gets about, and only once', () => {
   const t = TALK.lettie.topics.find(x => x.q === 'Can you keep a secret?')!; expect(t.more.filter(r => r.act).length).toBe(3); expect(topics(g, p).fresh).toContain(t);
   g.s.flags.lettieTold = g.s.flags.lettieDoor = true; expect(topics(g, p).fresh).not.toContain(t); g.s.talked.fitch = 1; expect(greet(g, PERSON.fitch).join(' ')).toContain('queue');
 });
+it('what somebody does is told by the story, not read out by them', () => { for (const [id, t] of Object.entries(TALK)) expect(JSON.stringify(t).includes(': * '), id).toBe(false); expect(JSON.stringify(TALK.pell)).toContain('"note: Pell laughs'); });

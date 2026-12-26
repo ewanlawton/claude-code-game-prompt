@@ -37,7 +37,7 @@ export function parse(text: string): Record<string, Talk> {
 }
 /** '- words' to 'odda: words'. Anything too long for one small box becomes two, broken at the full stop nearest the middle */
 function line(id: string, l: string): string[] {
-  const c = l[0]; if (c === '=') return [l.slice(1).trim()]; const who = c === '*' ? 'note' : c === '+' ? 'me' : id, m = /^(\(\w+\) )?(.*)$/.exec(/^[-*+] /.test(l) ? l.slice(2) : l)!, mood = m[1] || '';
+  if (l.startsWith('- * ')) l = l.slice(2); const c = l[0]; if (c === '=') return [l.slice(1).trim()]; const who = c === '*' ? 'note' : c === '+' ? 'me' : id, m = /^(\(\w+\) )?(.*)$/.exec(/^[-*+] /.test(l) ? l.slice(2) : l)!, mood = m[1] || '';
   const cut = (t: string): string[] => { if (t.length <= BOX) return [t]; let at = 0; for (const q of t.matchAll(/[.!?…]”? (?=[A-Z“(0-9*]|\.\.\.)/g)) { const i = q.index! + q[0].length; if (Math.abs(i - t.length / 2) < Math.abs(at - t.length / 2)) at = i; } /* one long breath: at the comma nearest the middle */ if (!at) for (const q of t.matchAll(/, /g)) { const i = q.index! + 2; if (Math.abs(i - t.length / 2) < Math.abs(at - t.length / 2)) at = i; } return at ? [...cut(t.slice(0, at).trim()), ...cut(t.slice(at))] : [t]; };
   return cut(m[2]).map(t => `${who}: ${mood}${t}`);
 }

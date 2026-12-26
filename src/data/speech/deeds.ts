@@ -471,7 +471,7 @@ hi[done:tatter] Is that straw in your cuffs? Give it here. No. (sad) He used to 
 - (happy) I KNEW it! I mean, are you? Is he? My lips are sealed. They’re pegged.
 >b No. You’d tell everybody.
 - (cross) I NEVER! Who said so? Was it Ada? It was Ada. She wants to see what I’ve got on ADA.
-? You told everybody what I said. [flag:lettieTold]
+? You told everybody what I said. [spread]
 - I told ONE person. ...At a time. In a queue.
 >b That was a secret.
 - It was ever such a good one. You can’t give a person one like that and expect her to just fold it up and put it away.

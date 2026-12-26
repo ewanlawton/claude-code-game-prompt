@@ -63,7 +63,7 @@ export class Game {
   private spotOf(p: Person, leg: number): Pt { const sup = seatOf(this, p.id); if (sup) return [sup.x, sup.z]; if (p.later && this.lesson() < 99 && this.lesson() >= p.later[0]) return [p.later[1], p.later[2]]; const e = this.abed() && EVENING[p.id]; if (e) return [e[0], e[1]]; const d = p.day[leg]; return [d[1], d[2]]; }
   /** the hours when the stalls are packed up and the inns are full */
   abed() { return this.s.map === 'windreach' && (this.hour() >= 19.8 || this.hour() < 5.6); }
-  applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0) && !(o.id === 'gate_pen' && (now > 21 && now < 99 || now === 21 && !this.penned())); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; const nb = w.byId.get('namebench'); if (nb) nb.gone = !f.bench; this.emit('flags'); }
+  applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0) && !(o.id === 'gate_pen' && now > 20 && now < 99 && !this.penned()); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; const nb = w.byId.get('namebench'); if (nb) nb.gone = !f.bench; this.emit('flags'); }
   legOf(p: Person) { const h = this.hour(); let l = p.day.length - 1; p.day.forEach((d, i) => { if (h >= d[0]) l = i; }); return p.day.some(d => h >= d[0]) ? l : p.day.length - 1; }
 
   // ---------------------------------------------------------------- bag, gear, bank
@@ -91,6 +91,8 @@ export class Game {
   move(from: number, to: number) { const b = this.s.bag; if (from === to || to < 0 || to >= b.length || !b[from]) return; [b[from], b[to]] = [b[to], b[from]]; }
   deposit(slot: number, n = 1e9) { const b = this.s.bag[slot]; if (!b) return; const id = b.id, k = Math.min(n, this.count(id)); this.take(id, k); this.toBank(id, k); this.sig('deposit'); this.emit('sound', {s: 'coin'}); }
   depositAll() { let any = false; this.s.bag.forEach((b, i) => { if (b) { this.toBank(b.id, b.n); this.s.bag[i] = null; any = true; } }); if (any) this.sig('deposit'); }
+  /** everything you are wearing, straight into the bank */
+  depositWorn() { const g = this.s.gear; let any = false; for (const k in g) { const b = g[k as Slot]; if (!b) continue; this.toBank(b.id, b.n); delete g[k as Slot]; any = true; } if (any) { this.emit('gear'); this.sig('deposit'); this.emit('sound', {s: 'coin'}); } }
   withdraw(id: string, n = 1) { const b = this.s.bank.find(b => b.id === id); if (!b) return; const k = Math.min(n, b.n), left = this.add(id, k); b.n -= k - left; if (left) this.say('Your bag is full.', 'warn'); if (!b.n) this.s.bank.splice(this.s.bank.indexOf(b), 1); }
   lacks(id: string): string | null { const nd = item(id).need || {}; for (const k in nd) if (this.lvl(k as Skill) < nd[k as Skill]!) return `You need ${SKILL_NAME[k as Skill]} ${nd[k as Skill]} for that.`; return null; }
   /** The obvious thing to do with an item in the bag. */
@@ -192,7 +194,7 @@ export class Game {
     m.act = 'idle';
     if (!this.dlg) this.doIntent();
     if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
-    if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear(); if (s.map === 'cradle' && this.lesson() === 21 && !this.penned()) { this.sig('outside'); this.applyFlags(); }
+    if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear(); if (s.map === 'cradle' && this.lesson() >= 21 && !this.penned()) { if (this.lesson() === 21) this.sig('outside'); this.applyFlags(); }
     if (m.flow && s.ticks > m.flowAt + 90) this.slack();
     this.tickMobs(); tickSupper(this); this.tickNpcs(); if (this.supped < 2) tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky(); tickHappen(this);
     if (s.map === 'cradle' && s.quests.cradle?.done && s.quests.cradle.t < s.ticks && !this.dlg && !this.staged) this.depart();
@@ -458,7 +460,7 @@ export class Game {
     if (shape === 'line') { const dx = m.x - b.x, dz = m.z - b.z, n = Math.max(1, Math.abs(dx), Math.abs(dz)); for (let i = 1; i <= n + 2; i++) put(Math.round(b.x + dx * i / n), Math.round(b.z + dz * i / n)); }
     else if (shape === 'ring') { for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) put(b.x + x, b.z + z); }
     else for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) if (shape === 'square' || (shape === 'checker' ? (x + z) % 2 === 0 : !x || !z)) put(m.x + x, m.z + z);
-    b.tele = {tiles, at: s.ticks + d.tell!.beats, kind: d.id, more}; b.face = Math.atan2(m.x - b.x, m.z - b.z); this.emit('windup', {uid: b.uid, tiles}); this.emit('sound', {s: 'windup'}); this.say(`${d.name} ${d.tell!.name}! ${d.tell!.tip}`, 'warn'); if (!s.flags['tell:' + d.id]) { s.flags['tell:' + d.id] = true; this.emit('tell', {name: d.name, tip: d.tell!.tip}); }
+    b.tele = {tiles, at: s.ticks + d.tell!.beats, kind: d.id, more}; b.face = Math.atan2(m.x - b.x, m.z - b.z); this.emit('windup', {uid: b.uid, tiles}); this.emit('sound', {s: 'windup'}); if (!s.flags['tell:' + d.id]) { this.say(`${d.name} ${d.tell!.name}! ${d.tell!.tip}`, 'warn'); s.flags['tell:' + d.id] = true; this.emit('tell', {name: d.name, tip: d.tell!.tip}); }
   }
   /** a long fight changes as it goes: which act a boss is in, and what it says when the next one starts */
   private act2(b: Mob) { const f = b.hp / b.def.hp, n = b.def.id === 'doorkeeper' ? f > .66 ? 0 : f > .33 ? 1 : 2 : f > .5 ? 0 : 1; if (n > (b.stage || 0)) { b.stage = n; b.swings = b.def.tell!.every; this.emit('phase', {uid: b.uid, n, text: (b.def.id === 'doorkeeper' ? ['', 'YOU HAVE STOOD HERE BEFORE.', 'IT ALWAYS OPENS. IT ALWAYS OPENS.'] : ['', 'STILL... NOT... SCARED?'])[n]}); this.emit('sound', {s: 'windup'}); } return n; }
@@ -494,6 +496,7 @@ export class Game {
   openLines(lines: string[], end?: () => void, choices?: Choice[]) {
     if (!lines.length && this.lastLine) { this.dlg = {lines: [this.lastLine], i: 0, end, choices, still: true}; this.emit('dlg'); return; }
     /* a mood in the middle of a line is a change of face: it gets a box, and a tap, of its own */ const parsed = lines.flatMap(l => { const i = l.indexOf(': '), [first, ...rest] = l.slice(i + 2).split(MID); return [l.slice(0, i + 2) + first, ...rest.map(r => l.slice(0, i + 2) + r)]; }).map(l => { const i = l.indexOf(': '), who = l.slice(0, i); const m = /^\((\w+)\) /.exec(l.slice(i + 2)), w = l.slice(i + 2); return {who, mood: m?.[1] || (who === 'note' ? undefined : /!/.test(w) && /\b[A-Z]{3,}\b/.test(w) ? 'loud' : /!/.test(w) ? 'happy' : /\?$/.test(w) ? 'ask' : undefined), name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2 + (m ? m[0].length : 0)))}; });
+    /* whoever is speaking turns to you and stands still, wherever they are */ for (const w of new Set(parsed.map(l => l.who))) { const n = w !== 'me' && this.npcs.find(n => n.p.id === w); if (n && !n.chase && cheb(n.x, n.z, this.me.x, this.me.z) < 14 && (n.x !== this.me.x || n.z !== this.me.z)) { n.face = Math.atan2(this.me.x - n.x, this.me.z - n.z); n.hold = Math.max(n.hold, 12); n.path = []; } }
     if (this.dlg) { this.dlg.lines.push(...parsed); const old = this.dlg.end; if (end) this.dlg.end = () => { old?.(); end(); }; if (choices) this.dlg.choices = choices; return; }
     this.dlg = {lines: parsed, i: 0, end, choices}; this.emit('dlg');
   }
@@ -632,7 +635,9 @@ export class Game {
   wantsLook(o: Obj) { const q = this.tracking(), ev = `inspect:${o.def.kind}:${o.def.id}`; return !!q && this.stepOf(q).goals.some(g => 'ev' in g && g.ev.startsWith('inspect:') && !this.goalMet(q, g) && (g.ev === ev || g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))) && !(g.distinct && ((this.s.quests[q.id].c[g.ev] as string[]) || []).includes(ev))); }
   /** the ladder to take first, when a place is in another part of the map */
   via(p: Pt) { return this.world.ladder([this.me.x, this.me.z], p); }
-  marker(): Pt | null { const q = this.tracking(), p = q && this.markFor(this.aim()); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
+  /** no quest on, but a job for the Watch: the nearest one of them, or whoever is going to pay you */
+  private wantedAt(): Pt | null { const b = this.s.bounty; if (!b || this.s.map !== 'windreach') return null; if (b.n >= b.of) { const n = this.npcs.find(n => n.p.id === b.by); return n ? [n.x, n.z] : null; } let best: Pt | null = null, far = 1e9; for (const m of this.mobs) if (m.def.id === b.mob && !m.dead) { const d = Math.hypot(m.x - this.me.x, m.z - this.me.z); if (d < far) { far = d; best = [m.x, m.z]; } } return best; }
+  marker(): Pt | null { const q = this.tracking(), p = q ? this.markFor(this.aim()) : this.wantedAt(); if (!p) return null; const l = this.via(p); return l ? [l.x, l.z] : p; }
   /** the very thing the marker is about, so that it can be lit up */
   pointing(): Target | null {
     const q = this.tracking(), at = q && this.aim(), p = at && this.markFor(at); if (!at || !p) return null; const l = this.via(p); if (l) return {k: 'obj', id: l.id};
