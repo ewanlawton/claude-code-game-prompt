@@ -166,16 +166,30 @@ export class Scene {
   /** a short flourish, done as soon as your hands are free */ private gest: {act: string; t: number; hold: string; wait: number} | null = null; private blows = 0; private blowAs = 'swing'; private fishing = 0;
   gesture(act: string, t: number, hold = '') { this.gest = {act, t, hold, wait: 3}; }
   private turn(a: Actor, to: number, dt: number) { let d = (to - a.root.rotation.y) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; a.root.rotation.y += d * Math.min(1, dt * 13); if (a.bones) a.mv.spin = d * 13; }
+  /** the piece you are working on, so that you can watch it come along: hot on the anvil, in the pan, or in your other hand */
+  private work: {k: string; at: T.Object3D; m: T.Group} | null = null;
+  private piece() {
+    const q = this.g.making, r = q && !this.show && !this.studio && /^(smith|cook|fry|craft)$/.test(this.me.act) ? q.r : null, k = r ? r.station + r.out : '';
+    if (this.work && (this.work.k !== k || this.work.m.parent !== this.work.at)) { this.work.m.removeFromParent(); this.work = null; }
+    if (r && !this.work) { const m = new T.Group(); m.add(lootModel(r.station === 'cook' ? r.use[0][0] : r.out)); let at: T.Object3D = this.me.left;
+      if (r.station === 'anvil') { const p = this.me.root.position, o = this.g.world.objs.filter(o => o.def.station === 'anvil').sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!o) return; at = this.s; const h = new Geo(); h.glow.box(.3, .03, .13, '#ff7a2a', 0, 0, 0).box(.2, .035, .08, '#ffd27a', 0, 0, 0); m.add(mesh(h, false)); m.position.set(o.x, this.h(o.x, o.z) + .745, o.z); m.rotation.y = this.objs.get(o.id)?.g.rotation.y || 0; m.scale.setScalar(.72); }
+      else if (r.station === 'cook') { at = this.me.hand; m.position.set(0, .4, -.01); m.rotation.x = -Math.PI / 2; m.scale.setScalar(.5); }
+      else if (r.station === 'furnace') { at = this.me.hand; const h = new Geo(); h.glow.box(.2, .06, .09, '#ff8a3a', 0, .03, 0); m.add(mesh(h, false)); m.position.set(0, .48, 0); m.scale.setScalar(.3); }
+      else { m.position.set(0, -.04, .04); m.scale.setScalar(.3); }
+      if (at !== this.s) m.traverse(o => { const q = o as T.Mesh; if (q.material === MAT) q.material = BODY; }); // what she is holding never goes see-through
+      at.add(m); this.work = {k, at, m}; }
+    if (this.work && r!.station === 'anvil') { /* it starts as a hot lump and comes out as the thing itself */ const u = Math.max(0, Math.min(1, 1 - (q!.next - this.g.s.ticks - this.f) / 3)), [thing, lump] = this.work.m.children; thing.scale.setScalar(.35 + u * .65); lump.scale.set(1.15 - u * .4, 1.3 - u, 1.15 - u * .5); }
+  }
   /** a short film in progress, if there is one */ show: Show | null = null;
   frame(dt: number) {
     const g = this.g, now = performance.now(); this.f = Math.min(1, (now - this.tick) / TICK_MS); time.value = now / 1000; const beat = this.beat + this.f, me = g.me;
     if (this.still && (this.still.t -= dt) <= 0) { const f = this.still.then; this.still = null; f(); }
     if (!this.still) this.place(this.me, me, dt); const mp = this.me.root.position; let act = me.act; if (g.making && act === 'idle') act = 'cook'; if (act === 'ready' && !me.fight) act = 'idle'; if (act === 'walk' || act === 'run') act = 'idle'; if (this.me.moving > 0) act = this.me.pace > 2.4 ? 'run' : 'walk'; if (this.show) act = this.show.me || 'idle'; else if (g.dlg && act === 'idle') { const l = g.dlg.lines[g.dlg.i]; act = l?.who === 'me' ? SPEAK[l.mood || ''] || 'talk' : 'listen'; }
-    let prop = ''; if (act === 'cook') { const own = g.making ? g.making.r.station === 'cook' : !g.world.objs.some(o => (o.def.station === 'furnace' || o.def.station === 'loom') && g.world.gap(o, g.me.x, g.me.z) <= 1); act = own ? 'fry' : 'craft'; prop = own ? 'pan' : 'knife'; } const tooling = act;
+    let prop = ''; if (act === 'cook') { const own = g.making ? g.making.r.station === 'cook' : !g.world.objs.some(o => (o.def.station === 'furnace' || o.def.station === 'loom') && g.world.gap(o, g.me.x, g.me.z) <= 1); act = own ? 'fry' : 'craft'; prop = own ? 'pan' : g.making?.r.station === 'furnace' ? 'tongs' : 'knife'; } const tooling = act;
     if (act === 'fish') { this.fishing += dt; if (this.fishing < 1.1) act = 'castline'; } else this.fishing = 0; if (act === 'swing') { if (!CLIPS.blows.has(this.me.act)) this.blowAs = blowFor(ITEMS[g.s.gear.weapon?.id || '']?.shape || '', this.blows++); act = this.blowAs; }
     const G1 = this.gest; if (G1) { if (act === 'idle' || act === 'ready' || G1.act === 'reel' && act === 'fish') { act = G1.act; prop = G1.hold || prop; if ((G1.t -= dt) <= 0) this.gest = null; } else if ((G1.wait -= dt) <= 0) this.gest = null; } if (this.still) act = this.still.act; if (this.studio && !this.gest) act = 'idle';
     const tool = {chop: 'axe', mine: 'pick', fish: 'rod', smith: 'hammer', cook: 'none', fry: 'none', craft: 'none', pick: 'none'}[tooling]; const best = (k: string) => { let id = '', t = -1; for (const b of [...g.s.bag, g.s.gear.weapon]) { const u = b && ITEMS[b.id].tool; if (u && u.kind === k && u.tier > t) { t = u.tier; id = b!.id; } } return id; };
-    this.me.hold(this.studio ? '' : prop ? prop : tool === 'none' || this.show ? '' : tool === 'hammer' ? 'hammer' : tool ? best(tool) : g.s.gear.weapon?.id || '', tool || this.show || this.studio ? '' : g.s.gear.shield?.id || ''); if (CLIPS.blows.has(act) && this.me.act !== act) this.slash(this.me, act === 'jab' || act === 'cross' ? '' : '#fff4d8', act); animate(this.me, act, beat, dt); this.blink(this.me); this.show?.frame(dt, this);
+    this.me.hold(this.studio ? '' : prop ? prop : tool === 'none' || this.show ? '' : tool === 'hammer' ? 'hammer' : tool ? best(tool) : g.s.gear.weapon?.id || '', tool || this.show || this.studio ? '' : g.s.gear.shield?.id || ''); this.piece(); if (CLIPS.blows.has(act) && this.me.act !== act) this.slash(this.me, act === 'jab' || act === 'cross' ? '' : '#fff4d8', act); animate(this.me, act, beat, dt); this.blink(this.me); this.show?.frame(dt, this);
     const V2 = 38 * 38, far = (x: number, z: number) => (x - mp.x) ** 2 + (z - mp.z) ** 2 > V2;
     // a room with its roof on is shut: nothing in it is drawn, and nobody in it either
     this.shut.clear(); for (const q of this.roofs) if (q.k >= .999) this.shut.add(q.b); const hid = (x: number, z: number) => { if (far(x, z)) return true; if (!this.shut.size) return false; const b = g.world.buildingAt(x, z); return !!b && this.shut.has(b); };
