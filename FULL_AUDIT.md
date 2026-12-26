@@ -12,15 +12,15 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | Movement and controls | 19 | 6.9 | 8.0 |
 | The rhythm | 5 | 7.0 | 7.6 |
 | Skills and levels | 26 | 6.6 | 8.1 |
-| Combat | 44 | 7.2 | 7.8 |
+| Combat | 44 | 7.2 | 8.0 |
 | Quests | 13 | 6.5 | 8.4 |
-| Items, drops and shops | 176 | 6.6 | 7.2 |
+| Items, drops and shops | 176 | 6.6 | 7.5 |
 | Speech and characters | 97 | 5.1 | 8.0 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 409 | 6.4 | 6.6 |
-| Graphics | 17 | 7.4 | 7.4 |
-| Characters and animation | 72 | 6.6 | 7.0 |
-| Interface | 30 | 7.0 | 7.5 |
+| The world | 409 | 6.4 | 7.3 |
+| Graphics | 17 | 7.4 | 8.4 |
+| Characters and animation | 72 | 6.6 | 8.3 |
+| Interface | 30 | 7.0 | 7.7 |
 | Sound and music | 59 | 6.8 | 6.8 |
 | Reasons to keep playing | 90 | 6.8 | 7.3 |
 | First ten minutes | 8 | 7.5 | 8.6 |
@@ -202,21 +202,21 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mob:cagerat | Cage rat | 7.5 | 8.5 | Good first targets | - |
+| mob:cagerat | Cage rat | 7.5 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
 | mob:paperbird | Paper bird | 8 | 8.5 | Good first targets | - |
-| mob:nibbler | Nibbler | 8 | 8.5 | Charming, drops pay | - |
-| mob:chaffling | Chaffling | 7.5 | 7.5 | Good face. | Says half-remembered words, a clue to the straw |
-| mob:crowkite | Crowkite | 7.5 | 7 | Lovely kite bird, but in the orchard it hung over me for a minute, hiding me and the tree (pa_or2, pa_or5) | Keep idle ones off the player's tile |
-| mob:gloamling | Gloamling | 7 | 8.5 | Clear weakness, good shape in the woods | - |
-| mob:dripling | Dripling | 8 | 8 | Sulks with a toy boat on its head. | Says something about the river |
-| mob:bramblehog | Bramble hog | 7.5 | 9 | "Step sideways. It is not good at corners." | Visible tiles |
-| mob:stoneback | Stoneback | 8 | 8 | A walking hill. | Fine |
-| mob:wharfrat | Wharf rat | 7.5 | 7.5 | Woolly hat. | It talks. It has a job |
-| mob:galecrow | Gale crow | 7 | 7 | Same bird, new crest. | Own habit |
-| mob:thornback | Thornback hog | 6.5 | 6.5 | Same hog, purple. | Own habit |
-| mob:mossback | Mossback | 7.5 | 7.5 | A forest on its back. | Birds in the trees |
-| mob:longshade | Long shadow | 7 | 7 | Crown, cold. | A line that worries you |
-| mob:tatter | Old Tatter (boss) | 8 | 9 | Changes his cry to "STILL... NOT... SCARED?", then "He folds up gently, like washing." | His head is hidden behind his own health panel and the tip (pa_bt_1) |
+| mob:nibbler | Nibbler | 8 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:chaffling | Chaffling | 7.5 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:crowkite | Crowkite | 7.5 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:gloamling | Gloamling | 7 | 7.5 | Great from the front; from behind a smooth purple lump (ac_M_gloamling, ac_v5) | See weakest no. 9 |
+| mob:dripling | Dripling | 8 | 8.5 | Cute drop with floating beads | More see-through |
+| mob:bramblehog | Bramble hog | 7.5 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:stoneback | Stoneback | 8 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:wharfrat | Wharf rat | 7.5 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:galecrow | Gale crow | 7 | 9 | Original, funny, clear outline (ac_mobs). Wharf rat's striped cap is a delight | - |
+| mob:thornback | Thornback hog | 6.5 | 9.5 | Walking garden; purple boar in flowering thorns | - |
+| mob:mossback | Mossback | 7.5 | 9.5 | Walking garden; purple boar in flowering thorns | - |
+| mob:longshade | Long shadow | 7 | 7.5 | Great from the front; from behind a smooth purple lump (ac_M_gloamling, ac_v5) | See weakest no. 9 |
+| mob:tatter | Old Tatter (boss) | 8 | 8 | Seen from behind only: good straw and hat | Not scored from the front |
 | mob:doorkeeper | The Doorkeeper (boss) | 8 | 8 | A lock with legs, three acts. | Uses what the soup and the blade taught you |
 
 
@@ -255,92 +255,92 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| item:ruddle_ore | Ruddle ore | 7 | 8.5 | "Tap it. Nothing. It eats the sound." | Hold |
-| item:ruddle_bar | Ruddle bar | 6 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_sword | Ruddle sword | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
-| item:ruddle_mace | Ruddle mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_helm | Ruddle helm | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_plate | Ruddle plate | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_greaves | Ruddle greaves | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_shield | Ruddle shield | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_axe | Ruddle axe | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
-| item:ruddle_pick | Ruddle pickaxe | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
-| item:ruddle_arrow | Ruddle arrow | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_ore | Greyvane ore | 7 | 8.5 | "Tap it. Nothing. It eats the sound." | Hold |
-| item:greyvane_bar | Greyvane bar | 7 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_sword | Greyvane sword | 6.5 | 6.5 | 30 items share 10 lines: "Quick and honest." three times | A third line each for hushmetal at least: it eats sound, so say so |
+| item:ruddle_ore | Ruddle ore | 7 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_bar | Ruddle bar | 6 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_sword | Ruddle sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
+| item:ruddle_mace | Ruddle mace | 6.5 | 6.5 | Looks like a wooden club | Bigger flanged head |
+| item:ruddle_helm | Ruddle helm | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_plate | Ruddle plate | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_greaves | Ruddle greaves | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_shield | Ruddle shield | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_axe | Ruddle axe | 6.5 | 6.5 | Same brown stick, tiny head | Turn the head side-on, make it twice as big |
+| item:ruddle_pick | Ruddle pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:ruddle_arrow | Ruddle arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:greyvane_ore | Greyvane ore | 7 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_bar | Greyvane bar | 7 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_sword | Greyvane sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
 | item:greyvane_mace | Greyvane mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_helm | Greyvane helm | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_plate | Greyvane plate | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_greaves | Greyvane greaves | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_shield | Greyvane shield | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:greyvane_helm | Greyvane helm | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_plate | Greyvane plate | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_greaves | Greyvane greaves | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_shield | Greyvane shield | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:greyvane_axe | Greyvane axe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_pick | Greyvane pickaxe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:greyvane_arrow | Greyvane arrow | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_ore | Hushmetal ore | 7 | 8.5 | "Tap it. Nothing. It eats the sound." | Hold |
-| item:hush_bar | Hushmetal bar | 6 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_sword | Hushmetal sword | 6.5 | 6.5 | 30 items share 10 lines: "Quick and honest." three times | A third line each for hushmetal at least: it eats sound, so say so |
+| item:greyvane_pick | Greyvane pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:greyvane_arrow | Greyvane arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:hush_ore | Hushmetal ore | 7 | 9 | Colour and shape both change by metal | - |
+| item:hush_bar | Hushmetal bar | 6 | 9 | Colour and shape both change by metal | - |
+| item:hush_sword | Hushmetal sword | 6.5 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
 | item:hush_mace | Hushmetal mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_helm | Hushmetal helm | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_plate | Hushmetal plate | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_greaves | Hushmetal greaves | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_shield | Hushmetal shield | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:hush_helm | Hushmetal helm | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:hush_plate | Hushmetal plate | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:hush_greaves | Hushmetal greaves | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:hush_shield | Hushmetal shield | 6.5 | 9 | Colour and shape both change by metal | - |
 | item:hush_axe | Hushmetal axe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_pick | Hushmetal pickaxe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:hush_arrow | Hushmetal arrow | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:worn_axe | Worn axe | 7 | 7 | “Older than you. Then again, you cannot be sure.” Worn or held, a tool. 4 coins | Somebody in town has an opinion about it |
-| item:worn_pick | Worn pickaxe | 7 | 7 | “The handle remembers many hands.” Worn or held, a tool. 4 coins | Somebody in town has an opinion about it |
-| item:line_rod | Line rod | 7 | 7 | “A stick, a string and some patience.” A tool. 6 coins | Somebody in town has an opinion about it |
-| item:kite_rod | Kite rod | 7 | 7 | “The kite carries the hook out to the clouds.” A tool. 30 coins | Somebody in town has an opinion about it |
-| item:gale_rod | Gale rod | 7 | 7 | “Braced with greyvane. Does not mind a storm.” A tool. 160 coins | Somebody in town has an opinion about it |
-| item:council_blade | Cradle blade | 8 | 8 | “Council property. They will not want it back.” Worn or held, a quest wants it. 8 coins | Somebody in town has an opinion about it |
+| item:hush_pick | Hushmetal pickaxe | 6.5 | 9 | Colour and shape both change by metal | - |
+| item:hush_arrow | Hushmetal arrow | 6.5 | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:worn_axe | Worn axe | 7 | 6.5 | Same brown stick, tiny head | Turn the head side-on, make it twice as big |
+| item:worn_pick | Worn pickaxe | 7 | 9 | Colour and shape both change by metal | - |
+| item:line_rod | Line rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
+| item:kite_rod | Kite rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
+| item:gale_rod | Gale rod | 7 | 5 | Three thin brown sticks (ac_icons) | See weakest no. 7 |
+| item:council_blade | Cradle blade | 8 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
 | item:nobody_blade | Nobody’s Blade | 8.5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:ash_bow | Ash bow | 7 | 7 | “Creaks when it is thinking.” Worn or held, a quest wants it. 40 coins | Somebody in town has an opinion about it |
-| item:sway_bow | Swaybough bow | 7 | 7 | “It bends and bends and never breaks.” Worn or held. 220 coins | Somebody in town has an opinion about it |
-| item:horn_bow | Hornbeam bow | 7 | 7 | “Pulls like a stubborn door.” Worn or held. 420 coins | Somebody in town has an opinion about it |
-| item:wind_staff | Windfall staff | 7 | 7 | “A branch that fell on a wizard. He took it as a sign.” Worn or held, a quest wants it. 44 coins | Somebody in town has an opinion about it |
-| item:kite_staff | Kitestone staff | 7 | 7 | “It hums if you hold it wrong. It always hums.” Worn or held, a quest wants it. 300 coins | Somebody in town has an opinion about it |
+| item:ash_bow | Ash bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:sway_bow | Swaybough bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:horn_bow | Hornbeam bow | 7 | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:wind_staff | Windfall staff | 7 | 8 | Heads differ | - |
+| item:kite_staff | Kitestone staff | 7 | 8 | Heads differ | - |
 | item:mote | Air mote | 7 | 7 | “A pinch of bottled breeze. The Windfall staff burns these.” Fuels a staff. 3 coins | Somebody in town has an opinion about it |
 | item:ember_mote | Ember mote | 7 | 7 | “The last warm bit of a very old fire. The Kitestone staff burns these.” Fuels a staff. 5 coins | Somebody in town has an opinion about it |
-| item:larkhide_head | Larkhide cap | 6.5 | 6.5 | One line per set; the trousers "flap when excited" too | One line per piece |
-| item:larkhide_body | Larkhide jerkin | 6.5 | 6.5 | “Light enough to forget you have it on.” Worn or held, a quest wants it. 39 coins | Its own examine line |
-| item:larkhide_legs | Larkhide trousers | 6.5 | 6.5 | “Light enough to forget you have it on.” Worn or held. 28 coins | Its own examine line |
-| item:harrier_head | Harrier cap | 6.5 | 6.5 | “Stitched for people who prefer to be elsewhere.” Worn or held. 95 coins | Its own examine line |
-| item:harrier_body | Harrier jerkin | 6.5 | 6.5 | “Stitched for people who prefer to be elsewhere.” Worn or held. 209 coins | Its own examine line |
-| item:harrier_legs | Harrier trousers | 6.5 | 6.5 | “Stitched for people who prefer to be elsewhere.” Worn or held. 152 coins | Its own examine line |
-| item:kiteweave_head | Kiteweave hat | 6.5 | 6.5 | “Made of old kites. Flaps when excited.” Worn or held, a quest wants it. 18 coins | Its own examine line |
-| item:kiteweave_body | Kiteweave robe | 6.5 | 6.5 | “Made of old kites. Flaps when excited.” Worn or held, a quest wants it. 39 coins | Its own examine line |
-| item:kiteweave_legs | Kiteweave skirts | 6.5 | 6.5 | “Made of old kites. Flaps when excited.” Worn or held. 28 coins | Its own examine line |
-| item:duskweave_head | Duskweave hat | 6.5 | 6.5 | “Dyed with duskberry. Do not lick it.” Worn or held. 95 coins | Its own examine line |
-| item:duskweave_body | Duskweave robe | 6.5 | 6.5 | “Dyed with duskberry. Do not lick it.” Worn or held. 209 coins | Its own examine line |
-| item:duskweave_legs | Duskweave skirts | 6.5 | 6.5 | “Dyed with duskberry. Do not lick it.” Worn or held. 152 coins | Its own examine line |
+| item:larkhide_head | Larkhide cap | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:larkhide_body | Larkhide jerkin | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:larkhide_legs | Larkhide trousers | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:harrier_head | Harrier cap | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:harrier_body | Harrier jerkin | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:harrier_legs | Harrier trousers | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:kiteweave_head | Kiteweave hat | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:kiteweave_body | Kiteweave robe | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:kiteweave_legs | Kiteweave skirts | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:duskweave_head | Duskweave hat | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:duskweave_body | Duskweave robe | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
+| item:duskweave_legs | Duskweave skirts | 6.5 | 8.5 | Clear sets | Trousers are four recolours |
 | item:newcomer_tunic | Newcomer’s tunic | 7 | 7 | “Cut just as you drew it in the arrivals book.” Worn or held, a quest wants it. 2 coins | Somebody in town has an opinion about it |
-| item:landing_boots | Landing boots | 7 | 7 | “Thick soles, for people who arrive from above.” Worn or held. 14 coins | Somebody in town has an opinion about it |
-| item:strider_boots | Strider boots | 7 | 7 | “Your feet argue less.” Worn or held. 140 coins | Somebody in town has an opinion about it |
-| item:wool_cape | Wool cape | 7 | 7 | “Dramatic in a breeze. There is no breeze.” Worn or held. 22 coins | Somebody in town has an opinion about it |
-| item:patch_cape | Patchwork cape | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:night_cape | Nightblue cape | 7 | 7 | “The lining is the exact colour of the sky you fell from.” Worn or held. 240 coins | Somebody in town has an opinion about it |
-| item:poppy_cape | Poppy cape | 7 | 7 | “People will see you coming. That is the point.” Worn or held. 200 coins | Somebody in town has an opinion about it |
-| item:drown_cape | Drownlands cape | - | 8 | New. On Osric’s stall at 2,400 coins, with a talk about it | Something you can see happen when it is worn near water |
+| item:landing_boots | Landing boots | 7 | 9 | Capes recolours, but clean | - |
+| item:strider_boots | Strider boots | 7 | 9 | Capes recolours, but clean | - |
+| item:wool_cape | Wool cape | 7 | 9 | Capes recolours, but clean | - |
+| item:patch_cape | Patchwork cape | 7 | 9 | Capes recolours, but clean | - |
+| item:night_cape | Nightblue cape | 7 | 9 | Capes recolours, but clean | - |
+| item:poppy_cape | Poppy cape | 7 | 9 | Capes recolours, but clean | - |
+| item:drown_cape | Drownlands cape | - | 9 | Capes recolours, but clean | - |
 | item:bundle | Your bundle | - | 8 | New. Seen on the ground with its name, a clock in the quest box and an arrow | Play a real walk back to one under pressure |
-| item:miner_lamp | Lampcap | 8 | 8 | “Dorrit’s spare. The candle is real, so do not nod.” Worn or held, a quest wants it. 120 coins | Somebody in town has an opinion about it |
-| item:forager_hood | Sorrel’s hood | 6 | 6 | “Smells of soup, and of somewhere else.” Reads as a helmet; Worn or held, a quest wants it. 120 coins | Its own picture |
-| item:tatter_hat | Old Tatter’s hat | 8 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:twig_charm | Twig charm | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:nettle_charm | Nettle charm | 7 | 7 | “It stings whatever stings you.” Worn or held. 24 coins | Somebody in town has an opinion about it |
-| item:kitestone_charm | Kitestone ward | 7 | 7 | “Pulls gently upwards.” Worn or held. 60 coins | Somebody in town has an opinion about it |
-| item:honey_charm | Honeybulb charm | 7 | 7 | “Slowly mends you. Slowly attracts bees.” Worn or held. 90 coins | Somebody in town has an opinion about it |
-| item:hum_charm | Hum charm | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:salt_charm | Cloudsalt ward | 7 | 7 | “Tastes of the sky.” Worn or held. 260 coins | Somebody in town has an opinion about it |
-| item:lily_charm | Sorrow charm | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
-| item:sky_charm | Skyglass ward | 7 | 7 | “Look through it and the stars are closer.” Worn or held. 700 coins | Somebody in town has an opinion about it |
-| item:beam_log | Whitebeam log | 7 | 7 | “Pale, plain and everywhere.” Made into 4 things, a quest wants it. 4 coins | Somebody in town has an opinion about it |
-| item:gale_log | Gale ash log | 7 | 7 | “Straight grained. Snaps if you insult it.” Made into 1 things, a quest wants it. 8 coins | Somebody in town has an opinion about it |
-| item:sway_log | Swaybough log | 7 | 7 | “Bends like it is bowing to you.” A quest wants it. 14 coins | Somebody in town has an opinion about it |
-| item:horn_log | Hornbeam log | 5 | 5 | “Blunts axes for fun.” No use at all but selling. 18 coins | A real use |
-| item:copper_log | Copperleaf log | 5 | 5 | “Warm to the touch, even in snow.” No use at all but selling. 30 coins | A real use |
-| item:thunder_log | Thunder oak log | 5 | 5 | “Struck by lightning so often it stopped noticing.” No use at all but selling. 46 coins | A real use |
-| item:sky_log | Skyroot log | 5 | 5 | “Its roots grow up. Nobody has asked it why.” No use at all but selling. 70 coins | A real use |
+| item:miner_lamp | Lampcap | 8 | 9 | Capes recolours, but clean | - |
+| item:forager_hood | Sorrel’s hood | 6 | 9 | Capes recolours, but clean | - |
+| item:tatter_hat | Old Tatter’s hat | 8 | 9 | Capes recolours, but clean | - |
+| item:twig_charm | Twig charm | 7 | 9 | Nine different pendants | - |
+| item:nettle_charm | Nettle charm | 7 | 9 | Nine different pendants | - |
+| item:kitestone_charm | Kitestone ward | 7 | 9 | Nine different pendants | - |
+| item:honey_charm | Honeybulb charm | 7 | 9 | Nine different pendants | - |
+| item:hum_charm | Hum charm | 7 | 9 | Nine different pendants | - |
+| item:salt_charm | Cloudsalt ward | 7 | 9 | Nine different pendants | - |
+| item:lily_charm | Sorrow charm | 7 | 9 | Nine different pendants | - |
+| item:sky_charm | Skyglass ward | 7 | 9 | Nine different pendants | - |
+| item:beam_log | Whitebeam log | 7 | 9 | Seven different barks | - |
+| item:gale_log | Gale ash log | 7 | 9 | Seven different barks | - |
+| item:sway_log | Swaybough log | 7 | 9 | Seven different barks | - |
+| item:horn_log | Hornbeam log | 5 | 9 | Seven different barks | - |
+| item:copper_log | Copperleaf log | 5 | 9 | Seven different barks | - |
+| item:thunder_log | Thunder oak log | 5 | 9 | Seven different barks | - |
+| item:sky_log | Skyroot log | 5 | 9 | Seven different barks | - |
 | item:kitestone | Kitestone | 7 | 7 | “Lighter than it should be.” Made into 2 things, a quest wants it. 12 coins | Somebody in town has an opinion about it |
 | item:hum_quartz | Hum quartz | 7 | 7 | “Hold it to your ear. Somebody is muttering.” Made into 2 things. 34 coins | Somebody in town has an opinion about it |
 | item:cloudsalt | Cloudsalt | 7 | 7 | “Clouds, once they settle down.” Made into 2 things. 28 coins | Somebody in town has an opinion about it |
@@ -363,19 +363,19 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | item:straw | Enchanted straw | 4 | 4 | “Still trying to walk off.” Nearly the same as barley; No use at all but selling. 6 coins | Its own picture, a real use |
 | item:hide | Hog bristle | 5 | 5 | “Used for brushes, and for regrets.” No use at all but selling. 9 coins | A real use |
 | item:gloam | Gloam dust | 4 | 4 | “What is left when a shadow gives up.” Same picture as an air mote; No use at all but selling. 10 coins | Its own picture, a real use |
-| item:raw_sprat | Raw cistern sprat | 7 | 7 | “Small, grey and resigned.” Made into 1 things. 2 coins | Somebody in town has an opinion about it |
+| item:raw_sprat | Raw cistern sprat | 7 | 9 | Outline changes each time | - |
 | item:sprat | Cistern sprat | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_minnow | Raw wisp minnow | 7 | 7 | “Mostly fog, with a face.” Made into 1 things. 5 coins | Somebody in town has an opinion about it |
+| item:raw_minnow | Raw wisp minnow | 7 | 9 | Outline changes each time | - |
 | item:minnow | Wisp minnow | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_herring | Raw drift herring | 7 | 7 | “Swims in shoals above the barley.” Made into 1 things. 9 coins | Somebody in town has an opinion about it |
+| item:raw_herring | Raw drift herring | 7 | 9 | Outline changes each time | - |
 | item:herring | Drift herring | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_skate | Raw cloud skate | 6 | 6 | “Flat, so the wind goes over it.” Drawn as a purple brick; Made into 2 things. 20 coins | Its own picture |
+| item:raw_skate | Raw cloud skate | 6 | 9 | Outline changes each time | - |
 | item:skate | Cloud skate | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_eel | Raw lantern eel | 7 | 7 | “Lights up when it is embarrassed.” Made into 1 things. 34 coins | Somebody in town has an opinion about it |
+| item:raw_eel | Raw lantern eel | 7 | 9 | Outline changes each time | - |
 | item:eel | Lantern eel | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_pike | Raw gale pike | 7 | 7 | “Bites kites in half.” Made into 1 things. 52 coins | Somebody in town has an opinion about it |
+| item:raw_pike | Raw gale pike | 7 | 9 | Outline changes each time | - |
 | item:pike | Gale pike | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
-| item:raw_moonfin | Raw moonfin | 7 | 7 | “Only seen when the moon looks away.” Made into 1 things. 85 coins | Somebody in town has an opinion about it |
+| item:raw_moonfin | Raw moonfin | 7 | 9 | Outline changes each time | - |
 | item:moonfin | Moonfin | 6 | 5 | All seven: "Cooked just right. Heals N." The raw ones are delightful ("Mostly fog, with a face.") | Seven short jokes |
 | item:burnt | Burnt offering | 6 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
 | item:bread | Flatbread | 6 | 6 | “Flat on purpose. Heals 5.” Same picture as honey cake; Eaten. 7 coins | Its own picture |
@@ -389,7 +389,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | item:straw_heart | Straw heart | 5 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
 | item:kite_ribbon | Lost kite ribbon | 5 | 5 | “Somebody’s name is written on it, smudged.” Drawn as a coil of rope; Rare, but only good for selling. 45 coins | Its own picture, something to do with it that you would tell a friend about |
 | item:hum_note | Hum rubbing | 7 | 7 | “A rubbing of the carving in the sealed seam.” A quest wants it | Somebody in town has an opinion about it |
-| item:star_blank | Unfinished sword | 7 | 7 | “Bram has dusted it every day for forty years.” A quest wants it | Somebody in town has an opinion about it |
+| item:star_blank | Unfinished sword | 7 | 7 | Greyvane, Cradle and unfinished sword are nearly one picture | Different guards; unfinished one with no grip |
 | item:hot_blank | Glowing sword | 7 | 7 | “White hot. Get it to the anvil!” A quest wants it | Somebody in town has an opinion about it |
 | item:drawn_blank | Shaped sword | 7 | 7 | “Shaped and still hot. Quench it!” A quest wants it | Somebody in town has an opinion about it |
 | item:memory_soup | Memory soup | 6 | 6 | “Do not drink it. You have little enough to remember.” Same bowl as three others; A quest wants it | Its own picture |
@@ -397,11 +397,11 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | item:hum_core | Tuned quartz | 6 | 6 | “Dorrit tuned it by shouting at it.” Same as plain hum quartz; A quest wants it | Its own picture |
 | item:cell_key | Humming key | 7 | 7 | “It pulls towards the guardhouse.” A quest wants it | Somebody in town has an opinion about it |
 | item:page_scrap | Scrap of a page | 6 | 6 | Quotes words the quest scrap does not contain | Same words |
-| item:copper_bow | Copperleaf bow | - | 6 | New. “The string sings a little flat. It says that is the arrow’s fault.” | Not judged by fresh eyes yet |
-| item:thunder_bow | Thunder bow | - | 6 | New. “You hear it a moment after you see it.” | Not judged by fresh eyes yet |
-| item:sky_staff | Skyroot staff | - | 6 | New. “Let go, and it falls up. Hold on to it.” | Not judged by fresh eyes yet |
-| item:gloam_arrow | Gloam arrow | - | 6 | New. “Very quiet. It goes round armour rather than through it.” | Not judged by fresh eyes yet |
-| item:hook_arrow | Hook arrow | - | 6 | New. “Twine on one end, regret on the other. Whatever it hits comes on slower.” | Not judged by fresh eyes yet |
+| item:copper_bow | Copperleaf bow | - | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:thunder_bow | Thunder bow | - | 6 | Thin bent sticks, string invisible, look like twigs | See weakest no. 7 |
+| item:sky_staff | Skyroot staff | - | 8 | Heads differ | - |
+| item:gloam_arrow | Gloam arrow | - | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
+| item:hook_arrow | Hook arrow | - | 6.5 | Only the tip's few dots change | Fat coloured head and matching feathers |
 | item:stillpear | Stillpear | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 | item:peartart | Pear tart | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 
@@ -420,7 +420,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | shop:veg | Barrow’s Barrow | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 | shop:cloth | Weft’s Cloth | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:fish | Low Tide Fish | 6.5 | 6.5 | 7 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:cart | Anything, Once | 7.5 | 7.5 | 16 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:cart | Anything, Once | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
 | shop:armour | Dent and Daughters | 6.5 | 6.5 | 10 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:ship | The Becalmed Ship | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:pie | Suet’s Pies | 6.5 | 6.5 | 5 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
@@ -617,56 +617,56 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| area:The Vault | The Vault | 7 | 7 | Chequered floor. | Fine |
-| area:The Records House | The Records House | 7 | 7 | Ladders, scrolls. | One readable record |
-| area:The Landing House | The Landing House | 8 | 8 | The haystack, the breakfast table, the scratched names. | Fine |
-| area:The Bird Tower | The Bird Tower | 8 | 8 | Purple, round windows, folded birds. | Fine |
-| area:Pond Camp | Pond Camp | 7 | 7 | Pond and trees. | Fine |
-| area:The Kitchen Garden | The Kitchen Garden | 7 | 7 | Cheerful. | Fine |
+| area:The Vault | The Vault | 7 | 8.5 | Blue runner, vault door, chests, symmetrical and grand (ac_c4) | More stacked wealth |
+| area:The Records House | The Records House | 7 | 7.5 | Good desk and shelves, but furniture hugs the walls round a big bare floor (ac_c2) | Reading tables, stacks and a queue rail in the middle |
+| area:The Landing House | The Landing House | 8 | 9 | Hay heap, banners, hearth, Hobb: one instantly readable opening set (ac_fall1-4) | You stand with your feet inside the hay after landing; move the standing spot one tile out |
+| area:The Bird Tower | The Bird Tower | 8 | 8.5 | Purple round windows, crystal ball, scope: clearly a mage's (ac_c8) | Nests or birds inside |
+| area:Pond Camp | Pond Camp | 7 | 7.5 | Pretty, but the pond is a flat sheet with a straight-cut edge (ac_c13) | See weakest no. 2 |
+| area:The Kitchen Garden | The Kitchen Garden | 7 | 8 | Chequered floor, range, hedged veg plot with scarecrow (ac_c3, ac_c7) | The tables are tiny discs on posts; one big scrubbed work table |
 | area:The Council Circle | The Council Circle | 8 | 8 | The farewell. | Fine |
-| area:Newcomers’ Green | Newcomers’ Green | 7 | 7 | People who never left. | More cottages than people: show it |
-| area:The Old Workings | The Old Workings | 7 | 7 | Warm torches, purple rock. | Older marks on the walls |
-| area:The Rat Pit | The Rat Pit | 7.5 | 7.5 | Golden straw, purple rats. | Fine |
-| area:The Whisper Woods | The Whisper Woods | 7.5 | 7.5 | Seven kinds of tree, the bowing willows glow. | Something in there that whispers |
+| area:Newcomers’ Green | Newcomers’ Green | 7 | 8 | Beds, bunting, well, cat (ac_c9) | More personal litter by each bed |
+| area:The Old Workings | The Old Workings | 7 | 7.5 | Lovely orange forge light; walls are paper-flat folded sheets (ac_c11, ac_c17) | Real rock forms |
+| area:The Rat Pit | The Rat Pit | 7.5 | 7.5 | Lovely orange forge light; walls are paper-flat folded sheets (ac_c11, ac_c17) | Real rock forms |
+| area:The Whisper Woods | The Whisper Woods | 7.5 | 8.5 | Thick canopy, glowing split trunks, moody at night (ac_H_nw) | Forest floor needs roots, ferns, fallen trees |
 | area:Cloud’s Edge | Cloud’s Edge | 8 | 8 | Fishing off the end of the world. | A windy story of its own |
-| area:The West End | The West End | 6.5 | 6.5 | Kite loft, stables, tannery. Pleasant. | A reason to come |
-| area:The Heath | The Heath | 6 | 6 | Hogs, a wrecked weather station with a great log book. Otherwise bare. | More of the station’s story on the ground |
-| area:The Old Town | The Old Town | 8 | 8 | The market is crowded and colourful. | People talking to each other |
-| area:Sorrel’s Meadow | Sorrel’s Meadow | 7 | 7 | Flowers, sheep, Sorrel’s cauldron. | Fine |
-| area:The Water Gate road | The Water Gate road | 6.5 | 6.5 | A great gate behind you, a bridge ahead. The knock is good. | Something happens here now and then |
-| area:Stillwind Quarry | Stillwind Quarry | 8 | 8 | Best training spot to look at. | Old workers’ marks |
-| area:The Downs | The Downs | 7.5 | 7.5 | Rich rocks and mossy giants. | Fine |
-| area:Mill Hill | Mill Hill | 8 | 8 | The mill turns after you mend it. | Fine |
-| area:The Harbour | The Harbour | 7 | 7 | Boats in a dry river. Funny once. | Sailors with foreign stories |
-| area:High Town | High Town | 8 | 8 | The vane and the Weather House. | Fine |
-| area:Southbank | Southbank | 6.5 | 6.5 | Lots of doors, few reasons. | Every house tells you who lives there |
-| area:The Barley Fields | The Barley Fields | 7.5 | 7.5 | Golden, busy. | Fine |
-| area:The Far Orchard | The Far Orchard | 5 | 8.5 | Neat rows, scarecrow, leaning tree, "OI! ...Oh, go ON, then." | Canopy hides you and the creatures |
-| area:The Walled Patch | The Walled Patch | 7.5 | 7.5 | Old Tatter’s arena. | Fine |
-| area:The Sinkhole | The Sinkhole | 7.5 | 7.5 | Shafts of light, sulking driplings, a painting. | Lost things that belonged to people you know |
+| area:The West End | The West End | 6.5 | 7.5 | Pleasant lane, but the plainest district: two houses, a tree, long lawns (ac_t5) | Front gardens, washing, a landmark of its own |
+| area:The Heath | The Heath | 6 | 8.5 | Autumn trees, cliff edge, ruined weather station with bed and window still standing (ac_v5) | Nothing big |
+| area:The Old Town | The Old Town | 8 | 9.5 | Dense, colourful, busy market; you can name each stall from its awning (ac_t0, ac_t1) | Repeated roof patchwork |
+| area:Sorrel’s Meadow | Sorrel’s Meadow | 7 | 9 | Herb garden with distinct flowers, cauldron, sheep, pond (ac_v6, ac_y2) | - |
+| area:The Water Gate road | The Water Gate road | 6.5 | 9.5 | Broken bridge, blue gate, chasm of cloud (ac_x6) | Nothing big |
+| area:Stillwind Quarry | Stillwind Quarry | 8 | 7.5 | Every ore readable at a glance, but it is a flat paved oval, not a quarry (ac_u5) | Cut terraces, a face, a crane, spoil heaps |
+| area:The Downs | The Downs | 7.5 | 7.5 | Fine hills and pines, few made features (ac_u6, ac_r5) | One landmark on the skyline |
+| area:Mill Hill | Mill Hill | 8 | 8 | The mill reads from far off (ac_r8) | Mill stump is very plain close up |
+| area:The Harbour | The Harbour | 7 | 9 | Jetties and skiffs over cloud: the most original view in the game (ac_t8) | Bigger ship silhouette at the end |
+| area:High Town | High Town | 8 | 9 | Great Vane, statues, clipped trees, gold dome: a strong landmark square (ac_t3, ac_t4) | Side lawns are blank |
+| area:Southbank | Southbank | 6.5 | 8 | Trade yards are clear; wide empty grass between them (ac_t7) | Yard clutter outside each door |
+| area:The Barley Fields | The Barley Fields | 7.5 | 9 | Wavy furrows, giant mice, red barn, wall behind (ac_u2) | Barley is one flat yellow |
+| area:The Far Orchard | The Far Orchard | 5 | 8.5 | White-limed trunks, crates, ladder, hives, big farmhouse (ac_u3) | More visible fruit |
+| area:The Walled Patch | The Walled Patch | 7.5 | 8.5 | Empty post and a walking scarecrow behind a low wall (ac_x1) | Crows, dead stalks on the bare soil |
+| area:The Sinkhole | The Sinkhole | 7.5 | 6 | Block-paved flat walls, green chips, holes to navy (ac_u7, ac_u8) | See weakest no. 1 |
 
 ### Buildings and rooms (68)
 **Theirs:** Few, but each one is for something, and small oddities reward nosing about.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| house:c_landing | The Landing House | 8 | 8 | Haystack, long table, armour. | Fine |
-| house:c_kitchen | Marl’s kitchen | 7 | 7 | Clean, tiled, a bit empty. | Steam and mess |
-| house:c_records | The Records House | 7 | 7 | Shelves of scrolls. | A record you can read |
-| house:c_vault | The Vault | 7.5 | 7.5 | Grand. | Fine |
-| house:c_tower | The Bird Tower | 8 | 8 | Crystal ball, telescope, purple. | Fine |
-| house:c_cot1 | Newcomers’ cottage | 5.5 | 5.5 | Two beds and a drawer. | Signs that people stopped waiting |
+| house:c_landing | The Landing House | 8 | 9 | Hay heap, banners, hearth, Hobb: one instantly readable opening set (ac_fall1-4) | You stand with your feet inside the hay after landing; move the standing spot one tile out |
+| house:c_kitchen | Marl’s kitchen | 7 | 8 | Chequered floor, range, hedged veg plot with scarecrow (ac_c3, ac_c7) | The tables are tiny discs on posts; one big scrubbed work table |
+| house:c_records | The Records House | 7 | 7.5 | Good desk and shelves, but furniture hugs the walls round a big bare floor (ac_c2) | Reading tables, stacks and a queue rail in the middle |
+| house:c_vault | The Vault | 7.5 | 8.5 | Blue runner, vault door, chests, symmetrical and grand (ac_c4) | More stacked wealth |
+| house:c_tower | The Bird Tower | 8 | 8.5 | Purple round windows, crystal ball, scope: clearly a mage's (ac_c8) | Nests or birds inside |
+| house:c_cot1 | Newcomers’ cottage | 5.5 | 8 | Beds, bunting, well, cat (ac_c9) | More personal litter by each bed |
 | house:c_cot2 | Newcomers’ cottage | 5.5 | 5.5 | Two beds and a drawer. | Signs that people stopped waiting |
 | house:c_cot3 | The Second Pillow | 6 | 6 | A counter. | Fine |
-| house:w_inn | The Last Landing | 7 | 7 | Range, bar, clock, one table. Half the floor is empty. | A full bar at night, a corner somebody always sits in |
-| house:w_general | Hask’s Honest Goods | 7 | 7 | Shelves, sacks, Corvin in a top hat. | Impossible bargains with labels |
-| house:w_bank | Stillwind Bank | 7.5 | 7.5 | Vault door, chests, chequered floor. | The humming box is visible |
-| house:w_smithy | Tuck’s Smithy | 8 | 8 | Furnace, anvil, trough, order book, the sword. | Fine |
-| house:w_tools | Tooke’s Tools | 6.5 | 6.5 | Tidy shop. | Failed inventions on the wall |
-| house:w_clothes | Stitch and Sons | 7.5 | 7.5 | Mirror, loom, dummies. | Fine |
-| house:w_guard | Guardhouse | 6.5 | 6.5 | Very bare. The strange door is hidden under a tiny rug. | Something that says a guard sits here every night, listening |
-| house:w_hut | Sorrel’s hut | 6.5 | 6.5 | A cottage with a pot plant. Nothing says herbs, soup or Sorrel. | Hanging herbs, jars, nine chairs |
-| house:w_chapel | The Still Chapel | 6.5 | 6.5 | Handsome glass, six pews, nothing to read. | A hymn book with its last line torn out |
+| house:w_inn | The Last Landing | 7 | 5.5 | The town's main inn has two small tables, one chair, loose stools, no casks, half bare floor; guests sit on air at night (ac_i_inn, ac_z) | See weakest no. 3 |
+| house:w_general | Hask’s Honest Goods | 7 | 7.5 | Counter, rope, sack, but generic shelves (ac_i_gen) | Hask's fake stars on show |
+| house:w_bank | Stillwind Bank | 7.5 | 8.5 | Vault door, desk, candles, chequer floor (ac_i_bank) | - |
+| house:w_smithy | Tuck’s Smithy | 8 | 6 | Woodpile, broom, glass-topped box, furnace jammed in the front corner; no wall of tools (ac_i_smith) | See weakest no. 4 |
+| house:w_tools | Tooke’s Tools | 6.5 | 7 | Weapon rack and shelves; no tools on show beyond that (ac_i_tools) | Tool wall, handles in a barrel |
+| house:w_clothes | Stitch and Sons | 7.5 | 8 | Loom, mirror, hats, dummy (ac_i_cloth) | The dummy wears plate armour; dress it in cloth |
+| house:w_guard | Guardhouse | 6.5 | 7 | Armour, banner, bench, small and sparse (ac_i_guard) | Table with cards, spears |
+| house:w_hut | Sorrel’s hut | 6.5 | 8 | Green bed, pots, broom (ac_i_hut) | Hanging herbs from beams |
+| house:w_chapel | The Still Chapel | 6.5 | 9 | Coloured glass, pews, purple runner (ac_i_chap) | Candle light on the floor |
 | house:w_cottage | Crumb cottage | 6 | 6 | Bed, drawers, fire, rug. | Something only this person would own |
 | house:w_cottage2 | Fenn cottage | 6 | 6 | Bed, drawers, fire, rug. | Something only this person would own |
 | house:w_bows | The Long Shot | 6.5 | 6.5 | Target, racks. | A trophy with a lie on its label |
@@ -675,108 +675,108 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | house:w_verger | Penn cottage | 5.5 | 5.5 | Bed, basket, stove sunk into the front wall. | Something only this person would own |
 | house:w_moss | Moss cottage | 5 | 5 | Nearly empty: a bed or drawers, a table, and a stove half inside the front wall. | Furnish it, and say who lives here |
 | house:w_harrow | Harrow cottage | 5 | 5 | Nearly empty: a bed or drawers, a table, and a stove half inside the front wall. | Furnish it, and say who lives here |
-| house:w_weather | The Weather House | 8 | 8 | Orrery, pillars, blue carpet. Best room in town. | Fine |
+| house:w_weather | The Weather House | 8 | 9.5 | Columns, orrery, star maps, globes: best room in the game (ac_i_weath, ac_w3) | - |
 | house:w_weatherw | Office of Wind | 6 | 6 | Exact twins: Wind and Rain have the same room. | One bone dry and one dripping |
 | house:w_weathere | Office of Rain (and Drizzle) | 6 | 6 | Exact twins: Wind and Rain have the same room. | One bone dry and one dripping |
 | house:w_towerw | West Weather Tower | 5.5 | 5.5 | Exact twins, two bookcases each. | A telescope pointing somewhere worrying |
 | house:w_towere | East Weather Tower | 5.5 | 5.5 | Exact twins, two bookcases each. | A telescope pointing somewhere worrying |
-| house:w_library | The Unfinished Library | 7 | 7 | Full of shelves, one readable page. | A dozen things to read |
-| house:w_museum | The House of Fallen Things | 7.5 | 7.5 | Six labelled cases. | Cases that change as you find things |
-| house:w_trades | The Trades Hall | 7.5 | 7.5 | Loom, rope, banners: every trade in one hall. | Fine |
-| house:w_becalmed | The Becalmed Ship | 5 | 5 | Meant to be a ship run aground. It is an ordinary bar with round-edged tables. | A mast through the roof, a wheel, hammocks, a sloping floor |
-| house:w_armoury | Dent and Daughters | 6 | 6 | Bare stone, one rack, one suit. | Dented things with stories |
+| house:w_library | The Unfinished Library | 7 | 9 | Free-standing stacks, papers on the floor, ladder, globes (ac_i_lib, ac_r6) | Show "unfinished": bare rafters, a missing shelf |
+| house:w_museum | The House of Fallen Things | 7.5 | 8.5 | Five lit cases round a rug (ac_i_mus) | Case contents too small to read |
+| house:w_trades | The Trades Hall | 7.5 | 8 | Loom, bench, long table, guild banners (ac_i_trad) | - |
+| house:w_becalmed | The Becalmed Ship | 5 | 9 | Figurehead, wheel, plank walls (ac_i_bec, ac_r7) | - |
+| house:w_armoury | Dent and Daughters | 6 | 7.5 | Dented helmets are a nice joke; rest thin (ac_i_arm) | A real display of armour |
 | house:w_bank2 | Stillwind Bank, Smaller Branch | 7 | 7 | Smaller vault. | Fine |
-| house:w_clock | The Clockmaker’s | 4.5 | 4.5 | The clockmaker’s has no clocks in it at all. | Clocks everywhere, all stopped at the same minute |
-| house:w_bank_a | Number 1, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
+| house:w_clock | The Clockmaker’s | 4.5 | 6.5 | The clocks hang on a side wall, seen edge-on, and float when that wall fades (ac_i_clk, ac_q_ambrose) | Put them on the back wall |
+| house:w_bank_a | Number 1, Riverside | 5.5 | 8 | Each has its own oddity: umbrellas and marbles, jars of rain, giant hens, nets, globe and bunks (ac_i4) | All share one layout: corner bed, rug, round table, two stools |
 | house:w_bank_b | Number 2, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
-| house:w_bank_c | Number 3, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
+| house:w_bank_c | Number 3, Riverside | 5.5 | 8 | Each has its own oddity: umbrellas and marbles, jars of rain, giant hens, nets, globe and bunks (ac_i4) | All share one layout: corner bed, rug, round table, two stools |
 | house:w_bank_d | Number 4, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
 | house:w_bank_e | Number 5, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
 | house:w_bank_f | Number 7, Riverside | 5.5 | 5.5 | Riverside row: the same bed, fire, rug and table in six colours. | Each one tells you who lives there |
-| house:w_barracks | The Wall Watch | 5.5 | 5.5 | An empty stone room with a suit of armour. | Bunks, a rota, a card game |
-| house:w_candle | Wax and Wane | 5 | 5 | A candlemaker’s with no candles. | Candles, wax, a smell in the text |
+| house:w_barracks | The Wall Watch | 5.5 | 6.5 | One bunk, one rack, large bare floor (ac_k_f) | Three more bunks, table, boots, kit |
+| house:w_candle | Wax and Wane | 5 | 7 | One dipping rack, tiny room (ac_j_cand) | Lit candles everywhere |
 | house:w_gardener | The Gardener’s Lodge | 5.5 | 5.5 | A cottage. | Seeds, a prize marrow |
-| house:w_wares | Warehouse One | 6 | 6 | Crates and sacks. The joke is on the sign (there is no Two). | A crate addressed to Warehouse Two |
+| house:w_wares | Warehouse One | 6 | 5.5 | One big crate in an empty hall (ac_k_h) | Fill it, stacked to the ceiling |
 | house:w_wares2 | Warehouse Three (There Is No Two) | 6 | 6 | Crates and sacks. The joke is on the sign (there is no Two). | A crate addressed to Warehouse Two |
-| house:w_drydock | The Dry Dock | 4.5 | 4.5 | A dry dock with no boat: it is a second bar. | A half-mended hull |
-| house:w_ropes | The Loose End | 7.5 | 7.5 | A real ropewalk down the middle. | Fine |
-| house:w_foundry | Cinder Yard | 7 | 7 | Big furnace. | Fine |
-| house:w_dyer | Madder and Woad | 7.5 | 7.5 | Vats of colour. | Fine |
-| house:w_net_a | Netmender’s cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
+| house:w_drydock | The Dry Dock | 4.5 | 9 | Kegs, big fish, tables, chairs: this is what an inn should look like (ac_j_dry) | - |
+| house:w_ropes | The Loose End | 7.5 | 9 | A full rope-walk down the room (ac_t7) | - |
+| house:w_foundry | Cinder Yard | 7 | 7.5 | Furnace, bars, sheeted lump (ac_j_fnd) | Glow and soot |
+| house:w_dyer | Madder and Woad | 7.5 | 7 | Vats and hung cloth are lovely; a workbench stands across both vats (ac_j_dye) | Slide the bench two tiles |
+| house:w_net_a | Netmender’s cottage | 5.5 | 8 | Each has its own oddity: umbrellas and marbles, jars of rain, giant hens, nets, globe and bunks (ac_i4) | All share one layout: corner bed, rug, round table, two stools |
 | house:w_net_b | Tar cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
 | house:w_net_c | Barnacle cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
-| house:w_net_d | The Lodgers | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
+| house:w_net_d | The Lodgers | 5.5 | 8 | Each has its own oddity: umbrellas and marbles, jars of rain, giant hens, nets, globe and bunks (ac_i4) | All share one layout: corner bed, rug, round table, two stools |
 | house:w_net_e | Low cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
-| house:w_cook2 | The Fry House | 6.5 | 6.5 | Ovens and a tiled floor. | Trays of things |
-| house:w_west_a | Thimble cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
+| house:w_cook2 | The Fry House | 6.5 | 5.5 | A painted wagon is parked through its front corner (ac_j_cook) | Move the wagon; add fryers |
+| house:w_west_a | Thimble cottage | 5.5 | 8 | Each has its own oddity: umbrellas and marbles, jars of rain, giant hens, nets, globe and bunks (ac_i4) | All share one layout: corner bed, rug, round table, two stools |
 | house:w_west_b | Pocket cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
-| house:w_west_c | The Kite Loft | 4.5 | 4.5 | The kite loft has no kites in it. | Kites hung from every beam |
+| house:w_west_c | The Kite Loft | 4.5 | 8 | Kites on the wall, one half built (ac_j_loft) | A loft's worth of kites, not four |
 | house:w_west_d | Dumpling cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
 | house:w_west_e | Long cottage | 5.5 | 5.5 | Bed, fire, rug, table again. | Each one tells you who lives there |
-| house:w_stables | Plod’s Stables | 5.5 | 5.5 | Straw and no animal. | Somebody in the stall |
+| house:w_stables | Plod’s Stables | 5.5 | 7.5 | Straw, saddles, ladder; no stalls (the "no horses" joke needs empty stalls) (ac_j_plod) | Three stalls with name plates |
 | house:w_tannery | Hyde and Seeker | 5 | 5 | A tannery with no hides. | Hides on frames, and use for hog bristle |
-| house:w_bakery | The Second Oven | 6.5 | 6.5 | Ovens and a tiled floor. | Trays of things |
+| house:w_bakery | The Second Oven | 6.5 | 8 | Loaded bread rack, brick oven (ac_j_bak) | Weapon rack in a bakery: remove |
 | house:w_barn | Stook’s barn | 7 | 7 | Straw, bales. | Fine |
-| house:w_farmhouse | Harrowgate Farm | 5 | 5 | Nearly empty: a bed or drawers, a table, and a stove half inside the front wall. | Furnish it, and say who lives here |
+| house:w_farmhouse | Harrowgate Farm | 5 | 7.5 | Cosy but generic (ac_k_g) | Pears, crocks, muddy boots |
 
 ### Scenery and furniture (98)
 **Theirs:** Simple shapes you can name at once. Every one of them answers when you examine it.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| decor:altar | altar | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:armour | armour | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:banner | banner | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:barrel | barrel | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:altar | altar | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:armour | armour | 5.5 | 7 | Good, but the same white stand is in the tailor's, both smithies, guardhouse and museum | Per-room versions |
+| decor:banner | banner | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:barrel | barrel | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:basket | basket | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:bed | bed | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:bench | bench | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bed | bed | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:bench | bench | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:bigtree | bigtree | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:bones | bones | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:bookcase | bookcase | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bookcase | bookcase | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:bookpile | bookpile | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:boulder | boulder | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:bridge | bridge | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bridge | bridge | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:broom | broom | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:bunting | bunting | 6.5 | 6.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bunting | bunting | 6.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:bush | bush | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:candles | candles | 5.5 | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
-| decor:cart | cart | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:cart | cart | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:chair | chair | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:clock | clock | 6 | 6 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:clock | clock | 6 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:coil | coil | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:column | column | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:column | column | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:counterlong | counterlong | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:crane | crane | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:crate | crate | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
+| decor:crate | crate | 5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:crystalball | crystalball | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:crystals | crystals | 6.5 | 6.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:deadlog | deadlog | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:desk | desk | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:desk | desk | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:dresser | dresser | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:fireplace | fireplace | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:fireplace | fireplace | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:flower | flower | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
 | decor:fountain | fountain | 6 | 6 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:fpost | fpost | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:gatehouse | gatehouse | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:globe | globe | 7 | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
+| decor:fpost | fpost | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:gatehouse | gatehouse | 7 | 9 | Clear, characterful, right size | Small polish |
+| decor:globe | globe | 7 | 9 | Clear, characterful, right size | Small polish |
 | decor:handloom | handloom | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:hanging | hanging | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:hatstand | hatstand | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:hay | hay | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:haystack | haystack | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:hay | hay | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:haystack | haystack | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:hedge | hedge | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
 | decor:hurdle | hurdle | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:kitefly | kitefly | 7 | 7 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:ladderlean | ladderlean | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:lamp | lamp | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:lamp | lamp | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:longtable | longtable | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:minecart | minecart | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:mushrooms | mushrooms | 6.5 | 6.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:nets | nets | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:orrery | orrery | 7 | 7 | Lovely model. | A dry line when you look at it |
+| decor:orrery | orrery | 7 | 9 | Clear, characterful, right size | Small polish |
 | decor:papers | papers | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:pew | pew | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:pew | pew | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:plantpot | plantpot | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:post | post | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:pots | pots | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
@@ -784,10 +784,10 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:rack | rack | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:rail | rail | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:rails | rails | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rampart | rampart | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:rampart | rampart | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:reeds | reeds | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:ropecoil | ropecoil | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:ropewalk | ropewalk | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:ropewalk | ropewalk | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:ropewall | ropewall | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:rowboat | rowboat | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:rug | rug | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
@@ -797,25 +797,25 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:scarecrow | scarecrow | 5.5 | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
 | decor:scope | scope | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:scrolls | scrolls | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:shelf | shelf | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:sidetable | sidetable | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:shelf | shelf | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:sidetable | sidetable | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
 | decor:sink | sink | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:skiff | skiff | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:skymap | skymap | 7 | 7 | Lovely model. | A dry line when you look at it |
+| decor:skymap | skymap | 7 | 9 | Clear, characterful, right size | Small polish |
 | decor:stalagmite | stalagmite | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:statue | statue | 6 | 6 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:stool | stool | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:statue | statue | 6 | 9 | Clear, characterful, right size | Small polish |
+| decor:stool | stool | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
 | decor:strawbits | strawbits | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:table | table | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:table | table | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
 | decor:target | target | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:topiary | topiary | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:torch | torch | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:topiary | topiary | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:torch | torch | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:vat | vat | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:vaultdoor | vaultdoor | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:veg | veg | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:wagon | wagon | 7 | 7 | Lovely model. | A dry line when you look at it |
+| decor:wagon | wagon | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:wall | wall | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:walltower | walltower | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:walltower | walltower | 5.5 | 9 | Clear, characterful, right size | Small polish |
 | decor:washing | washing | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:washstand | washstand | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
 | decor:weave | weave | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
@@ -832,8 +832,8 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:rockout | rockout | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:trough | trough | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:hearth | hearth | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:mirror | mirror | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:loom | loom | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
+| decor:mirror | mirror | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:loom | loom | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:millstone | millstone | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:chest | chest | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:counter | counter | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
@@ -858,63 +858,63 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:ladderup | ladderup | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:hoard | hoard | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:hoardopen | hoardopen | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:mural | mural | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:stall | stall | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:stallveg | stallveg | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:stallcloth | stallcloth | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:stallfish | stallfish | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:stallgem | stallgem | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:stallpie | stallpie | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:stallflower | stallflower | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
+| decor:mural | mural | 7 | 5.5 | A grey slab standing off the cave wall with a flat pasted star and door (ac_x3) | Paint it on the rock itself, larger, cracked, lit |
+| decor:stall | stall | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallveg | stallveg | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallcloth | stallcloth | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallfish | stallfish | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallgem | stallgem | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallpie | stallpie | 7 | 9 | Told apart by awning and goods | - |
+| decor:stallflower | stallflower | 7 | 9 | Told apart by awning and goods | - |
 | decor:stallrope | stallrope | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:stallsmoke | stallsmoke | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
+| decor:stallsmoke | stallsmoke | 7 | 9 | Told apart by awning and goods | - |
 | decor:stores | stores | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:circle | circle | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:greatvane | greatvane | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:exhibit | exhibit | 7 | 7 | Lovely model. | A dry line when you look at it |
+| decor:greatvane | greatvane | 7 | 9 | Clear, characterful, right size | Small polish |
+| decor:exhibit | exhibit | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:windsock | Windsock | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
 | decor:readtable | Reading table | - | 6 | New. “Four books, all open at the same page. It is blank.” | Not judged by fresh eyes yet |
 | decor:raingauge | Rain gauge | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
-| decor:shipwheel | Ship’s wheel | - | 6 | New. “You give it a small turn to the left. A long way below, something creaks.” | Not judged by fresh eyes yet |
-| decor:figurehead | Figurehead | - | 6 | New. “She has the captain’s nose. The captain says it is the other way round.” | Not judged by fresh eyes yet |
+| decor:shipwheel | Ship’s wheel | - | 9 | Clear, characterful, right size | Small polish |
+| decor:figurehead | Figurehead | - | 9 | Clear, characterful, right size | Small polish |
 | decor:hammock | Hammock | - | 6 | New. “It is swinging, just a little. There is no wind.” | Not judged by fresh eyes yet |
 | decor:dentrow | Dented helmets | - | 6 | New. “Each has a label. “Goat.” “Goat.” “Low door.” “Goat, but he was asking for it.”” | Not judged by fresh eyes yet |
 | decor:scales | Scales | - | 6 | New. “A heap of coins on one side, one button on the other. The button is winning.” | Not judged by fresh eyes yet |
-| decor:clockwall | Clocks | - | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
+| decor:clockwall | Clocks | - | 5.5 | Edge-on and floating | Back wall |
 | decor:gears | Gears | - | 6 | New. “Left over from putting a clock back together. The clock goes better without them.” | Not judged by fresh eyes yet |
-| decor:umbrellas | Umbrella stand | - | 6 | New. “Five umbrellas, all waiting. One has moths. One is still in its paper.” | Not judged by fresh eyes yet |
+| decor:umbrellas | Umbrella stand | - | 9 | Clear, characterful, right size | Small polish |
 | decor:marbles | Marbles | - | 6 | New. “The big one is winning.” | Not judged by fresh eyes yet |
 | decor:scarf | Scarf | - | 6 | New. “It was going to be a scarf. She has not been able to find the end of it, and has stopped l” | Not judged by fresh eyes yet |
-| decor:rainjars | Jars of rain | - | 6 | New. “Eighteen jars, all from the same cousin. Tuesday. Tuesday (worse). Thursday, with frog. Th” | Not judged by fresh eyes yet |
+| decor:rainjars | Jars of rain | - | 9 | Clear, characterful, right size | Small polish |
 | decor:birdcage | Birdcage | - | 6 | New. “The door is wired open. There is fresh seed in the bowl, and one blue feather.” | Not judged by fresh eyes yet |
 | decor:tinytown | A very small Stillwind | - | 6 | New. “Every house is in it, and Number 5 as well. You bend down to look in its window. Somebody ” | Not judged by fresh eyes yet |
 | decor:cake | Cake | - | 6 | New. “Nine candles, never lit. The glass is dusted every week. The cake is not mentioned.” | Not judged by fresh eyes yet |
-| decor:bunk | Bunk | - | 6 | New. “The top one has been won in a card game. Several times.” | Not judged by fresh eyes yet |
+| decor:bunk | Bunk | - | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:coatpegs | Coat pegs | - | 6 | New. “Five pegs and four coats. Nobody has hung anything on the middle one.” | Not judged by fresh eyes yet |
 | decor:dipping | Candle rack | - | 6 | New. “Eighteen candles, by smell: beeswax, honey, rose, rain, and one that somebody has labelled” | Not judged by fresh eyes yet |
 | decor:seedtrays | Seed trays | - | 6 | New. “Labelled YES, NO and WE SHALL SEE.” | Not judged by fresh eyes yet |
 | decor:potswan | Hedge in a pot | - | 6 | New. “It is a swan. It is so much a swan that you feel you ought to give it bread.” | Not judged by fresh eyes yet |
 | decor:bigcrate | Chained crate | - | 6 | New. “DO NOT OPEN. Under that: “I mean it, Dov.” There is a breathing hole.” | Not judged by fresh eyes yet |
 | decor:sheeted | Something under a sheet | - | 6 | New. “It is as tall as you are. One stone foot sticks out. It was the left one yesterday.” | Not judged by fresh eyes yet |
-| decor:kegs | Kegs | - | 6 | New. “Stout, ale, and one that says NOT YET.” | Not judged by fresh eyes yet |
-| decor:bigfish | A very big fish | - | 6 | New. “The plaque says who caught it. The name has been crossed out, and another put in, and that” | Not judged by fresh eyes yet |
+| decor:kegs | Kegs | - | 9 | Clear, characterful, right size | Small polish |
+| decor:bigfish | A very big fish | - | 9 | Clear, characterful, right size | Small polish |
 | decor:ingots | Bars | - | 6 | New. “Stacked while still warm. You can feel it on your shins.” | Not judged by fresh eyes yet |
-| decor:dyelines | Dyed cloth | - | 6 | New. “Still dripping. The puddle underneath is a colour you do not have a name for.” | Not judged by fresh eyes yet |
+| decor:dyelines | Dyed cloth | - | 9 | Clear, characterful, right size | Small polish |
 | decor:netloom | Net | - | 6 | New. “There is a hole in it the size of a person. She is mending round it.” | Not judged by fresh eyes yet |
 | decor:boatbed | Boat bed | - | 6 | New. “He says he cannot sleep on land. He has never been off it.” | Not judged by fresh eyes yet |
 | decor:shells | Shells | - | 6 | New. “You hold one to your ear. It is not the sea. It is somebody humming.” | Not judged by fresh eyes yet |
 | decor:lobsterpot | Lobster pot | - | 6 | New. “The lobster is a pet. It is called Dinner, so that nobody gets attached.” | Not judged by fresh eyes yet |
 | decor:chalkline | Chalk line | - | 6 | New. “It goes across the floor, up the wall and over the ceiling. One sock lies across it, like ” | Not judged by fresh eyes yet |
 | decor:pigbasket | Pig | - | 6 | New. “Asleep. It has the best place by the fire, and a blanket with its name on. The name is Mot” | Not judged by fresh eyes yet |
-| decor:hens | Hens | - | 6 | New. “Five of them look at you, and then at each other, and one laughs.” | Not judged by fresh eyes yet |
+| decor:hens | Hens | - | 9 | Clear, characterful, right size | Small polish |
 | decor:pocketcoat | Coat of pockets | - | 6 | New. “Eight pockets on the outside. There is a carrot in one and a letter in another. Something ” | Not judged by fresh eyes yet |
-| decor:kiterack | Kites | - | 6 | New. “Red, yellow, blue, purple. Every one of them has been mended in the same place.” | Not judged by fresh eyes yet |
+| decor:kiterack | Kites | - | 9 | Clear, characterful, right size | Small polish |
 | decor:kiteframe | Unfinished kite | - | 6 | New. “It wants its last corner. The silk for it is on the table, cut out, and there is dust on i” | Not judged by fresh eyes yet |
 | decor:steamers | Steamers | - | 6 | New. “Six baskets. The lid lifts by itself, breathes out, and sits down again.” | Not judged by fresh eyes yet |
 | decor:skittles | Skittle alley | - | 6 | New. “The house was built round it. There is a small sad hole in the end wall.” | Not judged by fresh eyes yet |
 | decor:saddles | Saddles | - | 6 | "Three saddles and one horse." The point of that stable is that there is no horse | "Three saddles. No horse. Plod is an optimist." |
 | decor:hides | Hides | - | 6 | New. “Two, stretched to dry. The smell introduces itself.” | Not judged by fresh eyes yet |
-| decor:breadrack | Bread | - | 6 | New. “Still warm. You are being watched, somehow, by a loaf.” | Not judged by fresh eyes yet |
+| decor:breadrack | Bread | - | 9 | Clear, characterful, right size | Small polish |
 | decor:fruitladder | Picking ladder | - | 6 | New. “Three legs, so that it can stand up to a pear tree without asking for help.” | Not judged by fresh eyes yet |
 | decor:fruitcrate | Crate of pears | - | 6 | New. “Every pear faces the same way. He has done that on purpose.” | Not judged by fresh eyes yet |
 | decor:fruitpress | Cider press | - | 6 | New. “Big wooden screw, stone tub. The last drops smell of autumn, and slightly of shouting.” | Not judged by fresh eyes yet |
@@ -945,20 +945,20 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| obj:whitebeam | Whitebeam | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:galeash | Gale ash | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
+| obj:whitebeam | Whitebeam | 7 | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
+| obj:galeash | Gale ash | 7 | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
 | obj:swaybough | Swaybough | 8 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
 | obj:hornbeam | Hornbeam | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:copperleaf | Copperleaf | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:thunderoak | Thunder oak | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:skyroot | Skyroot | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:ruddle_rock | Ruddle rock | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:kite_rock | Kitestone rock | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:grey_rock | Greyvane rock | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:hum_rock | Hum quartz rock | 8 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:salt_rock | Cloudsalt rock | 7 | 5.5 | "White crust: cloudsalt. Level 16." / "Good for twine." / "A signpost." | A line each |
-| obj:hush_rock | Hushmetal rock | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
-| obj:sky_rock | Skyglass rock | 7 | 7 | Half a joke, half "Level 10" | Put the level on its own small line |
+| obj:copperleaf | Copperleaf | 7 | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
+| obj:thunderoak | Thunder oak | 7 | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
+| obj:skyroot | Skyroot | 7 | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
+| obj:ruddle_rock | Ruddle rock | 7 | 9 | Colour AND shape differ (ac_u5) | - |
+| obj:kite_rock | Kitestone rock | 7 | 9 | Colour AND shape differ (ac_u5) | - |
+| obj:grey_rock | Greyvane rock | 7 | 9 | Colour AND shape differ (ac_u5) | - |
+| obj:hum_rock | Hum quartz rock | 8 | 9 | Colour AND shape differ (ac_u5) | - |
+| obj:salt_rock | Cloudsalt rock | 7 | 6.5 | Stacked white meringue and shiny blue pancakes; toy-like beside the rest (ac_w5) | Crystalline cubes; dark ribbed slabs with blue seams |
+| obj:hush_rock | Hushmetal rock | 7 | 6.5 | Stacked white meringue and shiny blue pancakes; toy-like beside the rest (ac_w5) | Crystalline cubes; dark ribbed slabs with blue seams |
+| obj:sky_rock | Skyglass rock | 7 | 9 | Colour AND shape differ (ac_u5) | - |
 | obj:bellmint_p | Bellmint | 7 | 7 | “Bellmint. Little lilac bells. Safe.” | A second line when you look again |
 | obj:nettle_p | Stoutnettle | 7 | 7 | “Stoutnettle. Jagged leaves. Hold it by the stalk.” | A second line when you look again |
 | obj:dream_p | Dream parsley | 7 | 7 | “White flowers and SMOOTH stems. This is real dream parsley.” | A second line when you look again |
@@ -969,22 +969,22 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | obj:lily_p | Sorrow lily | 7 | 7 | “Sorrow lily. Try not to make eye contact.” | A second line when you look again |
 | obj:moss_p | Starmoss | 7 | 7 | “Starmoss. Only grows in craters.” | A second line when you look again |
 | obj:vine_p | Creeping vine | 7 | 5.5 | "White crust: cloudsalt. Level 16." / "Good for twine." / "A signpost." | A line each |
-| obj:sprat_f | Pond sprats | 7 | 7 | “Something small is thinking about something small.” | A second line when you look again |
+| obj:sprat_f | Pond sprats | 7 | 8 | Clear round fish signs | Little in the water itself |
 | obj:minnow_f | Wisp minnows | 7 | 7 | “Wisp minnows, level 1. A line or kite rod will do. No bait needed.” | A second line when you look again |
-| obj:herring_f | Drift herring | 7 | 7 | “Drift herring, level 4. Needs a kite rod and dough bait.” | A second line when you look again |
+| obj:herring_f | Drift herring | 7 | 8 | Clear round fish signs | Little in the water itself |
 | obj:skate_f | Cloud skate | 7 | 7 | “Cloud skate, level 10. Needs a kite rod and dough bait.” | A second line when you look again |
-| obj:eel_f | Lantern eels | 7 | 7 | “Lantern eels, level 15. They only fall for feathers.” | A second line when you look again |
-| obj:pike_f | Gale pike | 7 | 7 | “Gale pike, level 20. Bait with a feather. Keep your fingers.” | A second line when you look again |
+| obj:eel_f | Lantern eels | 7 | 8 | Clear round fish signs | Little in the water itself |
+| obj:pike_f | Gale pike | 7 | 8 | Clear round fish signs | Little in the water itself |
 | obj:moonfin_f | Moonfin | 7 | 7 | “Moonfin, level 24. Bait with a feather. Whisper.” | A second line when you look again |
-| obj:furnace | Furnace | 6.5 | 6.5 | “Hot enough to have opinions.” | A second line when you look again |
-| obj:anvil | Anvil | 6.5 | 6.5 | “Dented in all the right places.” | A second line when you look again |
+| obj:furnace | Furnace | 6.5 | 8.5 | Read instantly | - |
+| obj:anvil | Anvil | 6.5 | 8.5 | Read instantly | - |
 | obj:trough | Quenching trough | 6.5 | 6.5 | “Hisses when it is happy.” | A second line when you look again |
-| obj:hearth | Hearth | 6.5 | 6.5 | “Something is always nearly burning here.” | A second line when you look again |
+| obj:hearth | Hearth | 6.5 | 8.5 | Read instantly | - |
 | obj:loom | Binding loom | 6.5 | 6.5 | “For tying protective charms. The knots do most of the work.” | A second line when you look again |
 | obj:millstone | Millstone | 6.5 | 6.5 | “Turns barley into flour, when the mill is turning.” | A second line when you look again |
 | obj:bankbox | Bank chest | 6.5 | 6.5 | “Deep enough to lose a cousin in.” | A second line when you look again |
 | obj:counter | Counter | 6.5 | 6.5 | “Polished by elbows.” | A second line when you look again |
-| obj:lantern | Lantern Stone | 7.5 | 7.5 | “Warm. When you lose a fight, you wake up here. Nobody remembers lighting it.” | A second line when you look again |
+| obj:lantern | Lantern Stone | 7.5 | 9 | Strong shapes | - |
 | obj:mirror | Tall mirror | 6.5 | 6.5 | “Perrin says it adds nothing. Perrin is being kind.” | A second line when you look again |
 | obj:sign | Signpost | 6.5 | 5.5 | "White crust: cloudsalt. Level 16." / "Good for twine." / "A signpost." | A line each |
 | obj:windarm | Windmill arm | 6.5 | 6.5 | “One great arm has snapped clean through.” | A second line when you look again |
@@ -992,13 +992,13 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | obj:humstone | Humming stone | 6.5 | 6.5 | “It hums when the wind crosses it.” | A second line when you look again |
 | obj:seam | Sealed seam | 6.5 | 6.5 | “A wall of rock, bricked up from the outside. The hum is loudest here.” | A second line when you look again |
 | obj:orderbook | Order book | 5.5 | 5.5 | “Bram’s order book. Forty years of nails, and one sword.” | Its own shape: four books and two tally walls share models |
-| obj:cauldron | Sorrel’s cauldron | 6.5 | 6.5 | “Bubbling in a language you almost speak.” | A second line when you look again |
+| obj:cauldron | Sorrel’s cauldron | 6.5 | 8.5 | Read instantly | - |
 | obj:feast | Feast table | 6.5 | 9 | As above | - |
 | obj:noticeboard | Noticeboard | 6.5 | 6.5 | “Mostly lost kites.” | A second line when you look again |
 | obj:tally | Tally wall | 5.5 | 5.5 | “Thousands of little scratches, in fives.” | Its own shape: four books and two tally walls share models |
 | obj:celldoor | The old cell door | 7.5 | 7.5 | “A cell door, bolted to the guardhouse floor and used as a rug-holder. It is locked.” | A second line when you look again |
-| obj:watergate | The Water Gate | 6.5 | 6.5 | “Shut since the river left. Whichever side the water is on, it is not this one.” | A second line when you look again |
-| obj:barricade | Road barricade | 6.5 | 6.5 | “Closed by order of the council. Something about the bridge.” | A second line when you look again |
+| obj:watergate | The Water Gate | 6.5 | 9 | Strong shapes | - |
+| obj:barricade | Road barricade | 6.5 | 9 | Strong shapes | - |
 | obj:arrivals | Book of arrivals | 5.5 | 5.5 | “The newest line is yours. The ink is still wet.” | Its own shape: four books and two tally walls share models |
 | obj:grave | Small stone | 6.5 | 6.5 | “A small stone.” | A second line when you look again |
 | obj:kitepole | Kite pole | 6.5 | 6.5 | “No wind down here, so somebody has nailed the kite up.” | A second line when you look again |
@@ -1013,20 +1013,20 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | obj:stall_flower | Flower stall | 6.5 | 6.5 | “It smells of spring, and slightly of wasp.” | A second line when you look again |
 | obj:stall_rope | Rope stall | 6.5 | 6.5 | “Forty kinds of string. The sign says forty-one.” | A second line when you look again |
 | obj:stall_smoke | Smoked fish stall | 6.5 | 6.5 | “You will smell of this until Thursday.” | A second line when you look again |
-| obj:vane | The Great Vane | 7.5 | 7 | vane states "It has pointed south for ten years" as plain fact | "The sign says ten years. The sign has been corrected." |
+| obj:vane | The Great Vane | 7.5 | 9 | Strong shapes | - |
 | obj:exhibit | Glass case | 6.5 | 6.5 | “Something that fell. Do not lean on the glass.” | A second line when you look again |
 | obj:ledger | Open book | 5.5 | 5.5 | “Somebody left it open at the good bit.” | Its own shape: four books and two tally walls share models |
 | obj:stores | Pim’s stores | 6.5 | 6.5 | “One of everything, and a form to go with it.” | A second line when you look again |
 | obj:altar | Altar | 6.5 | 6.5 | ““For whoever is up there.” Someone has crossed out “whoever”.” | A second line when you look again |
-| obj:mural | Old painting | 6.5 | 6.5 | “Very old paint. Somebody has been back to touch up the eyes.” | A second line when you look again |
+| obj:mural | Old painting | 6.5 | 5.5 | A grey slab standing off the cave wall with a flat pasted star and door (ac_x3) | Paint it on the rock itself, larger, cracked, lit |
 | obj:hoard | River chest | 6.5 | 6.5 | “Whatever the river was saving up for.” | A second line when you look again |
 | obj:gate | Gate | 6.5 | 6.5 | “It opens when you are ready. It is a very judgemental gate.” | A second line when you look again |
 | obj:ladder_down | Ladder | 6.5 | 6.5 | “Dark, and smelling of hot metal.” | A second line when you look again |
 | obj:ladder_up | Ladder | 6.5 | 6.5 | “Daylight, at the top.” | A second line when you look again |
-| obj:range | Kitchen range | 6.5 | 6.5 | “Big enough to cook a cow, or to lose one.” | A second line when you look again |
+| obj:range | Kitchen range | 6.5 | 8.5 | Read instantly | - |
 | obj:dummy | Straw dummy | 6.5 | 6.5 | “It has seen things. Mostly sticks.” | A second line when you look again |
-| obj:pear_tree | Pear tree | - | 7.5 | Fruit visible on the branches; three each | Silent stop |
-| obj:oldpost | The empty post | - | 6 | New. “A field post with nobody on it. The ground round it has been kept weeded.” | Not judged by fresh eyes yet |
+| obj:pear_tree | Pear tree | - | 8.5 | Thunder oak (split and glowing), blue skyroot, orange copperleaf excellent | Gale ash is just "a tree" |
+| obj:oldpost | The empty post | - | 9 | Strong shapes | - |
 | obj:book | Something to read | - | 7 | vane states "It has pointed south for ten years" as plain fact | "The sign says ten years. The sign has been corrected." |
 | obj:odd_grate | Iron grating | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
 | obj:odd_warmbench | Bench | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
@@ -1047,14 +1047,14 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| life:day | Day and night | 8 | 8 | Lovely nights, lit windows. People go home a little. | Conversations about the hour |
+| life:day | Day and night | 8 | 9.5 | Yellow windows, warm pools under lamps, fireflies, lit Weather House front (ac_hours) | Dawn and midday look alike |
 | life:star | Falling sparks | 7.5 | 7.5 | Now and then something falls and people deny it. | Fine |
-| life:cart | The travelling seller | 7.5 | 7.5 | Different goods every day. | Fine |
+| life:cart | The travelling seller | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
 | life:events | Small events | 4 | 4 | Only the two above. | A dozen: a hen loose, an argument, a kite nobody flew |
-| life:animals | Hens, cats, sheep | 6.5 | 6.5 | They wander. You can’t examine or pet them. | Noises, lines, a pat |
-| life:walk | People walking about | 7 | 7 | Ada, Reed, Muddle and others have rounds. | They stop and talk to each other |
-| life:empty | Empty or pointless space | 6 | 6 | Southbank, the Heath and the Orchard. | A reason in each |
-| life:landmark | Finding your way without the map | 7.5 | 7.5 | Mill, vane, woods, gate. | Fine |
+| life:animals | Hens, cats, sheep | 6.5 | 8.5 | Black and white sheep, white hens, tabby and ginger cats (ac_y1, ac_y2) | Sheep legs are stubs when running |
+| life:walk | People walking about | 7 | 9 | Streets always hold people doing things | People overlap when crowded |
+| life:empty | Empty or pointless space | 6 | 7.5 | Rooms with bare middles, lawns between houses | See weakest list |
+| life:landmark | Finding your way without the map | 7.5 | 9 | Vane, gold dome, mill, wall, lantern stone | A West End one |
 | life:map | Two maps joined for good | 7 | 7 | No way back to the Cradle (decided). | Fine |
 
 
@@ -1065,23 +1065,23 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| gfx:style | One matching style | 8 | 8 | Bright, outlined, painted. | Fine |
-| gfx:ground | Ground and grass | 8 | 8 | Best part of the picture. | Fine |
-| gfx:edge | The edge of the land | 5.5 | 5.5 | Looks like torn paper from above, with white scraps. | Real cliffs of rock and hanging roots |
-| gfx:water | Water | 6.5 | 6.5 | Ponds only. Bright. | Ripples when you fish |
-| gfx:sky | Sky and clouds | 7 | 7 | Good on the title. Flat below the cliffs. | Cloud tops with depth |
-| gfx:light | Light and shadow | 8 | 8 | Warm, soft. | Fine |
-| gfx:night | Night | 8 | 8 | Best-looking time. | Fine |
-| gfx:cave | Caves | 7 | 7 | Purple rock, torch pools. Big flat rock faces in the way. | See through rock in front of you |
-| gfx:trees | Trees | 8 | 8 | Seven outlines. | Fine |
-| gfx:rocks | Ore rocks | 8 | 8 | Each its own shape. | Fine |
-| gfx:plants | Herbs | 7.5 | 7.5 | Clear. | Fine |
-| gfx:houses | Houses from outside | 7.5 | 7.5 | Six styles, mossy tiles. Some roofs shout. | Calmer yellows |
-| gfx:rooms | Rooms from above | 7.5 | 7.5 | Clean cut-away. | More mess |
-| gfx:icons | Item pictures | 6.5 | 6.5 | Good metal and charms. Too many share a picture (stars, bowls, fish, bread). | No two alike |
-| gfx:low | Low graphics | 7 | 7 | Plain but whole. | Fine |
-| gfx:fx | Effects | 7.5 | 7.5 | Sparks, light pillars, comet. | Fine |
-| gfx:outline | Outlines | 7.5 | 7.5 | Read well at phone size. | Fine |
+| gfx:style | One matching style | 8 | 9 | One bright painted, inked style across people, land, houses and panels | Portrait shading is shinier than the world |
+| gfx:ground | Ground and grass | 8 | 9 | Thick grass, flowers, ragged path edges | Bare lawns at normal zoom |
+| gfx:edge | The edge of the land | 5.5 | 9 | Cliffs dropping into cloud (ac_x6, ac_t8) | - |
+| gfx:water | Water | 6.5 | 6 | Hard polygon edge, flat squiggle pattern | See weakest no. 2 |
+| gfx:sky | Sky and clouds | 7 | 8.5 | Fat clouds around and below the island | Clouds are faceted lumps close to |
+| gfx:light | Light and shadow | 8 | 8.5 | Soft shadows, warm fires | Sunlit pale things burn to white |
+| gfx:night | Night | 8 | 9.5 | Yellow windows, warm pools under lamps, fireflies, lit Weather House front (ac_hours) | Dawn and midday look alike |
+| gfx:cave | Caves | 7 | 6 | Light is good, rock is not | See weakest no. 1 |
+| gfx:trees | Trees | 8 | 8.5 | Layered leaf clumps, clear types | Leaves turn to dots when see-through |
+| gfx:rocks | Ore rocks | 8 | 8.5 | - as above | - |
+| gfx:plants | Herbs | 7.5 | 9 | Each herb has its own flower (ac_v6, ac_y2) | - |
+| gfx:houses | Houses from outside | 7.5 | 8.5 | Beams, thatch, turrets, awnings, coloured roofs | Random square olive tiles look like a mistake; white hairline gaps in stonework |
+| gfx:rooms | Rooms from above | 7.5 | 7.5 | Best rooms superb, weak rooms bare | See weakest list |
+| gfx:icons | Item pictures | 6.5 | 9 | About 130 of 147 tell apart instantly (ac_icons) | See item lines |
+| gfx:low | Low graphics | 7 | 8.5 | Still handsome (ac_l) | People and stalls lose all shadow and float |
+| gfx:fx | Effects | 7.5 | 8.5 | Hit star, sparks, straw burst, fireflies | Few seen |
+| gfx:outline | Outlines | 7.5 | 8.5 | Ink line keeps people clear on busy ground | A see-through bush leaves an empty drawn ring (ac_r1) |
 
 
 ## Characters and animation
@@ -1091,82 +1091,82 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| chr:choice | Character maker | 7.5 | 7.5 | Hundreds of choices, "Surprise me". Boy and Girl look alike in the same clothes. | A clearly different shape and stance |
-| chr:face | Faces | 6 | 6 | Better, still long and stern; portraits never move. | Expressions |
-| chr:skin | Dark skin in shade | 6 | 6 | Face detail vanishes at game distance (seen with the darkest tone). | A little more light on faces |
-| chr:hair | Hair | 7 | 7 | 24 styles. Some clip sleeves. | Fine |
-| chr:gear | Gear showing on you | 8 | 8 | All of it, by tier. | Fine |
-| chr:town | Telling townsfolk apart | 7.5 | 7.5 | By hat, tool and stance. | Fine |
-| chr:kids | Children | 7 | 7 | Pell, Kip, Minnow. | They play real games |
-| chr:rags | What you fall in | 7.5 | 7.5 | Good. | Fine |
+| chr:choice | Character maker | 7.5 | 9 | Body, face, hair, top, legs, 10 skins, many cloth colours | - |
+| chr:face | Faces | 6 | 8 | 17 portraits, all recognisable, good age and character (ac_faces) | One calm expression; eyes lost under brims |
+| chr:skin | Dark skin in shade | 6 | 8.5 | Dark skin stays readable by day and lamp | Palest skin burns out white in the maker (ac_mk10) |
+| chr:hair | Hair | 7 | 9 | Braids, tail, mohawk, quiff, wild curls | - |
+| chr:gear | Gear showing on you | 8 | 9.5 | Six outfits, six outlines, good from behind too (ac_g2) | Braid lies over a cape |
+| chr:town | Telling townsfolk apart | 7.5 | 9.5 | Hat, colour, prop and build separate everybody | - |
+| chr:kids | Children | 7 | 9 | Kip and Pell have real child proportions | - |
+| chr:rags | What you fall in | 7.5 | 8 | Patched and torn, barefoot | Reads as a skirt from far off |
 
 ### Movements (56)
 **Theirs:** Stiff but honest: you can tell what anybody is doing from across the street, and the sound lands with the move.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| clip:walk | walk | 7.5 | 7.5 | Feet placed, never skate. Weight shifts. | Lean into corners |
-| clip:run | run | 7.5 | 7.5 | Feet placed, never skate. Weight shifts. | Lean into corners |
-| clip:idle | idle | 7 | 7 | Breathing, small shifts. | A few habits of the player’s own |
-| clip:chop | chop | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:mine | mine | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:smith | smith | 7 | 7 | Clear strike. | Sparks follow the rhythm |
+| clip:walk | walk | 7.5 | 8 | Good knee lift and lean (ac_a1, ac_w1) | The sword stands bolt upright while running |
+| clip:run | run | 7.5 | 8 | Good knee lift and lean (ac_a1, ac_w1) | The sword stands bolt upright while running |
+| clip:idle | idle | 7 | 6.5 | Arms pinned to the ribs, blade stuck out like a turnstile (ac_a1 row 2, ac_r1) | See weakest no. 6 |
+| clip:chop | chop | 7.5 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
+| clip:mine | mine | 7.5 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
+| clip:smith | smith | 7 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
 | clip:fish | fish | 6.5 | 6.5 | Stands holding the line. | Small tugs, watching the kite |
 | clip:castline | castline | 7.5 | 7.5 | Big, clear. | Fine |
 | clip:reel | reel | 7.5 | 7.5 | Big, clear. | Fine |
-| clip:pick | pick | 7 | 7 | Kneels. | The plant comes up in the hand |
+| clip:pick | pick | 7 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
 | clip:cook | cook | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
-| clip:fry | fry | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
-| clip:craft | craft | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
+| clip:fry | fry | 6 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
+| clip:craft | craft | 6 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
 | clip:talk | talk | 5 | 5 | One small hand movement for every mood, hidden behind the talk box. | Happy, cross, sad, sly and frightened versions |
 | clip:listen | listen | 2 | 2 | Nobody listens. The player stands like a post while being spoken to. | Nods, folded arms, looking away when bored |
-| clip:ready | ready | 7 | 7 | Breathing, small shifts. | A few habits of the player’s own |
+| clip:ready | ready | 7 | 8.5 | Low, weighted stance | - |
 | clip:make | make | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
 | clip:lift | lift | 7.5 | 7.5 | Clear in outline. | Fine |
-| clip:swing | swing | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:backhand | backhand | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:smash | smash | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:hew | hew | 7.5 | 7.5 | Big wind-up, whole body turns. | A bite when it lands, then a tug to free it |
-| clip:jab | jab | 7 | 7 | Clear. | Fine |
+| clip:swing | swing | 7.5 | 8 | Real twist through hips and shoulders in the frame I caught | Motion not judged |
+| clip:backhand | backhand | 7.5 | 8 | Real twist through hips and shoulders in the frame I caught | Motion not judged |
+| clip:smash | smash | 7.5 | 8 | Real twist through hips and shoulders in the frame I caught | Motion not judged |
+| clip:hew | hew | 7.5 | 8 | Real twist through hips and shoulders in the frame I caught | Motion not judged |
+| clip:jab | jab | 7 | 8 | Real twist through hips and shoulders in the frame I caught | Motion not judged |
 | clip:cross | cross | 7 | 7 | Clear. | Fine |
 | clip:shoot | shoot | 7.5 | 7.5 | Clear outline, good follow-through. | Fine |
 | clip:cast | cast | 7.5 | 7.5 | Clear outline, good follow-through. | Fine |
 | clip:parry | parry | 7 | 7 | A flinch and a block layered on the stance, seen in fights. | Different by how hard it was |
 | clip:hit | hit | 7 | 7 | A flinch and a block layered on the stance, seen in fights. | Different by how hard it was |
-| clip:die | die | 7 | 7 | Crumples to the knees. | Falls all the way |
-| clip:steal | steal | 7 | 7 | Leans and dips a hand. | Fine |
-| clip:dazed | dazed | 8 | 8 | Funny and clear in outline. | Fine |
+| clip:die | die | 7 | 8.5 | Kneel, then face down | - |
+| clip:steal | steal | 7 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:dazed | dazed | 8 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
 | clip:tumble | tumble | 8 | 8 | Funny and clear in outline. | Fine |
-| clip:sit | sit | 7.5 | 7.5 | Clear in outline. | Fine |
-| clip:wave | wave | 7.5 | 7.5 | Clear in outline. | Fine |
-| clip:cheer | cheer | 8 | 8 | Funny and clear in outline. | Fine |
-| clip:eat | eat | 7 | 7 | Hand to mouth. | The food is in the hand |
+| clip:sit | sit | 7.5 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:wave | wave | 7.5 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:cheer | cheer | 8 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:eat | eat | 7 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
 | clip:climb | climb | 7.5 | 7.5 | Clear in outline. | Fine |
 | clip:vanish | vanish | 8 | 8 | Funny and clear in outline. | Fine |
 | clip:float | float | 8 | 8 | Funny and clear in outline. | Fine |
-| clip:bow | bow | 7.5 | 7.5 | Clear in outline. | Fine |
-| clip:proud | proud | 6 | 6 | So small they are lost at game distance. | Twice as big |
+| clip:bow | bow | 7.5 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:proud | proud | 6 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
 | clip:sip | sip | 6 | 6 | So small they are lost at game distance. | Twice as big |
-| clip:write | write | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
-| clip:hoe | hoe | 7 | 7 | Clear. | Fine |
-| clip:pitch | pitch | 7 | 7 | Clear. | Fine |
-| clip:gaze | gaze | 5.5 | 5.5 | Three different habits that all look like one hand to the brow. | Each clear from its outline |
-| clip:yawn | yawn | 6 | 6 | So small they are lost at game distance. | Twice as big |
-| clip:scratch | scratch | 5.5 | 5.5 | Three different habits that all look like one hand to the brow. | Each clear from its outline |
+| clip:write | write | 6 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:hoe | hoe | 7 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
+| clip:pitch | pitch | 7 | 8.5 | Whole body works, right tool in hand for smith, fry and craft (ac_b1) | Smith's hammer looks oversized |
+| clip:gaze | gaze | 5.5 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:yawn | yawn | 6 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:scratch | scratch | 5.5 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
 | clip:hawk | hawk | 5.5 | 5.5 | Three different habits that all look like one hand to the brow. | Each clear from its outline |
 | clip:sort | sort | 6 | 6 | Bent over, hands circling. In stills these six are hard to tell apart. | The thing being made is in the hands |
 | clip:skip | skip | 7.5 | 7.5 | Clear in outline. | Fine |
 | clip:wring | wring | 6 | 6 | So small they are lost at game distance. | Twice as big |
-| clip:praise | praise | 6 | 6 | So small they are lost at game distance. | Twice as big |
-| clip:peer | peer | 7 | 7 | Clear. | Fine |
-| clip:shrug | shrug | 7 | 7 | Clear. | Fine |
+| clip:praise | praise | 6 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:peer | peer | 7 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
+| clip:shrug | shrug | 7 | 9 | 32 clips side by side and no two alike (ac_b1) | - |
 | clip:thump | thump | 6 | 6 | So small they are lost at game distance. | Twice as big |
-| clip:talkHappy | Talking, happy | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
-| clip:talkCross | Talking, cross | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkHappy | Talking, happy | 1 | 9 | Moods show in the body | The face does not follow |
+| clip:talkCross | Talking, cross | 1 | 9 | Moods show in the body | The face does not follow |
 | clip:talkSad | Talking, sad | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
 | clip:talkSly | Talking, sly | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
-| clip:talkScared | Talking, scared | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
-| clip:listenFold | Listening, arms folded | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:talkScared | Talking, scared | 1 | 9 | Moods show in the body | The face does not follow |
+| clip:listenFold | Listening, arms folded | 1 | 9 | Moods show in the body | The face does not follow |
 | clip:listenChin | Listening, hand on chin | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
 | clip:seat | Sitting at a table | - | 8 | New. People at the inn tables sit on the benches at night, seen on screen | More that people do while seated |
 
@@ -1178,9 +1178,9 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ui:title | Title | 8 | 8 | Strong name, painted island. | Fine |
+| ui:title | Title | 8 | 9.5 | Strong logo; crash into hay is a great opening | - |
 | ui:login | Log in and account | 7 | 7 | Works on this phone only, and says so. | A server one day |
-| ui:maker | Arrivals book | 7 | 8.5 | Quick, funny, shows on the body | - |
+| ui:maker | Arrivals book | 7 | 8 | Handsome book; the camera lets it down | See weakest no. 5 |
 | ui:quest | Quest box | 5 | 8 | Tidy, shows Watch progress | See ui:quests on "what first" |
 | ui:tabs | Tab buttons | 7.5 | 9 | Eight big buttons, red dots, unlocked one by one | - |
 | ui:bag | Bag | 7.5 | 7.5 | See-through, tidy, big enough. | Drag to arrange |
@@ -1190,7 +1190,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | ui:spells | Spells | 7 | 6.5 | Ten pictures with only a mote count; no names. One tap casts and spends at once. The description box is cut mid-line (pa_sp1) | Name under each; first tap reads, second casts |
 | ui:quests | Quests | 7.5 | 8 | Quests, Paths, Finds, Journal together | Side jobs missing |
 | ui:finds | Book of Finds | 7.5 | 9 | 134 things, silhouettes, "In order of how sorry you will be" | - |
-| ui:shop | Shop | 6 | 6 | The keeper’s face is lovely. Names are tiny and cut by price tags; eight things show at once. | Bigger names, more on show |
+| ui:shop | Shop | 6 | 9 | Portrait, big pictures, clear prices | - |
 | ui:bank | Bank | 6.5 | 6.5 | Two grids. | Sort, put all |
 | ui:make | Making | 6.5 | 8.5 | You see yourself working beside the list | XP per item |
 | ui:map | Drawn map | 6 | 6.5 | Tap a shop to walk there is a brilliant idea. But the list is hidden below the fold and is 36 unsorted rows: "Hearth, Hearth, Bank chest, Furnace, Anvil" (pa_map2); the "Near me / Whole land" tabs scroll away | Pictures on the map itself, nearest first |
@@ -1420,7 +1420,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| first:fall | The fall | 8.5 | 9 | Moving within a minute, badge within three | - |
+| first:fall | The fall | 8.5 | 9.5 | Strong logo; crash into hay is a great opening | - |
 | first:maker | Making yourself | 7.5 | 7.5 | Fast, or as long as you like. | Fine |
 | first:minute | Fun in the first minute | 7 | 9 | Moving within a minute, badge within three | - |
 | first:text | Too much text | 6 | 8.5 | Short lines | A few tutorial panels are covered by a talk box the moment they open |

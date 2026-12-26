@@ -23,7 +23,7 @@ export function windreach(): MapPlan {
   oval(72, 95, 15, 12, MEADOW, .02); oval(94, 116, 12, 7.5, GRASS, .03); fill(91, 94, 7, 9, GRASS); fill(93, 103, 3, 7, PLANK); k.road([[94, 110], [94, 118]], 1.6, PATH);
   oval(102, 45, 13, 8, STONE, .03, true); oval(118, 23, 15, 7, STONE, .05, true); oval(201, 68, 11, 10, WHEAT, .02, true); oval(208, 122, 14, 12, MEADOW, .02, true); fill(206, 124, 13, 8, MEADOW); oval(64, 55, 3.2, 2.4, WATER, .04, true); oval(30, 34, 4, 3, WATER, .05, true); oval(44, 121, 13, 9, MEADOW, .05, true); oval(36, 96, 8, 5, MEADOW, .04, true); fill(201, 80, 9, 9, DIRT); oval(26, 124, 5, 4, DIRT, .06, true);
   highStreets(k); oldTown(k.from(...TOWN)); highTown(k); southbank(k); westEnd(k); farms(k.from(...FARM)); cliff(k.from(...CLIFF)); river(k); wilds(k); sinkhole(k.from(...SINK));
-  grand(k); for (const [id, kind, c] of [['inn', 'tavern', '#8a3a2c'], ['general', 'store', '#3f7f86'], ['smithy', 'forge'], ['tools', 'shop', '#5f7a4a'], ['clothes', 'craft', '#4f7fa8'], ['guard', 'forge'], ['hut', 'home', '#6d8a4a'], ['cottage', 'home', '#d9793f'], ['cottage2', 'home', '#5f7a4a'], ['bows', 'shop', '#4a6a4a'], ['magic', 'books', '#7a5590'], ['rusk', 'home', '#6a8a9a'], ['verger', 'rich', '#7a4a6a'], ['moss', 'home', '#7a8a4a'], ['harrow', 'home', '#a8703a'], ['farmhouse', 'home', '#8a5a2c']] as [string, Kind, string?][]) if (k.buildings.some(b => b.id === id)) clutter(k, id, kind, c); dress(k);
+  grand(k); for (const [id, kind, c] of [['inn', 'tavern', '#8a3a2c'], ['general', 'store', '#3f7f86'], ['smithy', 'forge'], ['tools', 'shop', '#5f7a4a'], ['clothes', 'craft', '#4f7fa8'], ['guard', 'forge'], ['hut', 'home', '#6d8a4a'], ['cottage', 'home', '#d9793f'], ['cottage2', 'home', '#5f7a4a'], ['bows', 'shop', '#4a6a4a'], ['magic', 'books', '#7a5590'], ['rusk', 'home', '#6a8a9a'], ['verger', 'rich', '#7a4a6a'], ['moss', 'home', '#7a8a4a'], ['harrow', 'home', '#a8703a'], ['farmhouse', 'home', '#8a5a2c']] as [string, Kind, string?][]) if (k.buildings.some(b => b.id === id)) clutter(k, id, kind, c); dress(k); laid(k); pits(k);
   put('ladder_down', 82, 95, {id: 'sinkdown', to: [238, 42]}); put('ladder_up', 237, 40, {id: 'sinkup', to: [84, 95]});
   { const hard = new Set(k.solid.map(q => q.join())), ok = (x: number, z: number) => g(x, z) && !hard.has(x + ',' + z) && !k.objs.some(o => Math.abs(o.x - x) < 1.1 && Math.abs(o.z - z) < 1.1); for (const m of k.mobs) if (!ok(m.x, m.z)) { const q = [1, 2, 3].flatMap(r => [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, -r]]).find(([a, b]) => ok(m.x + a, m.z + b)); if (q) { m.x += q[0]; m.z += q[1]; } } } // no creature starts inside a tree
   charms(k);
@@ -36,11 +36,14 @@ export function windreach(): MapPlan {
 /** how the land lies: flat where people live, a rise under High Town, hills to the north and rough ground to the west */
 const flat = (x: number, z: number, cx: number, cz: number, rx: number, rz: number) => Math.max(0, Math.min(1, Math.hypot((x - cx) / rx, (z - cz) / rz) * 2 - 1.6)), ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const toRiver = (x: number, z: number) => { let d = 9; if (z < 84 || z > 111 || x < 78) return d; for (let i = 1; i < RIVER.length; i++) { const [a, b] = RIVER[i - 1], [c, e] = RIVER[i], l = (c - a) ** 2 + (e - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (e - b)) / l)); d = Math.min(d, Math.hypot(x - a - (c - a) * t, z - b - (e - b) * t)); } return d; };
+/** how far a quarry has gone down here: two ledges, and a way in left at the south end */
+const cut = (x: number, z: number, cx: number, cz: number, rx: number, rz: number) => { const e = Math.hypot((x - cx) / rx, (z - cz) / rz), soft = ease((z - cz) / rz * 1.6); return .85 * ease((1 - e) / (.13 + soft * .3)) + .75 * ease((.66 - e) / (.13 + soft * .3)); };
 function lie(x: number, z: number) {
   let a = .62 + .6 * Math.sin(x * .19) * Math.cos(z * .23) + .3 * Math.sin(x * .41 + z * .3) + (x < 86 && z < 70 ? .4 * Math.sin(x * .33 + 1) * Math.sin(z * .37) : 0);
   a *= flat(x, z, 92, 76, 24, 20) * flat(x, z, 122, 68, 7, 6) * flat(x, z, 69, 93, 6, 6) * flat(x, z, 205, 84, 9, 9) * flat(x, z, 156, 74, 34, 24) * flat(x, z, 152, 114, 36, 20) * flat(x, z, 50, 79, 18, 11) * (z > 92 && x > 86 && x < 104 ? 0 : 1);
   a += RISE * ease((x - 124) / 8) * ease((95 - z) / 6) * ease((192 - x) / 8) * ease((z - 26) / 10); a += 2.6 * Math.max(0, Math.min(1, (13 - Math.hypot(x - 120.5, z - 53.5)) / 8)) * (z < 66 ? 1 : 0);
   a += 2.4 * ease((36 - z) / 14) * ease((x - 84) / 14) + 1.2 * ease((z - 112) / 12) * ease((64 - x) / 10) * (.6 + .4 * Math.sin(x * .3) * Math.cos(z * .34));
+  a -= cut(x, z, 102, 45, 13, 8.4) + cut(x, z, 118, 22.5, 14.4, 7.2); a += 2.1 * ease((38.4 - z) / 1.7) * ease((z - 27) / 7) * ease((x - 88) / 5) * ease((113 - x) / 5) * (1 - ease((3.4 - Math.abs(x - 104)) / 2.4)); // the quarry, cut down in two steps, and the hill they cut it out of
   const d = toRiver(x, z); return a - (d > 2.7 || BRIDGES.some(b => Math.abs(x - b) < 2.7) ? 0 : .8 * (1 - (d / 2.7) ** 2));
 }
 const AREAS: [string, string, (x: number, z: number) => boolean][] = [
@@ -178,6 +181,52 @@ function dress(k: Kit) {
   add('wares', 'cargo', 1, 1, 2, 2); add('wares', 'cargo', 6, 1, 2, 2); add('wares', 'cargo', 6, 5, 2, 2); add('wares2', 'cargo', 2, 4, 2, 2); add('wares2', 'cargo', 6, 5, 2, 2); add('wares2', 'cargo', 7, 1, 2, 2);
   add('guard', 'cardtable', 4, 2); add('foundry', 'quench', 3, 3); add('foundry', 'coalheap', 7, 2); add('foundry', 'bladewall', 5, 0, 0, 0, 0, undefined, 1.5, .58);
 }
+/** the two quarries: faces where the hill was cut, a crane, and everything that was left lying about */
+function pits(k: Kit) {
+  const near = (x: number, z: number, r: number) => k.objs.some(o => Math.hypot(o.x - x, o.z - z) < r) || k.buildings.some(b => x > b.x - 2 && x < b.x + b.w + 1 && z > b.z - 2 && z < b.z + b.d + 1), stand = (m: string, x: number, z: number, r: number, l: Pt[], s = 1) => { if (l.some(([a, b]) => near(a, b, .9) || [PATH, GRAVEL].includes(k.g(a, b)))) return; for (let i = k.decor.length; i--;) { const d = k.decor[i]; if (l.some(([a, b]) => Math.hypot(d.x - a, d.z - b) < 1)) k.decor.splice(i, 1); } k.deco(m, x, z, r, s); k.solid.push(...l); };
+  for (const [cx, cz, rx, rz, from, to] of [[102, 45, 13, 8.4, 1.98, 4.4], [118, 22.5, 14.4, 7.2, 2.0, 4.3]]) { let last: Pt = [-99, 0]; for (let a = from; a < to; a += .02) { const X = Math.sin(a), Z = Math.cos(a), x = cx + X * (rx + .1), z = cz + Z * (rz + .1); if (Math.hypot(x - last[0], z - last[1]) < 3.05) continue; const nx = X / rx, nz = Z / rz, r = Math.atan2(-nx, -nz), l: Pt[] = []; for (const t of [-1, 0, 1]) { const q: Pt = [Math.round(x + Math.cos(r) * t), Math.round(z - Math.sin(r) * t)]; if (!l.some(p => p[0] === q[0] && p[1] === q[1])) l.push(q); } const n = k.decor.length; stand('cutface', x, z, r, l, 1.12 + Math.sin(a * 9) * .14); if (k.decor.length >= n && k.decor[k.decor.length - 1]?.m === 'cutface') last = [x, z]; } }
+  const spots = (m: string, r: number, w: number, list: Pt[]) => { for (const [x, z] of list) stand(m, x, z, r + x, Array.from({length: w * w}, (_, i) => [x + i % w - (w >> 1), z + (i / w | 0) - (w >> 1)] as Pt)); };
+  spots('crane', .4, 1, [[99, 43], [122, 26]]); spots('spoil', 0, 2, [[92, 51], [111, 50], [105, 26], [129, 27]]); spots('blockstack', 0, 1, [[108, 48], [96, 51], [112, 27]]); spots('minecart', .6, 1, [[106, 43], [116, 27]]);
+  k.deco('windhorn', 139, 14, .5); for (let x = 138; x < 141; x++) for (let z = 13; z < 16; z++) { k.solid.push([x, z]); } for (let i = k.objs.length; i--;) if (/tree|beam|ash|oak|root|leaf/.test(String(k.objs[i].def)) && Math.hypot(k.objs[i].x - 139, k.objs[i].z - 14) < 3) k.objs.splice(i, 1); for (let i = k.decor.length; i--;) { const d = k.decor[i]; if (d.m !== 'windhorn' && Math.hypot(d.x - 139, d.z - 14) < 2.4) k.decor.splice(i, 1); }
+}
+/** Homes laid out by hand, so that no two are the same room. `thing where[+along][xdeep][~] [turn] [colour]`: where is n, w, e or s and the tile along that wall, or a spot on the floor, counted from the corner of the house; ~ means you can walk over it. Shapes in view/homely.ts and view/keepsakes.ts. */
+const LAID: Record<string, string> = {
+  // somebody who is quite certain it will rain
+  bank_a: 'boxbed n1+2 #4f7f86, stove n4, larder n5~, trunk n5 #4f7f86, umbrellas e2, marbles 2,3~, supper 4,3 #c99a3a, stool 5,3~ 1, broom w2~, gallery w2~',
+  // the scarf has been going since the river stopped
+  bank_b: 'scarf 2,2, cot 1,1x2 #8a4a5a, larder n2~, stove n3, spinwheel e2, basket e3~, gallery n4~, sidetable n4, basket w3~',
+  // a cage with its door open, and a chair to watch it from
+  bank_d: 'boxbed n1+2 #8a5a2c, stove n3, birdcage 3,3, armchair w3 #a8703a, hanging w2~ #8a5a2c, sidetable e2, rug 2,2.2~ #8a5a2c',
+  // the whole town, built by one person who does not go out in it
+  bank_e: 'bigbed 1,1+2x2 #3f5f8a, tinytown 3.5,2+2, clock n3, stove n4, bookcase n5, armchair e3 #3f5f8a, papers 2,3~, stool 4,3~ 0, hanging e2~ #3f5f8a',
+  // everybody was coming
+  bank_f: 'cookery n1+2 #a87a8a, stove n3, dresser n4, cake 3,3, stool 2,3~ 0, stool 4,3~ 1, cot 1,3x2 #a84a6a, gallery w2~, hanging e2~ #a84a6a, basket e4~, rug 3,3~ #a84a6a',
+  // they write to everyone who ever left
+  verger: 'trunk n1 #7a4a34, stove n2, bigbed 3,1+2x2 #7a4a6a, parcels 4,3, sidetable 3,3, armchair w3 .4 #7a4a6a, papers 2,3~, bookpile 1,2.9~, gallery n1~',
+  // a painter: the bed is behind the screen, and the good light is not
+  moss: 'cot 1,2x2 #7a8a4a, foldscreen 2,3 1.5708, gallery n2~, easel 4,2, stool 5,2~, gallery n4~, stove n5, shelf e3 paint, papers 3,3~, dresser n1',
+  // she draws a face on everything she grows
+  harrow: 'boxbed n3+2 #a8703a, stove w1, dresser w3, faces e2+2, basket 2,3~, sack 3,3, larder w2~, runner 2,1.6~ #a8703a',
+  // he sleeps in the boat, in case
+  net_b: 'boatbed 1.5,1+2, stove n3, ropewall n4~, barrel n4, supper 3,3 #2f6f86, stool 2,3~ 0, lobsterpot 1,3, ropecoil w2~, nets 4,3.6~ 3.1416',
+  // one shell for every walk they took
+  net_c: 'boxbed n1+2 #3f8f96, stove n4, gallery n5~, sidetable n5, shells w2+2, tub 3.5,3+2, lobsterpot 5,4, armchair e2 #3f8f96, basket w4~, washstand s1',
+  // the pig has the good spot by the fire
+  net_e: 'bigbed 1,1+2x2 #a86a5a, larder n4~, stove n5, pigbasket 5,2, cookery 4.5,3+2 3.1416 #8a7a5a, armchair w3 .6 #a86a5a, basket 2,3~',
+  // a coat with forty pockets, and what goes in them
+  west_b: 'cot 1,1x2 #5a7a8a, stove n2, trunk n3 #5a7a8a, pocketcoat n4, workbench 3.5,3+2, stool e2~ 0, papers w3~, foldscreen 1,3 0 #8fb0b8, hanging n3~ #5a7a8a',
+  // supper for eight, for a house of one
+  west_d: 'boxbed n1+2 #b86a4a, cookery n4+2 #b8946a, steamers e2, supper 2,3 #b86a4a, stool 1,3~ 0, stool 3,3~ 1, sack e3, larder w2~, basket 4,3~'};
+function laid(k: Kit) {
+  // the homes with a book to find keep their places, but not everybody owns the same bed, fire and table
+  for (const [id, swap] of Object.entries({net_a: {bed: 'cot #2f6f86', fireplace: 'stove', table: 'supper #4f86a0'}, west_a: {bed: 'cot #c99a3a', table: 'supper #5a7a4a', shelf: 'dresser'}, bank_c: {table: 'supper #5f7a4a', fireplace: 'stove'}, cottage2: {bed: 'cot #5f7a4a', fireplace: 'stove'}, rusk: {bed: 'cot #6a8a9a', washstand: 'trunk #4f6f86'}, west_e: {bed: 'cot #8a5a7a'}, farmhouse: {table: 'supper #a8703a', bed: 'cot #8a5a2c'}, net_d: {bed: 'cot #a8483a'}} as Record<string, Record<string, string>>)) { const b = k.buildings.find(q => q.id === id); if (b) for (const d of k.decor) if (swap[d.m] && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1) { const [m, c] = swap[d.m].split(' '); d.m = m; if (c) d.c = c; } }
+  for (const [id, plan] of Object.entries(LAID)) {
+    const b = k.buildings.find(q => q.id === id)!, inside = (x: number, z: number) => x > b.x && x < b.x + b.w - 1 && z > b.z && z < b.z + b.d - 1; for (let i = k.decor.length; i--;) if (inside(k.decor[i].x, k.decor[i].z)) k.decor.splice(i, 1); for (let i = k.solid.length; i--;) if (inside(k.solid[i][0], k.solid[i][1])) k.solid.splice(i, 1);
+    for (const line of plan.split(', ')) { const [m, where, ...rest] = line.split(' '), turn = rest.find(r => /^-?[.\d]+$/.test(r)), c = rest.find(r => /^[#a-z]/.test(r)), q = /^([nwes]?)([\d.]+)(?:,([\d.]+))?(?:\+(\d))?(?:x(\d))?(~?)$/.exec(where)!, side = q[1], a = +q[2], w = +(q[4] || 1), d = +(q[5] || 1), t = +(turn || 0);
+      let x = a, z = +(q[3] || 0), r = t; const mid = a + (side ? (w - 1) / 2 : 0); if (side === 'n') [x, z] = [mid, .6]; if (side === 's') [x, z, r] = [mid, b.d - 1.6, Math.PI + t]; if (side === 'w') [x, z, r] = [.6, mid, Math.PI / 2 + t]; if (side === 'e') [x, z, r] = [b.w - 1.6, mid, t - Math.PI / 2];
+      const X = side ? x : q[4] && Number.isInteger(a) ? a + (w - 1) / 2 : a, Z = side ? z : m === 'bigbed' ? z - .4 : z + (d - 1) / 2; k.deco(m, b.x + X, b.z + Z, r, 1, false, c); if (q[6]) continue;
+      const x0 = side === 'w' ? 1 : side === 'e' ? b.w - 2 : side ? a : Number.isInteger(a) ? a : a - (w - 1) / 2, z0 = side === 'n' ? 1 : side === 's' ? b.d - 2 : side ? a : z; for (let i = 0; i < (side === 'w' || side === 'e' ? 1 : w); i++) for (let j = 0; j < (side === 'w' || side === 'e' ? w : d); j++) k.solid.push([b.x + x0 + i, b.z + z0 + j]); } }
+}
 /** the big rooms, each made for the one thing that happens in it */
 function grand(k: Kit) {
   const big = (m: string, x: number, z: number, r = 0, s = 1, w = 1, d = 1) => { k.deco(m, x + (w - 1) / 2, z + (d - 1) / 2, r, s); for (let a = 0; a < w; a++) for (let q = 0; q < d; q++) k.solid.push([x + a, z + q]); };
@@ -256,7 +305,7 @@ function westEnd(k: Kit) {
     ['stables', 'Plod’s Stables', 30, 86, 8, 7, [37, 89], '#b0623a', '#7a6a5a', 'plank', '#5a4632', 'stable', STRAW], ['tannery', 'Hyde and Seeker', 41, 93, 8, 6, [48, 96], '#c8a880', '#6a5a4a', 'timber', '#4a6a4a', 'craft', FLAG], ['bakery', 'The Second Oven', 57, 92, 7, 6, [57, 95], '#f4e2bc', '#c07a3a', 'plaster', '#d9793f', 'craft', TILE]]);
   put('range', 60, 93, {id: 'west_range'}, 2); put('hearth', 43, 87, {id: 'west_hearth'}); put('sign', 62, 77, {id: 'sign_west'}); fence([[29, 94], [29, 101], [46, 101]], [[38, 101]], 'rail'); fence([[38, 93], [38, 94]], [], 'rail'); fence([[53, 90], [61, 90]], [[56, 90]], 'hedge'); fence([[46, 69], [54, 69]], [], 'hurdle'); fence([[40, 83], [36, 83]], [], 'hurdle'); fence([[62, 70], [62, 74]], [], 'hedge');
   for (const [x, z] of [[60, 77], [52, 77], [44, 78], [36, 77], [52, 86], [53, 95], [36, 82]] as Pt[]) deco('lamp', x, z, 0, 1, true); for (const [x, z] of [[53, 76], [61, 82], [45, 76], [39, 91], [49, 93], [56, 91], [36, 75], [50, 83]] as Pt[]) deco(x % 2 ? 'barrel' : 'crate', x, z, x, 1, true); for (const [x, z] of [[48, 68], [49, 68], [50, 68], [51, 68], [49, 67], [50, 67], [55, 82], [59, 82], [42, 91], [43, 91], [44, 91]] as Pt[]) if ([GRASS, MEADOW].includes(g(x, z))) deco('veg', x, z, 0, 1);
-  deco('washing', 50, 91, 0, 1); deco('cart', 40, 78, .3, 1, true); deco('woodpile', 62, 86, 0, 1, true); deco('hay', 31, 95, 0, 1, true); deco('hay', 33, 99, 1, 1, true); deco('bigtree', 47, 82, 0, .62); k.solid.push([47, 82]); deco('bench', 53, 82, 3.14, 1, true); deco('kitefly', 34, 74, .4, 1); deco('kitefly', 41, 66, 2, 1); deco('well', 60, 80.4, 0, 1, true);
+  deco('washing', 50, 91, 0, 1); deco('cart', 40, 78, .3, 1, true); deco('woodpile', 62, 86, 0, 1, true); deco('hay', 31, 95, 0, 1, true); deco('hay', 33, 99, 1, 1, true); deco('kitemast', 47, 82); for (let x = 46; x < 49; x++) for (let z = 81; z < 84; z++) k.solid.push([x, z]); k.take(45, 80, 5, 4); deco('bigtree', 39, 81, 0, .62); k.solid.push([39, 81]); deco('bench', 53, 82, 3.14, 1, true); deco('kitefly', 34, 74, .4, 1); deco('kitefly', 41, 66, 2, 1); deco('well', 60, 80.4, 0, 1, true);
   for (const [x, z] of [[63, 67], [57, 66], [35, 68], [52, 98], [58, 101], [47, 104], [62, 90]] as Pt[]) if (g(x, z) === GRASS && !k.used.has(x + ',' + z)) put(x % 2 ? 'whitebeam' : 'galeash', x, z);
 }
 

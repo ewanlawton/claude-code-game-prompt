@@ -17,7 +17,7 @@ import {CLIP, SPEAK, sat} from './motion';
 const FOLD = new Set(['grudge', 'gunnel', 'bram', 'brock', 'ilse', 'brannagh', 'hilda', 'maggs', 'brisk', 'tansy', 'wilmot']), CHIN = new Set(['ferrow', 'quill', 'ottilie', 'ambrose', 'oswin', 'maud', 'winna', 'almira', 'maudie', 'perrin', 'isolde', 'tibb', 'juno', 'basil']);
 const listens = (id: string) => FOLD.has(id) ? 'listenFold' : CHIN.has(id) ? 'listenChin' : 'listen';
 import {HABITS, PERSON} from '../data/people'; import {seatOf} from '../sim/supper';
-import {PAL} from '../data/finds';
+import {BOOK} from '../data/books'; import {PAL} from '../data/finds';
 import {ITEMS} from '../data/items';
 import type {Game, Target} from '../sim/game';
 import type {Building, Obj, Pt} from '../sim/world';
@@ -306,7 +306,7 @@ void main(){ vec3 d = normalize(v); float y = max(d.y, 0.); vec3 c = mix(lo, hi,
     if (this.pal) { const p = this.pal.a.root.position; add({k: 'pal'}, PAL[this.pal.id].name, p.x, p.y + .3, p.z, .3, 1.5, this.pal); }
     this.pets.forEach((p, i) => { if (p.a.root.visible && PETS[i]) { const o = p.a.root.position; add({k: 'pet', id: i}, PETS[i][0], o.x, o.y + p.a.hgt * .5, o.z, .5, 1.3, p); } });
     for (const l of g.loot) add({k: 'loot', id: l.uid}, `${ITEMS[l.id].name}${l.n > 1 ? ' × ' + l.n : ''}`, l.x, this.h(l.x, l.z) + .2, l.z, .55, .7, l);
-    for (const o of w.objs) { if (o.gone || (o.def.skill && o.out > g.s.ticks)) continue; const cx = o.x + (o.def.w - 1) / 2, cz = o.z + (o.def.d - 1) / 2, tall = o.def.kind === 'tree' || o.def.model === 'peartree' ? 1.5 : o.def.id === 'windarm' || o.def.id === 'watergate' ? 2.6 : .5; add({k: 'obj', id: o.id}, o.def.name, cx, this.h(cx, cz) + tall, cz, o.def.kind === 'tree' ? 1.15 : .62 + Math.max(o.def.w, o.def.d) * .32, 1, o); }
+    for (const o of w.objs) { if (o.gone || (o.def.skill && o.out > g.s.ticks)) continue; const cx = o.x + (o.def.w - 1) / 2, cz = o.z + (o.def.d - 1) / 2, tall = o.def.kind === 'tree' || o.def.model === 'peartree' ? 1.5 : o.def.id === 'windarm' || o.def.id === 'watergate' ? 2.6 : .5; add({k: 'obj', id: o.id}, o.def.name, cx, this.h(cx, cz) + tall, cz, o.def.kind === 'tree' ? 1.15 : .62 + Math.max(o.def.w, o.def.d) * .32, 1, o); /* the little round picture over a book is part of the book, whoever is standing behind it */ if (o.def.id === 'book' && w.buildingAt(o.x, o.z) === mine) { const n = out.length; add({k: 'obj', id: o.id}, o.def.name, cx, this.h(cx, cz) + (BOOK[o.id.slice(5)]?.on === 'bookcase' ? 1.95 : 1.25), cz, .3, .25, o); if (out.length > n) for (let i = n; i--;) if (out[i].ent === o) out.splice(i, 1); } }
     /* what you were asked to do next wins when two things overlap under your finger */ const want = g.aim() as any; if (want) for (const p of out) { const e = p.ent; if (p.target.k === 'npc' && want.npc === e.p.id || p.target.k === 'mob' && want.mob === e.def.id || p.target.k === 'obj' && want.obj && (want.obj === e.def.id || want.obj === '@' + e.id)) p.d *= .4; }
     return out.sort((a, b) => a.d - b.d);
   }

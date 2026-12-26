@@ -222,6 +222,7 @@ small_hollis Odda | Hollis leaves two coins too many, and tells her she cannot a
 small_star Corvin | He once sold a REAL star, for two coins, by mistake. The basket was big and the woman was small. He still looks in windows.
 small_star2 Isolde | She wears something on a cord under her collar. She has no idea what I am talking about.
 small_fitch Nettie and Hettie | Both leave out something nice for Fitch to steal. Neither knew that the other did.
+small_stint Crispin Stint | He pays sixty coins to hear where the quiet ones drink. It takes no effort at all to tell him. That is the trouble with it.
 small_told Lettie | I told Lettie Crane something, and she told one person. At a time. In a queue.
 small_sisters Odda and Mabel | Odda counts because it might matter. Mabel thinks that it already did. I was the one who said so out loud.
 small_letterhome Muddle | The rest of the half letter: “It does not matter about the bucket. It never did.” It was for a ferryman.

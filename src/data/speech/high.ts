@@ -79,41 +79,41 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 - You come from a place nobody can see into. I think I’d have liked it there. Was there... could you see your hands?
 
 @maudie likes=kind hates=blunt
-hi There you are. Hat on? Good. Out of habit, dear. Out of habit.
+hi There you are. Hat on? Good. No, there’s no need for it. There might be.
 hi Come in, sit by the window. It’s open. I leave it open. In case it’s shy.
 hi[done:mill] You turned that MILL! I felt it on my wrist, up here! I put it in the book! In INK!
-hi[died] Oh, you’ve been in the wars. Did it blow, where you went? Even a bit?
-hi[wear:cape] That’s a lovely cape for a blow. What a waste. Give it a swish for me. ...Thank you, dear.
+hi[died] You look dreadful. I said that wrong. You looked worse before. Did it blow, where you went? Even a bit?
+hi[wear:cape] That’s a lovely cape for a blow. What a waste. Give it a swish. ...Not like that. ...No, that was quite good.
 hi[night] It used to come in about now, and rattle that shutter, and I’d say “I can hear you, you daft thing”.
-bye Wrap up! Well. No need. But I’d feel better.
+bye Button that. Not for you. It’s annoying me.
 bye If you see it, tell it I’m not cross.
-again I did say, dear. I say it to that window most days, too.
-again Once is a gust and twice is a draught, dear.
+again I did say. I say it to that window most days, too.
+again Once is a gust and twice is a draught.
 ? What was the wind like, to work with?
 - Late. Always sorry about it. It brought me things: leaves, a wedding invitation, once a whole kipper. You can’t stay cross with that.
 >k You were fond of it.
-- (sad) Thirty-eight years, dear. I was married for six. I know which one I’d know on the stairs.
+- (sad) Thirty-eight years. I was married for six. I know which one I’d know on the stairs.
 >h Was the kipper for you?
 - (laugh) It was addressed to Hedley!
 >b It’s only air.
-- So’s everything anybody ever said to you, dear.
+- So’s everything anybody ever said to you.
 ? Do you still send the noon gust? [heard:maudie.what_was_the_wind_like_to_work_with] #small_maudie
-- (happy) On paper! I fill in the slip. “One, small, market, washing.” Stamp! In the tray! And I give it five minutes, dear, in case.
+- (happy) On paper! I fill in the slip. “One, small, market, washing.” Stamp! In the tray! And I give it five minutes, in case.
 - And at one o’clock I take it out of the tray and I put it in the drawer. I know there’s nobody. You needn’t say.
 >k I won’t say.
-- * She pats your hand, stamps a small piece of paper, and gives it to you. It says: ONE, SMALL, FOR A FRIEND.
+- * She goes to pat your hand, misses, and straightens the ink instead. Then she stamps a slip and gives it to you. ONE, SMALL, FOR A FRIEND.
 >c What if one of them went?
 - * She turns and looks at the drawer.
 - Well, now. I’ve never counted them. I only assumed.
 ? What steered me to the haystack? #fall_steer
 - That’s my professional question, that is. There’s no wind. You came down like a leaf that knew its own address. SOMETHING had a hand under you.
 >c Could it have been the wind?
-- (quiet) If it was, then it’s awake. And if it’s awake, dear, why hasn’t it come home?
+- (quiet) If it was, then it’s awake. And if it’s awake, why hasn’t it come home?
 ? Do you know Lettie Crane?
 - Only by her sheets. I used to aim for them. She brought me up a pillowcase, when she found out. She’d ironed it. We didn’t neither of us know what to say.
 ? What is Almira like to work for?
 - She’d walk into the sea for that forecast, if it had a sea. She thinks she did something. She goes through the drawers at night, bless her. I leave a lamp on and say I forgot it.
-? What do you think of us, dear?
+? What do you think of us Fallen?
 - I think you all look like something that’s been posted. And nobody’s put the sender on the back.
 
 @cuthbert likes=curious hates=cheeky
@@ -515,6 +515,69 @@ again You’ve been over that bit. It’s starting to show.
 - It’s the smell. That’s what I tell folk. It isn’t. It’s that when it rained I could stop. I’d stand in the shed and nobody could say a word to me.
 ? Did one of us really land in your flowers?
 - One of you came down in my dahlias. Got up, looked about, and said, “Oh, it’s all in rows.” And cried. I’ve kept them in rows.
+
+@stint likes=blunt hates=kind
+hi Speak. Standing here is not free.
+hi You have a face like an unpaid thing.
+hi[died] You died. That does not clear the account. People have tried it.
+hi[rich] I can hear that purse from here. So can the ledger.
+hi[poor] Nothing in it? Then you will not mind if I write that down.
+hi[wear:cape] A cape. There is a due on hems.
+hi[night] It is night. The dues are the same. They are only harder to see.
+bye You may go. I have put it down as a visit.
+bye That was four minutes. I will send word.
+again I have answered that. The second time is chargeable.
+again No. And no again, which I am not charging for.
+? What is it you collect?
+- What is due. Standing. Shade. Doorsteps, by the inch. I did the bell last week. It had been ringing for nothing.
+>b Nobody agreed to any of that.
+- Nobody disagreed. There was a notice. I put it in the river.
+>h Is there a due on questions?
+- Yes. You are at two.
+>k It must be lonely work.
+- No. I find that people leave quite quickly.
+>c Who is it for?
+- The account has a name on it. I was told that I need not read it out. So I have not read it out.
+? What would it cost to forget that page? [flag:toldStint,!flag:toldMended,!coins:90]
+- Ninety coins. You have not got ninety coins. I have been able to hear that since you came round the corner.
+? There must be something that you love.
+- No.
+>k There’s a picture on your desk at the bank.
+- It came with the frame.
+>c What did you want to be, when you were small?
+- Owed.
+>h I bet there’s a heart of gold in there.
+- If there is, somebody has failed to declare it.
+>b Is there really nothing?
+- You people always look. You want a sad story, and then a biscuit. I had a pleasant childhood. I have simply never liked anybody.
+? What do you make of the Fallen?
+- You arrive with nothing. You land on something. Somebody else mends it. I have a hundred and six roofs in here.
+- You will tell me about the cat now. Everybody tells me about the cat. The cat has not paid either.
+? How do people here take to you?
+- The one in the square curtsies. She owes for the dress. The one with the drains pays me in washers. He thinks that I will mind. I weigh them.
+- The one with the lamp gave me a poem. I have valued it. He owes me for the reading.
+? You want something from me. [heard:tansy.who_are_the_quiet_ones_at_the_back,!flag:toldStint,!flag:keptQuiet] #small_stint
+- There are eleven in this town who fell, and never signed for it. Somebody buys them drinks. Sixty coins for where.
+>b The Dry Dock. The back wall.
+! coins:60 flag:toldStint
+- There. That was not difficult. It never is.
+- * He writes for longer than the words would take.
+>k I don’t know any.
+! flag:keptQuiet
+- You do. You looked at your shoes. I can wait. Waiting is also due.
+>h They fell back up. You’ve just missed them.
+! flag:keptQuiet
+- That is not one of the forms.
+>c What happens when you find them?
+- They sign. Then they owe. Then they are somebody’s. It is much tidier.
+? Give me that page back. [flag:toldStint,!flag:toldMended,coins:90]
+- Certainly. Sixty for the page. Twenty for my trouble. Ten, because you look upset.
+>b Take it. All ninety.
+! coins:-90 flag:toldMended
+- * He tears it out along a ruler. There are four names on it, and one of them is spelt wrong.
+- You have paid ninety coins to be exactly where you were on Monday. I meet a great many people like you.
+>k Please. They’re only tired.
+- I know. It is on the form. There is a box for it.
 
 @perpetua likes=kind hates=cheeky
 hi One nods. ...There. One has nodded.

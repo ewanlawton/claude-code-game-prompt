@@ -126,7 +126,7 @@ if (L == 10 || L == 12) { float h = saturate(dot(normal, normalize(directionalLi
 }
 #include <opaque_fragment>`);
 };
-MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n#include <opaque_fragment>\n gl_FragColor.a = tagged;').replace('void main() {', 'uniform float tagged; void main() {'); s.uniforms.tagged = TAG; }; BODY.customProgramCacheKey = () => 'body';
+MAT.onBeforeCompile = surface(true); BODY.onBeforeCompile = s => { surface(false)(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = outgoingLight * 1.12 + diffuseColor.rgb * .05;\n/* white shirts and bright steel keep their folds in full sun: past a point, more light adds less and less */ { float pk = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b); if (pk > .42) outgoingLight *= (.42 + (pk - .42) / (1. + (pk - .42) * 1.25)) / pk; }\n#include <opaque_fragment>\n gl_FragColor.a = tagged;').replace('void main() {', 'uniform float tagged; void main() {'); s.uniforms.tagged = TAG; }; BODY.customProgramCacheKey = () => 'body';
 /** people: the same surface with a painted picture on it */
 export const folk = (map: T.Texture) => { const m = new T.MeshLambertMaterial({vertexColors: true, map}); m.onBeforeCompile = BODY.onBeforeCompile; m.customProgramCacheKey = () => 'folk'; m.userData.folk = true; return m; };
 /** one for each roof, because a roof melts away as a whole when it would hide you */

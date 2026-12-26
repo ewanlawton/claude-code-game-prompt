@@ -245,6 +245,9 @@ hi[done:mill] The sky had a stripe in it, over the mill. Thin as a thread. I ran
 >c What would you dye with it?
 - (quiet) A kite. A small one. So that when the wind comes back, it’ll have something to recognise.
 @@tansy
+hi[flag:toldStint,!flag:toldMended] Back wall’s empty. Four chairs. Somebody told somebody.
+hi[flag:toldMended] They’re in again. Back wall. Don’t look round.
+hi[flag:keptQuiet] That Stint was in. Says you were no help at all. ...Sit. It’s paid for.
 hi[cold] No.
 hi[done:clouds] Good spread. You cleared your own plates. I saw.
 hi[done:tatter] You took a beating off a scarecrow and got up. Folk here talk about it. I don’t. Drink that.
@@ -257,6 +260,17 @@ hi[done:tatter] You took a beating off a scarecrow and got up. Folk here talk ab
 >b Then let it stay full, one night.
 - * She puts a chair down as if it were asleep.
 - You go and tell her, then. Go on. Door’s there.
+? It was me. I told Stint. [flag:toldStint,!flag:toldMended] #small_stint
+- I know. You paid for your supper in new coins.
+>k I’m sorry.
+- Not me you say it to. And they’ve gone.
+>b He’d have found them anyway.
+- Then he could have WALKED.
+>c Can I put it right?
+- He wrote it down. Things get unwritten, if you pay enough. That’s all he is. A price.
+? I got the page back. [flag:toldMended]
+- * She burns it in the stove, and watches until it is all the way gone.
+- Right. That’s that, then. ...Took you long enough.
 @@dov
 hi[cold] Some things aren’t worth picking up. I’m not naming any names.
 hi[done:stones] You moved that seam. Dorrit told me the weight. I had to sit down. I thought about it all evening, like a song.
@@ -315,6 +329,7 @@ hi[done:tatter] You’ve had a fight with something made of straw. I do bed-chan
 >h Can he read?
 - Better than me. I used to hold the paper up, and he’d breathe on the good bits.
 @@una
+hi[flag:toldStint,!flag:toldMended] (scared) There was a thin man in. He asked me where I learnt to bake. ...You haven’t said anything, have you? No. No, you wouldn’t.
 hi[cold] Dough’s resting. So am I. From you.
 hi[done:mill] Fresh flour. It’s got some go in it. I made a loaf this morning that stood up and looked at me.
 hi[done:soup] Sorrel brought me a jar of it. The soup. It’s on the shelf. I turn it round so I can’t see the label. It hasn’t got a label.
@@ -408,15 +423,32 @@ hi[done:cell] Water, behind a gate. River water? With a river fish in it? Even a
 hi[cold] I’ve a charm against people like... oh, never mind. It’s working.
 hi[done:stones] You brought star rock up into daylight. Corvin wept on MY stall, and I said, Corvin, that’s... anyway I’ve still got the hanky. It’s three coins.
 hi[done:tatter] They say you talked to Jory after. Not just the fighting. That’s the bit people are repeating. I thought you’d want to...
+? Corvin knows about the star. [flag:starTold] #small_star2
+- (scared) He... who told... oh. He came by. He stood just there. He bought a charm, the cheapest one, and he said “certificate”, and he went away.
+- (happy) He’d paid for it with a drawing. He’s got the hands. He’s finally got the...
+>k So now what?
+- So now I’ve got to put my prices up. Or he’ll think I...
+>h Two coins well spent.
+- (laugh) It was never worth a... I’d not sell it for the whole of...
 @@nock
 hi[cold] You stand. Like a door. Good day.
 hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long. To be wrong!
 hi[done:tatter] It threw. A scythe? At what range? No. Don’t tell me. I’ll only want. To see it.
+? Would you go up on the wall with me? [heard:nock.is_there_anything_youre_afraid_of,mood:2] #small_nock
+- No. (quiet) ...I went last night. When nobody could. See me.
+- I counted the steps. I shut my eyes at nine. I sat down at the top. With my back to. All of it.
+>k What was it like?
+- Windy, I thought. Then I thought. There isn’t any. It was me. Breathing.
+>b And then you came down?
+- (happy) And then I turned round. You can see. EVERYTHING. You could hit. Anything! ...I came down on my hands and knees.
+>h What does the boy do now?
+- He’s very good. I’ve had to. Let him keep the name.
 @@sable
 hi[cold] They’ve leaned away from you. The candles. All of them. I’d not take it lightly.
 hi[done:mill] That’s wind up there. New. I held out a bottle. It got in by itself, and it turned round twice, like a cat. I’ve two hundred and one.
 hi[done:soup] Somebody has remembered something. Every flame in here stood up straight. Then one of them bowed.
 @@reed
+hi[flag:toldStint,!flag:toldMended] That Stint came in with a list. Four names. Fourteen years, and I never wrote that list. On purpose.
 hi[flag:lettieDoor] I hear you’ve been having trouble with a door. Laundry queue. (quiet) If it helps, mine’s a gate.
 hi[cold] I’ve opened a file on you. It’s a nice fresh one. Don’t make me put anything in it.
 hi[done:clouds] There was singing after dark, down at the Edge. I had to go and disapprove of it. Took me three hours and a lot of herring.
@@ -562,6 +594,15 @@ hi[done:blade] I knew somebody who ordered a sword and never went back. They sai
 hi[cold] For you, my friend, a very special price! It is the ordinary one, and I’m not smiling!
 hi[done:mill] MILL-WIND! Bottled this morning! Still turning! ...It’s a wasp. I’ll be honest, it’s a wasp. I’ve had a long day.
 hi[done:clouds] They asked ME to lend the bunting! For the SUPPER! I didn’t even charge! I’ve felt strange ever since!
+? She wears something round her neck. Isolde does. [heard:corvin.about_that_real_star,heard:isolde.who_bought_the_real_star,!flag:starTold] #small_star2
+- (scared) What sort of something? On a cord? How big? Is it... does she hold it when it’s cold?
+>k I think you gave it to her. Nine years ago.
+! flag:starTold
+- * He sits down on the good stool. Nobody is allowed to sit on the good stool.
+- (quiet) The basket. It was HER basket. She said “oh, thank you”. ...I’ve been looking in all the wrong windows.
+- (happy) Don’t say a word to her. I’m going to do nothing about it! I’m going to do nothing about it ALL DAY!
+>h It’s probably gravel.
+- (cross) Get out of my shop! ...No, come back! Is it?
 @@ilse
 hi[cold] Stand where I can see you. ...Fine. Now stand where I can’t.
 hi[flag:hidIlse] You folded that paper before the end. Eleven years of corridor, I know what a folded paper looks like. Tell me when you can. I’ll be up.
