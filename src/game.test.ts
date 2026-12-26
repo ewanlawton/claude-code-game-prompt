@@ -274,3 +274,11 @@ describe('second looks and charms', () => {
     const [a, b, c] = [run(true), run(null), run(false)]; expect(a[0]).toBe(1); expect(b[0]).toBe(1); expect(c[0]).toBe(1); expect(a[1]).toBeGreaterThan(b[1]); expect(a[2]).toBeGreaterThan(b[2]); expect(c[1]).toBe(b[1]);
   });
 });
+import {PITCH} from './data/people'; import {whence} from './data/finds';
+describe('round five', () => {
+  it('Juno can stand, and be reached, at every one of her pitches', () => { const g = ready(3); g.enter('windreach'); for (const [x, z] of PITCH) { expect(g.world.free(x, z), `${x},${z}`).toBe(true); expect(g.world.path(x, z, (a, b) => Math.hypot(a - g.me.x, b - g.me.z) < 2), `${x},${z}`).toBeTruthy(); } });
+  it('everything a recipe needs says where it comes from', () => { for (const r of RECIPES) for (const [i] of r.use) expect(whence(i), i).not.toMatch(/Nobody will say/); });
+  it('feats notice how a creature was beaten, not only how many', () => { const g = ready(4), at = (id: string) => FEATS.find(f => f.id === id)!.at(g)[0], kill = (id: string, style: string) => { const m = g.mobs.find(m => m.def.id === id && !m.dead)!; m.met = g.s.ticks; (g as any).kill(m, style); m.dead = 0; }; for (const s of ['melee', 'ranged', 'magic', 'magic']) kill('bramblehog', s); expect(at('hog')).toBe(3); kill('crowkite', 'melee'); expect(at('crow')).toBe(0); kill('crowkite', 'ranged'); expect(at('crow')).toBe(1); g.s.ticks += 5; kill('dripling', 'melee'); expect(at('drip')).toBe(1); const m = g.mobs.find(m => m.def.id === 'dripling' && !m.dead)!; m.met = g.s.ticks; g.s.ticks += 2; (g as any).hurt(1, 'A test'); (g as any).kill(m, 'melee'); expect(at('drip')).toBe(1); });
+  it('a book is always read from the room it is in', () => { const g = ready(3); g.enter('windreach'); const w = g.world; for (const o of w.objs) if (o.def.id === 'book') { const b = w.buildingAt(o.x, o.z); if (b) expect(w.around(o, 1).some(([x, z]) => w.free(x, z) && w.buildingAt(x, z) === b), o.id).toBe(true); } });
+  it('a finished quest remembers what you chose', () => { for (const q of QUESTS) for (const s of q.steps) if (s.pick) for (const p of s.pick) { expect(p.flag, q.id).toBeTruthy(); expect(p.t.length, q.id).toBeGreaterThan(3); } });
+});
