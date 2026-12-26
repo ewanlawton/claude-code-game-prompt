@@ -17,7 +17,7 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | Items, drops and shops | 176 | 6.6 | 7.5 |
 | Speech and characters | 97 | 5.1 | 8.0 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 409 | 6.4 | 7.3 |
+| The world | 409 | 6.4 | 7.6 |
 | Graphics | 17 | 7.4 | 8.4 |
 | Characters and animation | 72 | 6.6 | 8.3 |
 | Interface | 30 | 7.0 | 7.7 |
@@ -728,100 +728,100 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:armour | armour | 5.5 | 7 | Good, but the same white stand is in the tailor's, both smithies, guardhouse and museum | Per-room versions |
 | decor:banner | banner | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:barrel | barrel | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:basket | basket | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:basket | basket | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Somebody has been collecting pegs.” | A second look at it that says something new |
 | decor:bed | bed | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:bench | bench | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:bigtree | bigtree | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:bones | bones | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
+| decor:bones | bones | 5 | 7.5 | Readable, but plain (k1–k3). Says “Too big for a sheep. You decide it was a big sheep.” | More shape, and a second line |
 | decor:bookcase | bookcase | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:bookpile | bookpile | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:boulder | boulder | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bookpile | bookpile | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Halfway through all of them.” | More shape, and a second line |
+| decor:boulder | boulder | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “It is a boulder. You prod it. Good.” | More shape, and a second line |
 | decor:bridge | bridge | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:broom | broom | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:broom | broom | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “It has seen this floor through some difficult times.” | More shape, and a second line |
 | decor:bunting | bunting | 6.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:bush | bush | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:bush | bush | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Something in there has stopped moving because you are here.” | A second look at it that says something new |
 | decor:candles | candles | 5.5 | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
 | decor:cart | cart | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:chair | chair | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:chair | chair | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Still warm. There is nobody here.” | More shape, and a second line |
 | decor:clock | clock | 6 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:coil | coil | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:coil | coil | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “It used to hold a ship. It is holding a coil.” | More shape, and a second line |
 | decor:column | column | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:counterlong | counterlong | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:counterlong | counterlong | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Polished by elbows and small change.” | More shape, and a second line |
 | decor:crane | crane | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:crate | crate | 5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:crystalball | crystalball | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:crystals | crystals | 6.5 | 6.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:deadlog | deadlog | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:crystals | crystals | 6.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “They ring when you breathe on them.” | A second look at it that says something new |
+| decor:deadlog | deadlog | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “It came down on the Still Night. There was no wind to push it.” | More shape, and a second line |
 | decor:desk | desk | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:dresser | dresser | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:dresser | dresser | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “The good plates. They are for a visitor who has not said when.” | A second look at it that says something new |
 | decor:fireplace | fireplace | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:flower | flower | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:fountain | fountain | 6 | 6 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:flower | flower | 5 | 7.5 | Readable, but plain (k1–k3). Says “They hold very still. They have had practice.” | More shape, and a second line |
+| decor:fountain | fountain | 6 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Dry since that Monday. There is a ring of sand in the bowl, and it is sea sand.” | More shape, and a second line |
 | decor:fpost | fpost | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:gatehouse | gatehouse | 7 | 9 | Clear, characterful, right size | Small polish |
 | decor:globe | globe | 7 | 9 | Clear, characterful, right size | Small polish |
-| decor:handloom | handloom | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:hanging | hanging | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:hatstand | hatstand | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:handloom | handloom | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Halfway through something blue.” | A second look at it that says something new |
+| decor:hanging | hanging | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Woven by somebody with a great deal of time and one colour.” | More shape, and a second line |
+| decor:hatstand | hatstand | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Three hats, two pegs, one argument.” | More shape, and a second line |
 | decor:hay | hay | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:haystack | haystack | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:hedge | hedge | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:hurdle | hurdle | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:kitefly | kitefly | 7 | 7 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:ladderlean | ladderlean | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:hedge | hedge | 5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “It rustles, then it does not, and then it is embarrassed.” | A second look at it that says something new |
+| decor:hurdle | hurdle | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “The sheep count to eleven behind it.” | More shape, and a second line |
+| decor:kitefly | kitefly | 7 | 7.5 | Readable, but plain (k1–k3). Says “It hangs by its string, straight down. It turns to follow you a little.” | More shape, and a second line |
+| decor:ladderlean | ladderlean | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “It leans on nothing much, with great confidence.” | More shape, and a second line |
 | decor:lamp | lamp | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:longtable | longtable | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:minecart | minecart | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:mushrooms | mushrooms | 6.5 | 6.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:nets | nets | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:longtable | longtable | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Set for more people than ever come.” | More shape, and a second line |
+| decor:minecart | minecart | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “The wheels are rusted solid. There are fresh tracks behind it.” | A second look at it that says something new |
+| decor:mushrooms | mushrooms | 6.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “They were not here yesterday. They are not sorry.” | A second look at it that says something new |
+| decor:nets | nets | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “There is one hole left in every one, on purpose. It is so there is a way home.” | More shape, and a second line |
 | decor:orrery | orrery | 7 | 9 | Clear, characterful, right size | Small polish |
-| decor:papers | papers | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:papers | papers | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Bills, mostly. One poem.” | More shape, and a second line |
 | decor:pew | pew | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:plantpot | plantpot | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:post | post | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:pots | pots | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:prop | prop | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rack | rack | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rail | rail | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rails | rails | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:plantpot | plantpot | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “It leans toward the window. The window leans away.” | A second look at it that says something new |
+| decor:post | post | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Chalk marks, one a day, each a finger higher than the last.” | More shape, and a second line |
+| decor:pots | pots | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “The big one has been mended with a smaller one.” | More shape, and a second line |
+| decor:prop | prop | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Dorrit has written on it: “NOT YET”.” | More shape, and a second line |
+| decor:rack | rack | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Everything on it is sharp, except for the sign.” | More shape, and a second line |
+| decor:rail | rail | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Good fence. Ned has been at the far end of it.” | More shape, and a second line |
+| decor:rails | rails | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “They go into the rock and carry on.” | More shape, and a second line |
 | decor:rampart | rampart | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:reeds | reeds | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:ropecoil | ropecoil | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:reeds | reeds | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “They still lean the way the river went.” | More shape, and a second line |
+| decor:ropecoil | ropecoil | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Coiled the way Twyla does it: like something asleep.” | More shape, and a second line |
 | decor:ropewalk | ropewalk | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:ropewall | ropewall | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rowboat | rowboat | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:rug | rug | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:runner | runner | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:sack | sack | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:sawhorse | sawhorse | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:ropewall | ropewall | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “A hundred and twelve knots on show. Two have a cloth over them.” | More shape, and a second line |
+| decor:rowboat | rowboat | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “High and dry. Somebody still bails it out every morning.” | More shape, and a second line |
+| decor:rug | rug | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “It has been beaten for less than you have.” | A second look at it that says something new |
+| decor:runner | runner | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Worn down the middle by people who were not looking at it.” | More shape, and a second line |
+| decor:sack | sack | 5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Barley. The top few have faces drawn on them.” | More shape, and a second line |
+| decor:sawhorse | sawhorse | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “It looks at you with one end.” | More shape, and a second line |
 | decor:scarecrow | scarecrow | 5.5 | 9 | "There is a patch on the back where somebody has rubbed one out." / "You wait. It does not move. You both know why you waited." | windsock also says "ten years" as fact |
-| decor:scope | scope | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:scrolls | scrolls | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:scope | scope | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “It is pointing up. Not at a star. At a gap.” | A second look at it that says something new |
+| decor:scrolls | scrolls | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Weather, rolled up tight so that it cannot get out.” | A second look at it that says something new |
 | decor:shelf | shelf | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:sidetable | sidetable | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
-| decor:sink | sink | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:sink | sink | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “One bowl in it, very clean. Nobody has seen who washes it.” | More shape, and a second line |
 | decor:skiff | skiff | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:skymap | skymap | 7 | 9 | Clear, characterful, right size | Small polish |
-| decor:stalagmite | stalagmite | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
+| decor:stalagmite | stalagmite | 5 | 7 | Readable, but plain (k1–k3). Says “It took ten thousand years to get this tall. Do not lean on it.” | More shape, and a second line |
 | decor:statue | statue | 6 | 9 | Clear, characterful, right size | Small polish |
 | decor:stool | stool | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
-| decor:strawbits | strawbits | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:strawbits | strawbits | 5.5 | 7 | Readable, but plain (k1–k3). Says “Some of it is yours, by now.” | More shape, and a second line |
 | decor:table | table | 5.5 | 6 | Small discs on a post; stools and tables look the same from above | Square and long tables, benches, cloths |
-| decor:target | target | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:target | target | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Somebody is very good. Somebody else hit the shed.” | A second look at it that says something new |
 | decor:topiary | topiary | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
 | decor:torch | torch | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:vat | vat | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:vat | vat | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Tuesday’s blue. It is looking back.” | A second look at it that says something new |
 | decor:vaultdoor | vaultdoor | 7 | 7 | Lovely model. | A dry line when you look at it |
-| decor:veg | veg | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:veg | veg | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Coming along nicely, and they know it.” | More shape, and a second line |
 | decor:wagon | wagon | 7 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
-| decor:wall | wall | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:wall | wall | 5.5 | 8 | Clear shape in the catalogue pictures (k1–k3). Says “Dry stone. Not one of them is holding a grudge. That is Hollis.” | More shape, and a second line |
 | decor:walltower | walltower | 5.5 | 9 | Clear, characterful, right size | Small polish |
-| decor:washing | washing | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:washstand | washstand | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:weave | weave | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:well | well | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:woodpile | woodpile | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
-| decor:workbench | workbench | 5.5 | 5.5 | Looks right. Says nothing when examined. | A dry line when you look at it |
+| decor:washing | washing | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Hanging dead straight. One of the socks has moss on it.” | More shape, and a second line |
+| decor:washstand | washstand | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “The water in the jug is dead flat. All water is, here.” | A second look at it that says something new |
+| decor:weave | weave | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Living trees, plaited like a loaf. They tighten a little when you touch them.” | More shape, and a second line |
+| decor:well | well | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “You drop a stone in. You are still waiting.” | A second look at it that says something new |
+| decor:woodpile | woodpile | 5.5 | 8.5 | Clear shape in the catalogue pictures (k1–k3). Says “Stacked by somebody who was thinking about something else.” | A second look at it that says something new |
+| decor:workbench | workbench | 5.5 | 7.5 | Readable, but plain (k1–k3). Says “Every tool has a painted shape to go home to. One shape is empty.” | More shape, and a second line |
 
 ### Other models (44)
 **Theirs:** Each thing has an outline you know at once.
@@ -848,13 +848,13 @@ Everything in the playable test run, one line each: **1111 things**. The brief i
 | decor:olddoor | olddoor | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:watergate | watergate | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:barricade | barricade | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:grave | grave | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
+| decor:grave | grave | 5 | 7.5 | Readable, but plain (k1–k3). It is something you use, so its words are on the thing itself. | More shape, and a second line |
 | decor:kitepole | kitepole | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:dummy | dummy | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:spread | spread | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
-| decor:tuft | tuft | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:cellhome | cellhome | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
-| decor:ladderdown | ladderdown | 5 | 5 | Plain block or lump. Says nothing when examined. | A better shape and a dry line |
+| decor:tuft | tuft | 5 | 7 | Readable, but plain (k1–k3). It is something you use, so its words are on the thing itself. | More shape, and a second line |
+| decor:cellhome | cellhome | 5 | 7 | Readable, but plain (k1–k3). It is something you use, so its words are on the thing itself. | More shape, and a second line |
+| decor:ladderdown | ladderdown | 5 | 7.5 | Readable, but plain (k1–k3). It is something you use, so its words are on the thing itself. | More shape, and a second line |
 | decor:ladderup | ladderup | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:hoard | hoard | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:hoardopen | hoardopen | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
