@@ -75,11 +75,13 @@ I('miner_lamp','Lampcap','helm','#c79a45 #fff0b0',120,'Dorrit’s spare. The can
 I('forager_hood','Sorrel’s hood','cap','#6d9a3c #e9d4f5',120,'Smells of soup, and of somewhere else.',{eq:{slot:'head',vm:3,vr:4,vg:5}});
 I('tatter_hat','Old Tatter’s hat','wizhat','#8d5f2f #dcae4c',160,'Still has some straw in it. The straw twitches.',{eq:{slot:'head',acc:3,pow:1,vm:4,vr:4,vg:4}});
 // ---- charms (Binding)
-const charm = (id: string, n: string, c: string, v: number, lvl: number, e: Partial<Equip>, d: string) => I(id, n, 'charm', c, v, d, {need: lvl > 1 ? {binding: lvl} : {}, eq:{slot:'charm', ...e}});
+/** what each charm does for you, besides its numbers. The rules are in sim/game.ts, wherever `wears` is asked */
+export const POWER: Record<string, string> = {twig_charm: 'Your first blow in any fight always lands.', nettle_charm: 'Anything that hits you close up gets stung.', kitestone_charm: 'One spell in four costs no motes.', honey_charm: 'Mends you as you go.', hum_charm: 'Glints come more often, and wait for you longer.', salt_charm: 'The big blows, the ones you can dodge, hurt a third less.', lily_charm: 'When you are badly hurt, your blows mend you.', sky_charm: 'Rare things turn up a little more often.'};
+const charm = (id: string, n: string, c: string, v: number, lvl: number, e: Partial<Equip>, d: string) => I(id, n, 'charm', c, v, d + ' ' + POWER[id], {need: lvl > 1 ? {binding: lvl} : {}, eq:{slot:'charm', ...e}});
 charm('twig_charm','Twig charm','#8a5a32 #d8b27a',10,1,{vm:1,vr:1,vg:1},'Two sticks holding hands.');
 charm('nettle_charm','Nettle charm','#5f9440 #b7df8a',24,4,{vm:3,vr:1,vg:1},'It stings whatever stings you.');
 charm('kitestone_charm','Kitestone ward','#ffb84a #fff0c0',60,7,{vm:2,vr:3,vg:4},'Pulls gently upwards.');
-charm('honey_charm','Honeybulb charm','#e8b53a #fff0b0',90,10,{vm:3,vr:3,vg:3,heal:1},'Slowly mends you. Slowly attracts bees.');
+charm('honey_charm','Honeybulb charm','#e8b53a #fff0b0',90,10,{vm:3,vr:3,vg:3,heal:1},'Slowly attracts bees.');
 charm('hum_charm','Hum charm','#b48ae0 #f0dcff',170,13,{vm:4,vr:5,vg:7,acc:2},'It knows your name but will not say it.');
 charm('salt_charm','Cloudsalt ward','#d6eef2 #ffffff',260,17,{vm:7,vr:7,vg:5,pow:1},'Tastes of the sky.');
 charm('lily_charm','Sorrow charm','#8fa0e8 #e6ecff',420,21,{vm:7,vr:7,vg:9,acc:3,heal:1},'It cries at night so you do not have to.');

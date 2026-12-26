@@ -11,7 +11,7 @@ export const AWAY = 6000; // about an hour of play
 export function holds(g: Game, c: string, id = ''): boolean {
   if (c[0] === '!') return !holds(g, c.slice(1), id); const s = g.s, [k, a = '', b = ''] = c.split(':');
   switch (k) {
-    case 'done': return !!s.quests[a]?.done; case 'on': return !!s.quests[a] && !s.quests[a].done; case 'lvl': return g.lvl(a as Skill) >= +b; case 'total': return Object.values(g.levels()).reduce((x, y) => x + y, 0) >= +a;
+    case 'done': return !!s.quests[a]?.done; case 'path': return !!g.path(a).done; case 'on': return !!s.quests[a] && !s.quests[a].done; case 'lvl': return g.lvl(a as Skill) >= +b; case 'total': return Object.values(g.levels()).reduce((x, y) => x + y, 0) >= +a;
     case 'wear': return Object.values(s.gear).some(x => x?.id.includes(a)); case 'tier': return Object.values(s.gear).filter(x => x?.id.startsWith(a)).length >= 3; case 'hold': return !!s.gear.weapon?.id.includes(a); case 'has': return g.carries(a) > 0; case 'found': return !!s.found[a];
     case 'heard': return !!s.heard[a]; case 'mood': return (s.mood[id] || 0) >= +a; case 'cold': return (s.mood[id] || 0) <= -2; case 'kills': return (s.kills[a] || 0) >= +b; case 'met': return !!s.talked[a];
     case 'died': return !!s.fell && s.ticks - s.fell.t < 500 && s.deaths > 0; case 'by': return !!s.fell && s.fell.by.toLowerCase().includes(a); case 'deaths': return s.deaths >= +a; case 'away': return !!s.met[id] && s.ticks - s.met[id] > AWAY;

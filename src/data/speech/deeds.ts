@@ -137,6 +137,7 @@ hi[done:stones] You sold star rock and did not come to US? That’s fine! 0.0 of
 >c Is the robber still paying in?
 - Every Tuesday. He brought his mother last week. She wanted to see where he works.
 @@brisk
+hi[path:blade] You are DANGEROUS! It says so on a form! I filled it in! I put “dangerous (friendly)”!
 hi[cold] HALT! Oh. It’s you. Carry on. I didn’t say it NICELY!
 hi[done:tatter] You apprehended a SCARECROW! Did it come quietly? Did it have PAPERS? I have so many questions, and all of them are on a form!
 hi[done:cell] The gate has been told to stop being shut! By you! I had to salute it! I did not know which end!
@@ -431,6 +432,7 @@ hi[done:tatter] They say you talked to Jory after. Not just the fighting. That�
 >h Two coins well spent.
 - (laugh) It was never worth a... I’d not sell it for the whole of...
 @@nock
+hi[path:blade] You have hit. A great many things. I have been counting. From up here. Your feet are. Better!
 hi[cold] You stand. Like a door. Good day.
 hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long. To be wrong!
 hi[done:tatter] It threw. A scythe? At what range? No. Don’t tell me. I’ll only want. To see it.
@@ -443,11 +445,18 @@ hi[done:tatter] It threw. A scythe? At what range? No. Don’t tell me. I’ll o
 - (happy) And then I turned round. You can see. EVERYTHING. You could hit. Anything! ...I came down on my hands and knees.
 >h What does the boy do now?
 - He’s very good. I’ve had to. Let him keep the name.
+? What do you see when I fight? [path:blade]
+- You stop. Before you swing. Just for a. Moment. Nobody taught you that.
+>c Is that bad?
+- It is what I do. Before I let go. It took me. Nine years. Where did YOU get it?
+>h I’m just remembering which end is which.
+- (happy) Ha! Yes. That’s. That is also what I do.
 @@sable
 hi[cold] They’ve leaned away from you. The candles. All of them. I’d not take it lightly.
 hi[done:mill] That’s wind up there. New. I held out a bottle. It got in by itself, and it turned round twice, like a cat. I’ve two hundred and one.
 hi[done:soup] Somebody has remembered something. Every flame in here stood up straight. Then one of them bowed.
 @@reed
+hi[path:nose] Twenty pockets. Three stalls. I’ve got it all written down. In pencil, mind. I keep dropping the rubber on it.
 hi[flag:toldStint,!flag:toldMended] That Stint came in with a list. Four names. Fourteen years, and I never wrote that list. On purpose.
 hi[flag:lettieDoor] I hear you’ve been having trouble with a door. Laundry queue. (quiet) If it helps, mine’s a gate.
 hi[cold] I’ve opened a file on you. It’s a nice fresh one. Don’t make me put anything in it.
@@ -485,6 +494,7 @@ hi[cold] ...Mm? ...No, I was asleep. ...I’m still asleep.
 hi[done:mill] Woke up. ...Something on my face. ...A draught. ...I lay there, and I thought, well, hello.
 hi[done:cell] There’s a river past that gate. ...I expect they’ll want a pilot. ...I’ll go tomorrow. ...I’ve said that before, haven’t I.
 @@lettie
+hi[path:nose] You’ve had your nose in more doors than I have. I’m not cross. I’m... no, I am cross. How did you DO it?
 hi[cold] I’ve seen your pockets. I’ll say no more. I’ll say it to everybody else.
 hi[done:clouds] Nineteen tablecloths. NINETEEN. There’s herring on all of them, and there’s one with a drawing of you on it. I haven’t washed that one.
 hi[done:tatter] Is that straw in your cuffs? Give it here. No. (sad) He used to hold my line up, you know. Tatter did. When the prop broke.
@@ -511,6 +521,14 @@ hi[done:tatter] Is that straw in your cuffs? Give it here. No. (sad) He used to 
 - (happy) There, you see? That’s what I said you’d say! I told Hettie, I said, they won’t mind!
 >h I’ll know what to tell you next time.
 - (sly) Will you? What is it? Is it about Tobin?
+? All right. What have you found out about ME? [path:nose] #small_nose
+- (happy) Oh, sit down, sit DOWN. You turn left out of every door. You talk in your sleep, and it isn’t words, it’s counting. And you always leave the last chip.
+>c Counting what?
+- Backwards, love. Odda says you get as far as four, and you stop, and you hold on to the bed.
+>b You had no right to listen.
+- (quiet) No. No, I hadn’t. ...It’s a thin wall. It was the not getting to three that kept me up.
+>h The last chip is for the house.
+- That’s what I SAID! I said it’ll be manners, or it’ll be a curse!
 @@barnaby
 hi[flag:lettieHollis] You told Lettie that he’s lovely! He’s been hiding in a drain since breakfast. I’ve been posting him sandwiches.
 hi[cold] Lovely to see you. I always say it wrong way round, mind.
@@ -563,11 +581,19 @@ hi[manner:cheeky:12] Here comes trouble. I’ve had to put the good spoons up. N
 >h She says that your pie’s dry.
 - (laugh) She does NOT! She has three slices and she wraps up a fourth! ...That isn’t it, though, is it? Never mind. Eat.
 @@bram
+hi[path:hands] Show me your hands. ...Hm. That’s a blister. That’s a burn. THAT’S a proper one. You can stop calling yourself new.
 hi[cold] Hm. ...That was the seventh one.
 hi[flag:bladeName,hold:nobody_blade] Edge is good. Name’s holding. ...I practised it first. On a spoon. Had to look up how you spell it.
 hi[flag:bladeRoom] Had a customer look at that blade of yours. Asked who the space was for. I said I didn’t know. He went a funny colour, and left.
 hi[done:mill] Heard the mill. Went out to look. Left the iron in. ...Burnt it. First in thirty years. Worth it.
 hi[done:tatter] You were hit with a scythe. I made that scythe. Good scythe. Sorry.
+? You said that I wasn’t new any more. [path:hands] #small_hands
+- Did I. Hm. ...When they come out of the hay, their hands are soft. All of them. Doesn’t matter how old they are. Like nobody’s ever used them.
+- Yours were. I noticed. I notice hands. ...They’re not now. That’s all. That’s all I was going to say.
+>k Thank you, Bram.
+- Don’t thank me. Thank the hammer.
+>c What does that mean, soft hands?
+- Means you never made anything, before. Or it means that whatever you made, they took it off you. ...Pass me that hinge.
 @@pell
 hi[flag:pellPost] (happy) I GOT A LETTER! It’s got a STAMP! It’s from YOU, and you’re only over THERE! It’s in the box! It’s the first one! I shut the lid and I opened it and it was STILL IN THERE!
 hi[cold] I had you down as my best one. I’ve moved you. You’re second. There isn’t a first.
@@ -649,6 +675,7 @@ hi[cold] I have seen better manners on a sock.
 hi[done:clouds] I attended your supper. I wore the plum. Half the room was in brown. I wept, I ate, I wept again. The crust was superb.
 hi[done:mill] Movement! In a hem! At last! I ran outside in a sample cloak and just STOOD there. People clapped. Lettie clapped!
 @@gunnel
+hi[path:hands] Heard you’ve been through the lot. Axe, pick, furnace, hammer. They’ve been talking about you. In the rack. Nicely.
 hi[cold] Tools, meet nobody. Nobody, tools.
 hi[done:stones] That pick of yours has been somewhere. It’s gone all thoughtful. Give it an easy week. Take it for a walk.
 hi[done:blade] Bram borrowed Susan for that sword. She came back changed. She’s been very quiet. She’s proud, I think.

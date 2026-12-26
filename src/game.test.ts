@@ -214,3 +214,13 @@ describe('sound', () => {
   });
   it('every creature has a voice of its own', () => { for (const m of Object.values(BEASTS)) if (!m.loose) expect(VOICE[m.id], m.id).toBeTruthy(); });
 });
+import {AGAIN} from './data/looks'; import {POWER} from './data/items'; import {OBJ as THINGS} from './data/things';
+describe('second looks and charms', () => {
+  it('everything has something new to notice the second time', () => {
+    for (const id of Object.keys(AGAIN)) expect(THINGS[id] || BEASTS[id], id).toBeTruthy(); for (const [id, l] of Object.entries(AGAIN)) for (const x of l) { expect(x.length, id + ': ' + x).toBeLessThan(142); expect(x).toMatch(/[.?!”]$/); }
+    const g = new Game(newSave(), rng(5)), d = THINGS.anvil, first = g.glance(d); expect(first).toBe(d.look); expect(g.glance(d)).not.toBe(first); g.glance(d); expect(g.glance(d)).toBe(first);
+    const bare = Object.values(THINGS).filter(d => !AGAIN[d.id] && !d.id.startsWith('odd_') && d.id !== 'book').map(d => d.id); expect(bare).toEqual([]);
+  });
+  it('every charm does something of its own', () => { const all = Object.values(ITEMS).filter(i => i.eq?.slot === 'charm'); expect(all.length).toBe(Object.keys(POWER).length); expect(new Set(Object.values(POWER)).size).toBe(all.length); for (const i of all) expect(i.desc).toContain(POWER[i.id]); });
+});
+

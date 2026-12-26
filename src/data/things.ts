@@ -60,7 +60,7 @@ S('sign','Signpost','sign','Read','It has something to say, and one leg to say i
 S('windarm','Windmill arm','windarm','Examine','One great arm has snapped clean through.',{w:5,d:5});
 S('oldpost','The empty post','post','Look at','A field post with nobody on it. The ground round it has been kept weeded.');
 S('vice','Bending post','vice','Test wood','Clamp a log in and lean on it. That is the whole test.');
-S('humstone','Humming stone','humstone','Listen','It hums when the wind crosses it.');
+S('humstone','Humming stone','humstone','Listen','It hums when the wind crosses it. There is no wind. It hums anyway.');
 S('seam','Sealed seam','seam','Break open','A wall of rock, bricked up from the outside. The hum is loudest here.',{w:3});
 S('orderbook','Order book','orderbook','Read','Bram’s order book. Forty years of nails, and one sword.');
 S('cauldron','Sorrel’s cauldron','cauldron','Make soup','Bubbling in a language you almost speak.');
