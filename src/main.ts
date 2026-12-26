@@ -118,7 +118,8 @@ function on(e: GEvent) {
 /** seconds until your shot lands, until theirs lands, and until the blow just struck is seen */
 let landing = 0, mine = 0, blow = 0; const later = (s: number, f: () => void) => { setTimeout(() => { if (mode === 'play' && !making) f(); }, s * 1000 / speed); };
 view.onStroke = w => sound.fx(w);
-function music() { sound.night = game.s.map !== 'cradle' && (game.hour() > 20.5 || game.hour() < 5); if (mode !== 'play') return sound.play('sky'); const boss = game.mobs.some(m => m.def.boss && m.on && !m.dead); sound.play(boss ? 'boss' : hud.areaId || (game.s.map === 'cradle' ? 'cradle' : 'town')); }
+let struck = -1;
+function music() { const o = Math.floor(game.hour()); if (o !== struck) { if (struck >= 0 && mode === 'play' && game.s.map !== 'cradle') sound.hour(o); struck = o; } sound.night = game.s.map !== 'cradle' && (game.hour() > 20.5 || game.hour() < 5); if (mode !== 'play') return sound.play('sky'); const boss = game.mobs.some(m => m.def.boss && m.on && !m.dead); sound.play(boss ? 'boss' : hud.areaId || (game.s.map === 'cradle' ? 'cradle' : 'town')); }
 function flash(ms = 900, c = '#070c16') { const f = $('flash'); f.style.background = c; f.style.transition = 'none'; f.style.opacity = '1'; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = `opacity ${ms}ms`; f.style.opacity = '0'; })); }
 function blackout(html: string, ms: number) { black?.remove(); const d = black = document.createElement('div'); d.className = 'over'; d.style.cssText = 'background:radial-gradient(#2a1420,#07060c 75%);text-align:center;font-size:20px;transition:opacity .5s'; d.innerHTML = `<div>${html}</div>`; hudEl.append(d); setTimeout(() => d.style.opacity = '0', ms); setTimeout(() => d.remove(), ms + 500); }
 
