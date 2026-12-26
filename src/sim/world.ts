@@ -19,6 +19,7 @@ export class World {
     p.objs.forEach((o, n) => {
       const def = OBJ[o.def]; if (!def) throw Error('No such object ' + o.def);
       const ob: Obj = {id: o.id || o.def + '_' + n, def, x: o.x, z: o.z, rot: o.rot || 0, out: 0, left: def.lasts || 1, glint: 0, alts: o.alts, to: o.to, need: o.need, v: (n * 7919) % 97 / 97};
+      if (ob.alts) { const near = (x: number, z: number) => this.objs.some(q => q.alts && Math.max(Math.abs(q.x - x), Math.abs(q.z - z)) < 2), a = near(ob.x, ob.z) && ob.alts.find(q => !near(q[0], q[1])); if (a) [ob.x, ob.z] = a; } /* no two shoals in one spot */
       this.objs.push(ob); this.byId.set(ob.id, ob); if (def.solid && !def.gate) this.setSolid(ob, 1);
     });
     // anything a player could never reach is taken off the map

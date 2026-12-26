@@ -1,7 +1,7 @@
 /** Where everything stands. x runs west to east, z runs north to south, one unit is one tile. The city has its own file, city.ts. */
 import type {Pt} from '../sim/world';
 import {CHEQUER, COB, DIRT, FLAG, FLOOR, GRASS, GRAVEL, CAVE, kit, MEADOW, PATH, PLANK, STONE, STRAW, TILE, WATER, type MapPlan} from './mapkit';
-import {windreach} from './city';
+import {clutter, windreach} from './city';
 export type {MapPlan} from './mapkit';
 const cache: Record<string, () => MapPlan> = {cradle, windreach};
 export const buildMap = (id: string) => cache[id]();
@@ -66,6 +66,7 @@ function cradle(): MapPlan {
   scatter(26, 4, 4, 68, 56, [GRASS, MEADOW], 2, (x, z) => put('whitebeam', x, z, {rot: R() * 6}), (x, z) => !(x > 25 && x < 50 && z > 39)); scatter(34, 4, 4, 68, 56, [GRASS, MEADOW], 1, (x, z) => deco(R() < .6 ? 'bush' : R() < .5 ? 'boulder' : 'deadlog', x, z, R() * 6, .7 + R() * .5, true));
   scatter(230, 4, 4, 68, 56, [GRASS, MEADOW], 0, (x, z) => deco(R() < .06 ? 'mushrooms' : 'flower', x + R() * .6 - .3, z + R() * .6 - .3, R() * 6, .9 + R() * .6));
   for (let x = 0; x < under.x; x++) for (let z = 0; z < h; z++) if (!g(x, z)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (g(x + a, z + b)) near = true; if (near && (x + z) % 2) deco('weave', x, z, R() * 6, .9 + R() * .3); }
+  for (const [id, kind, c] of [['landing', 'hall', '#2f5f8f'], ['kitchen', 'home', '#c9703a'], ['records', 'books', '#5a4a86'], ['vault', 'hall', '#2f5f6f'], ['tower', 'books', '#5f4f9a'], ['cot1', 'home', '#8a3f4c'], ['cot2', 'home', '#4f7f86'], ['cot3', 'home', '#8a5a2c']] as const) clutter(k, id, kind, c);
   const land = k.terrain((x, z) => { const e = Math.hypot((x - 37) / 36, (z - 32) / 31); let y = .75 * Math.sin(x * .23 + 1) * Math.cos(z * .21) + .4 * Math.sin(x * .37 + z * .29) + Math.max(0, e - .82) * 7; y += 1.5 * Math.max(0, 1 - Math.hypot(x - 48, z - 27) / 9) + 1.1 * Math.max(0, 1 - Math.hypot(x - 20, z - 40) / 7); const pond = Math.min(Math.hypot((x - 38) / 7.5, (z - 53) / 5.2), Math.hypot((x - 66) / 5, (z - 32) / 4)); if (pond < 1.5) y = y * Math.max(0, pond - .75) / .75 - .15 * Math.max(0, 1.5 - pond); return y; }, 3.4, [{x: 51, z: 12, w: 11, d: 11, y: .5}, {x: 41, z: 8, w: 7, d: 6, y: .25}, {x: 10, z: 20, w: 5, d: 4}]);
   const height = (x: number, z: number) => x >= under.x - 1 ? -40 + .1 * Math.sin(x * .7) * Math.cos(z * .6) : land(x, z);
   const area = (x: number, z: number) => x >= under.x ? {id: 'deep', name: x > 94 && z < 30 ? 'The Rat Pit' : 'The Old Workings'} : z < 24 ? x < 26 ? {id: 'cr_vault', name: 'The Vault'} : x < 50 ? {id: 'cr_tower', name: 'The Bird Tower'} : {id: 'cr_circle', name: 'The Council Circle'} : z < 39 ? x < 28 ? {id: 'cr_records', name: 'The Records House'} : {id: 'cr_kitchen', name: 'The Kitchen Garden'} : x < 26 ? {id: 'cradle', name: 'The Landing House'} : x < 49 ? {id: 'cr_camp', name: 'Pond Camp'} : {id: 'cr_green', name: 'Newcomers’ Green'};

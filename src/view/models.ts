@@ -3,6 +3,7 @@ import {CIVIC} from './civic';
 import * as T from 'three';
 import {Geo, rand, shade} from './geo';
 import {FURNITURE} from './furniture';
+import {CLUTTER} from './clutter';
 import {TREE, VILLAGE} from './village';
 import type {ObjDef} from '../data/things';
 const WOOD = '#74502f', DARK = '#50351f', PALE = '#97703f', STONE = '#837d73', IRON = '#565a60';
@@ -133,4 +134,4 @@ export function windmill(fixed: boolean) {
   const a = G(); a.ico(.3, DARK, 0, 0, 0).cyl(.12, .12, .8, DARK, 0, 0, -.35, 1.57); for (let i = 0; i < 4; i++) { if (i === 1 && !fixed) { a.box(.14, .8, .12, DARK, -.4, 0, 0, 0, 0, 1.57).box(.1, .4, .1, '#e0bd86', -.95, .1, 0, 0, 0, 1.2); continue; } const arm = G().box(.14, 3.2, .12, i === 1 ? '#8fa85a' : DARK, 0, 1.6).box(.85, 2.4, .05, i % 2 ? '#cdbf9f' : '#9c4a32', .48, 1.9); const r = i * Math.PI / 2, c = Math.cos(r), s = Math.sin(r); for (let k = 0; k < arm.p.length; k += 3) { const x = arm.p[k], y = arm.p[k + 1]; a.p.push(x * c - y * s, x * s + y * c, arm.p[k + 2]); } a.c.push(...arm.c); }
   return {tower: t, arms: a};
 }
-Object.assign(MODEL, FURNITURE, VILLAGE, CIVIC); TREE.clump = clump;
+Object.assign(MODEL, FURNITURE, VILLAGE, CIVIC, CLUTTER); TREE.clump = clump;

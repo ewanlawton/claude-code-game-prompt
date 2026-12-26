@@ -1,6 +1,7 @@
 /** Stillwind and the land around it. The city is made of districts, each drawn by its own function: the Old Town round
  *  the market, High Town on its rise with the Weather House, Southbank and its harbour across the dry river, and the West End.
  *  Beyond the houses: fields, woods, a quarry, the downs, the heath, and the edge of the world. */
+import {PEOPLE} from './people';
 import type {Building, Pt} from '../sim/world';
 import {CAVE, CHEQUER, COB, DIRT, FLAG, FLOOR, GRASS, GRAVEL, kit, MEADOW, PATH, PLANK, STONE, STRAW, TILE, V, WATER, WHEAT, type MapPlan} from './mapkit';
 type Kit = ReturnType<typeof kit>; type Local = ReturnType<Kit['from']>;
@@ -14,13 +15,16 @@ const RISE = 1.1;
 
 export function windreach(): MapPlan {
   const k = kit(W, H, 11), {oval, fill, set, g, put} = k;
+  for (const p of PEOPLE) if (p.map === 'windreach') { for (const [, x, z] of p.day) k.take(x, z); for (const [x, z] of p.walk || []) k.take(x, z); } // nothing may grow where somebody stands or strolls
   // the land, and the two great bites the sky has taken out of it
   oval(116, 78, 104, 64, GRASS, .025); oval(192, 80, 27, 36, GRASS, .02); oval(192, 112, 28, 20, GRASS, .02); oval(150, 122, 40, 27, GRASS, .02); oval(46, 122, 32, 22, GRASS, .02); oval(40, 42, 30, 26, GRASS, .02); oval(118, 24, 40, 14, GRASS, .02);
   oval(94, 126, 27, 28, V, .02); oval(6, 80, 18, 14, V, .03); oval(94, 150, 40, 18, V, .02); for (let x = 224; x < W; x++) for (let z = 0; z < H; z++) set(x, z, V);
   oval(72, 95, 15, 12, MEADOW, .02); oval(94, 116, 12, 7.5, GRASS, .03); fill(91, 94, 7, 9, GRASS); fill(93, 103, 3, 7, PLANK); k.road([[94, 110], [94, 118]], 1.6, PATH);
   oval(102, 45, 13, 8, STONE, .03, true); oval(118, 23, 15, 7, STONE, .05, true); oval(201, 68, 11, 10, WHEAT, .02, true); oval(204, 122, 9, 7, WHEAT, .04, true); oval(64, 55, 3.2, 2.4, WATER, .04, true); oval(30, 34, 4, 3, WATER, .05, true); oval(44, 121, 13, 9, MEADOW, .05, true); oval(36, 96, 8, 5, MEADOW, .04, true); fill(201, 80, 9, 9, DIRT); oval(26, 124, 5, 4, DIRT, .06, true);
   highStreets(k); oldTown(k.from(...TOWN)); highTown(k); southbank(k); westEnd(k); farms(k.from(...FARM)); cliff(k.from(...CLIFF)); river(k); wilds(k); sinkhole(k.from(...SINK));
+  grand(k); for (const [id, kind, c] of [['inn', 'tavern', '#8a3a2c'], ['general', 'store', '#3f7f86'], ['smithy', 'forge'], ['tools', 'shop', '#5f7a4a'], ['clothes', 'craft', '#4f7fa8'], ['guard', 'forge'], ['hut', 'home', '#6d8a4a'], ['cottage', 'home', '#d9793f'], ['cottage2', 'home', '#5f7a4a'], ['bows', 'shop', '#4a6a4a'], ['magic', 'books', '#7a5590'], ['rusk', 'home', '#6a8a9a'], ['verger', 'rich', '#7a4a6a']] as [string, Kind, string?][]) if (k.buildings.some(b => b.id === id)) clutter(k, id, kind, c);
   put('ladder_down', 82, 95, {id: 'sinkdown', to: [238, 42]}); put('ladder_up', 237, 40, {id: 'sinkup', to: [84, 95]});
+  { const hard = new Set(k.solid.map(q => q.join())), ok = (x: number, z: number) => g(x, z) && !hard.has(x + ',' + z) && !k.objs.some(o => Math.abs(o.x - x) < 1.1 && Math.abs(o.z - z) < 1.1); for (const m of k.mobs) if (!ok(m.x, m.z)) { const q = [1, 2, 3].flatMap(r => [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, -r]]).find(([a, b]) => ok(m.x + a, m.z + b)); if (q) { m.x += q[0]; m.z += q[1]; } } } // no creature starts inside a tree
   charms(k);
   const land = k.terrain(lie, 3), height = (x: number, z: number) => x >= UNDER.x - 1 ? -40 + .16 * Math.sin(x * .6) * Math.cos(z * .5) : land(x, z);
   return {w: W, h: H, ...k, start: [94, 82], extraStarts: [[94, 114], [238, 42]], wake: [94, 82], under: UNDER, height, area,
@@ -112,7 +116,7 @@ function oldTown(k: Local) {
   wood('whitebeam', 16, 25, 24, 14, 13); wood('galeash', 11, 20, 14, 20, 15); wood('hornbeam', 7, 8, 14, 14, 14); wood('copperleaf', 5, 24, 5, 14, 9); wood('thunderoak', 4, 6, 20, 12, 11); wood('skyroot', 2, 20, 4, 10, 6);
   scatter(16, 6, 6, 36, 28, [GRASS], 1, (x, z) => deco(R() < .5 ? 'bush' : 'boulder', x, z, R() * 6, .7 + R() * .5, true));
   put('grave', 27, 13, {id: 'grave1'}); put('grave', 11, 24, {id: 'grave2'});
-  k.mobs.push({id: 'gloamling', x: 27, z: 37}, {id: 'gloamling', x: 24, z: 34}, {id: 'gloamling', x: 30, z: 39}, {id: 'gloamling', x: 21, z: 37}, {id: 'bramblehog', x: 12, z: 28}, {id: 'bramblehog', x: 15, z: 31}, {id: 'bramblehog', x: 9, z: 25});
+  k.mobs.push({id: 'gloamling', x: 24, z: 31}, {id: 'gloamling', x: 21, z: 28}, {id: 'gloamling', x: 27, z: 27}, {id: 'gloamling', x: 18, z: 32}, {id: 'bramblehog', x: 12, z: 28}, {id: 'bramblehog', x: 15, z: 31}, {id: 'bramblehog', x: 9, z: 25});
   // trees dotted about the hollow
   for (const [x, z] of [[33,30],[37,33],[53,22],[71,36],[36,59],[31,34],[58,31],[60,33],[64,56],[29,56],[28,47],[60,55],[66,42]] as Pt[]) if (g(x, z) === GRASS && !k.used.has(x + ',' + z)) put(x > 55 ? 'whitebeam' : 'galeash', x, z);
   // meadow
@@ -134,6 +138,33 @@ function furnish(k: Kit, id: string, kind: Kind, c = '#8a3f4c') {
   const b = k.buildings.find(b => b.id === id)!, slots: ['n'|'s'|'e'|'w', number][] = [], near = (x: number, z: number) => Math.max(Math.abs(x - b.door[0]), Math.abs(z - b.door[1])) < 2; for (let i = 1; i < b.w - 1; i += 2) { if (!near(b.x + i, b.z + 1)) slots.push(['n', i]); if (!near(b.x + i, b.z + b.d - 2)) slots.push(['s', i]); } for (let i = 3; i < b.d - 2; i += 2) { if (!near(b.x + 1, b.z + i)) slots.push(['w', i]); if (!near(b.x + b.w - 2, b.z + i)) slots.push(['e', i]); }
   ROOMS[kind].forEach((m, i) => { const s = slots[i]; if (s) k.against(id, s[0], s[1], m, m === 'bed' || m === 'banner' ? c : undefined, m !== 'banner'); });
   const x = b.x + (b.w - 1) / 2, z = b.z + (b.d - 1) / 2; if (kind === 'home' || kind === 'rich') { k.deco('rug', x, z, 0, .85, false, c); k.deco('table', Math.round(x), Math.round(z), .1, .95, true); } if (kind === 'tavern') for (const [a, d] of [[-2, 0], [2, 1]]) { const X = Math.round(x + a), Z = Math.round(z + d); k.deco('table', X, Z, .2, 1, true); k.deco('chair', X, Z + 1, Math.PI, 1); k.deco('chair', X, Z - 1, 0, 1); } if (kind === 'store') for (const [a, d] of [[-1, 0], [1, 0], [1, 1]]) k.deco('crate', Math.round(x + a), Math.round(z + d), a, 1, true); if (kind === 'hall' || kind === 'books') { k.deco('longtable', x, z, 0, .9); for (let a = -1; a <= 1; a++) k.solid.push([Math.round(x) + a, Math.round(z)]); k.deco('rug', x, z, 0, 1.2, false, c); } if (kind === 'stable') for (const [a, d] of [[-1, 0], [0, 0], [0, 1]]) k.deco('hay', Math.round(x + a), Math.round(z + d), a, 1, true); if (kind === 'show') { k.deco('rug', x, z, 0, 1.1, false, c); }
+  if (kind === 'home' || kind === 'rich') { const X = Math.round(x), Z = Math.round(z); k.deco('stool', X + .95, Z + .2, 1, 1); k.deco('stool', X - .9, Z - .15, 0, 1); }
+  if (kind === 'craft' && b.w < 9) { const X = Math.round(x), Z = Math.round(z) + (b.door[1] === b.z ? 1 : -1); k.deco('workbench', X - .5, Z, 0, .95); k.solid.push([X, Z]); k.deco('stool', X + 1.1, Z + .5, 0, 1); }
+  clutter(k, id, kind, c);
+}
+/** small things in the gaps along the walls: nothing here blocks the way */
+const BITS: Record<Kind, string[]> = {
+  home: ['basket', 'broom', 'sidetable', 'washstand', 'bookpile', 'hanging', 'basket'], rich: ['hanging', 'globe', 'sidetable', 'bookpile', 'washstand', 'basket'], tavern: ['stool', 'hanging', 'basket', 'stool', 'broom', 'sidetable'], books: ['bookpile', 'papers', 'globe', 'stool', 'bookpile', 'papers', 'sidetable', 'bookpile', 'ladderlean'], store: ['ropecoil', 'basket', 'broom', 'ropecoil', 'stool', 'ladderlean'],
+  hall: ['hanging', 'sidetable', 'hanging', 'bookpile', 'plantpot', 'hanging'], forge: ['broom', 'ropecoil', 'stool', 'basket'], show: ['hanging', 'globe', 'sidetable', 'bookpile', 'papers', 'plantpot'], shop: ['basket', 'stool', 'broom', 'bookpile', 'ropecoil'], stable: ['broom', 'ropecoil', 'basket', 'stool', 'ladderlean'], craft: ['basket', 'broom', 'ropecoil', 'stool', 'papers', 'basket']};
+export function clutter(k: Kit, id: string, kind: Kind, c = '#8a3f4c') {
+  const b = k.buildings.find(b => b.id === id)!, l = k.decor.filter(d => d.m !== 'rug' && d.m !== 'runner' && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1), o = k.objs.filter(d => d.x > b.x - 1 && d.x < b.x + b.w && d.z > b.z - 1 && d.z < b.z + b.d), wide = /^(range|desk|counterlong|workbench)$/;
+  const free = (x: number, z: number) => Math.max(Math.abs(x - b.door[0]), Math.abs(z - b.door[1])) > 1.4 && !l.some(d => Math.hypot(d.x - x, d.z - z) < .85 || wide.test(d.m) && Math.hypot(d.x + 1 - x, d.z - z) < .95) && !o.some(d => Math.max(Math.abs(d.x - x), Math.abs(d.z - z)) < 1.3 || Math.max(Math.abs(d.x + 1 - x), Math.abs(d.z - z)) < 1.1);
+  const at: [number, number, number][] = []; for (let i = 1; i < b.w - 1; i++) at.push([b.x + i, b.z + .6, 0]); for (let i = 2; i < b.d - 2; i++) at.push([b.x + .6, b.z + i, Math.PI / 2], [b.x + b.w - 1.6, b.z + i, -Math.PI / 2]); for (let i = 1; i < b.w - 1; i++) at.push([b.x + i, b.z + b.d - 1.6, Math.PI]);
+  const bits = BITS[kind], from = Math.abs(b.x * 7 + b.z * 3) % bits.length; let n = 0, last = -2; at.forEach(([x, z, r], i) => { if (n > (b.w + b.d) * .62 || i - last < 2 && n % 3 === 0 || !free(x, z)) return; const m = bits[(from + n) % bits.length]; if (m === 'hanging' && r === Math.PI) { n++; return; } k.deco(m, x, z, r + (/pile|papers|basket|coil/.test(m) ? n * .7 : 0), m === 'globe' ? .9 : 1, false, m === 'hanging' ? c : undefined); n++; last = i; });
+}
+/** the big rooms, each made for the one thing that happens in it */
+function grand(k: Kit) {
+  const big = (m: string, x: number, z: number, r = 0, s = 1, w = 1, d = 1) => { k.deco(m, x + (w - 1) / 2, z + (d - 1) / 2, r, s); for (let a = 0; a < w; a++) for (let q = 0; q < d; q++) k.solid.push([x + a, z + q]); };
+  // the Weather House: columns, a carpet to the door, a brass sky in the middle and maps of weather that has not come
+  for (const x of [153, 159]) for (const z of [49, 52, 55]) big('column', x, z); for (let z = 54; z < 58; z++) k.deco('runner', 156, z, 0, 1.2, false, '#2f6fa0'); big('orrery', 155, 48, 0, 1.05, 3, 2); k.deco('skymap', 153.4, 46.7, 0, 1); k.deco('skymap', 158.6, 46.7, 0, 1); for (const [x, r] of [[151, .6], [161, -.6]]) { k.deco('globe', x, 55, r, 1); k.deco('sidetable', x, 53, r, 1); k.deco('stool', x === 151 ? 152 : 160, 53.3, 0, 1); } k.deco('papers', 154.2, 53.2, 0, 1); k.deco('papers', 158, 50.6, 2, 1); k.deco('bookpile', 157.9, 52.6, 0, 1);
+  // the library: aisles, and the half that is still being built
+  for (const x of [133, 134]) for (const z of [61, 64]) { big('bookcase', x, z); k.deco('bookcase', x, z - .55, Math.PI, 1); } big('sawhorse', 139, 64); k.deco('ladderlean', 139.6, 61, -1.57, 1); k.deco('woodpile', 138, 65.4, 1.57, .7); k.deco('papers', 137.5, 64.3, 0, 1.2); k.deco('globe', 137.6, 60, 0, 1);
+  // the Trades Hall: one of everything that anybody in it makes
+  big('workbench', 133, 80, 0, .9, 2); k.deco('handloom', 137, 80.3, -.5, .95); k.solid.push([137, 80]); k.deco('ropecoil', 133, 83.3, 0, 1); k.deco('stool', 134.2, 82.7, 0, 1); k.deco('stool', 135.8, 82.8, 1, 1); k.deco('stool', 136.2, 80.9, 1, 1);
+  // the rope walk, and next to it nobody's fault
+  big('ropewalk', 158, 120, 0, 1, 5); k.deco('ropewall', 158.6, 118.6, 0, 1); k.deco('ropewall', 164.4, 118.6, 0, 1); for (const [x, z] of [[164, 121.2], [165.3, 120.2], [165.2, 121.3], [157.2, 121.2]]) k.deco('ropecoil', x, z, x, 1.1); k.deco('stool', 163.4, 120.2, 0, 1);
+  // the dyer, the kite loft and the tannery
+  for (const [x, z] of [[140, 123], [142, 123]]) big('vat', x, z);
 }
 type Row = [id: string, name: string, x: number, z: number, w: number, d: number, door: Pt, wall: string, roof: string, style: string, trim: string, kind: Kind, floor?: number];
 const build = (k: Kit, y: number, rows: Row[]) => { for (const [id, name, x, z, w, d, door, wall, roof, style, trim, kind, floor = FLOOR] of rows) { k.house(id, name, x, z, w, d, door, wall, roof, {style, trim, floor, ...(style === 'keep' ? {banner: trim} : {}), ...(y ? {y} : {})}); furnish(k, id, kind, trim); } for (const r of rows) { const [x, z] = r[6], X = x === r[2] ? -1 : x === r[2] + r[4] - 1 ? 1 : 0, Z = X ? 0 : z === r[3] ? -1 : 1; for (let i = 1; i < 4; i++) for (const s of [0, X ? 0 : 0]) if ([GRASS, MEADOW].includes(k.g(x + X * i + s, z + Z * i))) k.set(x + X * i + s, z + Z * i, PATH); } };
@@ -196,7 +227,7 @@ function westEnd(k: Kit) {
     ['stables', 'Plod’s Stables', 30, 86, 8, 7, [37, 89], '#b0623a', '#7a6a5a', 'plank', '#5a4632', 'stable', STRAW], ['tannery', 'Hyde and Seeker', 41, 93, 8, 6, [48, 96], '#c8a880', '#6a5a4a', 'timber', '#4a6a4a', 'craft', FLAG], ['bakery', 'The Second Oven', 57, 92, 7, 6, [57, 95], '#f4e2bc', '#c07a3a', 'plaster', '#d9793f', 'craft', TILE]]);
   put('range', 60, 93, {id: 'west_range'}, 2); put('hearth', 43, 87, {id: 'west_hearth'}); put('sign', 62, 77, {id: 'sign_west'}); fence([[29, 94], [29, 101], [46, 101]], [[38, 101]], 'rail'); fence([[38, 93], [38, 94]], [], 'rail'); fence([[53, 90], [61, 90]], [[56, 90]], 'hedge'); fence([[46, 69], [54, 69]], [], 'hurdle'); fence([[40, 83], [36, 83]], [], 'hurdle'); fence([[62, 70], [62, 74]], [], 'hedge');
   for (const [x, z] of [[60, 77], [52, 77], [44, 78], [36, 77], [52, 86], [53, 95], [36, 82]] as Pt[]) deco('lamp', x, z, 0, 1, true); for (const [x, z] of [[53, 76], [61, 82], [45, 76], [39, 91], [49, 93], [56, 91], [36, 75], [50, 83]] as Pt[]) deco(x % 2 ? 'barrel' : 'crate', x, z, x, 1, true); for (const [x, z] of [[48, 68], [49, 68], [50, 68], [51, 68], [49, 67], [50, 67], [55, 82], [59, 82], [42, 91], [43, 91], [44, 91]] as Pt[]) if ([GRASS, MEADOW].includes(g(x, z))) deco('veg', x, z, 0, 1);
-  deco('scarecrow', 52, 67, .3, 1, true); deco('washing', 50, 91, 0, 1); deco('cart', 40, 78, .3, 1, true); deco('woodpile', 62, 86, 0, 1, true); deco('hay', 31, 95, 0, 1, true); deco('hay', 33, 99, 1, 1, true); deco('bigtree', 51, 72, 0, .62); k.solid.push([51, 72]); deco('bench', 53, 82, 3.14, 1, true); deco('kitefly', 34, 74, .4, 1); deco('kitefly', 41, 66, 2, 1); deco('well', 60, 80.4, 0, 1, true);
+  deco('scarecrow', 52, 67, .3, 1, true); deco('washing', 50, 91, 0, 1); deco('cart', 40, 78, .3, 1, true); deco('woodpile', 62, 86, 0, 1, true); deco('hay', 31, 95, 0, 1, true); deco('hay', 33, 99, 1, 1, true); deco('bigtree', 47, 82, 0, .62); k.solid.push([47, 82]); deco('bench', 53, 82, 3.14, 1, true); deco('kitefly', 34, 74, .4, 1); deco('kitefly', 41, 66, 2, 1); deco('well', 60, 80.4, 0, 1, true);
   for (const [x, z] of [[63, 67], [57, 66], [35, 68], [52, 98], [58, 101], [47, 104], [62, 90]] as Pt[]) if (g(x, z) === GRASS && !k.used.has(x + ',' + z)) put(x % 2 ? 'whitebeam' : 'galeash', x, z);
 }
 
