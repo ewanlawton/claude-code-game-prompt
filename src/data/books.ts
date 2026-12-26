@@ -253,7 +253,7 @@ I have stopped having soup.
 3. The Weavers and the Dyers are to use separate kettles until further notice. The notice is hung in the kettle.
 = captainlog | book | Log of the Becalmed | Captain Orla | becalmed:sidetable
 SUNDAY. Eleven passengers, all hoods. Paid in old money. One asked if we would be late. I said, for what? They said, “Exactly.”
-Forty fathom. Lovely blow. Anchor down.
+Thirty fathom. Lovely blow. Anchor down.
 ---
 MONDAY. No fathom. No blow. No passengers. Eleven beds, not slept in, all bolted from the inside.
 On each pillow, a coin for the maid. I have not spent them. They have got the wrong number of sides.
@@ -299,7 +299,7 @@ FROM: WAREHOUSE TWO, SOUTHBANK.
 If not collected, do not return to sender. Sender will collect.
 #gerald_label
 = slate | list | The Slate | Big Tansy | drydock:shelf
-DOV: 2. NED: 6, and a hat. MAGGS: 3, and a stool. ORLA: 41. (She says she is good for it. She is, and all.)
+DOV: 2. NED: 6, and a hat. MAGGS: 3, and a stool. ORLA: 38. (She says she is good for it. She is, and all.)
 ---
 GERALD:
 There is no number beside it. There is not going to be.

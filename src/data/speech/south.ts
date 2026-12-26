@@ -126,7 +126,7 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 >k Doesn’t it hurt?
 - Everything hurts! That’s how you know it’s Tuesday!
 ? Do you believe in the prophecy?
-- Save the world? With what? A TUNIC? You want to save the world, you’ll want about nine tons of it, and a crane.
+- Save the world? With what? A TUNIC? You want to save the world, you’ll want about six tons of it, and a crane.
 
 @willa likes=curious hates=blunt
 hi You’re a bit ochre today. Did you sleep?
@@ -140,7 +140,7 @@ bye Mind your sleeve in the... yes. Pink suits you.
 again That one’s been through the vat already. It won’t take twice.
 again Same shade as last time you asked.
 ? Why can’t you make sky blue?
-- I can make A sky blue. I can do nine. I can’t do THE one. It had wind in it. You could smell it moving.
+- I can make A sky blue. I can do twenty. I can’t do THE one. It had wind in it. You could smell it moving.
 >c What’s the difference?
 - Look up. That’s a flat blue. Somebody’s ironed it. The old one had a sort of a shiver.
 >k I’d have liked to see it.
@@ -275,35 +275,44 @@ again Round we go. That’s how you make a net.
 - “Falls,” they say. “One who falls.” It was my gran’s word for low water. The fall. When the fall goes out it takes what it’s owed, and when it comes in it brings back what it can spare. #page_nan
 
 @sizzle likes=curious hates=blunt
-hi It’s hot! It’s crispy! It’s... I don’t know WHAT it is, but it’s in batter!
-hi Quick, what haven’t I fried? Say anything! ...I’ve done that!
-hi[died] You DIED? You want to try being dipped! It seals it all in!
-hi[lvl:cooking:15] You’ve got the wrist! You TOSSED that! I saw you! I had to hold on to the door!
-hi[has:gale_log] Is that gale ash? Is it dry? Can I smell it? Can I fry it?
-hi[night] Best chips are the midnight chips! I don’t know why! I think they’re scared!
-bye Mind the oil!
-bye It’s HOT! I say that to everyone and nobody LISTENS!
-again You’ve had that one! It’s gone soft!
-again I’ve double-fried that answer!
+hi (quiet) Shh. Come in. Shut it behind you. It’s listening.
+hi (quiet) Don’t look at the pan. It’s nearly ready, and it knows.
+hi[died] (quiet) You died? ...Was it hot? You can tell me.
+hi[lvl:cooking:15] (quiet) You’ve got the wrist. I saw you toss that. I had to go and stand in the cupboard.
+hi[has:gale_log] (quiet) Is that gale ash? Is it dry? ...May I hold it a minute?
+hi[night] (quiet) Midnight chips are the best ones. I think it’s because they’re frightened.
+bye (quiet) Out slowly. No draughts.
+bye (quiet) It’s hot. Nobody ever listens, because I say it like this.
+again (quiet) You’ve had that one. It’s gone soft.
+again (quiet) That’s been in the pan twice already.
+? Why are you whispering?
+- (quiet) Hot oil. Any loud noise and it jumps. You learn that once. I used to be ever so loud.
+>c What happened?
+- (quiet) I sneezed.
+- * You both look up at the ceiling. It is a very interesting colour.
+>h BOO.
+- * Nothing happens. You both wait for quite a long time.
+- (quiet) ...It’s thinking about it.
 ? What’s the strangest thing you ever fried?
-- A clock! It went off! Snow, that was good, gone in a second! A sock, Hollis had two! Water! You CAN’T fry water! You really can’t! That’s how the ceiling happened!
+- (quiet) A clock. It went off. Then snow, and that was lovely, for a second. Hollis had two socks. ...Never do water.
 >c Did you fry a letter? #small_letter
-- Oh. Yeah. From my mum. It was in my apron, it went in with the haddock. (happy) Went all see-through! You could read both sides at once!
+- (quiet) Oh. Yes. From my mum. It was in my apron, and it went in with the haddock.
+- (quiet) It came up all see-through. You could read both sides at once.
 >h What about a wish?
 - * He stops dead. You can hear him thinking. It sounds like chips.
 ? What did your mum’s letter say? [heard:sizzle.whats_the_strangest_thing_you_ever_fried]
-- “Dear Ozzy, the shop’s sold, your sister’s well, it’s time I told you about your”...
-- And that’s where it went brown.
+- (quiet) “Dear Ozzy, the shop’s sold, your sister’s well, it’s time I told you about your”...
+- (quiet) And that’s where it went brown.
 >k You could write and ask her.
-- (sad) I did. It came back. “Not known here.” It was just the once I didn’t read a thing first. I think it’ll have been about my feet. She was always on about my feet.
+- (sad) I did. It came back. “Not known here.” I think it’ll have been about my feet. She was always on about my feet.
 >c What do you think it was?
-- I’ve got a different one every night. It’s never been the feet.
+- (quiet) I’ve got a different one every night. It’s never been the feet.
 ? Do you get a turn at the range?
-- They queue up! With their FISH! “Just be a minute, Osbert!” I’ve got it down for four in the morning. I stand here in the dark and I do ONE chip. Properly.
+- (quiet) At four in the morning. I come down in my socks, and I do one chip. Properly. Then I sit with it.
 ? What do you make of Ned?
-- He takes eight HOURS! For a HERRING! I could’ve fried the boat! ...I had one of his at Still Supper. I had to go outside. Don’t tell him.
+- (quiet) He takes eight hours. For a herring. I had one of his at Still Supper, and I had to go outside. ...Don’t tell him.
 ? What would you ask for, if you could fall somewhere?
-- I’d want to come down in a kitchen! You all come down in HAY! Who’s aiming? Get them to aim for a KITCHEN!
+- (quiet) A kitchen. You all come down in hay. Who’s aiming? Somebody ought to have a word.
 
 @minnow likes=cheeky hates=kind
 hi Yarrr! Password! ...Go on. Guess. ...Yeah, all right, it’s “fish”.

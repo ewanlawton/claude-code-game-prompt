@@ -50,7 +50,7 @@ again Lovely question. Lovely the first time, too.
 ? Why are you looking at my hands?
 - (scared) Was I? They’re very... there are two of them. Good. We like there to be two.
 >k You seem worried.
-- I have met more than four hundred of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
+- I have met four thousand of you, near enough. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
 >b What are you afraid of?
 - The same thing as you, dear. Being wrong about you. #cradle_maud
 ? What happens if I am not worthy?
@@ -77,7 +77,7 @@ again I’ve got that down. In beige.
 - Nothing. Not even pocket. They come down in clothes with no pockets. Four thousand people, and somebody made sure not one of you could carry anything.
 
 @ash likes=curious hates=blunt
-hi You came back to look at a tree. Good. Sit. It will do something in about nine years.
+hi You came back to look at a tree. Good. Sit. It will do something in about six years.
 hi Quietly. That one is asleep.
 bye Walk between them. Not at them.
 bye If it creaks, creak back.
@@ -94,7 +94,7 @@ again Ask the willow. It is slower, but it does not mind repeating.
 >k Is it hard, working here?
 - I teach them to fish and to cut wood, and I tell nobody why I teach the fishing first. A person who can feed themselves may leave when they like.
 ? How did you come here?
-- I came to see the walls. That was nine years ago. I am still seeing them.
+- I came to see the walls. That was a long time ago. I am still seeing them.
 
 @gritta likes=cheeky hates=kind
 hi Fingers? Ten? Good lesson, then!

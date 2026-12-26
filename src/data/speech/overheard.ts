@@ -10,8 +10,8 @@ kip: Shh. We’re not here.
 pell: We’re the FURNITURE!
 kip: Furniture doesn’t SHOUT, Pell.
 ~ night
-nettie: Eleven I sold.
-hettie: Eleven what?
+nettie: Thirty I sold.
+hettie: Thirty what?
 nettie: I don’t know. They were on the counter.
 ~ night
 osric: I asked the haddock for its name.
@@ -38,7 +38,7 @@ fenwick: I was looking at it.
 magda: ...That’s the nicest thing you’ve ever said.
 ~ night
 perpetua: Is that clock right?
-oswin: It is nine inches high, my lady.
+oswin: It is four inches high, my lady.
 perpetua: That wasn’t the question.
 oswin: No, my lady. It’s the answer, though.
 ~ night

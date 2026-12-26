@@ -29,7 +29,7 @@ L('lost_letter', 'Letter folded like a bird', '#f4efe2 #b48ad0', 'It smells of v
 L('lost_ladle', 'Good ladle', '#c8ccd4 #8a5a34', 'There is a notch on the handle for every person it has been pointed at. Nettie sells food in the market.');
 L('lost_specs', 'Pair of spectacles', '#d9b04a #cfe4f2', 'The arms are marked in inches. Oswin Tape measures things in the High Town.');
 L('lost_bell', 'Little ferry bell', '#d9a441 #f6e0a0', 'You ring it when you are leaving. It has gone green. Aldo has a ferry, down by the old bridge.');
-L('lost_advert', 'Card from a shop window', '#f2e2b8 #3a5a8c', '“WANTED: position. Any. Sitting preferred.” Eleven pin holes. Garrick Moss is between jobs.');
+L('lost_advert', 'Card from a shop window', '#f2e2b8 #3a5a8c', '“WANTED: position. Any. Sitting preferred.” Fourteen pin holes. Garrick Moss is between jobs.');
 I('button', 'Brass button', 'coin', '#d9a441 #f6e0a0', 3, 'It fell out of the sky with a lot of others. It has a thread in it. It was SEWN to something.', {stack: true});
 export interface Lost { who: string; ask: string; say: string[]; coins: number; items?: Record<string, number>; near: string }
 export const LOST: Record<string, Lost> = {
@@ -41,7 +41,7 @@ export const LOST: Record<string, Lost> = {
   lost_ladle: {who: 'nettie', ask: 'Is this your ladle?', near: 'There is a very good ladle in the road.', coins: 40, items: {bread: 2}, say: ['nettie: My good LADLE! I’ve accused FOUR people of having that!', 'nettie: I’ll have to go round and un-accuse them. That’s an afternoon gone.', 'nettie: Three of them. Garrick can stay accused. It’ll be something, one day.']},
   lost_specs: {who: 'oswin', ask: 'Are these your spectacles?', near: 'Something glints on the ground. It is looking at you.', coins: 55, say: ['oswin: Who’s that? You’re a brown shape. A TALL brown shape.', 'oswin: (happy) Ah! Oh, that’s much better. You’re not brown at all.', 'oswin: I have measured this whole street without them. I had better go and tell people about their doors.']},
   lost_bell: {who: 'aldo', ask: 'Is this off your ferry?', near: 'You hear one small “ting”. There is a bell by your foot.', coins: 50, say: ['aldo: That’s HER bell. You ring it as you’re leaving.', 'aldo: Give it here. No, don’t RING it. Don’t...', 'aldo: (quiet) Ten years, and I still put my foot out for the boat.']},
-  lost_advert: {who: 'garrick', ask: 'Is this your card?', near: 'A card flutters down and lands the right way up.', coins: 12, items: {stillpear: 1}, say: ['garrick: That card’s been in eleven windows. It’s got more experience than I have.', 'garrick: I’d pay you, only I’ve no job. If I’d a job I’d not need the card.', 'garrick: Here’s twelve coins and a pear. Don’t tell anybody I’ve got twelve coins.']},
+  lost_advert: {who: 'garrick', ask: 'Is this your card?', near: 'A card flutters down and lands the right way up.', coins: 12, items: {stillpear: 1}, say: ['garrick: That card’s been in fourteen windows. It’s got more experience than I have.', 'garrick: I’d pay you, only I’ve no job. If I’d a job I’d not need the card.', 'garrick: Here’s twelve coins and a pear. Don’t tell anybody I’ve got twelve coins.']},
 };
 
 // ------------------------------------------------------------ people who come over
@@ -62,7 +62,7 @@ export const CALLERS: Caller[] = [
   {who: 'barnaby', id: 'mistake', call: 'It’s YOU! After all these years!', say: ['barnaby: You haven’t changed! You still owe me for the goose!'], replies: [
     ['We have never met.', 'b', ['barnaby: That’s what you said LAST time. And then there was the goose.'], {}],
     ['How much was the goose?', 'k', ['barnaby: (laugh) How MUCH! It wasn’t a matter of money! You had to be there! You WERE there!', 'barnaby: Here, have a pear. Now we’re even. Now YOU can’t say I never gave you a pear.'], {items: {stillpear: 1}, mood: 1}],
-    ['The goose started it.', 'c', ['barnaby: (laugh) It DID start it! I’ve been telling them for FORTY YEARS!', 'barnaby: Nobody ever takes my side about that goose. Here. Twenty coins. For the truth.'], {coins: 20, mood: 2}]]},
+    ['The goose started it.', 'c', ['barnaby: (laugh) It DID start it! I’ve been telling them for FIFTY YEARS!', 'barnaby: Nobody ever takes my side about that goose. Here. Twenty coins. For the truth.'], {coins: 20, mood: 2}]]},
   {who: 'perpetua', id: 'bet', call: 'You there. You look unbiased.', say: ['perpetua: I have a very small bet on. Tell me, what day would YOU say it is?'], replies: [
     ['Monday.', 'b', ['perpetua: Monday. That is what the bridge man says. He has been saying it for ten years.', 'perpetua: (quiet) Between ourselves, I put my money on Thursday. I miss Thursdays.'], {}],
     ['Thursday.', 'k', ['perpetua: (happy) THURSDAY! I knew somebody would come along!', 'perpetua: That is twenty coins from Fenwick Bloom, and you shall have them. I only wanted to be right.'], {coins: 20, mood: 1}],

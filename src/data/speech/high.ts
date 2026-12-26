@@ -92,7 +92,7 @@ again Once is a gust and twice is a draught, dear.
 ? What was the wind like, to work with?
 - Late. Always sorry about it. It brought me things: leaves, a wedding invitation, once a whole kipper. You can’t stay cross with that.
 >k You were fond of it.
-- (sad) Thirty-eight years, dear. I was married for nine. I know which one I’d know on the stairs.
+- (sad) Thirty-eight years, dear. I was married for six. I know which one I’d know on the stairs.
 >h Was the kipper for you?
 - (laugh) It was addressed to Hedley!
 >b It’s only air.
@@ -126,10 +126,10 @@ bye Goodbye. I shall be here. It is not a promise. It is more of a forecast.
 bye Do take a leaflet. It is about drizzle. It is quite thin.
 again We have covered that. In a light, persistent sort of way.
 again I answered. It did not make much of an impression. I am used to it.
-? What are the eleven words for damp?
-- Damp. Dampish. Dank. Clammy. Moist, which we do not use before lunch. Muggy. Dewy. Sodden. Smirry. Claggy.
->c That’s ten.
-- (happy) You COUNTED. The eleventh is “bletherspit”. It is when the air is wet but will not admit it. I made it up. It is my only achievement.
+? What are the twelve words for damp?
+- Damp. Dampish. Dank. Clammy. Moist, which we do not use before lunch. Muggy. Dewy. Sodden. Smirry. Claggy. Mizzled.
+>c That’s one short.
+- (happy) You COUNTED. The twelfth is “bletherspit”. It is when the air is wet but will not admit it. I made it up. It is my only achievement.
 >h You’ve really soaked it all up.
 - I do not follow.
 >b I wish I hadn’t asked.
@@ -194,72 +194,73 @@ again I do not renew answers.
 - I like the people who are sad when it is closing time.
 
 @basil likes=cheeky hates=blunt
-hi Come in, come in! Mind the shelf! Mind where the shelf was!
-hi You’re back! Did you FALL here, or walk? I only ask for the label!
-hi[died] Dead! And recovered! May I have whatever you were wearing?
-hi[has:landing_boots] Those are LANDING BOOTS! With the original scuffs! Don’t wipe your feet! Never wipe your feet!
-hi[feats:5] You’ve been finding things! I can tell! You’ve got the squint!
-hi[night] I dust at night. I don’t dust. I sit with them.
-bye Drop in any time! That’s our motto! It’s on the wall! It fell off the wall!
-bye If you find a spoon, KEEP it!
-again That’s in the catalogue! Under “asked before”!
-again I told you, and it was thrilling, and I’ll happily be thrilled again, but not today.
+hi Come in, come in, mind the shelf, or at any rate mind where the shelf was, and tell me at once whether you are heavier today.
+hi You’re back, and I must ask, did you fall here or did you walk, because it makes all the difference to the label.
+hi[died] You were dead and now you are not, and I should so like to have whatever you had on.
+hi[has:landing_boots] Those are landing boots with the original scuffs, and I beg you, never wipe your feet, not even at a funeral.
+hi[feats:5] You have been finding things, I can always tell, you have got the squint, and I am so proud that I could sit down.
+hi[night] I dust at night, or that is what I say I am doing, but really I just sit with them, because it seems a long day for a spoon.
+bye Drop in any time, that is our motto, it was up on the wall until it fell off the wall and we had to give it a number.
+bye If you find a spoon I had rather you kept it, truly, I mean it with all my heart.
+again That is in the catalogue under “asked before”, and I did love it the first time.
+again I told you, and it was thrilling, and I should like to lie down before I am thrilled again.
 ? What is all this?
-- Everything here fell! The boot, the hat, the bell with no inside! That’s a door knocker. We don’t know off what. It knocks back. #fall_museum
+- Everything in here fell, the boot and the hat and the bell with no inside, and that is a door knocker, we don’t know off what, and it knocks back. #fall_museum
 >c It knocks BACK?
-- Only if you go first! It’s ever so polite! I did three knocks and it did three. I did four and it stopped. It seemed upset.
+- Only if you go first, it has lovely manners, I did three and it did three, and then I did four and it stopped, and I have felt dreadful ever since.
 >h Ninety-one spoons is a lot of soup.
-- (laugh) That’s what I said to the Council! Where’s the BOWL? Somebody up there is having a terrible time with no spoons!
+- (laugh) That is what I told the Council, I said where is the BOWL, because somebody up there is having a terrible time without their spoons.
 >b It’s a room of rubbish.
-- (sad) It’s a room of everything anybody ever sent us. You might at least say “ooh”.
+- (sad) It is a room of everything that anybody ever sent us, and I do think that you might have said “ooh”.
 ? Did you drink the tea? [heard:basil.what_is_all_this] #small_tea
-- (scared) What tea?
+- (scared) Drink an exhibit, me, what a thing to say, I never would, is it on my chin?
 >h Was it nice?
-- (happy) It was PERFECT! Exactly how I take it! Two sugars and a bit of a SLICE! NOBODY knows about the slice! I’ve felt watched ever since! Ever so nicely!
+- (happy) It was exactly how I take it, with two sugars and a bit of a slice, and nobody alive knows about the slice.
+- And I have felt watched from that day to this, but ever so nicely.
 >c A cup fell and it was still warm?
-- And level! Not a drop in the saucer! I had a very bad morning, and I said out loud “I’d kill for a cup of tea”, and there was a sort of whistle, and...
+- And level, with not a drop in the saucer, because I had had a bad morning, and I said out loud that I would kill for a cup of tea, and there was a sort of whistle.
 ? What’s in the empty case? #fall_case
-- Nothing! It’s our finest nothing! Shut, polished, and not a thing in it, all the way from up there!
+- Nothing, it is our finest nothing, it came down shut and polished with not a thing in it, all that way.
 >c There’s a smudge on the inside.
-- (scared) Yes. It’s moved. It used to be lower down. I don’t dust that one.
+- (scared) Yes, and it has moved, it used to be lower down, so I don’t dust that one.
 >b Open it.
-- No no no no. Think it through. What if it’s not empty? Then what’ve I been calling it?
+- No no no, think it through, what if it isn’t empty, and then what have I been calling it all these years?
 ? What do you hear from other lands? #lands_fire
-- In the Emberlands they come down on FIRE! They have a man with a bucket! I wrote to him. He wrote back. The letter was mostly holes.
+- In the Emberlands they come down on fire, and there is a man with a bucket, and I wrote to him, and he wrote back, and the letter was mostly holes.
 ? What do you want most?
 - Something that isn’t a spoon.
 >k I’ll keep an eye out.
-- (happy) You’re a treasure. That’s not a figure of speech, I’ll do you a label.
+- (happy) You are a treasure, and that is not a figure of speech, I shall go and do you a label.
 
 @hilda likes=blunt hates=kind
-hi ATTENTION! At ease. Lovely to see you.
-hi Chest out! Not that far! You’ll have somebody’s eye out!
-hi[died] KILLED? In whose armour? If it’s ours I want a full report! If it’s Bram’s I want a very LOUD one!
-hi[tier:greyvane] (happy) GREYVANE! Top to toe! Look at that! I’d hit you with the cart for FREE!
+hi WHO GOES THERE? Oh, it’s you. Lovely to see you. Do sit down.
+hi IS THAT YOUR CHEST? OUT? You’ll do yourself a mischief. Breathe, dear.
+hi[died] KILLED? IN WHOSE ARMOUR? If it was ours, I should like a full report. If it was Bram’s, I should like a long one.
+hi[tier:greyvane] (happy) IS THAT GREYVANE? ALL OF IT? Do you know, I would hit you with the cart for nothing.
 hi[lvl:guard:20] You don’t blink any more. I threw a peg at you just now. You didn’t even notice.
-bye DISMISSED! Mind the cart!
-bye Elbows IN!
-again ASKED, ANSWERED, POLISHED!
-again Do I look like an echo? ECHO? Ha!
+bye Dismissed, dear. Mind the cart.
+bye ELBOWS? ...That’s better.
+again Asked, answered and polished, dear.
+again DO I LOOK LIKE AN ECHO? ...LIKE AN ECHO?
 ? Where are your daughters? #small_hilda
-- OUT! With the cart! Testing! Marvellous girls! Strong as oxen!
+- Out with the cart. Testing. Marvellous girls. DID SOMEBODY SAY SOMETHING?
 >c What are their names?
 - (scared) Their... yes. Well. There’s... Greaves. And... Pauline.
 >b You haven’t got any daughters.
 - * She polishes a breastplate that is already a mirror. The cart, at the back, rolls forward a foot on its own.
-- (laugh) HA! Nine years, and nobody’s ever ASKED! It’s the floor! The floor SLOPES! I told Basil about Pauline’s WEDDING! He bought her a SPOON!
+- (laugh) HA! All these years, and nobody’s ever ASKED! It’s the floor. It slopes. I told Basil about Pauline’s wedding, and he bought her a spoon.
 >h They must take after you.
-- (laugh) They DO! Flat out and no brakes!
+- (laugh) They do. Flat out, and no brakes.
 ? How do I choose armour?
-- What’s hitting you? Teeth, claws, clubs: METAL. Arrows: metal’ll do, but move. MAGIC goes through metal like a rumour. Wear cloth and look sorry.
+- WHAT’S HITTING YOU? If it’s teeth or clubs, wear metal. If it’s arrows, wear metal and move. Magic goes through metal like a rumour. Wear cloth and look sorry.
 ? What do you make of Bram?
-- Finest smith in the city. I’ve told him so. He said “Hm.” I said “Is that a yes?” He said “Hm.” We’ve been in talks for nine years.
+- Finest smith in the city. I’ve told him so. He said “Hm.” I said “Is that a yes?” He said “Hm.” We’ve been in talks since the spring.
 ? Were you a soldier?
-- Thirty years Wall Guard! Never once attacked! I stood up there in full plate for THIRTY YEARS waiting for somebody to have a go!
+- Thirty years on the wall. Every night I shouted “WHO GOES THERE?” ...Nobody ever did.
 >k You kept everybody safe.
-- (cross) From WHAT? Barley? Don’t you be sweet at me, I’ll rust!
+- (quiet) Did I? ...Do you know, nobody ever put it like that. Well. Thirty years, and nobody died of it.
 >h I could have a go.
-- (happy) WOULD you? Oh, that’s the nicest... Thursday? Bring a mace!
+- (happy) WOULD YOU? Oh, that’s the nicest... Thursday? Bring a mace.
 ? What’s hushmetal? #lands_hush
 - Comes out of the Glasslands. Weighs nothing, makes no sound. I dropped a hushmetal helm down the tower stairs once. I had to go and LOOK whether it had landed.
 
@@ -309,7 +310,7 @@ bye Mind the anchor!
 again You’ve had that yarn! They only get taller!
 again Ask me with a drink in your hand and it’ll be a different answer!
 ? How does a ship end up in a street?
-- (happy) Sailed in on the Sunday! Forty fathom under me! Dropped anchor, told a joke, went to bed! Woke up and there was a man underneath selling FLOWERS!
+- (happy) Sailed in on the Sunday! Thirty fathom under me! Dropped anchor, told a joke, went to bed! Woke up and there was a man underneath selling FLOWERS!
 >h What was the joke?
 - (laugh) I’ve never dared tell it again!
 >c How did you get out?
@@ -329,7 +330,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 ? Tell me a true one.
 - True? Saw a tide in the Drownlands walk up a beach, stop at a man’s front door, and wait. He came out. He put his shoes in a neat row. He said “all right, then”. #lands_tide
 - That gets you a pie and some funny looks.
-? What do you think of the Fallen? #words_overboard
+? What do sailors call us? #words_overboard
 - Overboards, we call you! Man overboard, only the wrong way up! Every sailor knows what you do then. You don’t ask who. You throw a rope.
 
 @magda likes=cheeky hates=curious
@@ -414,7 +415,7 @@ again Yes! Same! To three places!
 - He came in with a scarf up and said “everything in the bag, please”. PLEASE. So I did. And he looked in the bag and he said, “Oh, that’s people’s SAVINGS.” And he sat down.
 - We had some tea. He put it all back in the wrong boxes. Oswin Tape owned a horse for a week.
 >c What happened to him?
-- (happy) He comes on Tuesdays. He pays in. He’s up to nine coins. It’s the best account I’ve got. #small_robber
+- (happy) He comes on Tuesdays. He pays in. He’s up to seventeen coins. It’s the best account I’ve got. #small_robber
 >b You should have called the Watch.
 - They were in the queue! Dobbs held the door for him!
 ? Why is it “smaller”?
@@ -441,7 +442,7 @@ again Answer unchanged! Been guarding it all day!
 >c What do you expect to come?
 - No idea! Look at it, though! Two hundred years old! You don’t build a wall THAT thick for a cow! Somebody was frightened of something, and they never wrote down WHAT!
 >h The brush man might be back.
-- (cross) I bought NINE! For a MOUSTACHE!
+- (cross) I bought SIX! For a MOUSTACHE!
 ? Was the gate shut on the Still Night? #night_gate
 - (loud) SHUT! Barred! Barred it MYSELF! Next question!
 >b Tell me the truth.
@@ -454,7 +455,7 @@ again Answer unchanged! Been guarding it all day!
 - (happy) Still got it! Excellent likeness!
 ? What do you think of Warden Ilse?
 - Best officer in the city! Sleeps now! Good! I do the four o’clock round past her window, and there used to be a light!
-? What about the Fallen?
+? Did we really come over your wall?
 - You lot came OVER my WALL! Two hundred years of wall! OVER it! I’ve had it made slightly taller!
 
 @dobbs likes=cheeky hates=blunt
@@ -501,7 +502,7 @@ again You’ve been over that bit. It’s starting to show.
 ? What happened to the swan? #small_swan2
 - Got away from me. Had to square it off.
 >c Fenwick says it was beautiful.
-- It was. I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers nine years.
+- It was. I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers since we were young.
 >k That was a kind thing.
 - It was only a hedge. She’d have come up here, and looked, and said “lovely”. I couldn’t have stood it.
 >b You should have kept it.
@@ -558,7 +559,7 @@ hi Good, you are here. Hold this end. Walk that way until I say something alarmi
 hi[died] You were taller before you died. By a hair. I am not saying it means anything. I have written it in red.
 hi[done:stones] The hollow is bigger inside than the hill it is in. I measured the hill. I measured it again. I have asked for a chair.
 hi[night] Shadows are no use to anybody. I measure them anyway. That one is longer than you are, and it is not yours.
-bye That is nine steps to the corner. EIGHT! It was nine!
+bye That is twenty steps to the corner. NINETEEN! It was twenty!
 bye Goodbye! To the nearest foot!
 again That is the same question to within a tenth of an inch!
 again I measured that answer. It has not grown.
@@ -571,7 +572,7 @@ again I measured that answer. It has not grown.
 >k Take your time, it’ll come.
 - That is what frightens me.
 ? Where is the extra street?
-- Between the bank and the bakery, or between the well and the wall. I have walked every inch. But some evenings my feet have done forty more steps than I have.
+- Between the bank and the bakery, or between the well and the wall. I have walked every inch. But some evenings my feet have done thirty more steps than I have.
 >c What was it like?
 - (scared) I only remember lamps. Both sides. All lit, and very steady. I thought: how nice, no draught. And then I was at my own front door.
 ? What did you measure about me?

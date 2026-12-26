@@ -41,7 +41,7 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 - * She looks at the doorframe for slightly too long.
 - No. Not today.
 ? How long ago was the Still Night? #still_odda
-- Ten years this autumn. I can show you. A hundred and forty marks since.
+- Ten years this autumn. I can show you. A hundred and thirty marks since.
 >c Lettie says it was a week ago.
 - (laugh) Lettie measures time in sheets. It’s ten years, dear. I was there. I had flour on my hands.
 >b Nobody here agrees on that.
@@ -57,7 +57,7 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 - She is. She counts slugs. I count people. Our mother counted the hours until we left home.
 - (sad) She’s cross with me about something. She prunes at me. I wish she’d just say it.
 ? What’s Hollis like when nobody’s looking? #small_hollis
-- He has soup at the end table, on his own, at nine. He leaves two coins too many and says I can’t add up.
+- He has soup at the end table, on his own, last thing. He leaves two coins too many and says I can’t add up.
 - I can add up. He’s been paying for somebody’s flowers since before you landed, and he thinks I don’t know that either.
 ? What do you think is on that first line? [on:cell]
 - (sad) A person. That’s what I think now. A person came first, and nobody asked their name, and great-great-gran was ashamed.
@@ -99,7 +99,7 @@ again Hm. Same as last time.
 >b So close it.
 - (cross) People need nails.
 >c What makes a good smith?
-- Listening. Metal tells you when. It’s one ping. I’ve been waiting on one lad for nine years to hear one ping.
+- Listening. Metal tells you when. It’s one ping. I’ve been waiting on one lad all his life to hear one ping.
 ? What are the nine Hms?
 - Hm.
 >c Which one was that?
@@ -133,7 +133,7 @@ hi[wear:tatter_hat] (sad) That’s his hat. ...Can I hold it? Just for a second.
 hi[pal] You’ve got a LITTLE FRIEND! Does it know it’s a sidekick? Don’t tell it.
 hi[away] You were gone for AGES! I got older! Well. I didn’t. But I could have!
 hi[night] I’m not up. You’re dreaming. Go back to sleep.
-hi[wear:landing_boots] LANDING boots! The REAL ones! ...Nine. Nine and a HALF.
+hi[wear:landing_boots] LANDING boots! The REAL ones! ...Seven. Seven and a HALF.
 bye Bye, chosen one! Don’t get squashed!
 bye Come back! They never come back! You come BACK!
 bye Race you to nowhere!
@@ -310,7 +310,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 ? Are these star fragments real?
 - (happy) Madam, sir, traveller! Every one is guaranteed to have come from under the sky!
 >b It’s gravel.
-- (cross) It’s very GOOD gravel! I sort it by hand! I throw the ugly ones back! You try finding forty pebbles with CHARISMA!
+- (cross) It’s very GOOD gravel! I sort it by hand! I throw the ugly ones back! You try finding fifty pebbles with CHARISMA!
 >h This one’s still wet.
 - That’s celestial dew! It’s... don’t rub it. Please don’t rub it. Oh, now you’re blue.
 >k They’re quite pretty, actually.
@@ -320,7 +320,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 - What a funny question. What a funny, funny... who’ve you been talking to?
 ? About that real star... [heard:corvin.are_these_star_fragments_real]
 - (sad) My second week. A tray of gravel, two coins each. I’d put a real one in without knowing. It was WARM. I thought it was the sun.
-- She said “oh, thank you”, as if I’d been kind. I’ve looked in every window in this town for that stone. Nine years.
+- She said “oh, thank you”, as if I’d been kind. I’ve looked in every window in this town for that stone. Every one.
 >k You were kind. By accident.
 - (scared) That’s the worst thing you could have said. That’s going to keep me up.
 >h Two coins, though. No refunds?
@@ -417,9 +417,9 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 - It used to roar. You’d put a mug down and it’d walk off the table. Then one morning you could hear mice think.
 - I hung every spoon we had from the beams to have something clink. There’s no wind to clink them. So I walk about and headbutt them.
 >h That explains the forehead.
-- (laugh) That’s spoon number nine! He’s low!
+- (laugh) That’s spoon number six! He’s low!
 >k It must be hard, all that quiet.
-- (cross) Don’t be nice at me, I’ll go all soft. Pass that sack.
+- (happy) It IS! Thank you! Nobody’s ever SAID! ...Pass that sack. I’ve got flour in my eye. I’ve got flour in both of them.
 >c Do you miss the noise?
 - (sad) You know when somebody snores, and it drives you mad, and then they’re not there?
 ? What happened the morning after the Still Night? [done:mill] #night_sails
@@ -433,7 +433,7 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 >h Maybe it was unwinding.
 - (scared) ...Oh, I don’t like that. That’s good. I don’t like that at all.
 ? The one who came through your roof. #living_roof
-- Lovely girl. Straight in, feet first, sat down in the hopper, and said “excuse me”. I was in my nightie.
+- Lovely girl. Straight in, feet first, sat down in the hopper, and asked me what a mill was. I was in my nightie. I gave her the whole tour.
 - She mended it with a door. Not a good door. I’ve got a hinge in my ceiling now. On warm nights I open it.
 >c Where did she go?
 - Council’s cart came for her. You’ve all got to start in the proper straw. She waved out the back with my loaf and my rope. She said she’d send the rope back.
@@ -618,7 +618,7 @@ again You’re asking the same thing round and round. That’s hunger. Here.
 - Because once you’ve got your mouth full you can’t say anything sad. It works for nearly a whole bun.
 - (sad) There were seven of us at home. Mam used to say she’d eaten already. It took me thirty years to work out that she hadn’t.
 >k She sounds like you.
-- (cross) Don’t. I’ll salt the dough.
+- (sad) Do I? ...I do, don’t I. I’ve got her elbows, too.
 >c Where are the other six?
 - All over. One’s in the Drownlands, selling dry socks. She says it’s a gold mine.
 ? What do you give Fitch? #small_fitch
@@ -700,7 +700,7 @@ again You asked. I answered. It’s hanging up there with the others.
 >c Why Susan?
 - My sister’s name. She went to High Town and married a clerk. The hammer writes more often.
 ? You’ve never cut down a tree, have you? [lvl:woodcutting:10] #small_axe
-- (scared) Who said that? Was it Tamsin?
+- (scared) Was it Tamsin? It was Tamsin.
 >c You hold it upside down.
 - That’s the professional grip. Cut down loads, me. There was an oak. It was... tall. It went over, the way they do. Bark first.
 - * The axe is still the wrong way up. Gunnel turns it round. Now it is the wrong way up and backwards.
@@ -708,12 +708,12 @@ again You asked. I answered. It’s hanging up there with the others.
 >h I won’t tell the axes.
 - (laugh) They know. They’ve been very good about it.
 >k Does it matter?
-- (cross) Don’t be soft with me. It’ll get into the metal.
+- ...No. Now you say it. I don’t think it does. (happy) Go on, tell Susan what you just told me.
 ? What are you looking for?
 - A tool with no name. Every trade’s got one: a bent bit of something that does one job, and nobody ever called it anything.
 - I’ve got a drawer of them. That one’s for getting a ring off a cold finger. That one I don’t know. It’s always wet. It came out of the river bed.
 >c Can I see the wet one?
-- * She opens the drawer a crack. She closes it again.
+- * He opens the drawer a crack. He closes it again.
 - Not when you’re stood there. It turns to point at you. It’s only ever done that with your sort. #fall_tool
 ? What do you make of Bram?
 - He makes them, I name them. He gave me a pick once and said “hm”. So that’s what it’s called.

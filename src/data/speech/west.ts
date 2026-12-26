@@ -141,7 +141,7 @@ again I’m old. I haven’t got the time to say it twice. You’re using it up.
 ? How long has the wind been gone? #still_thimble
 - Since the spring. This one. I’d just had the washing out. ...Don’t look at me like that. I know when my own SPRING was.
 ? What do you make of the Fallen?
-- One came through my henhouse. Six eggs in one go. He stood there with yolk on his ears and said “sorry, are these yours?” I gave him a towel. I’ve met worse people who used the DOOR.
+- One came through my henhouse. Six eggs in one go. He stood there with yolk on his ears and said “sorry, are these yours?” I said “that’s six pence”. He’d been alive a MINUTE and he’d no pockets. I took a sock.
 ? Have you got a kite picked out?
 - Course I have. Yellow. I’m not going up in BEIGE. I’ve told Ivo, I want a long tail and a bell on it, so they know I’m coming.
 
@@ -167,8 +167,8 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 - That scarecrow! It used to stand there and wave! I told him, a scarecrow’s meant to put things OFF! It was WELCOMING them!
 - (cross) He’s not been eating! So I put soup on the wall! And I SHOUTED, so he’d know it wasn’t me being NICE!
 ? Do people really walk on your grass?
-- One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get” and they said “sorry, where am I?”
-- (sad) I didn’t know what to say. I live here. I’ve always lived here. I said “Tuesday”.
+- One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get”, and they looked round at my trees, and they said, “Oh. They’re all STRAIGHT.”
+- (sad) Thirty years I’ve waited for somebody to say that. I’d got nothing ready for afterwards. I gave them a pear.
 ? What do you do of an evening?
 - Look at the trees. Thirty-six. I had a wife who liked them in a circle. ...I’ve kept one. Round the back. It’s only a small circle. #small_wilmot
 `;

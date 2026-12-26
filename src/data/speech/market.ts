@@ -51,13 +51,13 @@ again Told you. It hasn’t grown back.
 ? Is it really a swan?
 - Beak. Neck. That’s the wing. That’s the other wing. That’s a mistake.
 >b It’s a hedge.
-- (sad) ...Yes. Nine years. Nobody’s had the decency. Thank you. It’s a HEDGE.
+- (sad) ...Yes. All this time. Nobody’s had the decency. Thank you. It’s a HEDGE.
 >k I can see the neck.
 - You can’t. That’s a drainpipe. But bless you.
 >h Is it swimming or drowning?
 - (cross) Out. ...No, come back. Which end?
 ? Do you know about Hedley’s swan? #small_swan
-- (cross) What swan?
+- (cross) Keep your voice down. ...What do you know about a swan?
 - I saw it. I went up there with a sandwich. Feathers. It had FEATHERS. Then I went again on the Friday and he’d cut it square.
 >c Why would he do that?
 - He says it “got away from him”. A man who can do feathers doesn’t let a thing get away from him. I’ve not worked out if I’m touched or furious.
@@ -73,7 +73,7 @@ again Told you. It hasn’t grown back.
 ? How do you know number 311 did it?
 - Cat’s real. Grave’s real. World’s still here, isn’t it? I’m open to offers.
 ? How many slugs today?
-- Forty-one. There’s one that’s back. I put it over the wall on Monday. It’s got a scratch on its hat.
+- Thirty-six. There’s one that’s back. I put it over the wall on Monday. It’s got a scratch on its hat.
 >c Slugs don’t have hats.
 - I call it a hat.
 ? Which flower is unlucky here?
@@ -254,7 +254,7 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - (laugh) The mountains! He comes at six in the morning in a false beard! He HAS a beard! He puts it on over the beard!
 - (sad) I only want him to say it once. In the market. In daylight. “This is Osric’s linen.” I’d weep. I’d give him the buttons.
 ? What’s going to be in fashion?
-- Purple. It’s coming back. It’s been coming back since before my knees went. I’ve got nine bolts.
+- Purple. It’s coming back. It’s been coming back since before my knees went. I’ve got a whole shelf.
 >h Bet you a coin it isn’t.
 - (cross) You’re young. Purple has a long stride.
 ? What’s Hettie like as a neighbour?
@@ -368,7 +368,7 @@ hi The tall one says you’re late. Ignore it, it’s nearly out.
 hi[died] You’ve been snuffed and lit again. It shows at the edges. It’s rather becoming.
 hi[lvl:spellcraft:15] You’ve stopped flinching when it goes off. That’s most of magic. The rest is hats.
 hi[lvl:spellcraft:30] They all lean toward you when you come in. They used to do that for me.
-hi[night] Come in and shut the door. Slowly. You’ll upset nine of them.
+hi[night] Come in and shut the door. Slowly. You’ll upset the tall ones.
 bye Don’t slam it. Please. They panic.
 bye Burn low.
 again Yes, they were just asking. No. Same answer.
@@ -533,7 +533,7 @@ again I’d answer. ...But I already did, so I’ve got that in hand.
 ? Which is the best bench?
 - Pond bench for thinking. Chapel wall for not. Market for faces. ...There’s one up in High Town facing the vane, and nobody will sit there after dark. Dobbs says it’s warm. I don’t want a bench that’s already warm.
 ? What do you make of Ada?
-- Goes past nine times a day. ...I count them. I’ve started saying a thing each time, to make her slow down. Got her to stop for a whole pear on Friday.
+- Goes past a lot. ...Seventeen times, yesterday. ...I count them. I’ve started saying a thing each time, to make her slow down. Got her to stop for a whole pear on Friday.
 ? Will you go back to the river?
 - If it comes back. ...If it comes back, I’ll have to stop resting and find out if I’ve still got it. I’m not in a hurry about that river.
 
@@ -651,7 +651,7 @@ again Ask me something heavier!
 >h I bet I could do four.
 - (happy) FINALLY! Somebody with a mouth on them! There’s sacks in the barn! I’ll fetch the doctor!
 >k That’s amazing.
-- (cross) Don’t clap. Do four. THEN I’ll clap.
+- (happy) It IS! I think about it when I’m brushing my teeth!
 >c Did he wake up?
 - He said “thank you, barley” and turned over.
 ? Who writes to you? #lands_bess
@@ -691,7 +691,7 @@ again Repeat the question, by all means. That is how one gets an average.
 >c What would happen if people knew?
 - They would put up a net, or a wall, or a cannon. I have met people. I thought it best that only I should feel sick about it.
 >k That’s a lot to carry.
-- (cross) It is a lot to CALCULATE. Do not be nice to me. I know what I did. She was very polite about the chimney.
+- (sad) It is a lot to calculate. I know what I did. She was very polite about the chimney.
 ? Where will the next one land?
 - * He looks at his map. He folds it up, small, then smaller.
 - Not on anybody. That is all I am prepared to say. Somebody has left a haystack there. It was not me. It never is. #fall_hay

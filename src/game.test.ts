@@ -6,7 +6,7 @@ import {BEARDS, BOOTS, BOTTOMS, CUTS, HAIRDOS, HAIRS, LEGS, SHOES, SLEEVES, TOPS
 import {Game} from './sim/game'; import {Bot} from './sim/bot'; import {rng} from './sim/rng'; import {exportCode, fixSave, importCode, newSave} from './sim/state'; import {jumpTo, finishStep} from './sim/debug';
 import {levelForXp, SKILLS, targetHours, xpForLevel} from './sim/xp'; import {ITEMS} from './data/items'; import {BADGES, BADGE_IDS} from './data/badges'; import {MARKS, MOBS, OBJ, RECIPES, SHOPS, TIER} from './data/things'; import {PEOPLE, SIGNS} from './data/people'; import {QUESTS} from './data/quests'; import {PATHS} from './data/paths'; import {cheb} from './sim/world'; import {hasArt} from './view/pictures';
 import {Accounts} from './account'; import {AHEAD, HOW} from './data/ahead';
-import {PERSON} from './data/people'; import {TALK, type Talk, type Reply} from './data/talk'; import {holds, learn} from './sim/talker'; import {OVERHEARD} from './data/speech/overheard'; import {LORE_ID} from './data/lore'; import {BOOKS} from './data/books'; import {SECRETS} from './data/secrets'; import {DECOR, LOOKED} from './data/looks'; import {buildMap} from './data/maps'; import {seatOf} from './sim/supper'; import {GUESTS, TABLE_TALK} from './data/supper'; import {orchardWork} from './sim/watch'; import {KNACKS} from './data/knacks'; import {CALLERS, LOST, RUNAWAYS} from './data/happenings'; import {PETS} from './data/pets'; import {EVENING} from './data/evening';
+import {PERSON} from './data/people'; import {TALK, type Talk, type Reply} from './data/talk'; import {greet, holds, learn, topics} from './sim/talker'; import {OVERHEARD} from './data/speech/overheard'; import {LORE_ID} from './data/lore'; import {BOOKS} from './data/books'; import {SECRETS} from './data/secrets'; import {DECOR, LOOKED} from './data/looks'; import {buildMap} from './data/maps'; import {seatOf} from './sim/supper'; import {GUESTS, TABLE_TALK} from './data/supper'; import {orchardWork} from './sim/watch'; import {KNACKS} from './data/knacks'; import {CALLERS, LOST, RUNAWAYS} from './data/happenings'; import {PETS} from './data/pets'; import {EVENING} from './data/evening';
 const run = (g: Game, gen: Generator<any>, max = 60000) => { let t = 0; while (!gen.next().done) { g.tick(); g.events.length = 0; if (++t > max) throw Error('too long'); } };
 const ready = (seed = 1) => { const g = new Game(undefined, rng(seed)); jumpTo(g, 'mill'); return g; };
 describe('XP', () => {
@@ -184,4 +184,12 @@ it('coins can be spent on people: a drink, a round, a bench and buttons', () => 
 it('a mood in the middle of a line changes the face and is never printed', () => {
   const g = ready(4); g.openLines(['kip: To the wind. (scared) Sit down, everybody.', 'note: A sign (cross) hangs here.']); expect(g.dlg!.lines.map(l => [l.mood, l.text])).toEqual([[undefined, 'To the wind.'], ['scared', 'Sit down, everybody.'], [undefined, 'A sign'], ['cross', 'hangs here.']]);
   g.emit('bubble', {id: 'kip', text: 'Oh. (quiet) Hello.'}); expect((g.events[g.events.length - 1] as any).text).toBe('Oh. Hello.');
+});
+it('nobody has two topics with one name, and what we are is only asked once', () => {
+  for (const [id, t] of Object.entries(TALK)) { const q = t.topics.map(x => x.q); expect(new Set(q).size, id).toBe(q.length); if (PERSON[id]?.star?.length) expect(q.filter(x => /(make|think|about) .*(the Fallen|us lot)\?/i.test(x)), id).toEqual([]); }
+});
+it('a secret told to Lettie gets about, and only once', () => {
+  const g = ready(5), p = PERSON.lettie; g.s.talked.lettie = 1; g.s.heard['lettie.you_must_learn_a_lot_from_peoples_pockets'] = 1;
+  const t = TALK.lettie.topics.find(x => x.q === 'Can you keep a secret?')!; expect(t.more.filter(r => r.act).length).toBe(3); expect(topics(g, p).fresh).toContain(t);
+  g.s.flags.lettieTold = g.s.flags.lettieDoor = true; expect(topics(g, p).fresh).not.toContain(t); g.s.talked.fitch = 1; expect(greet(g, PERSON.fitch).join(' ')).toContain('queue');
 });

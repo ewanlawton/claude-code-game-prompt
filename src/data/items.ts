@@ -10,20 +10,32 @@ export const I = (id: string, name: string, shape: string, c: string, value: num
 const st = {stack: true};
 
 // ---- metals, weapons, armour (three Windreach tiers)
+/** every piece says something of its own. Hushmetal eats sound: it says so in ten ways */
+const PIECE: Record<string, Record<string, string>> = {
+  bar: {ruddle: 'Ready for the anvil, and a bit nervous about it.', greyvane: 'Put it down and it turns to face the wind. It faces south.', hush: 'You put it down. You are fairly sure you put it down.'},
+  sword: {ruddle: 'Quick and honest. Goes the colour of a sunset if you forget to oil it.', greyvane: 'It wants to be pointing at something. Give it something.', hush: 'It does not ring. People look down, and are surprised.'},
+  mace: {ruddle: 'Slow, but it makes its point.', greyvane: 'All the weight is at the clever end.', hush: 'The loudest thing about it is the other person.'},
+  helm: {ruddle: 'Keeps your thoughts in. Smells of somebody else’s.', greyvane: 'There is a slot to see through and a dent to be proud of.', hush: 'Inside it you can hear yourself blink.'},
+  plate: {ruddle: 'Heavy, and worth it. You may not be able to sit.', greyvane: 'Polished until it shows you what you look like. Sorry.', hush: 'You could fall down a flight of stairs in this and wake nobody.'},
+  greaves: {ruddle: 'They clank when you sneak. They clank when you think about sneaking.', greyvane: 'Knees not included. Bring your own.', hush: 'You will keep checking that you are walking.'},
+  shield: {ruddle: 'Point the flat side at the problem.', greyvane: 'Somebody has scratched “THIS WAY OUT” on the back.', hush: 'Things hit it and look embarrassed.'},
+  axe: {ruddle: 'For trees. Mostly.', greyvane: 'It finds the grain by itself. You are really just there to hold it.', hush: 'The tree does not hear it coming. Neither does the squirrel.'},
+  pick: {ruddle: 'Pointed at both ends, for indecisive miners.', greyvane: 'Dorrit says it listens. She says you should, too.', hush: 'Swing it, and the only sound is the rock changing its mind.'},
+  arrow: {ruddle: 'Pointy end first. Three in five come back.', greyvane: 'Flies straight. Straighter than you do. Three in five come back.', hush: 'Nobody hears it leave. Three in five come back, just as quietly.'}};
 const METALS: [string,string,string,number,number][] = [['ruddle','Ruddle','#d98244 #f3ab6d',1,1],['greyvane','Greyvane','#8fa3ad #cfdde2',8,2],['hush','Hushmetal','#474f9a #b4beff',18,3]];
 for (const [m, M, c, lvl, t] of METALS) {
   const v = [0, 1, 3.2, 9][t], might = lvl > 1 ? {might: lvl} : {}, guard = lvl > 1 ? {guard: lvl} : {};
   I(m+'_ore', M+' ore', 'ore', c, 6*v|0, {ruddle:'Rusty red and soft. A good first ore.',greyvane:'Always points the way the wind is going.',hush:'Tap it. Nothing. It eats the sound.'}[m]);
-  I(m+'_bar', M+' bar', 'bar', c, 15*v|0, 'Ready for the anvil.');
-  I(m+'_sword', M+' sword', 'sword', c, 32*v|0, 'Quick and honest.', {need: might, eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:[0,4,9,16][t],pow:[0,4,8,14][t]}});
-  I(m+'_mace', M+' mace', 'mace', c, 36*v|0, 'Slow, but it makes its point.', {need: might, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:[0,2,6,12][t],pow:[0,7,12,20][t]}});
-  I(m+'_helm', M+' helm', 'helm', c, 24*v|0, 'Keeps your thoughts in.', {need: guard, eq:{slot:'head',vm:[0,2,4,7][t],vr:[0,2,4,7][t],vg:0}});
-  I(m+'_plate', M+' plate', 'plate', c, 60*v|0, 'Heavy, and worth it.', {need: guard, eq:{slot:'body',vm:[0,5,9,15][t],vr:[0,5,9,14][t],vg:-1}});
-  I(m+'_greaves', M+' greaves', 'legs', c, 42*v|0, 'They clank when you sneak.', {need: guard, eq:{slot:'legs',vm:[0,3,6,10][t],vr:[0,3,6,10][t],vg:0}});
-  I(m+'_shield', M+' shield', 'shield', c, 36*v|0, 'Point the flat side at the problem.', {need: guard, eq:{slot:'shield',vm:[0,4,7,12][t],vr:[0,4,7,12][t],vg:1}});
-  I(m+'_axe', M+' axe', 'axe', c, 28*v|0, 'For trees. Mostly.', {need:{woodcutting:[0,3,8,18][t]}, tool:{kind:'axe',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
-  I(m+'_pick', M+' pickaxe', 'pick', c, 28*v|0, 'Pointed at both ends, for indecisive miners.', {need:{mining:[0,3,8,18][t]}, tool:{kind:'pick',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
-  I(m+'_arrow', M+' arrow', 'arrow', c, Math.max(2,2*v|0), 'Pointy end first. Three in five come back.', {...st, need: lvl > 1 ? {aim: lvl} : {}, eq:{slot:'quiver',pow:[0,2,5,9][t]}});
+  I(m+'_bar', M+' bar', 'bar', c, 15*v|0, PIECE.bar[m]);
+  I(m+'_sword', M+' sword', 'sword', c, 32*v|0, PIECE.sword[m], {need: might, eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:[0,4,9,16][t],pow:[0,4,8,14][t]}});
+  I(m+'_mace', M+' mace', 'mace', c, 36*v|0, PIECE.mace[m], {need: might, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:[0,2,6,12][t],pow:[0,7,12,20][t]}});
+  I(m+'_helm', M+' helm', 'helm', c, 24*v|0, PIECE.helm[m], {need: guard, eq:{slot:'head',vm:[0,2,4,7][t],vr:[0,2,4,7][t],vg:0}});
+  I(m+'_plate', M+' plate', 'plate', c, 60*v|0, PIECE.plate[m], {need: guard, eq:{slot:'body',vm:[0,5,9,15][t],vr:[0,5,9,14][t],vg:-1}});
+  I(m+'_greaves', M+' greaves', 'legs', c, 42*v|0, PIECE.greaves[m], {need: guard, eq:{slot:'legs',vm:[0,3,6,10][t],vr:[0,3,6,10][t],vg:0}});
+  I(m+'_shield', M+' shield', 'shield', c, 36*v|0, PIECE.shield[m], {need: guard, eq:{slot:'shield',vm:[0,4,7,12][t],vr:[0,4,7,12][t],vg:1}});
+  I(m+'_axe', M+' axe', 'axe', c, 28*v|0, PIECE.axe[m], {need:{woodcutting:[0,3,8,18][t]}, tool:{kind:'axe',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
+  I(m+'_pick', M+' pickaxe', 'pick', c, 28*v|0, PIECE.pick[m], {need:{mining:[0,3,8,18][t]}, tool:{kind:'pick',tier:t}, eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:2*t,pow:2*t+1}});
+  I(m+'_arrow', M+' arrow', 'arrow', c, Math.max(2,2*v|0), PIECE.arrow[m], {...st, need: lvl > 1 ? {aim: lvl} : {}, eq:{slot:'quiver',pow:[0,2,5,9][t]}});
 }
 I('worn_axe','Worn axe','axe','#9b8a78 #c2b4a2',4,'Older than you. Then again, you cannot be sure.',{tool:{kind:'axe',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
 I('worn_pick','Worn pickaxe','pick','#9b8a78 #c2b4a2',4,'The handle remembers many hands.',{tool:{kind:'pick',tier:0},eq:{slot:'weapon',style:'melee',speed:5,range:1,acc:0,pow:1}});
@@ -43,19 +55,19 @@ I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell
 I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7},fuel:'ember_mote'});
 I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. The Windfall staff burns these.',st);
 I('ember_mote','Ember mote','mote','#ff9a3a #ffe9a0',5,'The last warm bit of a very old fire. The Kitestone staff burns these.',st);
-const soft = (p: string, P: string, c: string, lvl: number, sk: Skill, v: number, a: number[], shapes: string[], names: string[], d: string) => (['head','body','legs'] as Slot[]).forEach((slot, i) => {
+const soft = (p: string, P: string, c: string, lvl: number, sk: Skill, v: number, a: number[], shapes: string[], names: string[], d: string[]) => (['head','body','legs'] as Slot[]).forEach((slot, i) => {
   const k = [1,2.2,1.6][i], q = (n: number) => Math.round(n * k);
-  I(p+'_'+slot, P+' '+names[i], shapes[i], c, v*k|0, d, {need: lvl > 1 ? {[sk]: lvl} : {}, eq:{slot, vm:q(a[0]), vr:q(a[1]), vg:q(a[2]), acc:lvl > 1 ? 2 : 1}});
+  I(p+'_'+slot, P+' '+names[i], shapes[i], c, v*k|0, d[i], {need: lvl > 1 ? {[sk]: lvl} : {}, eq:{slot, vm:q(a[0]), vr:q(a[1]), vg:q(a[2]), acc:lvl > 1 ? 2 : 1}});
 });
-soft('larkhide','Larkhide','#a9764a #e0b57e',1,'aim',18,[1,1.4,2],['cap','jerkin','legs'],['cap','jerkin','trousers'],'Light enough to forget you have it on.');
-soft('harrier','Harrier','#5f7a4a #c8d08a',12,'aim',95,[2.4,3,4],['cap','jerkin','legs'],['cap','jerkin','trousers'],'Stitched for people who prefer to be elsewhere.');
-soft('kiteweave','Kiteweave','#4f7fa8 #e8d9a8',1,'spellcraft',18,[.6,1.6,2],['wizhat','robe','legs'],['hat','robe','skirts'],'Made of old kites. Flaps when excited.');
-soft('duskweave','Duskweave','#5a4a86 #d7a9e8',12,'spellcraft',95,[1.4,3.4,4],['wizhat','robe','legs'],['hat','robe','skirts'],'Dyed with duskberry. Do not lick it.');
+soft('larkhide','Larkhide','#a9764a #e0b57e',1,'aim',18,[1,1.4,2],['cap','jerkin','legs'],['cap','jerkin','trousers'],['Soft as an ear. It used to have two of its own.', 'Light enough to forget you have it on. Check before you go out.', 'They give at the knee, and at nothing else.']);
+soft('harrier','Harrier','#5f7a4a #c8d08a',12,'aim',95,[2.4,3,4],['cap','jerkin','legs'],['cap','jerkin','trousers'],['The brim is cut so that you can see them first.', 'Stitched for people who prefer to be elsewhere.', 'Eight pockets. You will find the eighth one next week.']);
+soft('kiteweave','Kiteweave','#4f7fa8 #e8d9a8',1,'spellcraft',18,[.6,1.6,2],['wizhat','robe','legs'],['hat','robe','skirts'],['The point was a kite’s nose. It still tries to go up.', 'Made of old kites. Flaps when excited.', 'One panel has a name on it. Somebody unpicked it, and then sewed it back.']);
+soft('duskweave','Duskweave','#5a4a86 #d7a9e8',12,'spellcraft',95,[1.4,3.4,4],['wizhat','robe','legs'],['hat','robe','skirts'],['It is a little darker inside than it ought to be.', 'Dyed with duskberry. Do not lick it.', 'They finish slightly after you do.']);
 I('newcomer_tunic','Newcomer’s tunic','jerkin','#b9a988 #8f7f60',2,'Cut just as you drew it in the arrivals book.',{eq:{slot:'body',vm:1,vr:1,vg:1}});
 I('landing_boots','Landing boots','boots','#7a5233 #c79a5c',14,'Thick soles, for people who arrive from above.',{eq:{slot:'feet',vm:1,vr:1,vg:1}});
 I('strider_boots','Strider boots','boots','#4f6b3a #e0c070',140,'Your feet argue less.',{eq:{slot:'feet',vm:3,vr:3,vg:3}});
 I('wool_cape','Wool cape','cape','#a4532f #e8a93a',22,'Dramatic in a breeze. There is no breeze.',{eq:{slot:'cape',vm:1,vr:1,vg:1}});
-I('patch_cape','Patchwork cape','cape','#3f8f86 #e2694a',160,'Nine people’s old coats. They all want them back.',{eq:{slot:'cape',vm:2,vr:2,vg:2}});
+I('patch_cape','Patchwork cape','cape','#3f8f86 #e2694a',160,'Seven people’s old coats. They all want them back.',{eq:{slot:'cape',vm:2,vr:2,vg:2}});
 I('night_cape','Nightblue cape','cape','#2f3f8f #ffe08a',240,'The lining is the exact colour of the sky you fell from.',{eq:{slot:'cape',vm:1,vr:2,vg:4}});
 I('poppy_cape','Poppy cape','cape','#d8342e #fff0d0',200,'People will see you coming. That is the point.',{eq:{slot:'cape',vm:3,vr:2,vg:1}});
 I('miner_lamp','Lampcap','helm','#c79a45 #fff0b0',120,'Dorrit’s spare. The candle is real, so do not nod.',{eq:{slot:'head',vm:4,vr:3,vg:3}});
@@ -108,17 +120,17 @@ I('hide','Hog bristle','feather','#6d4a3a #b58a6a',9,'Tougher than thread. Good 
 I('gloam_arrow','Gloam arrow','arrow','#5a4a86 #d7a9e8',14,'Very quiet. It goes round armour rather than through it.',{...st,need:{aim:12},eq:{slot:'quiver',pow:5,acc:9}});
 I('hook_arrow','Hook arrow','arrow','#c9a25a #7a4a2a',12,'Twine on one end, regret on the other. Whatever it hits comes on slower.',{...st,need:{aim:6},eq:{slot:'quiver',pow:2}});
 I('gloam','Gloam dust','mote','#6a5a9a #d7a9e8',10,'What is left when a shadow gives up. Cloth soaks it up and goes dark.',st);
-const fish = (id: string, n: string, c: string, v: number, heal: number, d: string) => {
-  I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, 'Cooked just right. Heals '+heal+'.', {food: heal});
+const fish = (id: string, n: string, c: string, v: number, heal: number, d: string, hot: string) => {
+  I('raw_'+id, 'Raw '+n.toLowerCase(), 'fish', c, v, d); I(id, n, 'cooked', '#d6934a #ffe0a3', v*1.8|0, hot+' Heals '+heal+'.', {food: heal});
 };
 const eaten = (id: string, perk: Perk) => { ITEMS[id].perk = perk; };
-fish('sprat','Pond sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.');
-fish('minnow','Wisp minnow','#bfe0ea #ffffff',5,6,'Mostly fog, with a face.');
-fish('herring','Drift herring','#8fc3d6 #f2f7f3',9,9,'Swims in shoals above the barley.');
-fish('skate','Cloud skate','#c9b6d6 #f4eaf8',20,12,'Flat, so the wind goes over it.');
-fish('eel','Lantern eel','#e8b53a #fff3c0',34,15,'Lights up when it is embarrassed.');
-fish('pike','Gale pike','#7f97a8 #dbe8ee',52,18,'Bites kites in half.');
-fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks away.');
+fish('sprat','Pond sprat','#a9b39a #e6ead8',2,4,'Small, grey and resigned.','Small, brown and still resigned.');
+fish('minnow','Wisp minnow','#bfe0ea #ffffff',5,6,'Mostly fog, with a face.','Now mostly toast, with a face.');
+fish('herring','Drift herring','#8fc3d6 #f2f7f3',9,9,'Swims in shoals above the barley.','Crisp outside. Inside, it still tastes of being up high.');
+fish('skate','Cloud skate','#c9b6d6 #f4eaf8',20,12,'Flat, so the wind goes over it.','The only dinner you could post under a door.');
+fish('eel','Lantern eel','#e8b53a #fff3c0',34,15,'Lights up when it is embarrassed.','It has stopped glowing. You will, a bit.');
+fish('pike','Gale pike','#7f97a8 #dbe8ee',52,18,'Bites kites in half.','It is your turn to bite.');
+fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks away.','Eat it quietly. It feels like getting away with something.');
 eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: true, ticks: 300}); eaten('pike', {text: 'Hit harder for two minutes.', pow: 4, ticks: 200}); eaten('moonfin', {text: 'Hit straighter for two minutes, and notice more glints.', acc: 5, luck: true, ticks: 200});
 I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
@@ -144,5 +156,5 @@ K('memory_soup','Memory soup','pot','#6fae8e #e9d4f5','Do not drink it. You have
 K('tally_page','Odda’s first page','scroll','#efe0b8 #a4532f','Line one has a number, but no tick and no name.');
 K('hum_core','Tuned quartz','gem','#b48ae0 #ffffff','Dorrit tuned it by shouting at it.');
 K('cell_key','Humming key','key','#c79a45 #b48ae0','It pulls towards the guardhouse.');
-K('page_scrap','Scrap of a page','scroll','#f6ead0 #5a3820','“…and one shall fall who—” and then it is torn.');
+K('page_scrap','Scrap of a page','scroll','#f6ead0 #5a3820','“They will look the sa—” and then it is torn.');
 export const item = (id: string) => { const i = ITEMS[id]; if (!i) throw Error('No such item: ' + id); return i; };
