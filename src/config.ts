@@ -3,7 +3,7 @@ export const GAME_NAME = 'VICTRIX';
 /** The heartbeat. Everything in the game happens on this beat. */
 export const TICK_MS = 600;
 /** Change this for every test build sent out: a new build opens as a first launch. */
-export const BUILD = 'stage1-f';
+export const BUILD = 'stage1-g';
 export const SAVE_VERSION = 7;
 export const MAX_LEVEL = 100;
 export const BAG_SLOTS = 28;

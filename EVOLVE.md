@@ -17,37 +17,39 @@ What matters most to the owner: choosing your character, models, animation, grap
 
 ## The list, most noticeable first
 
+"Now" is my own score after round 7. The "weakest thing" column is what was wrong at the start. Fresh eyes score lower than I do: see the end.
+
 | # | What | Before | Now | Weakest thing about it | What would make it a 9 |
 |---|---|---|---|---|---|
-| 1 | Choosing your character | 4 | | 5 lists, one shirt shape, 11 hairs that look alike, a bare blue background | 20 hairs, 8+ of every garment, faces, builds, a big turning figure in a place from the story |
-| 2 | Creatures | 3 | 5 | Tubes and balls stuck together. The Gloamling is a purple peg | Sculpted bodies with weight, faces and moods |
-| 3 | Townspeople | 5 | | Same height, same shoulders, same boots, same long neck and face. Three wear the same robe | You know each one from their outline |
-| 4 | Buildings | 4 | 7 | One box with one roof, recoloured | Crooked, chunky, each shaped by who lives there |
-| 5 | Gear you wear | 4 | | Three metals, one shape, three colours | Each tier has its own outline. The best looks heroic |
-| 6 | Fighting moves | 4 | | One swing for sword, mace, axe and fists. No flinch, block or fall | Each weapon has its own wind-up, hit and settle. Bodies react |
-| 7 | Interface frames | 5 | | Flat blue boxes with a thin line. Looks like a website | Carved, riveted, layered, with real depth and small ornaments |
-| 8 | Item icons | 5 | | Thin things vanish. Bars, logs, crystals and bundles are one shape recoloured | One set with bold shapes, thick outlines and the same light |
-| 9 | Ground and light | 5 | 6.5 | One flat green everywhere, weak shadows, no sense of height | Colour changes as you walk, warm light, cool shade, wind and drifting cloud shadow |
-| 10 | Skill panel, spells, style | 5 | | Rows of boxes with small print | Medallions you want to fill |
-| 11 | Walk, run, idle | 6 | | Smooth but everybody moves alike | Posture and stride suit the person |
-| 12 | Level-up, quest done, defeat | 6 | | Same box each time, plain defeat screen | Each has its own ceremony |
-| 13 | Skill movements | 6 | | Fishing hardly moves, cooking stirs nothing | Weight, tools and results you can see |
-| 14 | Trees, rocks, plants | 6 | | Trees good. All ore rocks share one shape. Two flowers share one | Type and tier clear from the outline |
-| 15 | Fish and fishing spots | 7 | | Good badges, dull water | Leaping fish, rings and light |
-| 16 | Map | 5 | | Square pixels, plain | Inked on parchment, readable |
-| 17 | Insides of houses | 5 | 5 | Furniture along the walls | Clutter that says who lives there |
-| 18 | Title, fall, landing, farewell | 7 | | Good. The island on the title looks thin | The new light and shapes |
-| 19 | Reasons to keep playing | 5 | | No record of what you have found, no trophies, no pets | A collection log, feats, rare followers |
-| 20 | Skill choices | 5 | | Glints only | A relaxed way and a fast way in every skill |
-| 21 | Combat depth | 6 | | Triangle and food matter. Only bosses have a move to dodge | Every tough creature has a tell |
-| 22 | Little world moments | 4 | | The world waits for you | Falling stars, a passing merchant, a cat with opinions |
-| 23 | Music | 6 | | Pleasant, few hooks | Tunes you hum afterwards |
-| 24 | Sounds | 6 | | Same sound every time in places | Slight changes every time, more life in town |
-| 25 | Story and talk | 7 | | Strong voices. Little changes after quests | Something to hide, a reason to come back |
-| 26 | First ten minutes | 7 | | Clear. Lots of telling | Something fun in the first minute |
-| 27 | Shops, bank, making | 6 | | Clear but bare | A real counter and shopkeeper |
-| 28 | Quest log | 7 | | Reads well | Handwritten touches |
-| 29 | Speed | 7 | | Measured only on a computer | Checked on the owner's iPhone |
+| 1 | Choosing your character | 4 | 7.5 | 5 lists, one shirt shape, 11 hairs that look alike, a bare blue background | 20 hairs, 8+ of every garment, faces, builds, a big turning figure in a place from the story |
+| 2 | Creatures | 3 | 7 | Tubes and balls stuck together. The Gloamling is a purple peg | Sculpted bodies with weight, faces and moods |
+| 3 | Townspeople | 5 | 7.5 | Same height, same shoulders, same boots, same long neck and face. Three wear the same robe | You know each one from their outline |
+| 4 | Buildings | 4 | 7.5 | One box with one roof, recoloured | Crooked, chunky, each shaped by who lives there |
+| 5 | Gear you wear | 4 | 7.5 | Three metals, one shape, three colours | Each tier has its own outline. The best looks heroic |
+| 6 | Fighting moves | 4 | 7.5 | One swing for sword, mace, axe and fists. No flinch, block or fall | Each weapon has its own wind-up, hit and settle. Bodies react |
+| 7 | Interface frames | 5 | 8 | Flat blue boxes with a thin line. Looks like a website | Carved, riveted, layered, with real depth and small ornaments |
+| 8 | Item icons | 5 | 7 | Thin things vanish. Bars, logs, crystals and bundles are one shape recoloured | One set with bold shapes, thick outlines and the same light |
+| 9 | Ground and light | 5 | 7 | One flat green everywhere, weak shadows, no sense of height | Colour changes as you walk, warm light, cool shade, wind and drifting cloud shadow |
+| 10 | Skill panel, spells, style | 5 | 7.5 | Rows of boxes with small print | Medallions you want to fill |
+| 11 | Walk, run, idle | 6 | 7.5 | Smooth but everybody moves alike | Posture and stride suit the person |
+| 12 | Level-up, quest done, defeat | 6 | 7.5 | Same box each time, plain defeat screen | Each has its own ceremony |
+| 13 | Skill movements | 6 | 7 | Fishing hardly moves, cooking stirs nothing | Weight, tools and results you can see |
+| 14 | Trees, rocks, plants | 6 | 7 | Trees good. All ore rocks share one shape. Two flowers share one | Type and tier clear from the outline |
+| 15 | Fish and fishing spots | 7 | 7 | Good badges, dull water | Leaping fish, rings and light |
+| 16 | Map | 5 | 7 | Square pixels, plain | Inked on parchment, readable |
+| 17 | Insides of houses | 5 | 7 | Furniture along the walls | Clutter that says who lives there |
+| 18 | Title, fall, landing, farewell | 7 | 8 | Good. The island on the title looks thin | The new light and shapes |
+| 19 | Reasons to keep playing | 5 | 7 | No record of what you have found, no trophies, no pets | A collection log, feats, rare followers |
+| 20 | Skill choices | 5 | 6.5 | Glints only | A relaxed way and a fast way in every skill |
+| 21 | Combat depth | 6 | 7 | Triangle and food matter. Only bosses have a move to dodge | Every tough creature has a tell |
+| 22 | Little world moments | 4 | 6 | The world waits for you | Falling stars, a passing merchant, a cat with opinions |
+| 23 | Music | 6 | 6 | Pleasant, few hooks | Tunes you hum afterwards |
+| 24 | Sounds | 6 | 7 | Same sound every time in places | Slight changes every time, more life in town |
+| 25 | Story and talk | 7 | 7.5 | Strong voices. Little changes after quests | Something to hide, a reason to come back |
+| 26 | First ten minutes | 7 | 7.5 | Clear. Lots of telling | Something fun in the first minute |
+| 27 | Shops, bank, making | 6 | 7.5 | Clear but bare | A real counter and shopkeeper |
+| 28 | Quest log | 7 | 7 | Reads well | Handwritten touches |
+| 29 | Speed | 7 | 7 | Measured only on a computer | Checked on the owner's iPhone |
 
 ## The owner's playtest list (after `stage1-f`)
 | What was asked | State |
@@ -107,6 +109,15 @@ What matters most to the owner: choosing your character, models, animation, grap
 - [ ] Small: colour dots and row tabs small for thumbs, third row of tops only a sliver.
 
 **After round 3.** Frames 8, skill medals 7, item icons 7, bag 4 (fixed since), gear 7, map 7, shop 8, bank 6, talk 8, special moments 7, title 8, maker 7, faces 6 (rebuilt since), hair 7, clothes 7, armour 7. "Big, obvious improvement."
+
+**After round 6 (new eyes).** Overall 6.5. Title 7.5, town 7, night 7, buildings 7, rooms 6, people 6, faces 6.5, icons 6, bag 7, skills 7.5, shop 6.5, map 6, talk 7, quest list 5.5, quest box 5. Fixed since: sellers hidden behind awnings, a white hero, shop goods with no names, glowing windows by day, a half-empty weather hall, a quest list that said nothing.
+
+**After round 7 (another pair of new eyes).** Overall 6.5. Town 7, night 6.5, buildings 6.5, rooms 6.5, people 6.5, faces 5, character maker 5.5, icons 7, bag 6.5, skills 7, shop 7, map 6, talk 7, quest list 6, quest box 6. Fixed after it, and not yet scored by anyone new: rounder eyes, a lower hair line and a softer chin, face choices that really differ, bigger Boy and Girl cards, near roofs that melt away, fewer names in a crowd, dark windows at night, a quest list with faces and "Start here", whole rows in the skill panel and shop, a map key you can see. Still open:
+- [ ] The great vane still looks plain, and its letters tangle from some angles.
+- [ ] Large plain roofs and walls need wear and stains.
+- [ ] Hair passes through puffed sleeves.
+- [ ] A stall's awning goes speckled when you stand right behind it.
+- [ ] Bread does not stack. That is on purpose, but it looks like a fault.
 
 ## Needs the owner's decision
 (ideas for new quests and story go here, not into the game)

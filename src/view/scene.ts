@@ -279,7 +279,7 @@ void main(){ vec3 d = normalize(v); float y = max(d.y, 0.); vec3 c = mix(lo, hi,
   houseAt(sx: number, sy: number): Building | null { this.ray.setFromCamera(new T.Vector2(sx / this.W * 2 - 1, 1 - sy / this.H * 2), this.cam); let best: Building | null = null, bd = 1e9; for (const {b, off} of this.roofs) { if (off) continue; this.box.min.set(b.x - .4, b.y || 0, b.z - .4); this.box.max.set(b.x + b.w - .6, (b.y || 0) + houseHeight(b) + .7, b.z + b.d - .6); const h = this.ray.ray.intersectBox(this.box, new T.Vector3()); if (h && h.distanceTo(this.cam.position) < bd) { bd = h.distanceTo(this.cam.position); best = b; } } return best; }
 }
 /** the spots round you that a roof must not cover: [across the screen, towards the camera] */
-const LOOKS = [[0, 0], [2.2, 0], [-2.2, 0], [0, -2], [0, 2], [2, 3.2], [-2, 3.2]];
+const LOOKS = [[0, 0], [2.2, 0], [-2.2, 0], [0, -2], [0, 2], [2, 3.2], [-2, 3.2], [-4.2, 2.4], [4.2, 2.4], [0, 4.6], [-7, 3], [7, 3], [-5, 5], [5, 5]];
 /** a soft outline of you when a tree or wall is in the way */
 /** your outline through walls and trees. It is drawn after the world and before people, so it never shows on top of somebody's face */
 const crowd = (o: T.Object3D) => o.traverse(m => { if ((m as T.Mesh).isMesh && !m.renderOrder) m.renderOrder = 2; });
