@@ -173,7 +173,7 @@ describe('the Still Supper and the orchard', () => {
 });
 describe('knacks', () => {
   it('every skill has something to look forward to all the way up, in order, each better than the last of its kind', () => {
-    for (const k of SKILLS) { const l = KNACKS[k]; expect(l.length, k).toBeGreaterThanOrEqual(5); expect(l[l.length - 1].lv, k).toBeGreaterThanOrEqual(75); l.forEach((q, i) => { if (i) expect(q.lv, q.name).toBeGreaterThan(l[i - 1].lv); if (q.item) expect(ITEMS[q.item], q.item).toBeTruthy(); expect(q.text.length, q.name).toBeLessThan(85); const was = l.slice(0, i).reverse().find(p => p.kind === q.kind); if (was && !q.item) expect(q.n, q.name).toBeGreaterThan(was.n); }); }
+    for (const k of SKILLS) { const l = KNACKS[k]; expect(l.length, k).toBeGreaterThanOrEqual(5); expect(l[l.length - 1].lv, k).toBeGreaterThanOrEqual(75); l.forEach((q, i) => { if (i) expect(q.lv, q.name).toBeGreaterThan(l[i - 1].lv); if (q.item) expect(ITEMS[q.item], q.item).toBeTruthy(); expect(q.text.length, q.name).toBeLessThan(85); const was = l.slice(0, i).reverse().find(p => p.kind === q.kind); if (was && !q.item) /* a wait should get shorter, everything else bigger */ q.kind === 'stand' ? expect(q.n, q.name).toBeLessThan(was.n) : expect(q.n, q.name).toBeGreaterThan(was.n); }); }
   });
   it('really do what they say', () => {
     const g = ready(5); g.s.xp.woodcutting = xpForLevel(76); expect(g.knack('woodcutting', 'twice')).toBeCloseTo(.33); g.s.xp.might = xpForLevel(8); const a = g.maxHit('melee'); g.s.xp.might = xpForLevel(14); expect(g.maxHit('melee')).toBeGreaterThan(a + 1); g.s.xp.vigour = xpForLevel(78); g.s.bag.fill(null); g.add('bread'); g.s.hp = 1; g.eat(0); expect(g.s.hp).toBe(1 + Math.round(5 * 1.75));
@@ -218,7 +218,7 @@ it('what somebody does is told by the story, not read out by them', () => { for 
 import {CHORD, NAMES, TUNES} from './audio/tunes'; import {VOICE} from './audio/noises'; import {World} from './sim/world'; import {MOBS as BEASTS} from './data/things';
 describe('sound', () => {
   it('every tune adds up, has a name, and can be heard somewhere', () => {
-    for (const [id, u] of Object.entries(TUNES)) { for (const [ch, ph] of u.bars) { expect(CHORD[ch], id + ' ' + ch).toBeTruthy(); expect(ph.split(' ').reduce((a, n) => a + +n.split(':')[1], 0), `${id}: ${ph}`).toBe(u.beats); expect(ph).toMatch(/^((-|[a-g][#b]?\d):[\d.]+ ?)+$/); } }
+    for (const [id, u] of Object.entries(TUNES)) { for (const [ch, ph] of u.bars) { if (ch !== '-') expect(CHORD[ch], id + ' ' + ch).toBeTruthy(); expect(ph.split(' ').reduce((a, n) => a + +n.split(':')[1], 0), `${id}: ${ph}`).toBe(u.beats); expect(ph).toMatch(/^((-|[a-g][#b]?\d):[\d.]+ ?)+$/); } }
     expect(NAMES.map(n => n[0]).sort()).toEqual(Object.keys(TUNES).sort()); const seen = new Set<string>(['boss', 'sky']);
     for (const m of ['cradle', 'windreach'] as const) { const w = new World(m); for (let x = 0; x < w.w; x += 2) for (let z = 0; z < w.h; z += 2) { const a = w.plan.area(x, z).id; const t = a.startsWith('cr_') ? 'cradle' : a; expect(TUNES[t], a).toBeTruthy(); seen.add(t); } } expect([...seen].sort()).toEqual(Object.keys(TUNES).sort());
   });

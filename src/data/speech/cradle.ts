@@ -27,7 +27,7 @@ again I did say. You were still a bit upside down.
 >c What if they don’t want to come back?
 - They’ve just been through a roof. Mostly they want a sit down.
 >b So nobody gets missed.
-- (scared) Nobody gets missed! That’s the whole point of the cart! ...One did. She’d taken up baking by the time they got there. I put down “no answer”.
+- (scared) Nobody gets missed! That’s the whole point of the cart! ...One did. When they got there it was a flat cabbage and a thank-you note. I put down “no answer”.
 ? What happens to the old straw?
 - Farmer takes it. Nice chap. Says everything twice. He wanted it for a scarecrow. I thought, that’ll be cheerful!
 

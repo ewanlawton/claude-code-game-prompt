@@ -28,7 +28,11 @@ const stage = $('stage'), canvas = $('view') as HTMLCanvasElement, game = new Ga
 sound.vol = settings; let mode: 'title'|'fall'|'play' = 'title', speed = 1, acc = 0, robot: Generator<void> | null = null, turned = false, slow = 0, /** speed before the picture was last made simpler */ was = 0, capped = false, frames = 0, since = 0, warned = false, black: HTMLElement | null = null; const cards: (() => void)[] = [];
 
 // ------------------------------------------------------------ saving
-function save() { if (!game.s.made) return; game.s.build = BUILD; if (!store.set(KEY + accounts.slot, JSON.stringify(game.s)) && !warned) { warned = true; game.say('This phone will not let me save here. Use the save code in Settings.', 'warn'); } }
+/** the same game open twice, on two tabs: whoever was played last keeps the pen, and the other one is told so */
+const line = typeof BroadcastChannel === 'function' ? new BroadcastChannel('victrix') : null, ME = Math.random(); let parked = false;
+const claim = () => { parked = false; document.getElementById('parked')?.remove(); line?.postMessage({me: ME, slot: accounts.slot}); };
+if (line) line.onmessage = e => { if (e.data.me === ME || e.data.slot !== accounts.slot || mode !== 'play' || parked) return; save(); parked = true; hud.closeMenu(); const d = document.createElement('div'); d.id = 'parked'; d.className = 'over'; d.innerHTML = '<div class="stone"><h2>You are playing somewhere else</h2><p>This game is open in another tab or window. Only one of them can write in the book, and this one has put its pen down.</p><button class="btn big">Play here instead</button></div>'; d.querySelector('button')!.onclick = () => { const s = read(); if (s) { claim(); location.reload(); } else claim(); }; hudEl.append(d); };
+function save() { if (!game.s.made || parked) return; game.s.build = BUILD; if (!store.set(KEY + accounts.slot, JSON.stringify(game.s)) && !warned) { warned = true; game.say('This phone will not let me save here. Use the save code in Settings.', 'warn'); } }
 function read(k = KEY + accounts.slot): Save | null { try { const t = store.get(k); return t ? fixSave(JSON.parse(t)) : null; } catch { return null; } }
 /** was the mill turning a beat ago? */ let milled: boolean | null = null;
 function load(s: Save) { game.restore(s); hud.logs = []; hud.areaId = ''; hud.shut(); hud.dialogue(); cards.length = 0; hud.fresh.clear(); milled = null; }
@@ -92,7 +96,7 @@ canvas.addEventListener('mousemove', e => {
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName) || mode !== 'play' || making || e.ctrlKey || e.metaKey) return; const k = e.key.toLowerCase(), d = game.dlg; held.add(k); if (e.repeat) return;
   if (d) { const c = d.i === d.lines.length - 1 && d.choices?.length; if (c && +k >= 1 && +k <= c) { game.choose(+k - 1); pump(); } else if (/^( |enter)$/.test(k) && !c) { game.next(); pump(); e.preventDefault(); } else if (k === 'escape') { if (c) game.closeDlg(); else game.skipDlg(); pump(); } return; }
-  const t = Object.keys(KEYS).find(t => KEYS[t] === k); if (t) { hud.open(t); e.preventDefault(); } else if (k === 'escape') { if (document.getElementById('menu')) hud.closeMenu(); else if (hud.tab) hud.close(); else hud.shut(); } else if (k === 'n') hud.act('north', canvas);
+  const t = k === 'i' ? 'bag' : Object.keys(KEYS).find(t => KEYS[t] === k); if (t) { hud.open(t); e.preventDefault(); } else if (k === 'escape') { if (document.getElementById('menu')) hud.closeMenu(); else if (hud.tab) hud.close(); else hud.shut(); } else if (k === 'n') hud.act('north', canvas);
 });
 addEventListener('keyup', e => held.delete(e.key.toLowerCase())); addEventListener('blur', () => held.clear());
 /** arrow keys or WASD turn and tilt the view; plus and minus zoom */
@@ -146,7 +150,7 @@ function around() {
 /** a foot comes down. What it sounds like depends on what is under it */
 const UNDER: Record<number, string> = {2: 'dirt', 3: 'stone', 4: 'wood', 5: 'straw', 6: 'stone', 7: 'dirt', 10: 'straw', 11: 'wood', 12: 'gravel', 13: 'stone', 14: 'stone', 15: 'stone', 16: 'dirt'};
 let foot = 0; function feet() { const a = view.me; if (!a) return; if (a.act !== 'run' && a.act !== 'walk') { foot = -1; return; } const run = a.act === 'run', n = Math.floor(a.dist / ((run ? 2.05 : 1.36) * (a.big || 1)) * 2 + .1); if (n === foot) return; const first = foot < 0; foot = n; if (!first) sound.foot(UNDER[game.world.ground[Math.round(a.root.position.z) * game.world.w + Math.round(a.root.position.x)]] || 'grass', run); }
-sound.heard = id => { if (mode !== 'play' || game.s.tunes[id] || !NAMES.some(n => n[0] === id)) return; game.s.tunes[id] = game.s.ticks || 1; hud.fresh.add('quests'); game.say(`New tune: “${NAMES.find(n => n[0] === id)![1]}”. It is in your Book of Finds.`, 'good'); };
+sound.heard = id => { if (mode !== 'play' || game.s.tunes[id] || !NAMES.some(n => n[0] === id)) return; game.s.tunes[id] = game.s.ticks || 1; hud.fresh.add('quests'); (game.me.fight ? hud.logs : null) ? hud.logs.push({text: `New tune: “${NAMES.find(n => n[0] === id)![1]}”.`, c: 'good'}) : game.say(`New tune: “${NAMES.find(n => n[0] === id)![1]}”. It is in your Book of Finds.`, 'good'); };
 /** the same sound, but for this axe, this spell, or this many coins */
 let purse = -1; function tint(s: string, n = 0): number { if (s === 'coin') { const k = Math.abs(game.s.coins - purse); purse = game.s.coins; return k; } if (s === 'swing') return ({mace: 2, axe: 1, pick: 2, staff: 1} as any)[game.arm()] || 0; if (s === 'cast') return Math.max(0, ['gust', 'needle', 'hail', 'thunder'].indexOf(game.s.spell)); return n; }
 function music() { const o = Math.floor(game.hour()); if (o !== struck) { if (struck >= 0 && mode === 'play' && game.s.map !== 'cradle') sound.hour(o); struck = o; } sound.night = game.s.map !== 'cradle' && (game.hour() > 20.5 || game.hour() < 5); if (mode !== 'play') return sound.play('sky'); const boss = game.mobs.some(m => m.def.boss && m.on && !m.dead); if (!boss) sound.heat = false; sound.play(boss ? 'boss' : hud.areaId || (game.s.map === 'cradle' ? 'cradle' : 'town')); }
@@ -205,14 +209,14 @@ function create() {
 }
 /** a mirror, or a save from before the book had so many pages */
 function remake() { if (making) return; making = true; game.staged = true; hud.close(); hud.hush(); openMaker({hud, view, game, sound, root: hudEl, again: true, done(kept) { making = game.staged = false; if (kept) { sound.fx('gear'); game.say('Very you.', 'good'); } delete game.s.flags.remake; save(); }}); }
-function play(first = false) { mode = 'play'; hud.areaId = first ? 'cradle' : ''; opening.falling = false; document.querySelectorAll('#title,#cap,.over').forEach(e => e.remove()); hudEl.classList.remove('quiet'); making = view.studio = view.hidden = false; view.yaw = 0; view.dist = 11; view.pitch = .66; view.wantShift = 0; view.onTick(); hud.tick(); music(); if (game.s.made && game.s.flags.remake) setTimeout(() => { if (mode === 'play' && !game.dlg && !view.show) remake(); }, 500); }
+function play(first = false) { mode = 'play'; claim(); hud.areaId = first ? 'cradle' : ''; opening.falling = false; document.querySelectorAll('#title,#cap,.over').forEach(e => e.remove()); hudEl.classList.remove('quiet'); making = view.studio = view.hidden = false; view.yaw = 0; view.dist = 11; view.pitch = .66; view.wantShift = 0; view.onTick(); hud.tick(); music(); if (game.s.made && game.s.flags.remake) setTimeout(() => { if (mode === 'play' && !game.dlg && !view.show) remake(); }, 500); }
 
 // ------------------------------------------------------------ the loop
 function step() {
   if (robot) { try { if (robot.next().done) robot = null; } catch (e: any) { game.say('Robot: ' + e.message, 'warn'); robot = null; } } if (!making && !view.show) game.tick(); const fight = game.me.fight; if (['shop', 'bank', 'make'].includes(hud.tab) && /walk|run/.test(game.me.act)) hud.close(); beatAt = performance.now(); pump(); view.onTick(); hud.tick(); if (game.s.ticks % 5 === 0 || fight) music(); if (!making && !view.show) around(); if (game.s.ticks % 17 === 0 && !view.show) save();
 }
 function pump() { sound.talking(!!game.dlg); sound.mine = game.s.look.sex === 'f' ? 1.42 : .95; if (purse < 0 || Math.abs(purse - game.s.coins) && !game.events.some(e => e.t === 'sound')) purse = game.s.coins; for (let i = 0; i < 3 && game.events.length; i++) for (const e of game.events.splice(0)) on(e); const m = !!game.s.flags.millFixed; if (m && milled === false && mode === 'play') cards.unshift(() => { hud.close(); view.show = turning(view, s => sound.fx(s), () => { hudEl.classList.remove('quiet'); hud.tick(); }); hudEl.classList.add('quiet'); }); milled = m; if (cards.length && !game.dlg && !view.show && !hudEl.querySelector('.over')) cards.shift()!(); }
-let last = performance.now();
+let last = performance.now(); { const b = document.getElementById('boot'); if (b) requestAnimationFrame(() => requestAnimationFrame(() => { b.style.opacity = '0'; b.style.pointerEvents = 'none'; setTimeout(() => b.remove(), 520); })); }
 /** when you last touched anything. After twenty quiet seconds the picture is drawn half as often: you will not see it, and the battery will */
 let touched = 0; for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) addEventListener(e, () => { touched = performance.now(); }, {capture: true, passive: true});
 function frame(now: number) {
@@ -223,3 +227,6 @@ function frame(now: number) {
 function pump0() { for (const e of game.events.splice(0)) if (e.t === 'map') on(e); }
 document.addEventListener('visibilitychange', () => { sound.sleep(document.hidden); if (document.hidden) save(); last = performance.now(); acc = 0; }); addEventListener('pagehide', save);
 loadSurfaces(new URL('./view/surfaces.webp', import.meta.url).href).then(() => { resize(); host.apply(); title(); warmUp(); requestAnimationFrame(frame); }); for (const f of ['700 20px Grenze', '500 20px "Alegreya Sans"', '800 20px "Alegreya Sans"']) (document as any).fonts?.load(f); Object.assign(window, {__opening: opening, __item: itemOf, __game: game, __view: view, __hud: hud, __host: host, __sound: sound, __play: play, __load: load, __mode: () => mode, __jump: (q: string) => jumpTo(game, q)});
+
+/** keep a copy of the game on the phone, where the page allows it (not in the test menu, and not inside somebody else's page) */
+if (import.meta.env.PROD && 'serviceWorker' in navigator && /^http/.test(location.protocol) && document.querySelector('script[src*="assets/"]')) navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage({keep: [location.href.split(/[?#]/)[0], ...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map((e: any) => e.src || e.href), ...performance.getEntriesByType('resource').map(q => q.name).filter(n => n.startsWith(location.origin) && /assets/.test(n))]})).catch(() => { /* it still plays */ });

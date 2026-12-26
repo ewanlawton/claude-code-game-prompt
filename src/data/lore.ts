@@ -10,7 +10,7 @@ fall_hay Ferrow | Somebody left a haystack for the next one. “It was not me. I
 fall_steer Maudie | No wind that night, and I still came down on a haystack. Maudie thinks something had a hand under me.
 fall_carving Dorrit | At the bottom of the carving, small people are holding the others’ feet. Holding them down, or going too? Even the carver could not tell.
 fall_up Wick | He once hooked something with four hundred yards of line, straight UP. He cut it. He faces the other way now.
-fall_miss Hobb | Most of us land in the Cradle’s straw. A few go wide, through roofs and cabbages, and a closed cart brings them back to start again. It missed one. She was baking.
+fall_miss Hobb | Most of us land in the Cradle’s straw. A few go wide, through roofs and cabbages, and a closed cart brings them back to start again. It missed one, once. There was only a flat cabbage and a thank-you note.
 fall_other Juno | On nine roads, nine of us asked the same thing: “Did you see the other one?” None of us knew why.
 fall_pockets Pim | We land in clothes with no pockets. Somebody made sure we could not carry anything.
 fall_tool Gunnel | A nameless tool from the river bed. It turns to point at people like me.
@@ -60,7 +60,7 @@ page_lunch The Prophecy Explained | He asked the Cradle to show him page thirty.
 = knock What is knocking?
 knock_dream Fitch | He dreams of a door with light underneath it, and somebody’s feet. The feet have his boots on.
 knock_corridor Sorrel | A long corridor. Lanterns, none of them flickering. We queued in twos. Somebody held her hand.
-knock_hymns Sorrel | She hears Winna’s hymns through the wall. She knew one of them before Winna had finished it.
+knock_hymns Sorrel | She hears Winna’s hymns through the wall, and joins in with the thyme.
 knock_winna Winna | Thirty-one hymns, and all of them end “and then they shut the door”. Winna always stops before the last note.
 knock_32 Winna’s new hymn | “And somebody left the door...” She cannot finish the line. She wants to know who the somebody was.
 knock_pew Under a pew | Cut deep, long ago: “IT WAS NOT THE WIND WE SHUT OUT.”
@@ -145,6 +145,8 @@ cradle_early Ilse | She once looked at a wall for as long as it took a quiet boy
 cradle_maud Maud | She has been charming to four thousand of us, in case. She is afraid of being wrong about me.
 cradle_mossop Old Mossop | Long before me, they checked his hands, and said “it might be this one”. So he sat down.
 cradle_names Una Crust | When you leave, your name goes back on the list. “It was only ever a lend.”
+cradle_post Una Crust | She wrote to the new Una, by straw cart. A letter came back. The new Una wants to know if it is nice out.
+cradle_post2 Una Crust | The first thing she bought when she got out was a door. She opened and shut it all night.
 cradle_names2 Pim | He picks our names off the list he uses for trousers. There have been nine Unas.
 cradle_beds Tansel | Thirty cottages, eleven people, and every bed turned down. There is always a hair on the pillow.
 cradle_gap Birdie | She put her hand through a gap in the wall and waved. Something shook it. It was wearing a ring.
@@ -228,11 +230,11 @@ small_nose Lettie | I count backwards in my sleep. I stop at four, and hold on t
 small_ferrowmap Doctor Ferrow | He goes and stands where we will land, with a blanket. Then he hears the cart, and hangs it on a gate.
 small_told Lettie | I told Lettie Crane something, and she told one person. At a time. In a queue.
 small_sisters Odda and Mabel | Odda counts because it might matter. Mabel thinks that it already did. I was the one who said so out loud.
-small_letterhome Muddle | The rest of the half letter: “It does not matter about the bucket. It never did.” It was for a ferryman.
+small_letterhome Muddle | The rest of the half letter: “It does not matter about the bucket. It never did.” It was for the man who fishes off the cliff.
 small_marnie Bess’s cousin | Marnie is not cross. They have shut the road, and the post goes by eel. Bess is having today.
 small_pellpost Pell | Sixty-two chosen ones said that they would write. One did. It was me, and I live round the corner.
 small_bread Nettie | Una bakes the bread. Nettie shouts it.
-small_axe Gunnel | Thirty years of selling axes. He has never cut down a tree. He says he is saving it up.
+small_axe Gunnel | Thirty years of selling axes. He has never cut down a tree. They are all so sharp, he says. He could not do it to them.
 small_sash Perrin | Posy sewed the sash herself. One simply never says a bad word about the sash.
 small_posy Posy | One of us once stood by her gate for an hour, saying “hello?”, and nobody came out. So now somebody comes out.
 small_perpetua High Town | Lady Perpetua has one dress and an empty box. Lettie puts in a stitch each week. The bank carries the box as if it were heavy.
@@ -252,7 +254,7 @@ small_maudie Maudie | She still files a gust every noon. At one o’clock she ta
 small_ottilie Ottilie | She tears out the endings. All of them are safe, and she has never read the one that matters.
 small_tea Basil | He wished for a cup of tea, and one fell. It was exactly how he takes it.
 small_hilda Dame Hilda | There are no daughters. The cart rolls by itself.
-small_robber Decimal | The robber gave the money back, and now he has an account. He is up to nine coins.
+small_robber Decimal | The robber gave the money back, and now he has an account. He is up to seventeen coins.
 small_fence Ned | He is burning Hollis’s fence, one plank a month. He pays in kippers. Hollis blames worms.
 small_letter Osbert | He fried his mother’s letter before he had read it. “It’s time I told you about your”...
 small_willa Willa | One thimble of the old sky blue. It moved my hair.

@@ -34,7 +34,7 @@ again Same again, is it? That’s a harbour for you.
 - (cross) You’ll keep your voice DOWN on my dock.
 ? What about these rats?
 - Lost the south yard to them in a month. They’ve shifts. They’ve a foreman with a pencil. I found a rota. It was a better rota than mine.
-? Tobin says a bridge is safer than a boat.
+? Tobin says a bridge is safer than a boat. [met:tobin]
 - Tobin’s never been looked at by the sea. A bridge can’t tell when it’s wanted.
 ? How do boats float on cloud?
 - You don’t tell them. I had a lad, bright lad, stood on a deck and said “hold on, how’s this working?” Went through it like a brick. He’s fine. He’s a baker’s boy now. Tells everybody bread’s a fluke.
@@ -57,7 +57,7 @@ again Round and round! That’s how you get a noose!
 - (laugh) I did. In my sleep. I woke up on the Still Night with rope burns, and there they were. I don’t KNOW those knots. They’re gorgeous. They haven’t got an end. #night_knots
 >b Cut them.
 - * She puts herself between you and the back room, which is right across the shop.
-? Did you make a ladder for the Heath station? #gerald_ladder
+? Did you make a ladder for the Heath station? [heard:twyla.whats_in_the_back_room] #gerald_ladder
 - (quiet) For Tilda Marrow. Sixty rungs. She said it was for “getting up to somewhere people don’t want you”. She was laughing. She had a pencil behind each ear.
 - I check my knots, you know. I check every one. I checked those twice. It’ll have held. It was good rope. It’ll have held.
 >k I’m sure it held.
@@ -89,7 +89,7 @@ again Same as before. Only browner.
 - (sly) Hollis thinks it’s fence worm! I TOLD him it was fence worm! He’s put down traps! For WORMS!
 >b You’re stealing it.
 - One plank a month! I leave him a kipper on the post! He thinks it’s from the worms!
-? Why did you smoke your hat?
+? Why does your hat smell of fish?
 - It fell in. Came out lovely. A clerk ate it. Said it wanted salt.
 - (sad) That was my dad’s hat. I didn’t like to say. He’d finished it by then.
 ? Two people on one street, both cooking fish?
@@ -117,7 +117,7 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 - That’s right. That’s what I say. I say it to him every night.
 ? How long have you had it? #still_maggs
 - Ten years. TEN years I’ve been trying to melt that thing, and I’m nearly out of swearing.
-? Do you and Bram ever talk shop?
+? Do you and Bram ever talk shop? [met:bram]
 - He makes a sword like he’s writing a letter. I make an anchor like I’m having a row. He came and stood in my door once, for an hour. Said “Hm.” I’ve had it framed. In here.
 ? What happened to your eyebrows?
 - Which ones?
@@ -179,9 +179,9 @@ again No. Still no.
 >k You pour it every night.
 - (cross) Cups get poured. Cups get washed. Nan comes in at eleven to walk him home, and there’s been a drink out of it. That’s bar work. #gerald_tansy
 >b You drink it yourself.
-- * She hangs up a glass. She takes it down and hangs it one hook to the left.
-- I don’t even like stout.
-? What’s the trouble with Orla?
+- (cross) I don’t even like stout.
+- ...Who’s been talking? Was it Ned? He can smoke his own dinner tonight.
+? What’s the trouble with Orla? [met:orla]
 - Talks. Never stops. Fills a room up with it.
 - Stops about four in the morning, mind. Sits out on that deck, counting to eleven. ...Somebody sent her a pie. She thinks it was Magda. Leave it at that.
 ? Do you think the river’s coming back?
@@ -196,12 +196,12 @@ again No. Still no.
 - (cross) I said customers.
 ? Do you like anybody, Tansy?
 - No.
-- * She straightens your chair as you get up, so that it will be just right the next time.
+- You owe me for the biscuit, by the way. I counted.
 
 @dov likes=curious hates=blunt
 hi You lift with the legs. You put down with the legs too, and that’s where folk get it wrong. Morning.
 hi This one’s been to there and back. So have I. We’re none the worse.
-hi[died] You put yourself down for a bit. That’s allowed. Everybody does the lifting and nobody practises the putting down.
+hi[died] You put yourself down for a bit. Knees, was it? It’s knees with most people.
 hi[lvl:might:20] You could have a job here. It’s all boxes. But it’s different boxes, if you know how to look.
 hi[has:beam_log] You’re carrying a lot of tree. Is it heavy, or have you just not said hello to it?
 bye Go light.
@@ -211,7 +211,7 @@ again That’s a question with a handle on both sides. Somebody else has got the
 ? What’s in the box?
 - I don’t know. Fourteen stone, give or take. It’s never the same end that’s heavy.
 >c Why don’t you look?
-- Then I’d be carrying a thing. Now I’m carrying a question. It’s much better for the back.
+- Say it was bricks. I’d have been carrying bricks since the river left. I’d feel a right fool.
 >b Just open it.
 - (sad) You’re the third to say so. That’s how you can tell who’s never been a box.
 >h Maybe it’s carrying you.
@@ -228,7 +228,7 @@ again That’s a question with a handle on both sides. Somebody else has got the
 - (happy) Fourteen stone. That’s what it WEIGHS. ...They know it’s here. That’s nice, isn’t it? Being expected.
 ? What do you hear about the rats?
 - They’ve got a system. I respect it. They steal a crate, they sign for it. I’ve got the chits. The foreman does a lovely signature. It’s an R.
-? Who’s the small one with the receipts?
+? Who’s the small one with the receipts? [met:stint]
 - She holds me up on Tuesdays. I give her a fish, and she gives me a receipt. I lift her up so she can see over the edge. She’s looking for a sea. I say it’s behind that one.
 ? What’s it like, falling?
 - * He asks it before you do, and then he waits, as if he has all day. He has.
@@ -254,7 +254,7 @@ again Round we go. That’s how you make a net.
 - (laugh) It’s not wise, love. It’s sixty years. It’s a sore wrist.
 >c Twyla says you leave one hole.
 - Does she, the tattletale? It’s so there’s a way home. A net with no way out’s a wicked thing.
-? How do you know it’s Gerald on the steps?
+? How do you know it’s Gerald on the steps? [heard:nan.how_do_you_mend_a_net]
 - Loud boots. Whistles. He’s got a whistle, he does two notes on it when he’s at the bottom of the steps, so I can put the potatoes on.
 - He says “I’m only going to look at the water.” I say “it’ll still be there tomorrow”. (laugh) That’s the only time I ever won.
 >k He sounds lovely.
@@ -309,7 +309,7 @@ again (quiet) That’s been in the pan twice already.
 - (quiet) I’ve got a different one every night. It’s never been the feet.
 ? Do you get a turn at the range?
 - (quiet) At four in the morning. I come down in my socks, and I do one chip. Properly. Then I sit with it.
-? Does one herring really take Ned eight hours?
+? Does one herring really take Ned eight hours? [met:ned]
 - (quiet) He takes eight hours. For a herring. I had one of his at Still Supper, and I had to go outside. ...Don’t tell him.
 ? What would you ask for, if you could fall somewhere?
 - (quiet) A kitchen. You all come down in hay. Who’s aiming? Somebody ought to have a word.

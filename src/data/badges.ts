@@ -2,7 +2,7 @@
 export interface Badge { id: string; name: string; did: string; c: [string, string]; art: string }
 export const BADGES: Badge[] = [
   {id: 'hobb', name: 'Boot badge', did: 'Found your legs', c: ['#3f6f9a', '#e0b65a'], art: 'boot'},
-  {id: 'pim', name: 'Button badge', did: 'Got dressed', c: ['#7a5a9a', '#e0b65a'], art: 'tunic'},
+  {id: 'pim', name: 'Button badge', did: 'Got dressed', c: ['#7a5a9a', '#e0b65a'], art: 'button'},
   {id: 'ash', name: 'Leaf badge', did: 'Chopped and fished', c: ['#4a8a4a', '#e0b65a'], art: 'leaf'},
   {id: 'marl', name: 'Skillet badge', did: 'Cooked a sprat', c: ['#c0622f', '#e0b65a'], art: 'pan'},
   {id: 'maud', name: 'Quill badge', did: 'Signed the records', c: ['#8a3f4c', '#e0b65a'], art: 'quill'},

@@ -3,7 +3,7 @@
 import type {Game} from '../sim/game';
 export interface PathGoal { text: string; /** what the person who is watching this path says when it is done */ said: string; how: string; /** how far along, and how far there is to go */ at: (g: Game) => [number, number]; coins?: number; items?: Record<string, number> }
 export interface Path { id: string; /** somebody in town who cares how you get on */ who: string; name: string; icon: string; blurb: string; goals: PathGoal[] }
-const tally = (ev: string, n: number) => (g: Game): [number, number] => [Math.min(n, Object.entries(g.s.tally).reduce((a, [k, v]) => a + (k.startsWith(ev) ? v : 0), 0)), n];
+const tally = (ev: string|RegExp, n: number) => (g: Game): [number, number] => [Math.min(n, Object.entries(g.s.tally).reduce((a, [k, v]) => a + ((typeof ev === 'string' ? k.startsWith(ev) : ev.test(k)) ? v : 0), 0)), n];
 const kills = (id: string, n: number) => (g: Game): [number, number] => [Math.min(n, g.s.kills[id] || 0), n];
 const level = (k: any, n: number) => (g: Game): [number, number] => [Math.min(n, g.lvl(k)), n];
 const quests = (n: number) => (g: Game): [number, number] => [Math.min(n, Object.entries(g.s.quests).filter(([k, q]) => k !== 'cradle' && q.done).length), n];
@@ -16,14 +16,14 @@ export const PATHS: Path[] = [
     {text: 'Forge a ruddle axe', said: 'You made your own? I’m not hurt. I’ve turned Harold to face the wall. He doesn’t need to see this.', how: 'Use the anvil in the smithy. It needs bars.', at: tally('make:ruddle_axe', 1), coins: 50, items: {ruddle_bar: 2}},
     {text: 'Reach Mining 8', said: 'Eight. I had to look up what I sell you next. There was dust on the box. Nobody’s got as far as that box since I put it there.', how: 'Greyvane needs Mining 8, and better metal starts there.', at: level('mining', 8), coins: 120, items: {greyvane_bar: 2}}]},
   {id: 'line', who: 'wick', name: 'Path of the Line', icon: 'fishing', blurb: 'For people who like sitting down.', goals: [
-    {text: 'Catch 6 fish', said: '(quiet) Six. Don’t shout about it. They talk to each other, and they count.', how: 'The best spots are off the cliff to the west. Yes, off it.', at: tally('gather:raw_', 6), coins: 30},
-    {text: 'Cook 5 fish', said: '(quiet) You ate them? Good. It’s ruder not to.', how: 'The Last Landing has a hearth and a range.', at: tally('make:', 5), coins: 30},
+    {text: 'Catch 6 cloud fish', said: '(quiet) Six. Don’t shout about it. They talk to each other, and they count.', how: 'The best spots are off the cliff to the west. Yes, off it.', at: tally(/^gather:raw_(?!sprat)/, 6), coins: 30},
+    {text: 'Cook 5 fish', said: '(quiet) You ate them? Good. It’s ruder not to.', how: 'The Last Landing has a hearth and a range.', at: tally(/^make:(sprat|minnow|herring|skate|eel|pike|moonfin)$/, 5), coins: 30},
     {text: 'Put something in the bank', said: '(quiet) Never bank a fish. I did, once. They still open that drawer with a stick.', how: 'The Still Bank stands on the east side of the square.', at: tally('deposit', 1), coins: 25},
     {text: 'Reach Fishing 5', said: '(quiet) You’ve got the wrist now. My sister had the wrist. She let the line think it was its own idea.', how: 'A kite rod from Gunnel Tooke reaches the better clouds.', at: level('fishing', 5), coins: 60, items: {dough: 15}},
     {text: 'Reach Cooking 8', said: '(quiet) That smelt like our kitchen. I stood outside till you’d finished. I wasn’t going to say.', how: 'You burn less as you learn. Mostly.', at: level('cooking', 8), coins: 120, items: {bread: 6}}]},
   {id: 'blade', who: 'hilda', name: 'Path of the Blade', icon: 'might', blurb: 'For people who like to be chased.', goals: [
     {text: 'Defeat 5 nibblers', said: 'Five nibblers! I have seen bigger things in a sock! Well done! AGAIN!', how: 'They live in the barley. They think it is theirs.', at: kills('nibbler', 5), coins: 30, items: {bread: 3}},
-    {text: 'Defeat 5 chafflings', said: 'They threw magic, and you did not lie down! Most people have a little lie-down! GOOD!', how: 'Also in the barley. They use magic badly, so use yours well.', at: kills('chaffling', 5), coins: 40, items: {mote: 30}},
+    {text: 'Defeat 5 chafflings', said: 'They came at you with their WHOLE BODIES! Which are straw! And you did not lie down! Most people have a little lie-down!', how: 'Also in the barley. They are dry, and they hate magic.', at: kills('chaffling', 5), coins: 40, items: {mote: 30}},
     {text: 'Find what the river left behind', said: 'You went down that hole alone? Without telling anybody? That is STUPID! I am very proud! Do not do it again!', how: 'Follow the dry river west from the bridge, then climb down.', at: flag('hoard'), coins: 60},
     {text: 'Defeat 6 driplings', said: 'Wet, are you? A wet fighter is a tired fighter! That is not a saying! It was just an observation!', how: 'They live in the Sinkhole. Arrows upset them most.', at: kills('dripling', 6), coins: 60, items: {ruddle_arrow: 40}},
     {text: 'Reach Fighting Level 10', said: 'Stand up straight. ...No. You already are. I had a speech for this. It was about posture.', how: 'Look a creature over to learn what it hates.', at: g => [Math.min(10, g.fighting()), 10], coins: 150, items: {greyvane_helm: 1}}]},

@@ -24,7 +24,7 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 - That’s what I mean by a slip. She was careful, though. She ironed her bootlaces.
 >h Can I have a better number?
 - (laugh) 4,113 asked for yours. I haven’t met 4,113 yet. You all ask.
-? What happened to 2,077?
+? What happened to 2,077? [heard:odda.tell_me_about_the_tally]
 - There’s a note beside that one, in Gran’s writing. “Runs a hat shop now.” It’s the only note in three hundred years.
 - (quiet) So one of you got somewhere, and sold a hat, and somebody came back and told her. I look at that note a good deal.
 >c Where was the shop?
@@ -38,8 +38,7 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 >b That was no slip.
 - (cross) Then it’s my business, and it’s my door. Drink up.
 >c Is there one by mine?
-- * She looks at the doorframe for slightly too long.
-- No. Not today.
+- No. ...Move along a bit, you’re leaning on it.
 ? How long ago was the Still Night? #still_odda
 - Ten years this autumn. I can show you. A hundred and thirty marks since.
 >c Lettie says it was a week ago.
@@ -53,16 +52,16 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 - Mother said they had to duck for the beam. And they thanked the door. Not her. The door.
 >h Free breakfast for you, then.
 - (laugh) She ate it herself. She said it tasted of being watched.
-? Is Mabel really your sister?
+? Is Mabel really your sister? [met:mabel]
 - She is. She counts slugs. I count people. Our mother counted the hours until we left home.
 - (sad) She’s cross with me about something. She prunes at me. I wish she’d just say it.
-? What’s Hollis like when nobody’s looking? #small_hollis
+? What’s Hollis like when nobody’s looking? [met:grudge] #small_hollis
 - He has soup at the end table, on his own, last thing. He leaves two coins too many and says I can’t add up.
 - I can add up. He’s been paying for somebody’s flowers since before you landed, and he thinks I don’t know that either.
 ? What do you think is on that first line? [on:cell]
 - (sad) A person. That’s what I think now. A person came first, and nobody asked their name, and great-great-gran was ashamed.
 ? Do you think I’m all right, Odda? [done:cell]
-- * She takes out the pencil. She looks at it. She puts it in the fire.
+- (cross) What sort of a question is that? Did Ilse put you up to it? I’m not on DUTY.
 - (happy) I think you’re 4,112. I think you’re the one who laid my table. Now sit down, you’re letting the still in.
 
 @bram likes=blunt hates=curious
@@ -100,7 +99,7 @@ again Hm. Same as last time.
 - (cross) People need nails.
 >c What makes a good smith?
 - Listening. Metal tells you when. It’s one ping. I’ve been waiting on one lad all his life to hear one ping.
-? What are the nine Hms?
+? What are the nine Hms? [met:hilda]
 - Hm.
 >c Which one was that?
 - Four. “I heard you, and I’m not going to answer.”
@@ -109,7 +108,7 @@ again Hm. Same as last time.
 ? The one who brings your ore. What’s she like?
 - Loud.
 - She brings the ore herself. She could send the cart. Not once has she sent the cart. I don’t know what that means and I’m not going to ask.
-? Is Maggs a better smith than you?
+? Is Maggs a better smith than you? [met:maggs]
 - Cinder Maggs makes ship’s anchors by shouting at them. She’s got no eyebrows and no patience. Hm.
 - Yes. At anchors.
 ? Who ordered the sword? [on:blade] #hood_sword
@@ -179,7 +178,7 @@ again Is this a test? I’m good at tests. I said the same thing last time, on p
 >c Who used to say it like that?
 - * Pell looks at the sky, the way you look at a word you nearly know.
 - I forget. Anyway! Boots!
-? The river. Is it true about the plug? #night_plug
+? The river. Is it true about the plug? [met:aldo] #night_plug
 - It went GLUG. I was in the bath. My bath went as well! I sat in an empty bath with no wind and a duck looking at me.
 ? Do you want to fall too?
 - I jump off the hay every day in case. I think you have to be asked.
@@ -199,8 +198,8 @@ bye Off you go. Eat something green.
 bye Mind the mint, dear.
 again You’ve picked that one already. Let it grow back.
 again Mm. I told you, dear, and I’m eighty. Or four hundred. Either way I haven’t got the breath.
-? You remember falling? #fall_sorrel
-- The falling, yes. Cold ears. A terrible view of my own feet. I was cross, as if I’d left something on the stove.
+? Did you ever see anybody fall? #fall_sorrel
+- (quiet) From the inside, dear. Once. Cold ears. A terrible view of my own feet. I was cross, as if I’d left something on the stove.
 - Everybody else lands empty. I landed annoyed. I’ve never known why I got to keep that bit.
 >c What were you cross about?
 - That’s what I ask the parsley, dear. Every spring. I think somebody had pushed in front of me.
@@ -234,7 +233,7 @@ again Mm. I told you, dear, and I’m eighty. Or four hundred. Either way I have
 - (laugh) Mint. Turn your back and he’s in the next bed, selling it to itself.
 >k What are you, Sorrel?
 - Something that came up where nobody planted it. We call that a weed until we find out it’s useful.
-? Lumen keeps touching my elbow. #ways_elbow
+? Lumen keeps touching my elbow. [met:lumen] #ways_elbow
 - They all want to. A Fallen elbow is lucky. I’ve charged him a coin a go for years. I’ve bought a wheelbarrow.
 - (cross) He asked for a lock of my hair once. I gave him some goat.
 ? How old are you really?
@@ -246,61 +245,61 @@ again Mm. I told you, dear, and I’m eighty. Or four hundred. Either way I have
 - And make one friend who doesn’t want anything from you. In my case it was a goose. It needn’t be a goose.
 
 @juno likes=curious hates=blunt
-hi You came back. The road does not do that. People keep mistaking us for each other.
-hi Today’s things are not yesterday’s things. I would not be able to look at them if they were.
-hi[night] Sit. The sheep are asleep, so nobody is counting. Whatever you say now does not add up to anything.
-hi[died] I heard the stone wake you. It has a nice voice, that stone. Do not let it get used to you.
-hi[rich] You are heavy with coins. You walk like a person carrying soup. Shall I help?
-bye I will be here until I am not.
-bye Go the long way. It is shorter than you think.
-again That question has been sold. I only stock it once.
-again Ask me tomorrow. I will not know then either, but I will not know it differently.
+hi You’re back! You looked at the blue one for nine whole seconds last time. That’s nine coins, that is. I’ve kept the change.
+hi Two for five, five for ten. No, hold on. That’s the same. Forget I spoke. FIVE for five. No!
+hi[night] Shh. The sheep are down. I charge half after dark, because you can’t see what’s wrong with it.
+hi[died] They told me you were dead. I’d already priced your boots. Four coins. I’m only saying, that’s a good price.
+hi[rich] (happy) Listen to those pockets! Come here, stand by me, you’re good for business.
+bye Off you go, then. It’ll be six coins when you come back. It’s always six when they come back.
+bye Not the short way. There’s a goose on it.
+again I sold you that answer already. I had one. You’ve got it.
+again Same question, same coin. Well. You didn’t pay last time either.
 ? Which road did you come in by? #lands_road
 - The one I will leave by.
 >c The south road is shut.
-- Yes. I shut the gate after me. It is only good manners.
+- Is it? Nobody’s ever told ME that. I came up it Thursday. I had a pie on it.
 >b That is not an answer.
-- No. It is a road. You asked for a road.
+- It’s a very good answer. I’ve had six coins for worse.
 >h You’re a smuggler.
-- (laugh) Of what? I sell one spoon at a time. I would be the worst smuggler in four lands.
-- Four or five. I have not counted recently.
+- (laugh) Of WHAT? I’ve got a spoon! I’d be the worst smuggler in four lands!
+- Four. Or is it five? It’s five if you count the... It’s four.
 ? Four lands, or five? [heard:juno.which_road_did_you_come_in_by] #lands_fifth
-- (sly) Did I say five? I have been on the road a long while. Sometimes I count the one I am standing on twice.
+- (sly) Did I say five? I can’t count. Ask anybody. I once sold a man three left gloves as a set.
 >c You meant it.
-- Go and look at the brass machine in the Weather House. Count its arms. Then come and tell me I have a bad memory.
+- There’s a brass thing in the Weather House with all the lands on it. YOU count the arms. I got a different number, and I was sober.
 >k You look tired.
-- That is the kindest way anybody has ever changed the subject for me. Have a pear.
+- I’m not tired, I’m from the west. This is just what our eyes do. ...Have a pear. No charge. Don’t tell the others.
 ? What is it like outside?
-- The Drownlands are built on legs. You sleep to the sound of the floor thinking about it.
-- They keep a chair by every door there, facing the water. Nobody sits in it. I asked. They said “not yet”. #lands_drown
+- The Drownlands are built on legs, and the legs are carrots. Big ones. That’s a fact. A man with no shoes told me.
+- They keep a chair by every door there, facing the water. Nobody sits in it. I offered nine coins for one. They said “not yet”. #lands_drown
 >c Who is the chair for?
-- They were surprised I had to ask. Then they saw where I was from, and they all became very kind.
+- I said that. They all stopped talking. Then somebody gave me soup, and wouldn’t take money for it. I’ve never been so frightened.
 ? Do you ever get lonely?
-- (sad) I have a friend in every town, and in every town it is a different Juno they are fond of.
+- Me? I’ve got friends in every town. I owe most of them money. They’re always ever so pleased to see me.
 >k You could stay a while.
-- I said that to a man with a lighthouse. He believed me. I send him a spoon now and then.
+- I told a man with a lighthouse I’d stay a while. (quiet) I’d sold him the lamp, see. I’d have had to watch him find out about the lamp.
 >h You’ve got the sheep.
-- (laugh) They count me at night. If the number is ever wrong, I would like to think they would mention it.
-? Does Aldo really charge you to stand in a boat?
+- (laugh) They’re not mine! I just sleep there. They’ve started bringing me things.
+? Does Aldo really charge you to stand in a boat? [met:aldo]
 - He charges me a coin to stand in a boat and gives it back when I step out. We have done this all summer.
-- It is the same coin. I have marked it. I think it may be the most honest business in this town.
+- It’s the same coin. I marked it. I’ve been trying to work out how he makes any money. I think he’s a genius.
 ? Is there anything you actually want?
-- (cross) The good pillow. Odda has one goose pillow. She gives it to whoever fell out of the sky most recently.
-- You did not even notice. You landed in HAY. You would have been happy with a brick.
+- (cross) The good pillow. Odda’s got ONE goose pillow, and she gives it to whoever fell out of the sky last.
+- And you never even noticed! You’d been lying in HAY! You’d have been happy with a BRICK! I sell bricks!
 >h That’s it? A pillow?
-- (happy) You see? You were hoping for something about the stars. Everybody is. Nobody ever offers me a pillow.
+- Thirty coins, I’ve offered her. And a gravy boat. She laughed at the gravy boat.
 >k You can have it tonight.
-- Do not be kind about it. If I sleep well here once, I will have to keep coming back.
+- Don’t you be nice to me. I had a price ready for that pillow, and now I can’t remember it.
 >b Buy your own.
 - I did. In the Drownlands. It drowned.
 ? Who do you keep waving at?
-- Tobin. He guards the way in from the south and tells everybody that nobody comes in from the south. I wave to him every time.
-- He waves back. Then he writes down “nobody”. I am very proud of being his nobody.
+- Tobin! On the bridge! He tells everybody that nobody ever comes in from the south. I come in from the south. I wave at him.
+- He waves back! And then he writes down “nobody”! I had a GOOSE with me!
 ? What was the question all nine of you asked? [heard:star:juno]
-- (sly) You want me to give you your own question? That is like buying your own hat.
+- (sly) That’ll cost you. No. Put it away. I’ve never known what to charge for that one.
 >c Was it “why me”?
-- No. That is what people ask in taverns. On the road, at night, every one of them asked: “Did you see the other one?”
-- (quiet) I asked them, “What other one?” And not one of them knew why they had said it. #fall_other
+- No. Every one of them, soon as it got dark: “Did you see the other one?”
+- (quiet) I said, “What other one?” And not one of them knew why they’d said it. #fall_other
 >h Was it “where’s the toilet”?
 - (laugh) That was the first question. I meant the second.
 
@@ -336,7 +335,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 - (laugh) I’d give her double. I’d give her the SHOP.
 >c Who bought it?
 - A small woman with a big basket. I only saw the basket. It could be anybody. It could be half of Southbank.
-? Has Isolde seen your certificate?
+? Has Isolde seen your certificate? [met:isolde]
 - (cross) That woman sells pebbles with a straight face! It’s a disgrace to a noble trade!
 >h You’ve got a drawing of her stall.
 - It’s research! It’s competitive... why, is it a good likeness? I couldn’t get the hands.
@@ -353,7 +352,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 - (quiet) He’d have hated the drying ones. I turn his picture round when I do the drying ones.
 ? What does the town need that you haven’t got?
 - Wind. I’d sell it by the yard. Sable has the last of it in bottles and she won’t even let me read the labels.
-? Gunnel says you borrow things.
+? Gunnel says you borrow things. [met:gunnel]
 - (cross) I ADMIRE things, for a period, at my house. That hammer looked at me first.
 
 @ilse likes=blunt hates=cheeky
@@ -393,7 +392,7 @@ again Asked twice. That’s either an interrogation or you’re lonely. Go and s
 ? Is the captain’s job hard here?
 - Reed files. Muddle finds. Dobbs guards a weather vane. I have a city of soft people and three spears.
 - And Brisk on the East Gate, who challenged his own mother. She had a pass. He checked it twice. Good man.
-? Is Constable Muddle any good?
+? Is Constable Muddle any good? [met:muddle]
 - She’s found every lost thing in this town for six years and never put in one report. I read her face instead. It’s all there.
 >h She got lost in High Town.
 - (sly) She got lost behind the vane. At midnight. Next to the only grate in High Town. I did wonder what she was following.
@@ -404,10 +403,10 @@ again Asked twice. That’s either an interrogation or you’re lonely. Go and s
 - The scrap says two of you will come. One mends it, one ends it, and they’ll look alike. So the council does nothing, to all of you, very politely.
 - (cross) I did it too. Eleven years. I kept you all in the dark because somebody told me one of you was a match.
 >k And now?
-- (happy) Now I open windows. It’s surprising how much of the job that is.
+- (quiet) Now I say good morning to them. Out loud. The first one dropped a tray.
 >c What if it’s me?
 - Then you’ll have a town full of people who’ve seen you carry fish. That’s a hard thing to end.
-? Winna says you come to the chapel.
+? Winna says you come to the chapel. [met:winna]
 - I sit at the back. I don’t sing. She’s got one that ends “and then they shut the door”. I leave before that one.
 ? Do you sleep now? [done:cell]
 - (happy) Four hours! Straight through! I dreamed about soup. Just soup. I didn’t even eat it. It was marvellous.
@@ -441,14 +440,14 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 - Well, I’ve decided it was, so that’s that, and you can hold this rope!
 >h Maybe it was unwinding.
 - (scared) ...Oh, I don’t like that. That’s good. I don’t like that at all.
-? The one who came through your roof. #living_roof
-- Lovely girl. Straight in, feet first, sat down in the hopper, and asked me what a mill was. I was in my nightie. I gave her the whole tour.
+? Is that a door in your ceiling? #living_roof
+- The hole? That was one of you. Lovely girl. Straight in, feet first, sat down in the hopper, and asked me what a mill was. I was in my nightie. I gave her the whole tour.
 - She mended it with a door. Not a good door. I’ve got a hinge in my ceiling now. On warm nights I open it.
 >c Where did she go?
 - Council’s cart came for her. You’ve all got to start in the proper straw. She waved out the back with my loaf and my rope. She said she’d send the rope back.
-? Is Gunnel any good with an axe?
+? Is Gunnel any good with an axe? [met:gunnel]
 - (laugh) He’s sold axes for thirty years and he holds one like it’s somebody’s baby! I’ve never let on. Don’t you either.
-? Does Una buy your flour?
+? Does Una buy your flour? [met:una]
 - Three sacks a week, middle of the night. That woman’s up before the dough is. Never says a word about where she’s from.
 - I asked her once what her mam used to bake. She said “I expect it was nice.” I thought: hello.
 ? Is it true flour can explode?
@@ -490,7 +489,7 @@ again SAME ANSWER. Rocks don’t change their minds and neither do I.
 - A brick fell out once. I was nineteen. I put my hand in the gap, and something in there breathed IN. All the way in. I put the brick back. I never told a soul.
 ? Why don’t you like curious people?
 - I’m curious. Look where it’s got me. HALF AN EAR AND A BRICK.
-? You and Bram...
+? You and Bram... [met:bram]
 - WHAT?
 >h You and BRAM.
 - (cross) I HEARD YOU. I take him ore. He says Hm. It’s a perfectly good arrangement, and I won’t have it poked.
@@ -545,7 +544,7 @@ again Same bait won’t work twice, friend.
 + She wrote it down. “So he should be.”
 - (laugh) HA! ...That’s her. That’s HER! That’s exactly... oh, you’ve frightened every fish from here to the Heath, and I don’t care.
 - Thimble’s hen sleeps up there now. I leave a bit of herring. For the hen. In case anyone else is hungry.
-? Is Morrow a good fishmonger?
+? Is Morrow a good fishmonger? [met:morrow]
 - He sells what I catch and tells people he wrestled it. I don’t mind. I couldn’t do the talking.
 ? What’s the biggest thing you ever hooked?
 - It took four hundred yards of line, straight up.
@@ -588,10 +587,10 @@ again Same as before, only the barley’s worse.
 - Doors. Lanterns. Somebody’s little one he’d promised to be back for. I thought it was farm talk. I told him about turnips.
 ? The straw came from the Cradle? [done:tatter] #tatter_straw
 - Hobb sells it off when he changes the beds. Good straw. Bit damp. I’ve gone round it all in my head. Every bed. Every night. What they’d have cried into.
-? Is Wilmot your friend?
+? Is Wilmot your friend? [met:wilmot]
 - Next farm. Keeps his trees in lines. Told me my scarecrow “lowered the tone”. I hope his apples go woolly.
 - He brought soup round, after. Left it on the wall and shouted at me. It was good soup.
-? Bess and Col seem happy.
+? Bess and Col seem happy. [met:bess]
 - She can carry three sacks. He can hear one ear of barley fall over. Between the two of them it’s nearly a farm.
 ? How long ago did it all go still? #still_jory
 - This spring. I’d just got him up on his post. I remember because his coat was flapping, and then it wasn’t.
@@ -630,7 +629,7 @@ again You’re asking the same thing round and round. That’s hunger. Here.
 - (sad) Do I? ...I do, don’t I. I’ve got her elbows, too.
 >c Where are the other six?
 - All over. One’s in the Drownlands, selling dry socks. She says it’s a gold mine.
-? What do you give Fitch? #small_fitch
+? What do you give Fitch? [met:fitch] #small_fitch
 - He pinches a bun, every day, on the bell. I put the nice one on the left. He thinks he’s a master criminal.
 >h Hettie does the same.
 - (laugh) DOES she? The old turnip! She told me she wanted him hanged!
@@ -679,9 +678,9 @@ again Repetition is for wallpaper.
 - You are being kind, and you are wearing sacking. I find I cannot bear either one. Thank you.
 >c Did they write back?
 - They sent the other sleeve. It was better than mine. I have never told that to a living person.
-? What would you dress Hollis in?
+? What would you dress Hollis in? [met:grudge]
 - (happy) Plum! Deep plum, with a proper collar! He has the shoulders of an archbishop and he keeps them in a SACK!
-? What would you dress Posy in?
+? What would you dress Posy in? [met:posy]
 - That sash. She made it herself, you know. Tiny stitches. Somebody who sews like that has been waiting to be asked for something.
 - I have not mentioned it. One does not mention it. One simply never says a bad word about the sash. #small_sash
 ? What do they wear in the Emberlands? #lands_ember
@@ -700,7 +699,7 @@ bye Bring them back. Not to me. In general.
 bye Don’t lend it to Corvin.
 again Told you. Same as I told the last one. Same as I tell Susan.
 again You asked. I answered. It’s hanging up there with the others.
-? Who is Susan?
+? Which of these is your favourite?
 - She’s that one. Third hook. Not for sale. Lean closer. Closer. ...She likes you. She doesn’t do that.
 >h Hello, Susan.
 - (happy) See? People come in here, they say “how much is the hammer”. Nobody says hello. Have five coins off a spade. In principle.
@@ -722,7 +721,6 @@ again You asked. I answered. It’s hanging up there with the others.
 - A tool with no name. Every trade’s got one: a bent bit of something that does one job, and nobody ever called it anything.
 - I’ve got a drawer of them. That one’s for getting a ring off a cold finger. That one I don’t know. It’s always wet. It came out of the river bed.
 >c Can I see the wet one?
-- * He opens the drawer a crack. He closes it again.
 - Not when you’re stood there. It turns to point at you. It’s only ever done that with your sort. #fall_tool
 ? Why is that pick called “Hm”?
 - Bram makes them, I name them. He gave me a pick once and said “hm”. So that’s what it’s called.
@@ -750,11 +748,11 @@ again We refer you to our earlier answer, of which we keep two copies.
 - On Thursdays. We count the boxes in the vault. There are three hundred and six. On Thursdays, for about an hour, there are three hundred and seven.
 >k It must be a comfort.
 - It is. We were not always so careful. We once lost a brother for an afternoon. He was in the cupboard. He was fine. We were not.
-? Tell me about the humming box. #hood_box
+? Tell me about the humming box. [heard:quill.what_do_people_keep_in_there] #hood_box
 - Left forty years ago by a hooded party. One night’s storage, paid in full. The party did not return, so it is still that same night, for our purposes.
 >c Have you opened it?
 - We have not.
-- * She straightens a pencil that was already straight.
+- We have not opened it TWICE, if that is what you have heard.
 >b You opened it.
 - (scared) A crack. ONE. It was dark in there. It was a much bigger dark than the box. And something in it was counting. We closed it.
 >h It’s probably a bee.
@@ -762,7 +760,7 @@ again We refer you to our earlier answer, of which we keep two copies.
 ? What was it counting? [heard:quill.tell_me_about_the_humming_box] #hood_counting
 - Backwards.
 - (scared) We did not stay for the number. We have regretted it since. We have also been very, very glad.
-? How is the smaller branch?
+? How is the smaller branch? [met:decimal]
 - Decimal has done extremely well, considering. We send her a card each quarter saying so. We underline “considering”.
 >c She has more customers than you some days.
 - (cross) What days? How many? Was it a WHOLE person each time?
@@ -828,7 +826,7 @@ again The holy question returns. I had only just put it away.
 >b It says one of us ends the world.
 - * He goes very white. Then he goes and lights one more candle, with a steady hand.
 - Then that one will need it more than anybody.
-? What is Winna like to work with?
+? What is Winna like to work with? [met:winna]
 - She lets me hold the tapers. She says my voice is “a great deal of voice”. She is a saint. I am fairly sure she does not believe in me.
 
 @grudge likes=blunt hates=kind
@@ -859,7 +857,7 @@ again I’ve answered that. What d’you want, a leaflet?
 - It’s a noun. It’s only rude when I say it. So that’s most of the time.
 >h What’s a good one called?
 - ...A neighbour. There’s been about three.
-? Who puts the flowers on 311?
+? Who puts the flowers on 311? [met:mabel]
 - (cross) How should I know? Some soft idiot. I expect it’s nobody’s business who pays Fenwick for lilies.
 >b It’s you.
 - (cross) I was walking PAST. With lilies.
@@ -877,12 +875,12 @@ again I’ve answered that. What d’you want, a leaflet?
 ? Do you mend the graves too? [heard:grudge.about_those_lilies_hollis]
 - Frost gets in the letters. You’ve got to re-cut them. It’s only basic maintenance.
 - (cross) At night, because folk TALK. “Ooh, Hollis has got a heart.” I’ve got a CHISEL. ...Number one’s the hard one. Whoever took that name off went deep. They meant it.
-? What have you got against Lumen?
+? What have you got against Lumen? [met:lumen]
 - He sings. At my drains. He calls my gutter “a humble river”. I’ve been called some things, but I’ve never been called a parish.
-? Barnaby says you two are friends.
+? Barnaby says you two are friends. [met:barnaby]
 - We sit on the same bench. He gets everything backwards and I tell him so. It’s most of our lives now. If that’s a friend, it wants looking at by a plumber.
 ? What did you think of the scrap? [done:cell]
-- One saves it, one ends it, and nobody can tell which. That’s not a prophecy. That’s EVERYBODY. That’s Tuesday.
+- One saves it, one ends it, and nobody can tell which. I’ve had LODGERS like that. One of them did the drains. The other one WAS the drains.
 
 @fitch likes=kind hates=blunt
 hi You came to see me? On purpose? Did you mean Finch? There’s no Finch.
@@ -898,14 +896,14 @@ again You asked me that. Or I dreamed you did. What did I say? Was I good?
 again I’ve only got the one answer for that and you’ve seen it.
 ? How did you end up staying here? #living_fitch
 - They said “the mainland awaits” and I walked out, and I fell over the first thing on it. It was Posy’s basket. She gave me a bun.
-- I thought: well, I’ll go and save the world tomorrow. That was a year ago. It’s been a really busy year. I’ve found out about soup.
+- I thought: well, I’ll go and save the world tomorrow. That was a year ago. It’s been a really busy year. I’ve found out about soup. And candles. Don’t ask about the candle.
 >k You belong here.
 - (sad) Do I? Hollis said “mind out, Fitch” yesterday. FITCH. He didn’t say drop. I went round the corner and had a moment.
 >b You gave up.
 - (sad) Yeah. ...Yeah. It’s sort of nice, though? They leave that part off the card.
 >h You’re living the dream.
 - (laugh) I’m living the bit after the dream where you’ve got crumbs.
-? About that candle...
+? About that candle... [heard:fitch.how_did_you_end_up_staying_here]
 - It was beeswax! It smelled like honey! It was from the CHAPEL. I ate a holy thing. It was for one of us. I ate somebody’s LIGHT.
 >k I’m sure they won’t mind.
 - I lit another one. And then another. I’ve done dozens now, to be safe. Winna’s so pleased. She thinks I’m religious.

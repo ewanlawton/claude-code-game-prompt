@@ -10,7 +10,7 @@
  *  >k That sounds lonely.         a reply: k kind, b blunt, c curious, h cheeky. What follows is their answer
  *  >>c Where did she go?          a reply to that answer
  *  ! take:kite_ribbon give:poppy_cape coins:45 flag:x   what changes hands when that topic (or that reply) comes up. A topic with one can come up again
- *  Conditions, joined by commas, ! for not: done:mill on:mill lvl:mining:10 total:60 wear:tatter_hat hold:sword has:spark heard:odda.tally mood:2 cold kills:nibbler:5 died deaths:3 away pal rich poor night day flag:x manner:cheeky:6 lore:5 */
+ *  Conditions, joined by commas, ! for not: done:mill on:mill lvl:mining:10 total:60 wear:tatter_hat hold:sword has:spark heard:odda.tally mood:2 cold kills:nibbler:5 died deaths:3 away pal rich poor night day flag:x later:x (some while after flag x) manner:cheeky:6 lore:5 */
 import {TOWN} from './speech/town'; import {MARKET} from './speech/market'; import {HIGH} from './speech/high'; import {SOUTH} from './speech/south'; import {WEST} from './speech/west'; import {CRADLE} from './speech/cradle'; import {DEEDS} from './speech/deeds';
 export type Manner = 'kind'|'blunt'|'curious'|'cheeky';
 export interface Reply { m: Manner; t: string; say: string[]; lore: string[]; more: Reply[]; act?: string[] }

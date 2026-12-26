@@ -31,9 +31,9 @@ again Round again, is it? That’s all right. I went back and forth for thirty y
 - Tobin’s got a bridge. He’s ever so proud. What’s it do? It gets you over a thing without you ever meeting it.
 >h So does a boat.
 - (cross) A boat ASKS.
-? Is Garrick a friend of yours?
+? Is Garrick a friend of yours? [met:garrick]
 - He was the pilot, I was the ferry. He went along, I went across. Every day at noon we’d nearly hit each other. You get fond of a man.
-? What do you say to Juno?
+? What do you say to Juno? [met:juno]
 - I tell her the fare, she tells me a road. She said once, “You’re the only one in town who knows he’s waiting.” I’ve been chewing on that since.
 ? Do you believe the prophecy?
 - The harbour lot say it’s about the tide. “One who falls.” What falls and comes back? Not people. Well. Not usually. #page_harbour
@@ -51,19 +51,19 @@ again Told you. It hasn’t grown back.
 ? Is it really a swan?
 - Beak. Neck. That’s the wing. That’s the other wing. That’s a mistake.
 >b It’s a hedge.
-- (sad) ...Yes. All this time. Nobody’s had the decency. Thank you. It’s a HEDGE.
+- (cross) SAY that a bit louder. Go on. He’s two streets over, he might have missed it.
 >k I can see the neck.
 - You can’t. That’s a drainpipe. But bless you.
 >h Is it swimming or drowning?
 - (cross) Out. ...No, come back. Which end?
-? Do you know about Hedley’s swan? #small_swan
+? Do you know about Hedley’s swan? [met:hedley] #small_swan
 - (cross) Keep your voice down. ...What do you know about a swan?
 - I saw it. I went up there with a sandwich. Feathers. It had FEATHERS. Then I went again on the Friday and he’d cut it square.
 >c Why would he do that?
 - He says it “got away from him”. A man who can do feathers doesn’t let a thing get away from him. I’ve not worked out if I’m touched or furious.
 >k He did it for you.
 - Then he’s a fool. ...Prunes lovely, though.
-? Something’s wrong between you and Odda.
+? Something’s wrong between you and Odda. [met:odda]
 - Wrong? Nothing’s wrong. She’s got her door and I’ve got my hedge.
 >b You don’t look at the inn when you go past it.
 - There’s a draught comes off it. ...There used to be.
@@ -100,12 +100,12 @@ again That is in the book. Page four. It is also on pages five to ninety.
 ? What does a bridge inspector inspect? 
 - Forty-four stones, two rails, one crack I am watching.
 >c What is the crack doing?
-- (happy) Nobody has ever asked me that. It is an inch and a half. It has not moved since the river left. I think it is waiting to see.
+- (happy) It is an inch and a half. Sit down. This may take an hour. It has not moved since the river left. I think it is waiting to see.
 >b There’s nothing under it.
 - There is a great deal under it. There is a DROP under it. That is precisely when you want a bridge.
 >h Do you ever let it have a day off?
 - * He writes something down. He underlines it. It appears to be you.
-? Two of the stones hum? #ways_hum
+? Two of the stones hum? [heard:tobin.what_does_a_bridge_inspector_inspect] #ways_hum
 - The ninth and the thirty-first. At dusk. I put it in the report, and in the morning the page was blank. Same page, and no page torn out.
 - So now I do not write it down. I hum back. I am told that I am flat.
 >c What does it hum?
@@ -116,9 +116,9 @@ again That is in the book. Page four. It is also on pages five to ninety.
 - They pay me on Tuesdays. I have not been paid. Therefore. I would be delighted to hear another explanation.
 >h Happy Monday.
 - Thank you. You are the first person to observe it.
-? Do you know Oswin Tape?
+? Do you know Oswin Tape? [met:oswin]
 - (happy) A great man. He measured my bridge in both directions, and it was the same. We shook hands.
-? Aldo says a bridge is rude.
+? Aldo says a bridge is rude. [met:aldo]
 - Aldo sits in a boat on some grass. I say nothing. I have written it down, but I say nothing.
 ? Nobody comes in from the south?
 - Nobody. I log it each time. She has a tricorn hat, and she waves.
@@ -142,7 +142,7 @@ again I’m not hiding from it, love. I’ve just walked all the way round it, a
 - It is, isn’t it? It’s a dreadful thing to be so pretty.
 >b It’s a bit bleak.
 - (laugh) We had a visitor from the coast who asked for “something for a wedding”. We gave her the tune, and told her not to learn the words.
-? What was scratched off the altar?
+? Somebody’s scratched a word off this altar.
 - Whoever it was for. There was a name, and it’s gone, and somebody has written “whoever” in its place. In quite nice writing.
 >c Who scratched it off?
 - (quiet) I’ll tell you what bothers me. It was gone already when they built the chapel. They put a roof over a stone that somebody had been THAT angry with. #one_altar
@@ -155,10 +155,10 @@ again I’m not hiding from it, love. I’ve just walked all the way round it, a
 - Oh, he’d be all right. He was never on time for anything.
 >c And the Fallen? #kites_stones
 - We give you stones. Somebody decided it long ago. “They came down, so down they stay.” I’ve never thought it was kind.
-? Is Lumen a help?
+? Is Lumen a help? [met:lumen]
 - He gave a sermon to an empty room on Thursday. An hour and ten. I was behind the curtain, eating a sandwich. It was rather good.
 - He’s the only one who has never asked me if any of it’s true. I think he’s afraid I’ll know.
-? Does Warden Ilse ever come in?
+? Does Warden Ilse ever come in? [met:ilse]
 - She sits at the back with her helmet on. We’ve never spoken about it. I put a cushion there. She’s never mentioned the cushion.
 ? What do you believe, Winna?
 - That people should have somewhere to sit. I’ve been over it for thirty years and I keep coming out at the same place.
@@ -183,10 +183,10 @@ again I only answer things once, and then you have to dare me.
 - I would, but it’s nearly supper. It’s always nearly supper. I’m very busy.
 >k You were brave to go.
 - (cross) Ugh. Don’t. You sound like Winna.
-? Is Pell your best friend?
+? Is Pell your best friend? [met:pell]
 - No. Yes. Pell can’t play Drop properly, Pell keeps stopping to tell people they’re chosen.
 - And I got taller than last year and Pell didn’t. I did it on the door with a pencil. Pell got all quiet, so I rubbed mine out. #ways_pell
-? What’s Drop? #ways_drop
+? What’s Drop? [heard:kip.whats_down_the_river_hole] #ways_drop
 - It’s tag, but if you’re it you have to lie on your back and say “where am I” before you can get up.
 >h That’s about us.
 - (laugh) Yeah! You’re all really good at it!
@@ -218,7 +218,7 @@ again Heard it, answered it, sold it. NEXT!
 - It’s five months old and it hasn’t gone off. It hasn’t DARED.
 >c Does Hollis know?
 - He comes by every morning and they look at each other. Neither of them’s ever blinked.
-? You know Fitch steals from you. #small_fitch
+? You know Fitch steals from you. [met:fitch] #small_fitch
 - (cross) That thieving little scrap of a... keep your voice down.
 - (cross) Because he won’t take a HANDOUT, will he? He’s PROUD! He’ll only take a PEAR! So I put the soft ones at the front, and turn my back, and I count to ten. SLOWLY! He’s got little legs!
 >k You’re a good woman, Hettie.
@@ -230,7 +230,7 @@ again Heard it, answered it, sold it. NEXT!
 ? What happened to your cabbages?
 - One of your lot. Straight down on the cart. A whole cartful. I had coleslaw to the KNEES.
 - Polite boy. He said “where am I”, and I said “you’re in my cabbages”, and do you know, he said “thank goodness”. I’ve never got over that.
-? What have you got against Corvin?
+? What have you got against Corvin? [met:corvin]
 - He polished a potato. He POLISHED a potato and sold it to a clerk as a “moon egg”. It was one of MINE.
 ? Do you do a lot for people, Hettie? [mood:1]
 - I fill Magda’s pies. That’s business. She does the crust and the bellowing. If anybody asks, it’s meat. #small_pie
@@ -258,7 +258,7 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - It’s excellent cloth. You mustn’t confuse the two.
 >c Does it do anything else?
 - Damp. It’s always a bit damp. And if you put your ear on it... don’t put your ear on it.
-? Who is the blue cape for?
+? Who is the blue cape for? [heard:osric.whats_the_best_cloth_you_have]
 - (quiet) Nobody. I cut it from the last bolt, and then the bolt was... still a bolt. I priced it so that nobody would ever ask.
 >k It’s beautiful. I’ll save up.
 - (happy) Two thousand four hundred! You’ll be old! You’ll be old and MAGNIFICENT!
@@ -268,14 +268,14 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - (scared) I’ve had it on the hook six winters. The hem was up here, once.
 ? Somebody bought the blue one. [has:drown_cape]
 - (happy) Turn round. Again. Oh, I could WEEP. Don’t stand near a puddle. I don’t know why I said that. Just don’t.
-? Perrin says he buys from the mountains.
+? Perrin says he buys from the mountains. [met:perrin]
 - (laugh) The mountains! He comes at six in the morning in a false beard! He HAS a beard! He puts it on over the beard!
 - (sad) I only want him to say it once. In the market. In daylight. “This is Osric’s linen.” I’d weep. I’d give him the buttons.
 ? What’s going to be in fashion?
 - Purple. It’s coming back. It’s been coming back since before my knees went. I’ve got a whole shelf.
 >h Bet you a coin it isn’t.
 - (cross) You’re young. Purple has a long stride.
-? Do you and Hettie get on?
+? Do you and Hettie get on? [met:hettie]
 - She calls my silks “the bedding”. When I had the cough she left soup behind the green velvet, and told me the cat had done it. There isn’t a cat.
 
 @morrow likes=cheeky hates=curious
@@ -327,7 +327,7 @@ again Ooh. Twice. Now you’re only fishing.
 - Hold this one. Go on. ...Feel it tug? That’s a hill, asking for it back. You tell me what’s fake.
 >c Is there one you’d never sell?
 - (quiet) There’s one I made for me. For a particular... anyway. It doesn’t work. It’s been six years. Perhaps he’s wearing one of his own.
-? Is Corvin’s glass real, then?
+? Is Corvin’s glass real, then? [met:corvin]
 - (cross) A fraud. A peacock. He blew on a wet pebble and told a bishop it was “breathing”.
 - * She laughs, puts her hand over it, and is a stern woman again.
 >h You like him.
@@ -424,7 +424,7 @@ again You’ve had that one, and it’s gone out.
 - They’re blank. She folds them out of blank paper. She used to talk all the time.
 ? What’s behind the curtain?
 - More curtain.
-? Are you friends with Isolde?
+? Are you friends with Isolde? [met:isolde]
 - She sells charms and doesn’t believe in them. I sell candles and wish I didn’t. We have a drink on Fridays and don’t talk shop.
 
 @reed likes=blunt hates=cheeky
@@ -455,7 +455,7 @@ again Same answer. My knees went up and down for that, you know.
 >h “Reconnoitring.”
 - * He writes that down very fast.
 - You never saw me do that.
-? What’s it like sharing a hut with Muddle?
+? What’s it like sharing a hut with Muddle? [met:muddle]
 - Couldn’t find a wall if she leaned on it. She comes in every night with her helmet full of something, and shoves it under the bed, and says “don’t ask”. So I don’t. I’m off duty.
 ? Have you always been a constable?
 - Gravedigger’s boy, me. In a town that sends its dead up on KITES. Nobody told me. I got there with my own shovel and everything. #kites_reed
@@ -482,14 +482,14 @@ again I wrote it on my hand last time. It says “no”. That might be about som
 - (scared) WHO TOLD YOU? ...Tobin was missing one. I gave it to him. He said it wasn’t his.
 >b You should hand those in.
 - I AM “in”. I’m the person you hand it in TO. Isn’t that awful?
-? Does Ilse know what you find?
+? Does Ilse know what you find? [met:ilse]
 - (quiet) She doesn’t ask. She just says “anything, Constable?” and I say “no, Captain”, and she nods, and then she moves the patrol to wherever I’ve been. It’s funny, that.
-? You were looking behind the vane? #ways_vane
+? You were looking behind the vane? [heard:muddle.what_have_you_found_lately] #ways_vane
 - There’s a grating. I wasn’t lost. Everyone was so nice about me being lost that I didn’t like to say.
 - (scared) It breathes. In. Not out. Just in, very slowly, all night. I timed it. I lost count. But it’s in.
 >k You’re braver than they think.
 - Am I? I had a good cry on Dobbs.
-? Is Reed strict with you?
+? Is Reed strict with you? [met:reed]
 - He says I’m a disgrace. Then he does my half of the paperwork. He leaves me poems. I don’t think he knows he’s left them.
 ? Do you want to catch a thief?
 - Oh, no. What would I DO with them?
@@ -521,7 +521,7 @@ again No time to say it twice, I barely had time to say it once!
 - To WHICH, though? Which one of them do I put down?
 >c Who’s Trevor?
 - I do NOT know, and he’s been so nice about it, and it’s too late to ask!
-? How’s Barnaby’s knee?
+? How’s Barnaby’s knee? [met:barnaby]
 - It’s the other knee today. He says it’s always been the other knee. He’s teasing. He gets me to sit down and argue about it. ...Oh. OH, the old devil.
 ? What would you do with an afternoon?
 - I’d sit on the bench by the pond and be bored. Garrick does it. He’s never bored, he’s wasted on it. I’d be so GOOD at it.
@@ -558,7 +558,7 @@ again I’d answer. ...But I already did, so I’ve got that in hand.
 - Does he? ...I dreamed about humming. I thought that was the goat.
 ? Which is the best bench?
 - Pond bench for thinking. Chapel wall for not. Market for faces. ...There’s one up in High Town facing the vane, and nobody will sit there after dark. Dobbs says it’s warm. I don’t want a bench that’s already warm.
-? How often does Ada go by?
+? How often does Ada go by? [met:ada]
 - Goes past a lot. ...Seventeen times, yesterday. ...I count them. I’ve started saying a thing each time, to make her slow down. Got her to stop for a whole pear on Friday.
 ? Will you go back to the river?
 - If it comes back. ...If it comes back, I’ll have to stop resting and find out if I’ve still got it. I’m not in a hurry about that river.
@@ -591,8 +591,8 @@ again I’ve told you, and I’ve told the sheets, and none of you listen.
 - You try washing a love letter! It gets on EVERYTHING!
 ? Whose drawers are those on the line?
 - Garrick’s. He won’t claim them. Every day he walks past, and looks at the sky, and whistles. INDOORS he’d be arrested.
-? Do you know Maudie at the Weather House?
-- Lovely woman. Every noon for fifty years, one little gust, straight down the drying green. I never knew it was HER. I found out when it stopped. I took her a pillowcase.
+? Do you know Maudie at the Weather House? [met:maudie]
+- Lovely woman. Every noon, all the years she worked there, one little gust, straight down the drying green. I never knew it was HER. I found out when it stopped. I took her a pillowcase.
 ? What do you miss about the wind?
 - The snap. You’d hang out a double sheet and it’d go CRACK, like it was glad. (I’ve started flapping them myself. Mornings, when there’s nobody about.)
 
@@ -625,10 +625,10 @@ again I gave you the wrong answer last time. I’ll give you the other wrong one
 - Before the pie.
 >c Which pie?
 - (cross) There’s only ever been the one pie!
-? What do you remember about the hooded visitor? #hood_barnaby
+? What do you remember about the hooded visitor? [heard:barnaby.what_was_it_like_in_your_day] #hood_barnaby
 - I was a lad of thirty. It asked me the way to the smith. I pointed the wrong way, for a joke.
 - It said, “You always do that.” And went the right way.
-? Is Hollis your friend?
+? Is Hollis your friend? [met:grudge]
 - Never met him! Every day, on that bench. He’s wonderful company. He’s wrong about everything, and he tells me I am.
 
 @col likes=kind hates=blunt
@@ -657,7 +657,7 @@ again (quiet) Same as I said, but quieter.
 - (scared) It hasn’t got one yet. It had half of one this morning.
 ? What would you do with a coin of your own?
 - (quiet) Look at it. A whole day. Then buy Bess a ribbon, and then I’d have had it for a whole day AND got the ribbon.
-? Does Bess know you like her?
+? Does Bess know you like her? [heard:col.whats_in_your_pocket]
 - (scared) SHH. Not you, barley. Well. Yes. You as well.
 ? Are you frightened of me?
 - (quiet) You come down so hard, and you get up so soft. Barley’s like that. I think you’d get on.
@@ -687,9 +687,9 @@ again Ask me something heavier!
 - She didn’t say! She spent the rest of it on a barrel she’d lifted. A BARREL. With a man in it!
 >b She might not be there.
 - (cross) She’s there. She owes me a barrel.
-? Does Jory always say it twice?
+? Does Jory always say it twice? [met:jory]
 - He says everything twice, so you only need to listen half the time. He’s soft as butter. He cried when we sold the ram. He cried when the ram came back.
-? Does Col ever speak up?
+? Does Col ever speak up? [met:col]
 - He whispers all day and then he snores like a plough. He gave me a barley grain last week and went red. I’ve got it in a tin. It’s got my chin.
 
 @ferrow likes=curious hates=kind
@@ -727,7 +727,7 @@ again Repeat the question, by all means. That is how one gets an average.
 ? Where will the next one land? [heard:ferrow.tell_me_about_the_map_doctor]
 - * He looks at his map. He folds it up, small, then smaller.
 - Not on anybody. That is all I am prepared to say. Somebody has left a haystack there. It was not me. It never is. #fall_hay
-? You don’t like Brother Lumen.
+? You don’t like Brother Lumen. [met:lumen]
 - He has four hundred jars of EVIDENCE and he prays at them! I asked for one straw. One! He said he would light a candle for me!
 ? Who do you work with?
 - Oswin Tape measures things. I ask why. Between us, we have made the city half a street wider and upset a duchess.

@@ -14,14 +14,14 @@ again We have issued a statement. It was “still”.
 ? What do you do, now there is no weather?
 - We record its absence. Hourly. I have three clerks where I had two hundred, and between us we have written “still” eighty-seven thousand times.
 >k You kept everything going.
-- If one stops writing it down, one is agreeing with it.
+- One keeps the pencils sharp. It would be so embarrassing, if it came back and nobody had a pencil.
 >c What did the two hundred do?
 - Clouds were thirty desks. Rainbows were one man, very moody. There was a girl who did only the smell just before a storm. I think of her most.
 >h You could forecast a surprise.
 - (laugh) I put “surprise” on Tuesday. The town was in a state for a week. It was the happiest I have seen them.
 >b That’s pointless.
 - (cross) So is a birthday. One still turns up with a cake.
-? What did you sign, the day before? #night_paper
+? What did you sign, the day before? [heard:almira.how_long_ago_was_it] #night_paper
 - (scared) Who has been... I sign a great many things.
 - (scared) It came at closing time, in a stack. A thin sheet. I saw my own name, and a line, and I was thinking about my supper. I have looked for it since in every drawer.
 >c Who brought it?
@@ -33,6 +33,7 @@ again We have issued a statement. It was “still”.
 - That is my opinion also. You are the first to second it.
 ? How long ago was it? #still_almira
 - (cross) It did not come in on TUESDAY. I have been keeping Tuesday’s desk open for it.
+- The day before, I signed for. (scared) That is a separate drawer.
 ? What does the Weather House make of the prophecy? #page_wind
 - “One who falls.” Everybody assumes a person. The WIND falls. Any clerk will tell you that. It fell that night, and one day it will get up.
 - Nobody has asked us. We are only the people who know what the word means.
@@ -40,7 +41,7 @@ again We have issued a statement. It was “still”.
 - It shows where the lands are, and how they pass. Four lands. Four arms.
 >c I count five arms.
 - (scared) Then you have counted incorrectly, and so did I, and so did the man who made it, and we are all going to leave it there.
-? Is it true you inspect Magda’s pies?
+? Is it true you inspect Magda’s pies? [met:magda]
 - (cross) I inspect CLOUDS. They happen to be in a crust. It is the only thing in this city that rises.
 
 @fallow likes=kind hates=blunt
@@ -69,7 +70,7 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 - (sad) It smelled of early. You know. Before anybody’s up. I hadn’t smelled early for years.
 >c Where did it go?
 - Down the stairs, and along the street, and into the grating by the vane. As if it knew the way...
-? You have a brother? #living_tibbs
+? You have a brother? [met:tibb] #living_tibbs
 - At the Cradle. Also Tibb. Mother was tired. I was first, so really he’s the copy. He says the same about me. He’s very sharp, my brother. He’d hate that he was missed...
 >h Which one is the good Tibb?
 - He keeps other people’s boxes. I keep one empty jar. You decide...
@@ -109,9 +110,9 @@ again Once is a gust and twice is a draught.
 - That’s my professional question, that is. There’s no wind. You came down like a leaf that knew its own address. SOMETHING had a hand under you.
 >c Could it have been the wind?
 - (quiet) If it was, then it’s awake. And if it’s awake, why hasn’t it come home?
-? Do you know Lettie Crane?
+? Do you know Lettie Crane? [met:lettie]
 - Only by her sheets. I used to aim for them. She brought me up a pillowcase, when she found out. She’d ironed it. We didn’t neither of us know what to say.
-? What is Almira like to work for?
+? What is Almira like to work for? [met:almira]
 - She’d walk into the sea for that forecast, if it had a sea. She thinks she did something. She goes through the drawers at night, bless her. I leave a lamp on and say I forgot it.
 ? What do you think of us Fallen?
 - I think you all look like something that’s been posted. And nobody’s put the sender on the back.
@@ -134,7 +135,7 @@ again I answered. It did not make much of an impression. I am used to it.
 - I do not follow.
 >b I wish I hadn’t asked.
 - Yes. That is what my wedding was like.
-? Where did Rain go? #gerald_rain
+? Where did Rain go? [heard:cuthbert.what_are_the_twelve_words_for_damp] #gerald_rain
 - To lunch. He took his hat. He said, “Back in ten minutes, Cuthbert, do not touch my pen.” It was the spring.
 - I have not touched his pen.
 >c Did he say where he was having lunch?
@@ -142,14 +143,14 @@ again I answered. It did not make much of an impression. I am used to it.
 >k I hope he’s all right.
 - Thank you. I put out two cups. One does not like to be caught having assumed.
 >b He’s not coming back.
-- * He moves the second cup one inch to the left. He moves it back.
-- It has only been ten minutes in a manner of speaking.
+- (cross) I beg your pardon. There is a queue for that sort of remark, and you are at the back of it.
+- It has only been ten minutes, in a manner of speaking.
 ? What is drizzle for?
 - People think it is failed rain. It is not. It is rain that did not wish to make a fuss.
 >k I’ve always liked drizzle.
 - * There is a long pause. He takes out a handkerchief.
 - Bletherspit. In my eye.
-? How long has Rain been at lunch? #still_cuthbert
+? How long has Rain been at lunch? [heard:cuthbert.where_did_rain_go] #still_cuthbert
 - Since the spring. This spring. It must be this spring. I am still on the same box of tea. It is a very large box of tea.
 ? Who’s that you nod to in the corridor?
 - Tibb Fallow. We share a corridor. In a good week I nod twice. He once told me I was “barely there” and I believe it was the nicest thing he had.
@@ -174,8 +175,8 @@ again I do not renew answers.
 >k That must drive people mad.
 - Yes. It is the only thing in this town that everybody still has to look forward to.
 ? You tore them out. [heard:ottilie.does_every_book_here_really_stop_early] #small_ottilie
-- * She closes the book in front of her, and puts both hands flat on it.
-- (quiet) My father read to me every night. He was ill. We had one chapter left. I said, let us keep it for tomorrow. I have never read it.
+- I did not. It was moths. It was a very precise moth.
+- ...(quiet) My father read to me every night. He was ill. We had one chapter left. I said, let us keep it for tomorrow. I have never read it.
 - If you do not read the end, then it is still going on. That is just a fact about books.
 >k I understand.
 - (sad) They are all safe. I have never burned one. They are in a very dry place. You may tell nobody.
@@ -187,7 +188,7 @@ again I do not renew answers.
 - I saw one page, once, under glass. “Shall” is written twice, and the second one is crossed out. That is not a prophet. That is somebody copying in a hurry.
 ? May I see the atlas?
 - You may. It ends at the Drownlands. A cousin of mine drew it. In the margin he put “it does not”. He was a truthful man and it cost him the job. #lands_atlas
-? Is Hollis really nine hundred coins overdue?
+? Is Hollis really nine hundred coins overdue? [met:grudge]
 - “A Practical Guide to Drains”. Ninety years at one coin a year. He says it was his grandfather’s. I believe he has read it more than any person has read anything.
 - (happy) I tore the end out of that one too. He finished it himself. In the margins. It is better.
 ? Do you like anybody, Ottilie?
@@ -251,20 +252,21 @@ again DO I LOOK LIKE AN ECHO? ...LIKE AN ECHO?
 >h They must take after you.
 - (happy) Image of me! Both of them! One a bit more than the other!
 ? You haven’t got any daughters. [heard:hilda.where_are_your_daughters,mood:1] #small_hilda
-- * She polishes a breastplate that is already a mirror. The cart, at the back, rolls forward a foot on its own.
-- (laugh) HA! All these years, and nobody’s ever ASKED! It’s the floor. It slopes. I told Basil about Pauline’s wedding, and he bought her a spoon.
+- I’ll have you know Pauline’s OUT THERE NOW! (loud) PAULINE! ...She’s shy.
+- * The cart rolls forward a foot on its own.
+- (laugh) HA! It’s the floor. It slopes. I told Basil about Pauline’s wedding, and he bought her a spoon.
 >k I won’t tell anybody.
 - Tell them what? We’re short-staffed, that’s all. We’ve always been short-staffed.
 >h How was the wedding?
 - (laugh) Lovely! Very quiet!
 ? How do I choose armour?
 - WHAT’S HITTING YOU? If it’s teeth or clubs, wear metal. If it’s arrows, wear metal and move. Magic goes through metal like a rumour. Wear cloth and look sorry.
-? Has Bram ever said more than “Hm”?
+? Has Bram ever said more than “Hm”? [met:bram]
 - Finest smith in the city. I’ve told him so. He said “Hm.” I said “Is that a yes?” He said “Hm.” We’ve been in talks since the spring.
 ? Were you a soldier?
 - Thirty years on the wall. Every night I shouted “WHO GOES THERE?” ...Nobody ever did.
 >k You kept everybody safe.
-- (quiet) Did I? ...Do you know, nobody ever put it like that. Well. Thirty years, and nobody died of it.
+- (cross) From WHAT? Nobody ever CAME! I had a speech ready! I had a cough drop!
 >h I could have a go.
 - (happy) WOULD YOU? Oh, that’s the nicest... Thursday? Bring a mace.
 ? What’s hushmetal? #lands_hush
@@ -285,7 +287,7 @@ again The answer was correct twice, that day.
 >c Why would you do that?
 - If sixty clocks agreed, nobody would need to ask me the time. I should have to close.
 >b That’s dishonest.
-- It is a kindness with springs in it.
+- And if anybody asks, it is broken. I have broken it myself, every evening, since the spring.
 >h Do you ever win an argument?
 - Once. I was early for it.
 ? That’s not why the clocks disagree. [heard:ambrose.why_do_the_clocks_all_disagree,mood:1] #night_clocks
@@ -330,7 +332,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 >c And the passengers?
 - Passengers? Who said passengers? (laugh) Have a biscuit!
 >h You counted on your fingers, just then.
-- * She puts both hands in her pockets. One of them goes on counting.
+- I was counting BISCUITS! There’s a man in Southbank says I sold him somebody’s luggage! Don’t you listen to him either!
 >b You’re hiding something.
 - I’m hiding a SHIP! In a STREET! I’m doing it very badly!
 ? How many got on, Captain? [heard:orla.who_was_aboard_that_night,mood:1] #gerald_passengers
@@ -339,7 +341,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 - In the morning the cabins were empty, the beds were made, and the doors were bolted. On the inside. I’ve never told that one for a stool.
 >b You lost them?
 - (sad) I counted them aboard. You count them off again. That’s the job. It’s the ONLY job.
-? What do you and Tansy fight about?
+? What do you and Tansy fight about? [met:tansy]
 - She pours a quiet pint, I pour a loud one! She says I’m all sail! I say she’s all anchor! I’d burn this ship for her. Don’t you DARE say so.
 ? Tell me a true one.
 - True? Saw a tide in the Drownlands walk up a beach, stop at a man’s front door, and wait. He came out. He put his shoes in a neat row. He said “all right, then”. #lands_tide
@@ -374,8 +376,8 @@ again What? WHAT? Oh, that! Same as before! PIE!
 ? Were you always this loud?
 - Seven brothers! One bathroom! It was shout or BURST!
 - (sad) They’ve all moved off now. It’s ever so quiet at home. I shout “DINNER!” anyway. You never know.
-? What does Almira like?
-- The blackberry! She thinks it’s chicken! I’ve never had the HEART!
+? What does Almira like? [met:almira]
+- The purple one! She says it’s chicken! I’m in no POSITION to argue! I only do LIDS!
 
 @fenwick likes=kind hates=cheeky
 hi Hello, petal. You’ve got the face of somebody who ought to be carrying something.
@@ -404,7 +406,7 @@ again You’ve had that, and it’s wilted.
 - Nobody orders for that one. I put the leftovers there on a Sunday. It’s a funny thing. They last. A fortnight, three weeks. As if nobody’s told them. #one_flowers
 ? Can flowers really hear?
 - Sorrow lilies can. Say something untrue and a petal drops. I had a couple come in to choose wedding flowers. I was sweeping till four.
-? What happened to Hedley’s swan?
+? What happened to Hedley’s swan? [met:hedley]
 - He cut a hedge swan so lovely I cried, and then he cut it square and I cried again. I said “Hedley, why?” and he said “Mabel.” That’s all he said. “Mabel.”
 
 @decimal likes=kind hates=cheeky
@@ -417,7 +419,7 @@ bye Come again! Statistically you will!
 bye Bye! That’s 0.7 of a smile from Brisk, look, he’s doing it now!
 again You asked that 1.8 minutes ago!
 again Yes! Same! To three places!
-? Is it a competition with your sister?
+? Is it a competition with your sister? [met:quill]
 - NO! Absolutely not. We are one bank. She has had 61 today and I have had four.
 >k You’re doing really well.
 - (happy) Am I? She sends a card saying “very well, CONSIDERING”. I’ve got a drawer of them. I keep them face down.
@@ -435,7 +437,7 @@ again Yes! Same! To three places!
 ? Why is it “smaller”?
 - Mother’s sign. She only had so many letters.
 - I think she ran out of letters, and Abacus thinks she meant it, and neither of us has ever asked the other which.
-? Is anything odd in your vault?
+? Is anything odd in your vault? [heard:decimal.tell_me_about_the_robber]
 - There’s a chest at the back that’s ours and hers. You put a thing in on this side and it comes out on that side. It’s only a cupboard with no back. But the cupboard’s half a mile long.
 
 @brisk likes=blunt hates=cheeky
@@ -464,10 +466,10 @@ again Answer unchanged! Been guarding it all day!
 - Open. At dawn. Bar leaning on the wall, tidy as an umbrella. Four men’s work. And it was done from in HERE.
 >c Did something get in?
 - (scared) I don’t think anything got IN. ...CARRY ON!
-? What did your mother say when you stopped her?
+? What did your mother say when you stopped her? [heard:brisk.what_are_you_guarding_against]
 - She said “It’s me, Brian!” I said “That’s what they’d SAY!” Asked for her pass! She’d MADE one! With a little drawing of me on it!
 - (happy) Still got it! Excellent likeness!
-? Why’s the Warden’s window dark at four?
+? Why’s the Warden’s window dark at four? [met:ilse]
 - Best officer in the city! Sleeps now! Good! I do the four o’clock round past her window, and there used to be a light!
 ? Did we really come over your wall?
 - You lot came OVER my WALL! Two hundred years of wall! OVER it! I’ve had it made slightly taller!
@@ -499,7 +501,7 @@ again Did I say? I think I said. I was looking at a bird.
 - That’s where the wind was going, when it stopped. If you lie down under it you can feel it wanting to. I’m not allowed to lie down.
 ? What do you do on Fridays?
 - Vane FIRST. Then the square. (happy) I know! And then I have a bun, facing the other way!
-? Is Muddle a good friend?
+? Is Muddle a good friend? [met:muddle]
 - She cried on me on Monday. I had birdseed in my pocket. I didn’t know what to do, so I gave her some.
 
 @hedley likes=kind hates=blunt
@@ -520,7 +522,7 @@ again You’ve been over that bit. It’s starting to show.
 >k It must have been hard to cut it.
 - It’s a hedge. It grows back. ...That’s the trouble with it.
 >b You don’t make mistakes.
-- * He finds a leaf that is out of line. It is not out of line.
+- I made one once. I’m stood under it.
 ? It was a good swan, wasn’t it? [heard:hedley.what_happened_to_the_swan,mood:1] #small_swan2
 - I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers since we were young.
 >k That was a kind thing.
@@ -659,7 +661,7 @@ again I measured that answer. It has not grown.
 - (cross) He is a BENCH! I have him down under BENCHES!
 >k Take your time, it’ll come.
 - That is what frightens me.
-? Where is the extra street?
+? Where is the extra street? [heard:oswin.what_are_you_measuring]
 - Between the bank and the bakery, or between the well and the wall. I have walked every inch. But some evenings my feet have done thirty more steps than I have.
 >c What was it like?
 - (scared) I only remember lamps. Both sides. All lit, and very steady. I thought: how nice, no draught. And then I was at my own front door.
@@ -668,10 +670,10 @@ again I measured that answer. It has not grown.
 >c Four and a half what?
 - * He opens his mouth. He looks at the tape. He turns it over and looks at the back.
 - I have been meaning to look into that.
-? Do you work with Doctor Ferrow?
+? Do you work with Doctor Ferrow? [met:ferrow]
 - I bring him a number and he goes white. Then he brings me one and I go white. It is the only friendship I have ever had where both parties get something out of it.
-? Is it true you cried in a hat shop?
+? Is it true you cried in a hat shop? [met:osric]
 - (cross) WHO... it was a very good fit! It was the first thing I had measured in a YEAR that came out right!
-? What is wrong with Brannagh’s zero?
+? What is wrong with Brannagh’s zero? [met:brannagh]
 - She chalks a tide mark, every morning, where there is no tide. I asked for the figure. She said “late”. That is not a NUMBER!
 `;

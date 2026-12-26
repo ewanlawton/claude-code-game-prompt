@@ -217,7 +217,7 @@ hi[flag:toastRiver] You drank to her. In front of the lot of them. There’s a b
 hi[done:clouds] Fish on the tables, and folk singing out of tune. First night this place has smelled like a harbour since she went. You’ll do.
 hi[done:cell] Water Gate’s to open? Then there’s water leaning on it. You don’t bar a gate against a field. Get your boots off the quay, I’m chalking.
 ? Do you really think it’s coming back? [mood:2] #page_harbour
-- Tides do. That’s the whole of it. It’s not a promise. It’s just the only thing they know how to do.
+- Tides do. She was forty minutes late for my wedding, and she came. In her good blue.
 >c How will you know?
 - The gulls’ll go quiet. Then the chains’ll lift. Then Gerald’ll shout something rude from round the bend.
 >k I’ll listen for it.
@@ -230,7 +230,7 @@ hi[done:cell] You’ll be going through the gate. Take a long rope. Not for clim
 - One. It’s upstairs. Sixty rungs. I do another rung when I can’t sleep, and then I take one off, so it’s always sixty.
 - * She has tied her own thumb to the counter. She does not seem to have noticed.
 >k It’ll be there when she needs it.
-- (happy) That’s it. That’s what it’s for. You can’t cut a ladder that nobody’s climbed yet.
+- (happy) That’s what it’s for. Sixty rungs. I left the price tag on the bottom one, so she’ll know it’s mine.
 >b Rope can’t bring her back.
 - (cross) You’d be surprised what’s on the other end of a rope. I have been. Twice.
 @@ned
@@ -337,7 +337,7 @@ hi[done:cell] You’re going through the gate? To a SEA? With real wet? (scared)
 >k You’re a good first mate.
 - (happy) I know! I polish it with SPIT!
 >b It’s hers, Minnow.
-- (cross) I KNOW it’s hers! That’s why I’m looking after it! That’s what looking after IS!
+- (cross) I KNOW it’s hers! That’s why I’m looking after it! You don’t look after your OWN stuff! You just leave it on the STAIRS!
 // ---------------------------------------------------------------- the West End
 @@plod
 hi[cold] Admiral has asked me not to speak to you. He wrote. It was mostly hoof.
@@ -496,7 +496,7 @@ hi[done:stones] I went to find where the humming had gone. It hasn’t gone. It�
 ? Tilda kept the weather station, up on the Heath. [know:gerald_tilda,heard:muddle.what_have_you_found_lately] #small_letterhome
 - (scared) She’s REAL? I’ve been saying it to people’s backs! In the market! “Tilda?” Just quietly! To see who’d turn round!
 - * She takes the half letter out of her helmet. She flattens it, very carefully, on her knee.
->k Her brother is the ferryman. Wick.
+>k Her brother fishes the clouds. Wick.
 ! flag:muddleWick
 - Then it isn’t lost. It’s only late. (happy) I can DO late! I’ll take it down to him tonight. I’ll take the long way, in case I need to turn round.
 >c What does the rest of it say?
@@ -651,8 +651,8 @@ hi[flag:soupAway] The beans are up. Two of them were facing the wall. I’ve tur
 hi[done:mill] The dandelions have gone off, all over the hill. They’d been holding on to those since the Still Night. You could hear it, if you got down low.
 hi[done:tatter] He was good straw, once. Somebody filled him with something. You can do that to anybody, dear. Eat.
 @@juno
-hi[cold] There are nine roads out of here. I’m sure one of them is yours.
-hi[done:mill] The sheep faced the other way this morning. That’s the way the wind will come from. They’re never wrong. They’re only ever early.
+hi[cold] For you? Everything’s a hundred coins. That includes the goose.
+hi[done:mill] The sheep faced the other way this morning. That’s the way the wind will come from. I put a coin on it with one of them, and I’ve still not been paid.
 hi[done:blade] I knew somebody who ordered a sword and never went back. They said that they had only wanted it made. Suits you.
 @@corvin
 hi[cold] For you, my friend, a very special price! It is the ordinary one, and I’m not smiling!
@@ -660,7 +660,7 @@ hi[done:mill] MILL-WIND! Bottled this morning! Still turning! ...It’s a wasp. 
 hi[done:clouds] They asked ME to lend the bunting! For the SUPPER! I didn’t even charge! I’ve felt strange ever since!
 ? She wears something round her neck. Isolde does. [heard:corvin.about_that_real_star,heard:isolde.who_bought_the_real_star,!flag:starTold] #small_star2
 - (scared) What sort of something? On a cord? How big? Is it... does she hold it when it’s cold?
->k I think you gave it to her. Nine years ago.
+>k I think you gave it to her. By mistake.
 ! flag:starTold
 - * He sits down on the good stool. Nobody is allowed to sit on the good stool.
 - (quiet) The basket. It was HER basket. She said “oh, thank you”. ...I’ve been looking in all the wrong windows.
@@ -689,7 +689,7 @@ hi[flag:hidIlse] You folded that paper before the end. Eleven years of corridor,
 - Two of you. One mends it, one ends it, and you couldn’t pick them out of a line. So they do nothing, to all of you, very politely.
 - (cross) I did it too. I kept you in the dark because somebody told me one of you was a match.
 >k And now?
-- (happy) Now I open windows. It’s surprising how much of the job that is.
+- (happy) Now I open windows. Reed has asked for it in writing, which ones.
 >c What if it’s me?
 - Then you’ll have a town full of people who’ve seen you carry fish. That’s a hard thing to end.
 hi[flag:toldIlse] You read me all of it. You could have stopped at the good half. I’ve slept twice since. Two whole nights. (happy) It was horrible. I had dreams.
@@ -709,6 +709,9 @@ hi[flag:holeShut] It’s bricked. I did it by myself, by lamp. I’d run one bri
 hi[done:blade] Hollow ORE, that sword. I dug it. He’s been looking at my ore on that wall for forty years, and he never SAID.
 hi[done:mill] I went up to your mill, for the RACKET. I had a lovely sleep. They had to move me off the sacks.
 @@wick
+hi[flag:wickTold] (quiet) I’ve got it in a bucket. The trout. It swims round to the south side and stops there. Every time. I turn the bucket. It swims round again.
+hi[flag:wickLied] ...That weed you caught. It had scales, for weed. (quiet) You’re all right. I wouldn’t have told me either.
+hi[flag:wickKept] He’s in the trough. I’ve called him Neighbour. It’s been empty since the horses went. I think he likes the company.
 hi[flag:muddleWick] ...That constable came down. Walked past me four times. Then she gave me half a letter. (quiet) “It does not matter about the bucket.” I’ve been sorry about that bucket for ten years.
 hi[cold] ...You’ve got a heavy tread. They can feel it down the line.
 hi[done:mill] There’s a pull on the line that isn’t a fish. Little tugs, from the side. I’d forgotten it did that. I’d forgotten it was company.

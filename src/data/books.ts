@@ -274,7 +274,7 @@ On each pillow, a coin for the maid. I have not spent them. They have got the wr
 TAKEN: nothing. LEFT BEHIND: one scarf, one apology, one cough sweet.
 Time spent sitting down: an hour. Tea: two cups. Cried: both of us, a bit.
 ---
-He sends a coin every month “towards it”. There is no “it”. We have opened him an account. He is our best customer.
+He brings a coin every Tuesday “towards it”. There is no “it”. We have opened him an account. He is our best customer.
 = repairs | book | The Repairs Book | Tick and Father | clock:shelf
 Watch, stopped. Mended. Clock, slow. Told it so. Clock, cuckoo. Cuckoo has moved out. Let the room.
 ---

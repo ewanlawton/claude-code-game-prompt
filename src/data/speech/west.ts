@@ -53,8 +53,8 @@ again You’re kneading that one flat.
 >h Nettie says you’ve got nine.
 - (scared) NINE? I must have... it’s a big family. They’re all bakers. It’s all aunts and yeast.
 >k It’s all right if there wasn’t one.
-- * She puts both hands in the flour and keeps them there.
-- (quiet) I landed, love. Same as you. I woke up in the straw, and the only thing I knew in the world was how much salt. #living_una
+- (cross) There’s ALWAYS been an auntie Pru! She had a moustache!
+- ...(quiet) I landed, love. Same as you. I woke up in the straw, and the only thing I knew in the world was how much salt. #living_una
 - They’d a list of names. “Una,” they said, “that’s free again.” I never found out what happened to the one who’d had it. Don’t tell Nettie.
 >b You’re one of us.
 - (scared) Keep your voice DOWN. ...How? Is it the hands?
@@ -69,6 +69,28 @@ again You’re kneading that one flat.
 - (laugh) Oh, bless her! With salt?
 >b She’s got your name.
 - It was only ever a lend. You tell her it’s a good one. It’s warm. I’ve looked after it.
+? You could write to the other Una. [heard:una.theres_a_new_girl_in_the_cradle_called_una,heard:una.who_taught_you_to_bake,!flag:unaPost]
+- (scared) Write WHAT? “Dear Una, I’ve got your name, love, Una”? She’d think that she’d done it herself.
+>k She might like to know somebody got out.
+! flag:unaPost
+- ...(quiet) Jory’s cart goes up for the straw. It goes up empty. Hold that tray.
+- * She tears a corner off a flour bag. She writes for a long time, and it comes to four words and a recipe.
+- There. It’s going in the straw. He’ll say nothing. He’ll say it twice, but he’ll say nothing.
+>h Sign it “the management”.
+! flag:unaPost
+- (laugh) I’ll sign it “eight”. She’ll work it out. She’s got my brains. Well. She’s got my NAME.
+>b Best leave it, then.
+- (sad) Yes. Best leave it. ...You brought it up, mind.
+? Did she write back? [later:unaPost] #cradle_post
+- * She has it in her apron. There is straw stuck to it, and a thumbprint, and a smell of pond.
+= note: “Dear Una. I put the salt in like you said. It is meant to be bread. Hobb hit it with a rake and the rake broke.”
+= note: “They ask me every day if I am worthy. I said I can do a plait. Is it nice out? Do they let you have a door? Una (9).”
+>k Tell her it’s nice out.
+- (happy) I’ve put that. And I’ve put “YES, A DOOR”, with a drawing. I did it with the handle on our side.
+>c Do they let you have a door?
+- (quiet) First thing I bought. Before a bed. I shut it, and I opened it again. I must have done that all night. #cradle_post2
+>h Ask for the rake’s side of it.
+- (laugh) He sent a bit of it! I’m using it to test loaves!
 ? What are you listening for?
 - The crust. It talks when it comes out. Little cracks. Tamsin’s flour chatters. Shop flour only mutters.
 
@@ -107,7 +129,7 @@ again It only goes round so many times, and then you’ve got to reel it in.
 - Then I’ll keep it by. Somebody’s going to need one, one day. No, let me pay you for it. It’s worth something. That’s the whole point of it.
 ? Who taught you to make kites?
 - My mum did the frames, my dad did the tails, and I did the falling off roofs. They’re both upstairs. They’re on the same string. They’d have a fit if they weren’t.
-? Is Granny Thimble a friend?
+? Is Granny Thimble a friend? [met:thimble]
 - She brings me eggs and tells me I’m wasting my life. She’s got her own one picked out. It’s yellow. She’s had me redo the tail twice.
 ? Why do you look at me like I’ve come from somewhere?
 - You come from where they’re all trying to get to. I look at you lot and I think, was it nice? Did you see anybody?
@@ -163,7 +185,7 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 - I stake it. Every night. Every morning it’s gone over again. Same way. Up the hill. Toward that Cradle. It’s pulled the stake OUT. #ways_tree
 >h Maybe it wants to leave.
 - (cross) It’s a PEAR!
-? What have you got against Jory?
+? What have you got against Jory? [met:jory]
 - That scarecrow! It used to stand there and wave! I told him, a scarecrow’s meant to put things OFF! It was WELCOMING them!
 - (cross) He’s not been eating! So I put soup on the wall! And I SHOUTED, so he’d know it wasn’t me being NICE!
 ? Do people really walk on your grass?

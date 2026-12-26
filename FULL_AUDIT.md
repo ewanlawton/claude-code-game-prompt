@@ -9,22 +9,22 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Category | Things | Average, start | Average, now |
 |---|---|---|---|
-| Movement and controls | 19 | 6.9 | 8.4 |
-| The rhythm | 5 | 7.0 | 8.5 |
-| Skills and levels | 26 | 6.6 | 8.4 |
-| Combat | 44 | 7.2 | 7.9 |
-| Quests | 13 | 6.5 | 8.5 |
-| Items, drops and shops | 182 | 6.6 | 8.3 |
-| Speech and characters | 98 | 5.1 | 8.5 |
-| Lore and secrets | 38 | 5.6 | 8.3 |
+| Movement and controls | 19 | 6.9 | 8.5 |
+| The rhythm | 5 | 7.0 | 8.4 |
+| Skills and levels | 26 | 6.6 | 8.3 |
+| Combat | 44 | 7.2 | 8.3 |
+| Quests | 13 | 6.5 | 8.7 |
+| Items, drops and shops | 182 | 6.6 | 8.5 |
+| Speech and characters | 98 | 5.1 | 8.6 |
+| Lore and secrets | 38 | 5.6 | 8.8 |
 | The world | 466 | 6.4 | 8.3 |
 | Graphics | 17 | 7.4 | 9.1 |
 | Characters and animation | 72 | 6.6 | 8.6 |
-| Interface | 30 | 7.0 | 8.5 |
+| Interface | 30 | 7.0 | 8.7 |
 | Sound and music | 59 | 6.8 | 7.7 |
-| Reasons to keep playing | 91 | 6.8 | 7.4 |
+| Reasons to keep playing | 91 | 6.8 | 8.2 |
 | First ten minutes | 8 | 7.5 | 8.9 |
-| Technical | 8 | 6.9 | 7.1 |
+| Technical | 8 | 6.9 | 7.3 |
 
 ## What the standard has that we lack
 **Add now**
@@ -61,16 +61,16 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ctl:tap | Tap response | 7.5 | 8.5 | walks at once, even on a slow machine (player critic 3) | nothing solid between finger and target |
+| ctl:tap | Tap response | 7.5 | 8 | A small red flag and a lit square mark the tapped floor; a walk and a run both registered. On a stalled machine, quick taps opened the "Here / Walk here / Cancel" menu instead of walking | Time a hold by how long the finger was really down, so a slow moment never turns a tap into a hold |
 | ctl:mark | Where you tapped | 7.5 | 9 | gold square, flag on the ground and on the little map (p3_20) (player critic 3) | mark hidden by near trees |
-| ctl:refuse | A tap that cannot work | 6 | 8.5 | "They have no use for that here. Mote and Candle would buy it." (player critic 3) | "You need Woodcutting 5" eight times running, with no other way offered |
-| ctl:route | Finding the way | 8 | 8.5 | through doors, gates and ladders, never stuck (player critic 3) | player ends up standing inside Gunnel's plank and chairs (p3_77) |
+| ctl:refuse | A tap that cannot work | 6 | 8 | Skyroot tree at Woodcutting 16: "You need Woodcutting 24 for that." in red; "You need 5 air motes." | It only shows in the small log bottom left; put it over the thing tapped, with a head shake |
+| ctl:route | Finding the way | 8 | 8 | Gold chevrons on the ground, a line on the round map and an edge arrow led me out of the hall and to each tutor | The trail ran straight through Trainer Marl, so a tap along it opened a chat instead |
 | ctl:doors | Going into houses | 7.5 | 9 | roof melts, tap a room and you go in (player critic 3) | the plank above |
 | ctl:run | Running | 7.5 | 9 | runs by itself, no energy, with a joke to explain it (player critic 3) | Hold |
 | ctl:walk | Walking one or two tiles | 7.5 | 9 | next tile is a walk; taught in step 1 (player critic 3) | Hold |
-| ctl:crowd | Tapping in a crowd | 6 | 7 | in the woods a tap on a whitebeam hit the gale ash in front; a tap on a thornback hit a tree (player critic 3) | creatures beat trees; canopy never takes a tap |
+| ctl:crowd | Tapping in a crowd | 6 | 7.5 | Town square: names over heads, and the hold menu on Fitch also offered "Look at carpet" | People standing on your trail should lose to the ground; drop filler lines from a person's menu |
 | ctl:follow | Talking to somebody who is walking | 7 | 9 | Tapped Constable Reed while he was walking; I caught him and he stopped to talk (pa_re) | - |
-| ctl:queue | Doing one thing then another | 7 | 7 | Hold, then "then". Nobody is told about it. | Teach it once, in passing |
+| ctl:queue | Doing one thing then another | 7 | 8 | The hold menu gives each action a "then" button while you are busy, plus "Stop" | Nothing teaches it and I saw no list of what is queued |
 
 ### Camera and menu
 **Theirs:** You spin the view with one finger and hold for a list of every option, each with a plain verb. Nothing is hidden.
@@ -79,13 +79,13 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 |---|---|---|---|---|---|
 | ctl:spin | Turning the view | 7.5 | 9 | one-finger drag, compass resets it (player critic 3) | Hold |
 | ctl:pinch | Zooming | 7.5 | 7.5 | Two fingers, smooth. | Remember your favourite distance indoors and out |
-| ctl:compass | Compass | 7.5 | 8.5 | Drag turns and tilts; compass snaps back to north | - |
-| ctl:hold | Hold for options | 6.5 | 8 | "Steal from vegetable stall (needs level 3)" is excellent (player critic 3) | Cancel falls off the screen on long lists (p3_q0); "Look" and "Look over" the same kite pole |
+| ctl:compass | Compass | 7.5 | 8.5 | Compass sits by the map, needle turns with the view; the tutorial says "The compass resets it." | It is one of the smallest buttons on screen |
+| ctl:hold | Hold for options | 6.5 | 8 | Clear titled menu: Talk, Pickpocket, Look, Walk here, Cancel, in thumb-sized rows | "Chop thunder oak (needs level 20)" was in GREEN when I had level 16; make unmet needs red |
 | ctl:looks | Examining the scenery | 2 | 9 | "Awake, technically." "Hisses when it is happy." | Same line shows twice at once, top card and message box (pa_k3) |
 | ctl:left | Left-handed layout | 7.5 | 9.5 | everything mirrors, talk box too (p3_r0, r1) (player critic 3) | Hold |
-| ctl:portrait | Phone held upright | 7 | 7 | Turns the picture round. | Fine |
+| ctl:portrait | Phone held upright | 7 | 8.5 | Held upright, the whole game turns sideways and stays complete and usable (p5_n1) | A one-time "turn your phone" hint |
 | ctl:minitap | Tapping the little map | 7.5 | 9 | tap the star, she goes (player critic 3) | Hold |
-| ctl:pc | Mouse and keys | 7 | 7 | Works, hover text shown. | Not the main game |
+| ctl:pc | Mouse and keys | 7 | 8 | D turns the view, B opens the bag, the wheel zooms, left click walks, right click opens the menu | Show the keys somewhere; the I key did nothing |
 
 
 ## The rhythm
@@ -96,10 +96,10 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | beat:tick | The 0.6 s beat | 8 | 9 | blows, food and warnings share one count (player critic 3) | Hold |
-| beat:glint | Glints while gathering | 7.5 | 8.5 | star on the trunk, tap for extra (p3_25) (player critic 3) | small behind leaves |
+| beat:glint | Glints while gathering | 7.5 | 8.5 | "If it glints, tap it for extra!" then "Perfect timing! You find a bit extra." in the first five minutes | A stronger look for the streak in the world, not only a small counter |
 | beat:relax | Half-watching | 7 | 9 | chops tree after tree until the bag fills (player critic 3) | Hold |
-| beat:focus | Concentrating | 6 | 8 | glints and red squares reward attention (player critic 3) | ordinary fights below level 7 offer nothing to do |
-| beat:queue | Eating and swapping between blows | 6.5 | 8 | tapping the heart fed me mid-fight without losing the target (player critic 3) | show the next bite is waiting |
+| beat:focus | Concentrating | 6 | 8 | Glints, a gold-band dial for smithing and cooking ("It cannot burn"), dodging red ground (dial read, others seen) | Show how much faster concentrating was, for example at each level |
+| beat:queue | Eating and swapping between blows | 6.5 | 7.5 | Mending Breeze healed +12 and Tailwind followed it mid-fight without the fight stopping | The health orb eats for you, but no quick weapon swap: two taps and an open bag cover half the fight |
 
 
 ## Skills and levels
@@ -109,17 +109,17 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| skill:might | Might | 7 | 8 | levels come fast, weapon has a trick (player critic 3) | see sword balance below |
-| skill:guard | Guard | 6.5 | 7.5 | level-up joke, more health (player critic 3) | never felt either one save me |
-| skill:aim | Aim | 6.5 | 8 | levels come fast, weapon has a trick (player critic 3) | see sword balance below |
-| skill:spellcraft | Spellcraft | 7 | 8.5 | 1 to 6 in one nibbler and seven chafflings, spells that do odd jobs (player critic 3) | too clearly the best style |
-| skill:vigour | Vigour | 6.5 | 7.5 | level-up joke, more health (player critic 3) | never felt either one save me |
-| skill:woodcutting | Woodcutting | 7 | 8.5 | 1 to 3 in about two minutes, new axe, new trees, powers between (player critic 3) | first quest locks twice, at 3 and at 5 |
-| skill:mining | Mining | 7 | 8.5 | guide full from 1 to 100 (p3_A1 to A3) (player critic 3) | line the ore up with Smithing |
-| skill:fishing | Fishing | 7.5 | 8 | fish pictured over each spot (p3_33) (player critic 3) | something to do while waiting |
-| skill:thieving | Thieving | 7 | 6.5 | menu shows level needed; holding on villagers opened talk instead of the menu in several tries (my slow machine may be to blame), so I never picked a pocket (player critic 3) | check the hold on people who walk |
-| skill:smithing | Smithing | 6 | 8 | clear anvil by metal (p3_45) (player critic 3) | nothing new between 14 and 18; hushmetal bars open at 18 but the ore needs Mining 20 |
-| skill:cooking | Cooking | 6.5 | 8.5 | fish, bakes and drinks with short powers (player critic 3) | Hold |
+| skill:might | Might | 7 | 8 | "Best hit" on the level card, three clear stances, knacks like "Heavier hands" and "Like a wall with a door" | Something you do differently at a level; today it is mostly a bigger number |
+| skill:guard | Guard | 6.5 | 8 | "Best hit" on the level card, three clear stances, knacks like "Heavier hands" and "Like a wall with a door" | Something you do differently at a level; today it is mostly a bigger number |
+| skill:aim | Aim | 6.5 | 8 | Six bows from Ash to Thunder, arrows that come back, "First arrow" trick (read) | A second way of shooting before level 26 |
+| skill:spellcraft | Spellcraft | 7 | 8.5 | Ten spells, half of them useful outside fights; "Echo!" popped up over a hit | A reason to keep using Gust and Needlewind once Thunderclap arrives |
+| skill:vigour | Vigour | 6.5 | 7 | "It grows by itself whenever you fight"; its five knacks all say the same thing, food heals more (read); its list of things still to come is empty | A knack of another kind, such as getting up once from a killing blow |
+| skill:woodcutting | Woodcutting | 7 | 8 | Seven trees, each with a use and a joke; "One tree in four forgets to fall." | A relaxed spot and a fast, fiddly spot, named as such |
+| skill:mining | Mining | 7 | 8.5 | Mined hush ore: 43 XP and "149 to go" on the card, so I knew exactly how long | "How to train" is the same two lines at level 28 as at level 1 |
+| skill:fishing | Fishing | 7.5 | 8 | Each spot shows its fish on a badge; two sprats and a Leaf badge inside minutes | Later fish differ mainly by bait |
+| skill:thieving | Thieving | 7 | 8.5 | Robbed Hettie: 5 coins and "A sprout with a face drawn on it. It looks like Corvin." | Pay: 4 to 9 coins from a trader at level 12 is thin beside selling one bar |
+| skill:smithing | Smithing | 6 | 8 | Anvil sorted by metal, ×1 / ×5 / All, "Nothing wasted" popped up while forging | Hushmetal axe to plate is a long gap with the same motion |
+| skill:cooking | Cooking | 6.5 | 8.5 | Meals do things: "Warm all the way through: better armour for a minute." (read) | Say on the cooking list what each meal does |
 | skill:binding | Binding | 5.5 | 9 | charms, clothes and bows, using every other skill's leftovers (player critic 3) | say what a charm does on the recipe card |
 
 ### How it feels to gain
@@ -127,11 +127,11 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| xp:drops | XP drops | 7.5 | 8 | rise beside the target (player critic 3) | land on top of the enemy card; Spellcraft shows twice, "3" and "45" (p3_y20) |
+| xp:drops | XP drops | 7.5 | 8.5 | Number floats up with the skill's picture; card shows bar and "149 to go" | The card sits under other cards and gets hidden (seen in the Leaf badge moment) |
 | xp:bar | Skill bar while training | 7.5 | 9 | "7 to go" counts actions, not XP (player critic 3) | Hold |
 | xp:levelup | Level-up | 7 | 9 | ring of light, new item shown, "You could take the stairs. There are no stairs." (player critic 3) | talk cut across my Woodcutting 3 |
 | xp:early | Early levels | 7.5 | 9 | a level every minute or so (player critic 3) | Hold |
-| xp:late | Late levels | 5 | 8 | powers and named metals to 100 (player critic 3) | above 26 there is nothing yet to use them on |
+| xp:late | Late levels | 5 | 7.5 | Level 28 to 29 is about 150 hush ore; everything past 26 is marked still to come | Real content between 26 and 40, or a slower promise |
 | xp:feed | Skills feeding each other | 6.5 | 9 | hog bristle, gloam, twine and logs all go into the loom (player critic 3) | Hold |
 | xp:guide | Skill guide | 6 | 9.5 | "What it opens / How to train", next one in orange (player critic 3) | Hold |
 
@@ -140,13 +140,13 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| rec:furnace | Smelting: 3 bars | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:swords | Forging swords and maces: 6 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:armour | Forging armour: 12 | 6 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:fish | Cooking fish: 7 | 6.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
-| rec:charms | Binding charms: 8 | 5.5 | 8.5 | x1, x5, All; missing things in red (player critic 3) | "2/1" for have/need is easy to misread; panel hides the quest box |
+| rec:furnace | Smelting: 3 bars | 6.5 | 7.5 | Three bars at 1, 8 and 16, two ore each (read) | A choice, such as mixing metals |
+| rec:swords | Forging swords and maces: 6 | 6.5 | 8 | Sword and mace differ in speed and trick, not only in numbers | A look or name for best work |
+| rec:armour | Forging armour: 12 | 6 | 8 | Helm, shield, greaves, plate cost 1, 2, 2, 3 bars; all show on the body (p5_h1) | Bars and XP rise in step, so nothing is a clever choice |
+| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 8 | Axes, picks, 15 arrows a go, rod; missing part shown in red "whitebeam log (none)" | Tap the missing part to be told where to get it |
+| rec:fish | Cooking fish: 7 | 6.5 | 8 | Seven fish, last three with perks; "Now mostly toast, with a face." (read) | Perks on the early fish too |
+| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 8.5 | Six meals each with its own short boost (read) | Show the boost before cooking |
+| rec:charms | Binding charms: 8 | 5.5 | 8.5 | Eight charms, each a real power: "Your first blow in any fight always lands." (read) | A second charm slot sooner than the promised level 52 |
 
 
 ## Combat
@@ -157,15 +157,15 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | cmb:splat | Hits and misses | 7.5 | 9 | red, blue zero, big orange, clear at a glance (player critic 3) | Hold |
-| cmb:hp | Health and danger | 7 | 8.5 | number turns red and heart glows at 2 (p3_d3) (player critic 3) | warn sooner than that |
-| cmb:triangle | Swords, bows, magic | 7.5 | 7 | weakness on every enemy card (player critic 3) | 7 of 14 mainland creatures are weak to magic, 5 to bows, 2 to blades |
-| cmb:style | Fighting styles | 6.5 | 8.5 | one tidy tab, weapon trick explained (player critic 3) | Hold |
-| cmb:food | Eating in a fight | 7 | 8.5 | tap the heart to eat (player critic 3) | Hold |
-| cmb:tells | Red ground to dodge | 8 | 8.5 | red squares, count of dots, plain words (p3_n7) (player critic 3) | message box covers the squares |
+| cmb:hp | Health and danger | 7 | 8.5 | Enemy bar with numbers, weakness and level; own health by the map; splats differ for hit and miss | My own number is far from the fight and does not shout when low |
+| cmb:triangle | Swords, bows, magic | 7.5 | 8.5 | "weak to magic" on every enemy card; the style page draws the ring of what beats what | Card says "blades", examine text says "melee": pick one word |
+| cmb:style | Fighting styles | 6.5 | 8 | Forceful / Even / Careful / Fight back, each naming its XP | "Shared XP" does not say which skills share it |
+| cmb:food | Eating in a fight | 7 | 8 | Tap the health orb to eat; meals heal and boost | Food choice in a fight means opening a panel that covers the fight |
+| cmb:tells | Red ground to dodge | 8 | 8.5 | Red squares under me, "Step back before it comes down!" with dots counting beats | Big bodies hide the squares; the banner lay over the quest box when a panel was open |
 | cmb:safespot | Shooting over fences | 7.5 | 9 | taught with a joke: "That is not cheating. That is going home." (player critic 3) | Hold |
-| cmb:loot | Loot on the ground | 7 | 7.5 | names on the ground, rare card (player critic 3) | names print over each other (p3_b1, b4) |
-| cmb:death | Losing | 7 | 6 | bundle, 15 minutes, quarter of coins (player critic 3) | no moment, no list of what you lost |
-| cmb:reason | A reason to fight each creature | 6 | 8.5 | every creature drops something a recipe wants (player critic 3) | Hold |
+| cmb:loot | Loot on the ground | 7 | 7.5 | "Enchanted straw × 4" named on the ground; coins go in by themselves | A rare drop needs its own light, sound and colour; I saw no difference by worth |
+| cmb:death | Losing | 7 | 9 | "A thornback hog got the better of you. It has gone back to its acorns." Pictures of what fell, 15 minutes, gold arrow back | Say what to do differently, such as "it charges in a line" |
+| cmb:reason | A reason to fight each creature | 6 | 8 | Every creature has its own drops and most have a feat (read) | One wanted thing each: Bramble hog and Thornback hog overlap |
 | cmb:multi | Being ganged up on | 6.5 | 7 | nibblers pile on the same spot and hide each other (p3_j4) (player critic 3) | spread them out |
 
 ### What weapons are good at
@@ -173,28 +173,28 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| quirk:sword | Sword: Riposte | 7.5 | 8.5 | "Riposte" pops up (player critic 3) | Hold |
-| quirk:mace | Mace: Stagger | 7.5 | 7.5 | Can cost them a turn. | Fine |
+| quirk:sword | Sword: Riposte | 7.5 | 8.5 | "Riposte" flashed over the crow after it missed me | A distinct swing for it |
+| quirk:mace | Mace: Stagger | 7.5 | 8 | "A heavy hit can make your enemy lose a turn." (read) | Clear stars and a stopped enemy |
 | quirk:bow | Bow: First arrow | 7 | 9 | "First arrow" 5 on an 8-health nibbler (player critic 3) | Hold |
-| quirk:staff | Staff: Weather | 7.5 | 8.5 | Gust shoves it back (player critic 3) | Hold |
-| quirk:axe | Axe: Bite | 6.5 | 6.5 | Good against wood and straw. | Say so in the fight |
-| quirk:pick | Pickaxe: Crack | 6.5 | 6.5 | Good against stone. | Say so in the fight |
-| quirk:fists | Fists | 6.5 | 6.5 | You can punch a turtle. | People comment |
+| quirk:staff | Staff: Weather | 7.5 | 8 | Four spells, four effects on one line of text | The slow and the stun need icons on the enemy card |
+| quirk:axe | Axe: Bite | 6.5 | 8 | "Good against anything made of stone." A pick for a Stoneback is a lovely thought (read) | A word on the enemy card when you hold the right tool |
+| quirk:pick | Pickaxe: Crack | 6.5 | 8 | "Good against anything made of stone." A pick for a Stoneback is a lovely thought (read) | A word on the enemy card when you hold the right tool |
+| quirk:fists | Fists | 6.5 | 7 | "Nothing up your sleeve: Fast, free, and always with you." (read) | A reason to ever do it |
 
 ### Spells
 **Theirs:** A small book of clear pictures. Teleports change how you use the map.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| spell:gust | Gust | 7 | 8.5 | shove and cost are clear (player critic 3) | Hold |
-| spell:needle | Needlewind | 7 | 7 | Finds gaps. | Louder look |
-| spell:hail | Hailburst | 7.5 | 7.5 | Slows. | Fine |
-| spell:thunder | Thunderclap | 7.5 | 7.5 | Stuns. | Fine |
-| spell:home | Homeward | 7.5 | 7.5 | To the Lantern Stone. | Fine |
-| spell:mend | Mending Breeze | 7 | 7 | Heals 12. | Fine |
-| spell:fleet | Tailwind | 7 | 8 | "The wind gets behind your elbow. Six quick blows." | Show the blows left |
-| spell:fetch | Come Here | - | 6 | New. “Whatever is lying about nearby blows into your bag.” | Not judged by fresh eyes yet |
-| spell:warm | Warm Hands | - | 8 | Refuses clearly with nothing raw, costs nothing | - |
+| spell:gust | Gust | 7 | 8 | "A rude shove of air."; hits up to 3, one mote, shoves | A use later on |
+| spell:needle | Needlewind | 7 | 8 | "A draught with a grudge."; finds gaps in armour (read) | Show the gap found |
+| spell:hail | Hailburst | 7.5 | 8 | Cast at the Mossback, three motes gone, only 1 damage: honest about a bad match-up | See the slow |
+| spell:thunder | Thunderclap | 7.5 | 8.5 | Old Tatter lost 42 in one flash with "Echo!" | The card had just said "Best hit 19"; explain the doubling |
+| spell:home | Homeward | 7.5 | 8 | Refused me with "You need 5 air motes."; not seen working | A free, slow way home, so nobody is stranded |
+| spell:mend | Mending Breeze | 7 | 8.5 | 22 to 34 health, green +12, no break in the fight | Fine as it is; a leaf or breeze drawn around you |
+| spell:fleet | Tailwind | 7 | 9 | "The wind gets behind your elbow. Six quick blows." with dots counting them over your head | The best explained spell; copy its dots elsewhere |
+| spell:fetch | Come Here | - | 8.5 | "1 thing comes in on the wind." and the straw was in my bag | "One thing" reads better than "1 thing" |
+| spell:warm | Warm Hands | - | 8 | "You have nothing raw that you know how to cook." The idea is excellent; not seen working | A small cooking motion |
 | spell:listen | Listening Wind | - | 9 | "The wind leans north. Not far", pointing at something that had just fallen. Lovely | - |
 
 ### Creatures (16)
@@ -202,21 +202,21 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mob:cagerat | Cage rat | 7.5 | 8.5 | each teaches one thing (player critic 3) | Hold |
-| mob:paperbird | Paper bird | 8 | 8.5 | each teaches one thing (player critic 3) | Hold |
-| mob:nibbler | Nibbler | 8 | 8.5 | big ears, clear job (player critic 3) | harmless in ones |
-| mob:chaffling | Chaffling | 7.5 | 8.5 | "They look sad if you're slow" (player critic 3) | Hold |
+| mob:cagerat | Cage rat | 7.5 | 8 | "It has a better cell than you did."; safe first fight (read) | One small habit, such as squeaking before it bites |
+| mob:paperbird | Paper bird | 8 | 8.5 | "Folded this morning. It has already learned to be annoyed." (read) | It should fold flat on the ground when beaten, as Wren says |
+| mob:nibbler | Nibbler | 8 | 8 | "Half mouse, half appetite." Always drops barley, which you need (read) | A trick of its own |
+| mob:chaffling | Chaffling | 7.5 | 8 | Good straw body seen in the field; "Straw that got ideas." | Hilda says "They threw magic", but the creature fights hand to hand: fix one |
 | mob:crowkite | Crowkite | 7.5 | 9 | dive line you can sidestep (player critic 3) | Hold |
 | mob:gloamling | Gloamling | 7 | 9 | r3_d3_c (art critic 3) | Hold |
 | mob:dripling | Dripling | 8 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
-| mob:bramblehog | Bramble hog | 7.5 | 7.5 | charge is good (player critic 3) | fights happen inside trees (p3_c1 to c4) |
+| mob:bramblehog | Bramble hog | 7.5 | 8 | "Eighty kilos of hedge."; charges in a line (read) | Too like its bigger cousin |
 | mob:stoneback | Stoneback | 8 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
 | mob:wharfrat | Wharf rat | 7.5 | 9.5 | r3_mobs, r3_d3_h (art critic 3) | Hold |
-| mob:galecrow | Gale crow | 7 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
-| mob:thornback | Thornback hog | 6.5 | 7.5 | charge is good (player critic 3) | fights happen inside trees (p3_c1 to c4) |
-| mob:mossback | Mossback | 7.5 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
-| mob:longshade | Long shadow | 7 | 8.5 | r3_mobs: the first tier, larger and dressed up (art critic 3) | own body and stance |
-| mob:tatter | Old Tatter (boss) | 8 | 8 | great shape, voice and half-way change (player critic 3) | I stood still, took the rakes and won |
+| mob:galecrow | Gale crow | 7 | 8.5 | Striped kite wings, dives in a line; the best-looking thing I fought | Its wings covered me completely in two of three pictures |
+| mob:thornback | Thornback hog | 6.5 | 8.5 | Killed me while I stood reading a menu; fine portrait on the defeat screen | A visible paw at the ground |
+| mob:mossback | Mossback | 7.5 | 8.5 | A walking garden with trees and crystals on its back | At 80 health it is a long fight with one move |
+| mob:longshade | Long shadow | 7 | 8 | Tall blue hooded shape; "Nothing is making it." | Dark on dark woods; needs an edge of light |
+| mob:tatter | Old Tatter (boss) | 8 | 8 | "if he says goodnight, say it back"; own bar with a halfway mark | Two Thunderclaps took him from 78 to 27 and I saw none of his red ground (I ended the fight early with a shortcut); needs a second half that changes the fight |
 | mob:doorkeeper | The Doorkeeper (boss) | 8 | 9 | r3_z_door2: a walking padlock, wonderful idea (art critic 3) | metal looks soft and out of focus beside the crisp hero |
 
 
@@ -228,24 +228,24 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | quest:cradle | The Cradle (tutorial) | 7.5 | 9 | 28 short steps, nine badges, one lesson each (player critic 3) | skills and quest list are interrupted by talk the moment you open them |
-| quest:mill | The Mill That Stopped | 7 | 8.5 | post breaks, tree bows, finger marks on the arm, a choice at the end (player critic 3) | arrows wrong twice; sails turn off-screen |
-| quest:stones | Ringing Stones | 7.5 | 8.5 | You tread on the wonder and stop it. Best joke in the game (story critic 3) | - |
+| quest:mill | The Mill That Stopped | 7 | 8.5 | Real hook, played: “You’ll have to shout. Oh, wait. You won’t. The mill has stopped.” Finger-dents “much too small”; the choice is remembered | Nine steps, and the middle is look, chop, reach a level, chop. Give one middle step a joke or a person |
+| quest:stones | Ringing Stones | 7.5 | 8.5 | Dorrit is a full comic voice (“LOVELY ROCK, THAT.”) and the stone that “breathed IN” is frightening | Same errand middle (5 ore, a pick, 3 more stone). Let one ore hum the wrong note, or answer back |
 | quest:blade | A Blade for Nobody | 8.5 | 9.5 | "Hair brown. Tunic teal. Will not know me when they arrive." (story critic 3) | - |
-| quest:clouds | Fishing the Clouds | 6 | 8 | Hollis's single "ha" (story critic 3) | The middle is plain errands |
-| quest:soup | Bitter Soup | 7.5 | 7.5 | "And we locked it behind us." Great end on a shopping list (story critic 3) | Let the parsley matter |
+| quest:clouds | Fishing the Clouds | 6 | 7.5 | Weakest of the five as a story. Minnows, dough, herring, cook, sing: the best thing in it (something landed in the hollow) is TOLD by Wick at the end | Let the player see it land, and have to choose whether to tell Aldo |
+| quest:soup | Bitter Soup | 7.5 | 9 | Best mid-game story. Opened in play: “There’s a soup for that. My knees won’t do the picking. Would yours?” / “My knees are yours.” Fitch still boasts about it: “I dropped NONE! Well, I dropped one, but it was already on the floor!” | One more person who is wrong about what the soup will do |
 | quest:tatter | Something in the Grain | 7.5 | 9 | "I thought, it's only straw." (story critic 3) | - |
-| quest:cell | The Empty Cell | 8 | 8.5 | The lie to Ilse, and that she knew (story critic 3) | Too much carrying from person to person |
+| quest:cell | The Empty Cell | 8 | 8.5 | “It was knocking.” “You could have knocked.” An ending that turns the whole prophecy round in four words | It ends at a gate that does not open and Dorrit or Bram fetch the key. The player should do the finding |
 
 ### Quests as a whole
 **Theirs:** Same.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| qst:choice | Choices | 2 | 8.5 | clatter or brake (player critic 3) | Hold |
+| qst:choice | Choices | 2 | 8.5 | Every quest ends in a decision with its own replies (read) | Show me once that it was remembered: a line in the journal |
 | qst:after | What changes afterwards | 4 | 9 | Lines, boards, lamp, brake, new scarecrow (partly file) (story critic 3) | - |
 | qst:log | Quest list and notes | 7.5 | 9 | portraits, "Start here", steps struck through (player critic 3) | finished quests sit above open ones |
 | qst:reward | Rewards | 7 | 9 | bow, arrows, 650 XP, wax seal (player critic 3) | Hold |
-| qst:arrow | Arrows and hints | 7 | 6.5 | gold path is lovely when right (player critic 3) | see weak things 2 and 3 |
+| qst:arrow | Arrows and hints | 7 | 8.5 | "About 35 paces north-east", gold arrow, trail, map line | Two jobs in the box at once: the arrow follows the bundle and the quest line looks ignored |
 
 
 ## Items, drops and shops
@@ -416,25 +416,25 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| shop:general | Hask’s Honest Goods | 7.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: star fragment | Stock that changes with the day |
+| shop:general | Hask’s Honest Goods | 7.5 | 8 | Each has one line of what it sells; general store takes anything for less (read) | Smithy and armourer share most ruddle armour |
 | shop:tools | Tooke’s Tools | 6.5 | 9 | keeper's face, big prices, unwanted items greyed (player critic 3) | show the level needed; I bought an axe I could not use |
-| shop:smith | Tuck’s Smithy | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: swords and maces | Stock that changes with the day |
+| shop:smith | Tuck’s Smithy | 7 | 8 | Each has one line of what it sells; general store takes anything for less (read) | Smithy and armourer share most ruddle armour |
 | shop:food | Crumb’s Stall | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
-| shop:clothes | Stitch and Sons (no Sons) | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: strider boots, harrier jerkin | Stock that changes with the day |
-| shop:bows | The Long Shot | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: every bow | Stock that changes with the day |
-| shop:magic | Mote and Candle | 7 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ember motes | Stock that changes with the day |
+| shop:clothes | Stitch and Sons (no Sons) | 6.5 | 8 | Clear trades; a 2,400 coin cape to dream of (read) | The same hide and kiteweave turns up in three of them |
+| shop:bows | The Long Shot | 6.5 | 8 | Clear trades; a 2,400 coin cape to dream of (read) | The same hide and kiteweave turns up in three of them |
+| shop:magic | Mote and Candle | 7 | 8 | Clear trades; a 2,400 coin cape to dream of (read) | The same hide and kiteweave turns up in three of them |
 | shop:veg | Barrow’s Barrow | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
-| shop:cloth | Weft’s Cloth | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: the Drownlands cape | Stock that changes with the day |
+| shop:cloth | Weft’s Cloth | 6.5 | 8 | Clear trades; a 2,400 coin cape to dream of (read) | The same hide and kiteweave turns up in three of them |
 | shop:fish | Low Tide Fish | 6.5 | 9 | keeper's face, big prices, unwanted items greyed (player critic 3) | show the level needed; I bought an axe I could not use |
-| shop:cart | Anything, Once | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
-| shop:armour | Dent and Daughters | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: hush helm and shield | Stock that changes with the day |
-| shop:ship | The Becalmed Ship | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: ship’s biscuit | Stock that changes with the day |
-| shop:pie | Suet’s Pies | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: pie of the day, a different day each time | Stock that changes with the day |
-| shop:flower | Bloom’s Blooms | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: bellmint and lilies | Stock that changes with the day |
-| shop:rope | The Loose End | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: straw | Stock that changes with the day |
-| shop:smoke | Brine’s Smokery | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: smoked cheese | Stock that changes with the day |
-| shop:foundry | Cinder Yard | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: greyvane ore and bar | Stock that changes with the day |
-| shop:bakery | The Second Oven | 6.5 | 8 | Whole names at phone size, keeper’s face and what they buy at the side (u2). Only here: dropped bun | Stock that changes with the day |
+| shop:cart | Anything, Once | 7.5 | 8.5 | "Different every day. Gone by dark" (read) | One thing found nowhere else |
+| shop:armour | Dent and Daughters | 6.5 | 8 | Each has one line of what it sells; general store takes anything for less (read) | Smithy and armourer share most ruddle armour |
+| shop:ship | The Becalmed Ship | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
+| shop:pie | Suet’s Pies | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
+| shop:flower | Bloom’s Blooms | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
+| shop:rope | The Loose End | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
+| shop:smoke | Brine’s Smokery | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
+| shop:foundry | Cinder Yard | 6.5 | 8 | Each has one line of what it sells; general store takes anything for less (read) | Smithy and armourer share most ruddle armour |
+| shop:bakery | The Second Oven | 6.5 | 8 | One special each: "Magda shouts a different day each time you ask." (read). Barrow's Barrow, same screen, was quick and clear in play | A reason to visit twice |
 | shop:gems | The Bright Tray | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 
 ### Bank, bag and money
@@ -444,11 +444,11 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 |---|---|---|---|---|---|
 | itm:bag | Bag of 28 | 7.5 | 9.5 | 28 spaces, count under the map, Tidy, Drop (player critic 3) | Hold |
 | itm:bank | Bank | 6.5 | 9 | 1/5/10/All, Store bag, shelves by kind (player critic 3) | Hold |
-| itm:prices | Prices | 6.5 | 7.5 | buy 28, sell 15, shown on your own items (player critic 3) | see broken 3 |
+| itm:prices | Prices | 6.5 | 8 | Shop price and what you hold on one screen; goods it will not buy are dimmed | Say what it will pay before you tap |
 | itm:rare | Rare drops | 7 | 9 | full purple card for the kite ribbon, and Muddle told me whom to give it to (player critic 3) | Hold |
-| itm:compare | Better or worse arrows on gear | 7 | 8.5 | full table with green and red arrows (p3_w0) (player critic 3) | reach it from the item card and the shop |
-| itm:death | What you lose | 7 | 7 | tools and gear kept (player critic 3) | say so |
-| itm:sinks | Things to spend on | 5.5 | 7.5 | cart of the day, 2,400-coin cape (player critic 3) | Hold |
+| itm:compare | Better or worse arrows on gear | 7 | 8.5 | Compare page: old, new and a green +4 for every number | "Seconds a swing" for a shield is noise; the page is only behind the gear tab |
+| itm:death | What you lose | 7 | 9 | Gear, tools and food kept; a quarter of coins and materials wait 15 minutes | Nothing to add but a map mark |
+| itm:sinks | Things to spend on | 5.5 | 7.5 | Cape at 2,400, a bench with your name, a round for the inn (read) | I had 6,000 coins at level 17 and nothing pulling at them |
 
 
 ## Speech and characters
@@ -460,90 +460,90 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 |---|---|---|---|---|---|
 | npc:odda | Odda Fenn, innkeeper | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:bram | Bram Tuck, smith | 7 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
-| npc:pell | Pell, aged ten | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:sorrel | Mother Sorrel, forager | 7.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:juno | Juno Farthing, traveller with things to sell | 7 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
-| npc:corvin | Corvin Hask, shopkeeper | 7 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
+| npc:pell | Pell, aged ten | 6.5 | 9.5 | “I’ve told four hundred and six! The one with the ladder, the one who cried, or the one who said he’d send me a letter?” / “He hasn’t got anywhere yet. That’s all.” Sixty-two promised letters, in a tin with a lid | One moment of being a pest |
+| npc:sorrel | Mother Sorrel, forager | 7.5 | 8 | “Mind the mint. Sit, if the ground will have you.” Warm and particular. Then “I don’t sleep so well now. I sleep truer.” is a fridge magnet | Replace the two or three wise closers with plants |
+| npc:juno | Juno Farthing, traveller with things to sell | 7 | 7 | Played: “You have got sky on you” is good; “You have not asked it yet. When you do, come back. I have been working on the answer” and “Go the long way. It is shorter than you think” are the stock riddling stranger | Make her a trader: facts, prices, a wrong thing she believes about each road |
+| npc:corvin | Corvin Hask, shopkeeper | 7 | 9 | Played: “Welcome, welcome! Genuine star fragments, fresh from the sky! Don’t touch, they’re drying.” “It’s very GOOD gravel! I sort it by hand!” | Drop the triple “Motes for your spells, twine for your charms, gravel for your dreams” |
 | npc:ilse | Warden Ilse, guard captain | 7 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
-| npc:tamsin | Tamsin Vane, miller | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:tamsin | Tamsin Vane, miller | 5.5 | 8.5 | Played: “I hung every spoon we had from the beams to have something clink. There’s no wind to clink them. So I walk about and headbutt them.” Superb | When excited she blurs with Posy, Twyla and Orla. Keep the shouting-over-a-dead-mill joke in every line |
 | npc:dorrit | Dorrit Slate, quarrywoman | 7.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:wick | Wick Marrow, cloud fisher | 7.5 | 9 | "Shh. They can hear you being impatient." / "Hollis's teeth! He has some!" | One mark printed as words in his herring line |
 | npc:jory | Jory Stook, farmer | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
-| npc:nettie | Nettie Crumb, food seller | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:perrin | Perrin Stitch, tailor | 5.5 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
-| npc:gunnel | Gunnel Tooke, toolseller | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
-| npc:quill | Abacus Quill, banker | 5.5 | 8.5 | "nothing, nothing, nothing, and then a bucket."; "You make a dent. Somebody is slowing you down." | Hold |
-| npc:lumen | Brother Lumen, star-worshipper | 7 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:nettie | Nettie Crumb, food seller | 5.5 | 9 | Played: “You look thin. Everybody looks thin. Eat this.” “No memory, no family, no lunch. I can only fix the one.” | Let her be properly wrong once and cost somebody something |
+| npc:perrin | Perrin Stitch, tailor | 5.5 | 9 | “The tunic is a cry for help. The boots are what answered.” “I have a supplier. An exclusive one. In the... mountains.” | His shouted line “Stripes. With THAT chin.” came round twice in four minutes: more cries |
+| npc:gunnel | Gunnel Tooke, toolseller | 5.5 | 8.5 | Played four times. “Third hook. Not for sale. Lean closer. ...She likes you. She doesn’t do that.” The always-wet tool that turns to point at you | “He opens the drawer a crack. He closes it again” is the house gesture. Correct the stale journal note about the axe |
+| npc:quill | Abacus Quill, banker | 5.5 | 8.5 | “On Thursdays, for about an hour, there are three hundred and seven.” The banker’s “we” is a true voice | Shares the dry uncontracted rhythm of Almira, Ambrose, Ottilie. Give her one vulgar enthusiasm |
+| npc:lumen | Brother Lumen, star-worshipper | 7 | 8.5 | “Mighty tower! Good day to your elbow!” and “Until about four. Then I lie there and I think, what if they are only people, and it hurt?” | Four people “open their mouth and nothing comes out”: take his away |
 | npc:grudge | Hollis Grudge, sick of all this | 7.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
-| npc:fitch | Fitch, Starfallen no. 4,098 | 7.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:posy | Posy Larch, official welcomer | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:aldo | Aldo Finn, ferryman, resting | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
-| npc:mabel | Mabel Fenn, gardener | 5.5 | 8.5 | "Wished you would miss the barley."; "Took first prize. The marrow, I mean."; "It is not a prophecy. It is a tragedy."; "nine of you, on nine roads" | Juno's promised answer must be worth the wait |
-| npc:tobin | Tobin Rusk, bridge inspector | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:winna | Winna Sedge, keeps the chapel | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:kip | Kip, aged eight | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:hettie | Hettie Barrow, vegetable seller | 5.5 | 8 | "A turnip that looks like Hollis! Not for sale, the turnip." Very good. Cabbage joke told twice | One telling |
-| npc:osric | Osric Weft, cloth merchant | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
-| npc:morrow | Morrow Pike, fishmonger | 5.5 | 8 | Good jobs, good secrets. Gunnel is "he" to Tamsin and "She opens the drawer a crack" in Gunnel's own talk | Settle Gunnel; more want, less job |
-| npc:isolde | Isolde Bright, charm seller | 5.5 | 8.5 | "And then the thing you were afraid of sees somebody who's..." Later she speaks whole tidy sentences: "Corvin wept. He wept on MY stall. I've kept the hanky." | Rewrite the later lines as halves |
+| npc:fitch | Fitch, Starfallen no. 4,098 | 7.5 | 9.5 | Played twice: “I walked out, and I fell over the first thing on it. It was Posy’s basket.” “It’s been a really busy year. I’ve found out about soup.” | “About that candle...” is offered before he has mentioned a candle |
+| npc:posy | Posy Larch, official welcomer | 6.5 | 8 | Played three visits: “Mind the puddle! There is no puddle!” and “I have a wave for returning visitors. It is this one, but slower” | Small talk repeats her topic: “a sash, and a basket, and a great deal of standing” then “I have a basket and a sash”. Cut one |
+| npc:aldo | Aldo Finn, ferryman, resting | 5.5 | 8.5 | “You pay one coin. You sit. A duck goes past, walking. After a while he gives you the coin back.” “Smooth crossing, that.” | Two other places in the game give his job to Wick (see Broken) |
+| npc:mabel | Mabel Fenn, gardener | 5.5 | 9 | “Beak. Neck. That’s the wing. That’s the other wing. That’s a mistake.” / “It’s a HEDGE.” | “Nobody’s had the decency” is the same reward as a dozen other people. Let her be furious instead |
+| npc:tobin | Tobin Rusk, bridge inspector | 5.5 | 9 | “The ninth and the thirty-first. At dusk. I put it in the report, and in the morning the page was blank.” Reports as a voice, never broken | Lose “Nobody has ever asked me that” |
+| npc:winna | Winna Sedge, keeps the chapel | 5.5 | 8.5 | “They put a roof over a stone that somebody had been THAT angry with.” All thirty-one hymns end with the door | “Both can be true” is a therapy-poster line |
+| npc:kip | Kip, aged eight | 5.5 | 8.5 | “Somebody’s put a CHAIR down there. In the dark. Facing the water, only there’s no water.” “It’s nearly supper. It’s always nearly supper.” | A few more wrong facts of his own |
+| npc:hettie | Hettie Barrow, vegetable seller | 5.5 | 9 | Played twice: “CARROTS! Oh, it’s you. Carrots.” “You say ‘yes please’ and hand it over. It’s like robbing a duck.” | “You know Fitch steals from you” is on offer to a player who has met neither |
+| npc:osric | Osric Weft, cloth merchant | 5.5 | 8.5 | “I cut a whole sail once. I put it back on the shelf and it’s the same size.” A tax-dodging coat and a real chill | Exclaimer cluster: give him a salesman’s sums |
+| npc:morrow | Morrow Pike, fishmonger | 5.5 | 8.5 | “I sell fish in a town with no water. Every day I wake up and it’s a miracle and a disgrace.” and the skate he tells his day to | One lie to a customer that we catch |
+| npc:isolde | Isolde Bright, charm seller | 5.5 | 8.5 | Played: “Look with your eyes. Then look with your purse”, then sentences she cannot finish: “It’s more that you stand up straighter. And then the thing you were afraid of sees somebody who’s...” | On screen the unfinished sentences read as cut-off text unless a second one follows quickly. Let somebody finish one for her, wrongly |
 | npc:nock | Tamar Nock, bowyer | 5.5 | 9 | "So I pay a boy. To stand up on the range. And say he's me." (sb_21). Knowable with the name hidden | A payoff on the wall |
-| npc:sable | Sable Wickham, candle witch | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
+| npc:sable | Sable Wickham, candle witch | 5.5 | 7.5 | “That’s the fat one by the till. He’s bitter. He was meant to be a birthday.” | Between jokes she is one more dry, clipped, uncontracted adult. Give her a habit of speech of her own (she answers the candle, not you) |
 | npc:reed | Constable Reed, of the Watch | 5.5 | 9 | "Paperwork with legs on."; "Gravedigger's boy, me. In a town that sends its dead up on KITES." | Muddle asks after Tilda; no reply lets me say I know her |
-| npc:muddle | Constable Muddle, of the Watch | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
-| npc:ada | Ada Penn, has errands | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
+| npc:muddle | Constable Muddle, of the Watch | 5.5 | 9 | Played: “Halt! Who goes... sorry. Halt is a strong word.” “I’ve got it in my helmet. I wear the helmet very carefully.” | The factual slip at her best moment (Wick called “the ferryman”) |
+| npc:ada | Ada Penn, has errands | 5.5 | 8.5 | “I’ve got a HINGE! That’s a fifth of a door! Nobody else in my house has got a fifth of a door!” | Lists could run out of breath more often mid-speech |
 | npc:garrick | Garrick Moss, between jobs | 5.5 | 9 | "...Is there pudding?"; "Best breakfast I've ever had." | Hold |
-| npc:lettie | Lettie Crane, washes everything | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:barnaby | Old Barnaby, remembers it differently | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
-| npc:col | Col Harrow, field hand | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
-| npc:bess | Bess Tiller, field hand | 5.5 | 8 | One clear trick each (Ada's lists, Col's three words) | A second thing each |
-| npc:ferrow | Doctor Ferrow, studies the falling | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
-| npc:almira | Almira Stand, Keeper of the Weather | 6.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:lettie | Lettie Crane, washes everything | 5.5 | 9.5 | Played twice: “Hollis: lily petals. Dobbs: birdseed. Almira: a tiny umbrella. TINY.” “And I’m saying NOTHING about Perpetua Vale’s seven good dresses.” What she leaks really spreads | Maudie has done the noon gust for thirty-eight years; Lettie says fifty. Make it a running quarrel or correct it |
+| npc:barnaby | Old Barnaby, remembers it differently | 5.5 | 9 | “The hills were higher, and you had to walk down them both ways.” “A coin was a BREAD! You couldn’t get change! You had to eat it!” | Nothing backwards should ever be neat; two of his closers are |
+| npc:col | Col Harrow, field hand | 5.5 | 8.5 | “Seven grains. They’ve got faces. Look. That one’s Jory.” | “Does Bess know you like her?” can be asked of the shyest boy in the game on first meeting |
+| npc:bess | Bess Tiller, field hand | 5.5 | 8.5 | “Three sacks and Col. He’d fallen asleep on them.” / “He said ‘thank you, barley’ and turned over.” | A subject on which she is not capable |
+| npc:ferrow | Doctor Ferrow, studies the falling | 5.5 | 8.5 | Played: “One: you fall from very high. Two: you arrive as if from a stool. Three: something takes the rest of it, and I want to know where it PUTS it.” “I dropped a cobbler’s anvil. It was not tough afterwards.” | A wrong theory held to in the teeth of proof |
+| npc:almira | Almira Stand, Keeper of the Weather | 6.5 | 8.5 | Played: “We record its absence. Hourly.” “eighty-seven thousand times” (the sum is right for ten years) “We MADE the weather. Please do not touch the weather.” | Then: “If one stops writing it down, one is agreeing with it.” Cut the maxim after the joke |
 | npc:fallow | Tibb Fallow, Clerk of Fog | 4.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:maudie | Maudie Gust, Clerk of Gusts | 7 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
 | npc:cuthbert | Cuthbert Moll, Clerk of Drizzle | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
 | npc:ottilie | Ottilie Spine, librarian | 5.5 | 9 | "eleven words for damp"; "Every one of them ends in the middle of a sentence."; "You are taking up a moment."; "One does not reheat." | Give Ottilie and Almira one habit of speech each that the other could not use |
-| npc:basil | Basil Knapp, keeper of fallen things | 5.5 | 8 | Strong first jokes; Juno is close to the riddling stranger the brief bans (story critic 3) | Give Juno one plain, petty want |
-| npc:hilda | Dame Hilda Dent, armourer | 5.5 | 7.5 | Confesses she has no daughters; as a friend, says "MARVELLOUS! All three!" and confesses again, "nineteen years ago" for nine | One confession |
-| npc:ambrose | Ambrose Tick, clockmaker | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:magda | Magda Suet, pie seller | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
-| npc:fenwick | Fenwick Bloom, flower seller | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| npc:decimal | Decimal Quill, banker, the smaller branch | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:brisk | Sergeant Brisk, of the Wall Watch | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| npc:dobbs | Constable Dobbs, of the Watch | 5.5 | 7 | Same question twice in one list (sb_62); then he says "(happy)" aloud (sb_63) | Both fixed he is an 8.5: "I ate it at attention" is lovely |
-| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
+| npc:basil | Basil Knapp, keeper of fallen things | 5.5 | 9.5 | “it knocks back... I did three and it did three, and then I did four and it stopped, and I have felt dreadful ever since.” One long comma-run, unmistakable | Nothing in the voice. Lift “We have ninety-one spoons” into a thing the player can add to |
+| npc:hilda | Dame Hilda Dent, armourer | 5.5 | 8.5 | “Their... yes. Well. There’s... Greaves. And... Pauline.” | “Nobody ever put it like that” twice in one person |
+| npc:ambrose | Ambrose Tick, clockmaker | 5.5 | 8 | “You are eleven minutes late. We had no appointment.” “It is currently last Thursday. The soup was better.” | “It is a kindness with springs in it” is a greetings card. Same rhythm as Quill and Ottilie |
+| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8.5 | “Dropped anchor, told a joke, went to bed! Woke up and there was a man underneath selling FL...” and never dares tell the joke again | “A story” boasts could contradict each other more openly |
+| npc:magda | Magda Suet, pie seller | 5.5 | 8 | “PIES! ...There’s no regret in them!” and “I’m a LID WOMAN” are star turns | She does not know what is in the pies, then says “The blackberry! She thinks it’s chicken!” Pick one |
+| npc:fenwick | Fenwick Bloom, flower seller | 5.5 | 8.5 | “I NEVER said Hollis! I said PLUNGER! Oh, he’ll have me for mulch!” “The enemy one has a wasp.” | Gossip that turns out false and hurts somebody |
+| npc:decimal | Decimal Quill, banker, the smaller branch | 5.5 | 8.5 | “NO! Absolutely not. We are one bank. She has had 61 today and I have had four.” | The robber’s account has three different sizes (speech 17 coins, journal nine, book “every month”) |
+| npc:brisk | Sergeant Brisk, of the Wall Watch | 5.5 | 8.5 | “Business or pleasure? Trick question. It is barley. It is ALWAYS barley.” “Chins UP! Spears UP! Trousers UP!” | More orders that go unobeyed in front of us |
+| npc:dobbs | Constable Dobbs, of the Watch | 5.5 | 8 | “I’m guarding the vane. It hasn’t tried anything.” “I say ‘evening’. It doesn’t say anything. I say ‘that’s fair’.” | Very close to Plod and Garrick, contented slow men. One ambition would separate him |
+| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 8 | “That hedge used to be a swan. We disagreed. It’s a hedge now.” | Quiet-wise cluster with Dov, Ivo and Una. “That’s the trouble with it” closers |
 | npc:perpetua | Lady Perpetua Vale, takes the air | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
-| npc:oswin | Oswin Tape, measures things | 5.5 | 8.5 | All distinct, all funny, all have a wound (story critic 3) | They hand the wound over at first meeting |
-| npc:brannagh | Salt Brannagh, harbourmaster | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| npc:twyla | Twyla Knot, rope seller | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
-| npc:ned | Ned Brine, smokes fish | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
-| npc:maggs | Cinder Maggs, runs the foundry | 5.5 | 7.5 | Magda's 87 sentences hold 113 words in capitals. Ned's *cough* is typed, not a voice | A reason to be loud, and one quiet scene each |
-| npc:willa | Willa Madder, dyer | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
+| npc:oswin | Oswin Tape, measures things | 5.5 | 8.5 | “It is one street too big! There is a street in it that is not any of the streets!” “You have been a tremendous four and a half.” | More wrong measuring; he is always right |
+| npc:brannagh | Salt Brannagh, harbourmaster | 5.5 | 8.5 | “Two foot four of NOTHING, this morning! It was two foot one last week! It’s coming IN, whatever it is!” | “It’s not a promise. It’s just the only thing they know how to do” is written, not said |
+| npc:twyla | Twyla Knot, rope seller | 5.5 | 8 | “It’s all the same thing, at different levels of confidence.” “I woke up on the Still Night with rope burns, and there they were. I don’t KNOW those knots.” | “You can’t cut a ladder that nobody’s climbed yet” means nothing when you look at it |
+| npc:ned | Ned Brine, smokes fish | 5.5 | 8.5 | “Smoked my own hat on Tuesday. Sold it by noon.” and the fence plank with a kipper left in payment | Hollis finding out |
+| npc:maggs | Cinder Maggs, runs the foundry | 5.5 | 8.5 | “Mind the grey patch. That was Bram’s apprentice’s sandwich.” “Morning, lump.” | Exclaimer cluster; let the lump make her quiet sooner |
+| npc:willa | Willa Madder, dyer | 5.5 | 8 | “One thimbleful. The old sky. I open it at Still Supper, count to three, and shut it.” A wonderful object | Her everyday lines are ordinary dye jokes. Bring the ironed sky forward |
 | npc:tansy | Big Tansy, keeps the Dry Dock | 5.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
-| npc:dov | Dov Hawser, docker | 5.5 | 7.5 | Each un-tells or changes a secret; list in weakest no. 1 | Same fix |
+| npc:dov | Dov Hawser, docker | 5.5 | 7.5 | “It’s never the same end that’s heavy” is right. Then “Everybody does the lifting and nobody practises the putting down” and “Now I’m carrying a question” | He is the author’s fortune cookie. Halve the wisdom; talk about boxes |
 | npc:nan | Nan Tarry, mends nets | 7 | 10 | "They've gone to such a lot of trouble. How could I tell them? It'd break their hearts." (story critic 3) | - |
-| npc:sizzle | Osbert Sizzle, fries things | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
+| npc:sizzle | Osbert Sizzle, fries things | 5.5 | 9 | “I fried a letter once. It was from my mother. It was lovely, both ways.” Said in a whisper next to a hot pan | Whisper marked on screen, not only in the words |
 | npc:minnow | Minnow, aged nine, dock pirate | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
-| npc:plod | Hob Plod, stablehand | 5.5 | 7 | "He was called Admiral" and "He'll be busy. It's the quarter end." Later the horse is "she" and has never written | One horse |
+| npc:plod | Hob Plod, stablehand | 5.5 | 9 | “Just the one. He gave notice.” “He was going to see what it was.” | Nothing much: a line for after the last quest that is not calm |
 | npc:una | Una Crust, baker | 5.5 | 9.5 | Could name each blind. "Eleven doors." / "You said twelve." / "I said eleven." (story critic 3) | Fix Ilse's order slip |
 | npc:stint | Crispin Stint, collects | - | 9 | “I had a pleasant childhood. I have simply never liked anybody.” (story critic 3) | - |
-| npc:ivo | Ivo Loft, kite maker | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
+| npc:ivo | Ivo Loft, kite maker | 5.5 | 8 | “Forty-one people... And then there wasn’t a wind. So I said, bring them to me.” The best grave idea in the game | “I’m basically in the sighing trade” undersells him. More trade talk, fewer sighs |
 | npc:thimble | Granny Thimble, owns the chickens | 5.5 | 9 | "You want a sad story, and then a biscuit. I had a pleasant childhood." (story critic 3) | Maudie's years of service disagree |
-| npc:wilmot | Wilmot Harrowgate, farmer | 5.5 | 8 | Ivo: "We'll look like CRUMBS!" Brisk's second sentence: "Please." Sizzle: "Oh, she knew me!" | Sizzle, Brisk, Hilda, Magda and Basil must stop sharing one shout |
-| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:maud | Councillor Maud, of the council | 5.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| npc:wilmot | Wilmot Harrowgate, farmer | 5.5 | 8.5 | “Get orf my... oh. You’re ON the path. Well. Carry on. I had a whole speech.” “Every morning it’s gone over again. Toward that Cradle. It’s pulled the stake OUT.” | He never gets to give the speech. Let us trespass and hear it |
+| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 9 | Played: “It’s a WELCOME CENTRE. With bars, for the... for the ivy.” “It’s a welcoming spear. You should’ve seen it before the ribbon.” | His account of the missed Una clashes with hers |
+| cnpc:maud | Councillor Maud, of the council | 5.5 | 9 | Played: “It could be you! Statistically it is not.” / “Yes. No. There is some admin at the end.” The best bureaucratic dread in the game | A slip that gets a player hurt |
 | cnpc:pim | Quartermaster Pim, hands out trousers | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
-| cnpc:ash | Trainer Ash, trees and fish | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:marl | Trainer Marl, cooking | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:ash | Trainer Ash, trees and fish | 5 | 7.5 | “I trust that pine.” Good. The rest is a wise forester with trees that hold their breath | A failing. She could be bad at the thing she teaches second |
+| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 8.5 | Played: “Not ONE’s come back for a sharpen. Either they’re the best swords ever made or... pass me that bucket.” | One more like that |
+| cnpc:marl | Trainer Marl, cooking | 5 | 8.5 | “One week. The other cook had a cold.” / “He’s still got it.” | A dish that is bad |
 | cnpc:brock | Trainer Brock, fighting | 7.5 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
 | cnpc:tibb | Clerk Tibb, vault clerk | 4 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
 | cnpc:wren | Mage Wren, grew the walls, folds the birds | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
-| cnpc:new1 | Dob, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:new2 | Una, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:new3 | Osk, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:new4 | Tansel, newcomer | 6.5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
-| cnpc:new5 | Birdie, newcomer | 5 | 8.5 | Dob: "It turns out it's a guard." Marl: "The other cook had a cold." (story critic 3) | The stitched task line spoils every hello |
+| cnpc:new1 | Dob, newcomer | 5 | 7.5 | Dob: “I’ve been hitting this tree for an hour. It turns out it’s a guard.” | Two topics and a one-note joke. A third that ties to “mind your fingers” |
+| cnpc:new2 | Una, newcomer | 5 | 8 | Una, played: “It’s got a crease in it, like it’s been somebody else’s. I don’t mind. It’s been worn in.” Pays off across the map | She should get to hear what the baker said (“It was only ever a lend”) |
+| cnpc:new3 | Osk, newcomer | 5 | 8.5 | Osk: “I say ‘Little No’ and ALL of them look, but he looks the NICEST.” “You could just stand at the side.” | Let him turn up later on the mainland, or not |
+| cnpc:new4 | Tansel, newcomer | 6.5 | 8.5 | Tansel: “There’s thirty cottages. There’s eleven of us. They’re all made up, with the bed turned down.” | Nothing on a second visit |
+| cnpc:new5 | Birdie, newcomer | 5 | 8.5 | Birdie, played: “I said ‘hello’, and she said ‘not yet’. And I blinked, and it was a bush.” | A change after the player finds the hand-sized gap themselves |
 | cnpc:new6 | Old Mossop, never left | 7 | 9 | "I knew by the Thursday." "We've had nine Unas." (story critic 3) | - |
 
 ### Talking as a whole
@@ -551,17 +551,17 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| say:replies | What you can say | 3 | 8.5 | Four tempers of reply, often funny ("Return to sender." / "Oh dear. Yes. With claws.") (story critic 3) | I never felt a cost for a blunt one in play (the file has cold greetings for repeat offenders); show one sooner |
-| say:repeat | Hearing it again | 3 | 7.5 | "How are things?" gives one flat line; "You were saying..." is an odd label for "ask again" (story critic 3) | Rename it; stop small talk repeating a topic's joke (Brock) |
+| say:replies | What you can say | 3 | 7.5 | Three or four replies, each with its own answer, a visible “liked that”. But on FIRST meeting you may ask Almira “What did you sign, the day before?”, Fallow “You have a brother?”, Fitch “About that candle...”, Isolde “Is Corvin’s glass real, then?”, before anybody has raised it | Lock every such question behind the line that raises it. Offer what the last speech made you wonder |
+| say:repeat | Hearing it again | 3 | 8.5 | 23 conversations, seven return visits: every second greeting was new, asked topics go to “Remind me of something”. By the fourth visit Gunnel’s first greeting was back word for word | Never the opening greeting again; a third set that knows you |
 | say:notice | Noticing you | 3 | 9 | Quests and choices noticed in play (deaths, hats and skills in the file); Tamsin, Bram, Jory, Ilse and Fitch all had new openings and topics (story critic 3) | Fix the two choice slips below |
 | say:gossip | Gossip | 4 | 9 | Everybody has a view of two or three others, and they disagree (Clerk Tibb and Tibb Fallow each say the other is the copy) (story critic 3) | More gossip that is wrong |
 | say:each | People talking to each other | 1 | 9 | "I'm waving in a FURY." (file) "I can tie a knot that's never been undone." / "Where is it?" / "...I'm wearing it." (story critic 3) | More that changes after quests; most of it is timeless |
-| say:mob | Creatures making themselves heard | 3 | 8 | "The last hinge says, quite clearly, 'sorry'." "Night-night," says the straw (story critic 3) | Not judged for common beasts |
-| say:face | Portrait while talking | 6 | 8.5 | Clear portrait, short boxes, big reply buttons (s3_7, s3_8) (story critic 3) | - |
-| say:box | Talk box | 6 | 8.5 | Clear portrait, short boxes, big reply buttons (s3_7, s3_8) (story critic 3) | - |
+| say:mob | Creatures making themselves heard | 3 | 7 | Good written tells (“pours itself into your shadow”, “paws the ground”) and looks (“The feather has a story. You are not going to hear it.”). They have noises but nothing to say, and the foreman of the rats is only reported | One wordless habit each that you can see: rats filing, hogs grumbling |
+| say:face | Portrait while talking | 6 | 8.5 | Portraits seen for Posy, Lettie, Isolde, Stint: each clearly that person, mood in brow and mouth | The strongest feelings (scared, quiet) need a bigger change of face, not just a nudge |
+| say:box | Talk box | 6 | 9 | Name, trade, face and three lines on one side, replies on the other, the two people still in view | “Tap to finish” / “Tap to go on” is fine; the reply pile covers the person talked to at six choices |
 | say:turn | Turning to face you, gestures | 6 | 9 | Everybody turned to face me, camera moves in, listener glows | Hold |
 | say:leave | Leaving | 7.5 | 9 | Goodbye is always there (story critic 3) | - |
-| say:near | Remarks as you pass | 5 | 7.5 | Single street cries come round fast: "It twinkles for YOU." five times in one round of the town (game sped up) (story critic 3) | Three or four more cries each for Isolde, Posy, Ivo, Sable, Odda |
+| say:near | Remarks as you pass | 5 | 9 | Four minutes of town time gave about 120 shouts across the city: “It was bigger then.” “Trousers UP!” “My sister has six clerks. I have a plant.” “That bench is overdue.” Overheard pairs are the best jokes in the game | Two from Perrin, Isolde and Tansy came round twice. Longer lists for the loud ones |
 
 
 ## Lore and secrets
@@ -571,34 +571,34 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| sign:sign_high | signpost: high | 7 | 7 | 1 page. “HIGH TOWN. Please wipe your feet, your boots, and any opinions about the...” | Changes after the quest it belongs to |
-| sign:sign_south2 | signpost: south2 | 7 | 7 | 1 page. “SOUTHBANK. Harbour, ropes, fish. If you smell burning, that is Osbert. If you...” | Changes after the quest it belongs to |
-| sign:sign_west | signpost: west | 7 | 7 | 1 page. “THE WEST END. The cobbles stop here. So did the council.” | Changes after the quest it belongs to |
-| sign:sign_downs | signpost: downs | 7 | 7 | 1 page. “THE DOWNS. Good stone, big sky. The green boulders are not boulders.” | Changes after the quest it belongs to |
-| sign:sign_heath | signpost: heath | 7 | 7 | 1 page. “THE HEATH. Old weather station, closed for repairs. The repairs were also...” | Changes after the quest it belongs to |
-| sign:board2 | board2 | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:board3 | board3 | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:vane | vane | 7 | 7.5 | Same words on all three looks (story critic 3) | Change the board after quests |
-| sign:ex_boot | museum: boot | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:ex_spoon | museum: spoon | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:ex_hat | museum: hat | 7.5 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:ex_cup | museum: cup | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:ex_empty | museum: empty | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:forecast | forecast | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:unfinished | unfinished | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:station | station | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:sign_town | signpost: town | 7 | 7 | 1 page. “STILLWIND. Population: enough. Wind: none. Questions about the wind: also none.” | Changes after the quest it belongs to |
-| sign:sign_woods | signpost: woods | 7 | 7 | 1 page. “THE WHISPER WOODS. Deeper trees need better axes. Deeper shadows need arrows.” | Changes after the quest it belongs to |
-| sign:sign_quarry | signpost: quarry | 7 | 7 | 1 page. “QUARRY. Orange is ruddle, amber is kitestone, blue is greyvane. If a rock looks...” | Changes after the quest it belongs to |
-| sign:sign_cliff | signpost: cliff | 7 | 7 | 1 page. “CLOUD’S EDGE. Fishing permitted. Falling not permitted. Someone has scratched...” | Changes after the quest it belongs to |
-| sign:sign_meadow | signpost: meadow | 7 | 7 | 1 page. “SORREL’S MEADOW. Not everything with leaves is lunch.” | Changes after the quest it belongs to |
-| sign:sign_field | signpost: field | 7 | 7 | 1 page. “BARLEY FIELDS. Beware of the crop.” | Changes after the quest it belongs to |
-| sign:sign_south | signpost: south | 7 | 7 | 1 page. “SOUTH: The Water Gate, the Drownlands, and wet socks.” | Changes after the quest it belongs to |
-| sign:board | board | 7 | 7.5 | Same words on all three looks (story critic 3) | Change the board after quests |
-| sign:grave1 | grave1 | 7 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:grave2 | grave2 | 8 | 8.5 | "The keeper of the time regrets drinking it." | Hold |
-| sign:sign_sink | signpost: sink | 7 | 7 | 1 page. “SINKHOLE. Where the river went. Climb down at your own risk, and up at...” | Changes after the quest it belongs to |
-| sign:crater | crater | 8 | 8 | 1 page. “A shallow crater, long grown over. In the middle, one perfect bootprint,...” | A second hand has added something |
+| sign:sign_high | signpost: high | 7 | 8.5 | “Please wipe your feet, your boots, and any opinions about the weather.” Stint pins a card to it later, long press only | Broken 1 |
+| sign:sign_south2 | signpost: south2 | 7 | 9 | “If you smell burning, that is Osbert. If you do not, worry about Osbert.” | It never changes, whatever you do |
+| sign:sign_west | signpost: west | 7 | 9 | “The cobbles stop here. So did the council.” | One later change of its own, once its story has moved |
+| sign:sign_downs | signpost: downs | 7 | 8 | “The green boulders are not boulders.” Dorrit adds to it after her quest, long press only | Broken 1 |
+| sign:sign_heath | signpost: heath | 7 | 8.5 | “Closed for repairs. The repairs were also closed.” | Easy joke; a date on it would chill |
+| sign:board2 | board2 | 7 | 8 | “Anybody who finds the wind is to return it to the Weather House, unopened.” The second set and the NEW notes need a long press | Broken 1; and “Owner weeping” is a gag-book line |
+| sign:board3 | board3 | 7.5 | 8.5 | “ROPE. ROPE. ROPE. That is the whole notice. It has been tied on.” The Gerald notices, in one hand, answered at last: “There is herring now. N.”, which a plain tap never shows | Broken 1. With that mended this is a 9.5 |
+| sign:vane | vane | 7 | 8.5 | “Two hundred clerks paid for this... One is spelt wrong, and knows it.” The chalk “MILL WENT ROUND. YOUR TURN.” is hidden behind a long press | Broken 1 |
+| sign:ex_boot | museum: boot | 7.5 | 9.5 | “The right boot has written to us, but will not visit.” There is a letter from it on the desk | One later change of its own, once its story has moved |
+| sign:ex_spoon | museum: spoon | 7 | 9 | “Spoon, ninety-one of. We do not know. We have stopped asking.” | Let the count go up when you bring one |
+| sign:ex_hat | museum: hat | 7.5 | 9 | “Fell first. Its owner arrived a day later and denied everything.” | One later change of its own, once its story has moved |
+| sign:ex_cup | museum: cup | 8 | 9 | “Landed full. The tea was still warm. The keeper of the time regrets drinking it.” | One later change of its own, once its story has moved |
+| sign:ex_empty | museum: empty | 8 | 9.5 | Read in play: “Shut, polished, and empty. DO NOT OPEN.” There is a smudge on the INSIDE | One later change of its own, once its story has moved |
+| sign:forecast | forecast | 8 | 9 | “Still.” “Still.” “Still.” Then one line crossed out hard: “Listening?” | One later change of its own, once its story has moved |
+| sign:unfinished | unfinished | 8 | 9 | Read in play: “...and on that day the council voted to” | One later change of its own, once its story has moved |
+| sign:station | station | 8 | 9 | “Wind did not stop. Wind was STOPPED. Going up to the Cradle to ask.” / There is no Day 10 | One later change of its own, once its story has moved |
+| sign:sign_town | signpost: town | 7 | 8 | “Population: enough. Wind: none. Questions about the wind: also none.” After two quests a tap still shows only that; “and one more. There was herring.” needs a long press | Broken 1; and keep the older chalk line when the newer one is added |
+| sign:sign_woods | signpost: woods | 7 | 7.5 | “Deeper trees need better axes. Deeper shadows need arrows.” A tip in a balanced pair | A named person’s warning |
+| sign:sign_quarry | signpost: quarry | 7 | 8 | “If a rock looks YOU over, leave.” after a colour key | Say which colour the watching rock is |
+| sign:sign_cliff | signpost: cliff | 7 | 8.5 | “Falling not permitted. Someone has scratched out ‘not’.” Then the children’s “WE DID SINGING HERE.”, long press only | Broken 1 |
+| sign:sign_meadow | signpost: meadow | 7 | 8 | “Not everything with leaves is lunch.” later “The nettle is. Ask me how I know.”, long press only | Broken 1 |
+| sign:sign_field | signpost: field | 7 | 8.5 | “Beware of the crop.” then “The new one is nice. Say good evening.”, long press only | Broken 1 |
+| sign:sign_south | signpost: south | 7 | 7.5 | “The Water Gate, the Drownlands, and wet socks.” After the last quest a small shut door is scratched on it | Broken 1; the first version is plain |
+| sign:board | board | 7 | 7.5 | Read three times by tapping: the same three notices every time. The good ones (“I have measured. Constable Reed.” “It would be if you left.”) and every NEW notice only show with a long press and “Look” | Make the ordinary tap show them (see Broken 1) |
+| sign:grave1 | grave1 | 7 | 9.5 | Found and read: “Here lies number 311. He saved a cat.” Fresh flowers, and nobody on the sign says who from | A tree hides you and the stone at the default camera |
+| sign:grave2 | grave2 | 8 | 9 | “Number 1. We are sorry.” The rest has been chiselled away | One later change of its own, once its story has moved |
+| sign:sign_sink | signpost: sink | 7 | 8.5 | Read in play: “Climb down at your own risk, and up at everyone’s relief.” | Chalk line later is better than the sign: “RIVER HAS NOT.” |
+| sign:crater | crater | 8 | 9 | “One perfect bootprint, pointing up.” A whole mystery in one line | One later change of its own, once its story has moved |
 
 ### The deep story
 **Theirs:** You piece it together from people who disagree, and the wiki has arguments about it.
@@ -606,15 +606,15 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | lore:history | History you can uncover | 4 | 9 | People, books, stones and scratches disagree in useful ways (story critic 3) | - |
-| lore:prophecy | The prophecy | 5 | 8.5 | At least six readings, Almira's best ("The WIND falls") (story critic 3) | The scrap itself is the plainest idea in the game |
+| lore:prophecy | The prophecy | 5 | 9 | A torn page, five readings that fit and quarrel (tide, straw, wind, admin, “who falls”) | Hollis explains it aloud: “That’s not a prophecy. That’s EVERYBODY.” Take the explanation out |
 | lore:fallen | How people feel about the Fallen | 5 | 9.5 | Drop, jetsam, overboard, lantern, evidence, dues (story critic 3) | - |
 | lore:books | Real books and letters | 3 | 9.5 | "Notice of Return... Across it, in flour, with a finger: NO." (story critic 3) | - |
-| lore:journal | Somewhere to keep what you learn | 1 | 8 | Puts rival answers side by side (s3_31); 116 of 242 notes by the end (story critic 3) | Some notes solve things for you |
-| lore:region | The other three regions | 4 | 8.5 | The chair facing the water; "Am I late?" (story critic 3) | A few plain facts about trade and food |
+| lore:journal | Somewhere to keep what you learn | 1 | 8.5 | 243 short notes, each with a source and in the hero’s own dry voice; sources contradict on purpose | At least four notes disagree with the speech. It opened on an empty page, “0 of 37”, while four other tabs had red dots |
+| lore:region | The other three regions | 4 | 8.5 | Glasslands “everything breaks, bring socks”; Emberlands “fall on fire. Very hard to catalogue” | Gossip only: put one object from each in a shop |
 | lore:secret | Secrets nobody points to | 4 | 9 | Hand in the wall, Warehouse Two, the warm bench at night (story critic 3) | Some reward nothing but a mood |
 | lore:daily | Daily life: food, feast days, burial, games, swearing | 4 | 9 | Bread is broken, never cut; the dead wait for a wind to fly on (story critic 3) | - |
 | lore:proof | Things in the world that prove the stories | 5 | 9 | Boots nailed to posts, a scrape where somebody knelt at the grate, the chair down the river hole (story critic 3) | - |
-| lore:examine | Examine lines on things | 4 | 8.5 | "ONE (1) SENSE OF PURPOSE. OUT OF STOCK." (story critic 3) | Far too many objects with feelings |
+| lore:examine | Examine lines on things | 4 | 9 | “Down by the step there is a door as high as your ankle. It has a knocker. It has a letterbox.” The second look is different, and the third | Rhythm: about one second look in thirteen is “You do X. It does Y.” |
 
 
 ## The world
@@ -1112,14 +1112,14 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | life:day | Day and night | 8 | 9.5 | r3_w_dusk, n1 (art critic 3) | Hold |
-| life:star | Falling sparks | 7.5 | 7.5 | Now and then something falls and people deny it. | Fine |
-| life:cart | The travelling seller | 7.5 | 8.5 | Bright wagon and spread of goods (ac_q_juno) | The goods blanket is cut through by grass |
-| life:events | Small events | 4 | 8.5 | (file) "One sock. I've washed it... to be sure." (story critic 3) | - |
+| life:star | Falling sparks | 7.5 | 9 | Set off by command and seen: a lit spark lands in the archery stall and a passer-by says “Quick, before somebody writes it down.” | More than six comments, some from named people |
+| life:cart | The travelling seller | 7.5 | 7.5 | Juno’s cart is repacked every morning and she says so (“I sell anything, once”) | A travelling seller who never travels. Move her pitch, and let people talk about where she was |
+| life:events | Small events | 4 | 8.5 | One happened to me unprompted: “You hear one small ‘ting’. There is a bell by your foot”, Aldo’s. The cheese: “It is not going downhill. There is no hill.” | An event with a loser in it |
 | life:animals | Hens, cats, sheep | 6.5 | 9 | cats, hens, sheep in most frames (art critic 3) | an animal in the stables |
 | life:walk | People walking about | 7 | 9 | people change pose and place, r3_x_town0-3 (art critic 3) | Hold |
-| life:empty | Empty or pointless space | 6 | 8.5 | r3_d4_b/g, r3_d2_h (art critic 3) | dress the far rims |
+| life:empty | Empty or pointless space | 6 | 8 | Three ordinary spots seen (south fields, east cliff, west cliff): grass, a creature, logs, always a path or an edge in view; nothing dead, nothing to say either | One small unexplained thing per empty stretch of the south and east |
 | life:landmark | Finding your way without the map | 7.5 | 9.5 | vane, horn, mills, kite mast all readable (art critic 3) | Hold |
-| life:map | Two maps joined for good | 7 | 7 | No way back to the Cradle (decided). | Fine |
+| life:map | Two maps joined for good | 7 | 6.5 | Judged as the join between the Cradle and the mainland: the pedestal goes one way, and nothing in play takes you back to Hobb, Una or the gap. Lore covers it (“the only ways in”) but the best comic cast is thrown away at the start | A way to send something back: a letter by the straw cart to Una, Osk or Hobb |
 
 
 ## Graphics
@@ -1242,35 +1242,35 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ui:title | Title | 8 | 8.5 | handsome, own style (player critic 3) | returning guest gets the smallest button |
+| ui:title | Title | 8 | 8.5 | Handsome logo and a living valley behind | "Log in" is the brightest button for somebody who has no account yet; make play the big one |
 | ui:login | Log in and account | 7 | 9.5 | r3_title (art critic 3) | Hold |
 | ui:maker | Arrivals book | 7 | 9 | live figure, "Surprise me", good names (player critic 3) | empty squares look unfinished |
-| ui:quest | Quest box | 5 | 8 | says exactly what to do (player critic 3) | gold arrow is drawn over its words (p3_h0, i0) |
-| ui:tabs | Tab buttons | 7.5 | 8.5 | eight big buttons (player critic 3) | column hides what the arrow points at |
+| ui:quest | Quest box | 5 | 8.5 | Step, count, hint and progress bar in one small box | Trim the hint once done |
+| ui:tabs | Tab buttons | 7.5 | 8.5 | Eight big pictures, unlocked one by one, red dots for news | No words anywhere on them |
 | ui:bag | Bag | 7.5 | 9 | big, clear, one tap (player critic 3) | Hold |
 | ui:gear | Worn things | 7.5 | 9 | live figure and totals (player critic 3) | scales button has no label |
 | ui:skills | Skills | 7.5 | 9 | big, clear, one tap (player critic 3) | Hold |
 | ui:style | Fighting styles | 7 | 9 | big, clear, one tap (player critic 3) | Hold |
 | ui:spells | Spells | 7 | 9 | big, clear, one tap (player critic 3) | Hold |
-| ui:quests | Quests | 7.5 | 8.5 | four parts in one place (player critic 3) | Hold |
+| ui:quests | Quests | 7.5 | 8.5 | Faces, places, "Start here", four sub-pages with counts | Three and a half rows visible; list feels cramped |
 | ui:finds | Book of Finds | 7.5 | 9 | 135 things as shadows (player critic 3) | Hold |
 | ui:shop | Shop | 6 | 9 | above (player critic 3) | Hold |
 | ui:bank | Bank | 6.5 | 9 | above (player critic 3) | Hold |
-| ui:make | Making | 6.5 | 8 | clear (player critic 3) | covers the quest box and half your work |
-| ui:map | Drawn map | 6 | 8.5 | near and whole land, tap to walk (player critic 3) | Old Town is a pile of icons on the big view |
+| ui:make | Making | 6.5 | 8 | Needs, XP, red for missing | In a tall list only five things fit; hide what you cannot make |
+| ui:map | Drawn map | 6 | 8.5 | Shop pictures, legend, tap to go, drag to look | Search for a shop or a person |
 | ui:mini | Little map | 7.5 | 9 | path, shops, facing (player critic 3) | Hold |
 | ui:orbs | Health and motes | 7.5 | 9 | tap to eat (player critic 3) | Hold |
-| ui:log | Messages | 6.5 | 7.5 | says useful things (player critic 3) | pops up over the fight |
-| ui:toast | Cards that pop up | 4 | 7.5 | good cards (player critic 3) | cover the first reply (p3_71b); "Paid by the Watch" came late, over my bag |
-| ui:float | Words over heads | 6.5 | 8 | town chatter is funny (player critic 3) | runs under the top bar |
-| ui:names | Names over heads | 7 | 8.5 | r3_d1_a (art critic 3) | fade the far ones |
-| ui:settings | Settings | 6.5 | 7 | left-handed, trail, roofs, save code (player critic 3) | erase button; see broken 1 |
-| ui:font | Lettering | 8 | 8 | readable (player critic 3) | "Larger text" does not enlarge the quests list |
+| ui:log | Messages | 6.5 | 7.5 | Colour coded, folds away | "New tune: ... It is in your Book of Finds." fills it during fights and lies over the enemy |
+| ui:toast | Cards that pop up | 4 | 6.5 | With a panel open, each card squeezes into a tall slab over the world; five queued in a row (after I gave myself things in bulk); one covered my face in the picture studio | Hold cards back in fights, films and pictures; one line when a panel is open; join several into one |
+| ui:float | Words over heads | 6.5 | 8 | Hits, +12, Riposte, Echo all readable | Speech is cut off by panels: "...ctically a curtain!" |
+| ui:names | Names over heads | 7 | 8.5 | White, blue for the Watch, gold with a picture for shops | Names pile up in the square |
+| ui:settings | Settings | 6.5 | 8.5 | Left-handed, larger text, trail, roofs, save code | "VICTRIX, build stage1-g" is fine for now |
+| ui:font | Lettering | 8 | 8.5 | Sturdy headings, plain body, readable at phone size | Grey small print on blue is faint ("Tap the map to go there") |
 | ui:size | Button size | 7.5 | 9 | thumbs fit (player critic 3) | Hold |
 | ui:icons | Button pictures | 7.5 | 9.5 | all (art critic 3) | Hold |
-| ui:hold | Hold menu | 7.5 | 8 | above (player critic 3) | Hold |
+| ui:hold | Hold menu | 7.5 | 8.5 | Big rows, name in gold, Cancel in reach | Green for a level I lack |
 | ui:area | Place names | 8 | 9.5 | all (art critic 3) | Hold |
-| ui:defeat | Defeat screen | 7.5 | 4 | never saw one in three deaths (player critic 3) | make one |
+| ui:defeat | Defeat screen | 7.5 | 9 | Portrait, one joke, what fell, one button | As cmb:death |
 | ui:done | Quest finished screen | 8 | 9 | wax seal, "Lovely" (player critic 3) | Hold |
 
 
@@ -1356,126 +1356,126 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | goal:short | Something for the next five minutes | 7.5 | 9 | Paths: "Defeat 5 nibblers", tap the box, get paid (player critic 3) | Hold |
-| goal:mid | Something for this evening | 6.5 | 8.5 | seven quests, Watch jobs, next metal (player critic 3) | jobs need an arrow |
-| goal:long | Something for this month | 5.5 | 8 | 200-hour levels, 242 notes, 135 finds (player critic 3) | nothing to spend high levels on yet |
+| goal:mid | Something for this evening | 6.5 | 8.5 | Four Paths side by side with counts, plus Watch jobs and seven quests | A "tonight" suggestion that picks one |
+| goal:long | Something for this month | 5.5 | 7.5 | Book 34 of 141, feats, road to 100 | The road past 26 is all "still to come" |
 | goal:book | Book of Finds | 7.5 | 9 | above (player critic 3) | Hold |
-| goal:show | Showing off | 5 | 6.5 | capes and feats (player critic 3) | nobody to show, no picture to share |
+| goal:show | Showing off | 5 | 8.5 | Picture studio: pose, light, everybody else, "Paint me" | A card with name, level and best feat on it to send a friend |
 
 ### Path goals (22)
 **Theirs:** Small tasks with rewards that teach you the land.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| path:hands0 | Path of Hands: Chop 10 logs | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:hands1 | Path of Hands: Mine 8 ruddle ore | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:hands2 | Path of Hands: Smelt 4 ruddle bars | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:hands3 | Path of Hands: Forge a ruddle axe | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:hands4 | Path of Hands: Reach Mining 8 | 6 | 6 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
-| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
-| path:line2 | Path of the Line: Put something in the bank | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
-| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
-| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
-| path:blade0 | Path of the Blade: Defeat 5 nibblers | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:blade1 | Path of the Blade: Defeat 5 chafflings | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:blade2 | Path of the Blade: Find what the river left behind | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:blade3 | Path of the Blade: Defeat 6 driplings | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:blade4 | Path of the Blade: Reach Fighting Level 10 | 6 | 6 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose0 | Path of the Nose: Talk to 10 people | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose1 | Path of the Nose: Finish a quest | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose2 | Path of the Nose: Look at the old painting | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose3 | Path of the Nose: Bind a charm | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose4 | Path of the Nose: Finish four quests | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose5 | Path of the Nose: Pick 20 pockets | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:nose6 | Path of the Nose: Rob three kinds of stall | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
+| path:hands0 | Path of Hands: Chop 10 logs | 6.5 | 8.5 | "Harold's an axe. He's been on that wall since spring, telling everybody he could." | Reward coins are small beside one hour's work |
+| path:hands1 | Path of Hands: Mine 8 ruddle ore | 6.5 | 8.5 | "Harold's an axe. He's been on that wall since spring, telling everybody he could." | Reward coins are small beside one hour's work |
+| path:hands2 | Path of Hands: Smelt 4 ruddle bars | 6.5 | 8.5 | "Harold's an axe. He's been on that wall since spring, telling everybody he could." | Reward coins are small beside one hour's work |
+| path:hands3 | Path of Hands: Forge a ruddle axe | 6.5 | 8.5 | "Harold's an axe. He's been on that wall since spring, telling everybody he could." | Reward coins are small beside one hour's work |
+| path:hands4 | Path of Hands: Reach Mining 8 | 6 | 8.5 | "Harold's an axe. He's been on that wall since spring, telling everybody he could." | Reward coins are small beside one hour's work |
+| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 7 | Popped up as done the second I arrived in town, from pond sprats | Count only fish from the cliff, as its own hint says |
+| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 4 | BROKEN: it read 3 of 5 straight from the tutorial (a sprat, a bar and a sword); adding swords to the tally finished "Cook 5 fish" | Count cooked fish only |
+| path:line2 | Path of the Line: Put something in the bank | 6.5 | 8 | "Never bank a fish. I did, once. They still open that drawer with a stick." | The bank one is met in the tutorial too |
+| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 8 | "Never bank a fish. I did, once. They still open that drawer with a stick." | The bank one is met in the tutorial too |
+| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 8 | "Never bank a fish. I did, once. They still open that drawer with a stick." | The bank one is met in the tutorial too |
+| path:blade0 | Path of the Blade: Defeat 5 nibblers | 6.5 | 8.5 | Hilda is unmistakable: "That is not a saying! It was just an observation!" | A fight with a twist among the counts |
+| path:blade1 | Path of the Blade: Defeat 5 chafflings | 6.5 | 8.5 | Hilda is unmistakable: "That is not a saying! It was just an observation!" | A fight with a twist among the counts |
+| path:blade2 | Path of the Blade: Find what the river left behind | 6.5 | 8.5 | Hilda is unmistakable: "That is not a saying! It was just an observation!" | A fight with a twist among the counts |
+| path:blade3 | Path of the Blade: Defeat 6 driplings | 6.5 | 8.5 | Hilda is unmistakable: "That is not a saying! It was just an observation!" | A fight with a twist among the counts |
+| path:blade4 | Path of the Blade: Reach Fighting Level 10 | 6 | 8.5 | Hilda is unmistakable: "That is not a saying! It was just an observation!" | A fight with a twist among the counts |
+| path:nose0 | Path of the Nose: Talk to 10 people | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose1 | Path of the Nose: Finish a quest | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose2 | Path of the Nose: Look at the old painting | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose3 | Path of the Nose: Bind a charm | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose4 | Path of the Nose: Finish four quests | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose5 | Path of the Nose: Pick 20 pockets | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
+| path:nose6 | Path of the Nose: Rob three kinds of stall | 6.5 | 8.5 | "Did it look back? It looked back at me. I said sorry to it." The most varied path | Pay: 200 coins for four quests is small |
 
 ### Feats (33)
 **Theirs:** A page of silly achievements.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| feat:logs | Mostly Splinters | 7 | 7 | Chop 100 logs. | Fine |
-| feat:ore | Rock Bottom | 7 | 7 | Mine 100 ores and stones. | Fine |
-| feat:fish | The One That Did Not | 7 | 7 | Catch 60 fish. | Fine |
-| feat:cook | Chef of Sorts | 7 | 7 | Cook 50 things that are still food. | Fine |
-| feat:burn | A Bit Well Done | 7 | 7 | Burn 10 dinners. | Fine |
-| feat:forge | Ringing in the Ears | 7 | 7 | Forge 30 things at an anvil. | Fine |
-| feat:charm | Fit to Be Tied | 7 | 7 | Bind 10 charms. | Fine |
-| feat:glint | Eye for a Glint | 7 | 7 | Catch 25 glints. | Fine |
-| feat:swing | In the Swing | 7 | 7 | Fill your swing: five glints without letting one go. | Fine |
-| feat:dodge | Not There Any More | 7 | 7 | Step out of the way of 15 big blows. | Fine |
-| feat:nib | Pest Control | 7 | 7 | Defeat 50 nibblers. | Fine |
-| feat:chaff | The Last Straw | 7 | 7 | Defeat 30 chafflings. | Fine |
-| feat:drip | Mopping Up | 7 | 7 | Defeat 25 driplings. | Fine |
-| feat:crow | No Strings | 7 | 7 | Defeat 25 crowkites. | Fine |
-| feat:gloam | Lights Out | 7 | 7 | Defeat 25 gloamlings. | Fine |
-| feat:hog | Hedge Trimming | 7 | 7 | Defeat 20 bramble hogs. | Fine |
-| feat:stone | Heavy Going | 7 | 7 | Defeat 15 stonebacks. | Fine |
-| feat:pocket | Light Fingers | 7 | 7 | Pick 50 pockets. | Fine |
-| feat:stall | Nothing to See Here | 7 | 7 | Steal from all five kinds of stall. | Fine |
-| feat:coins | Heavy Trousers | 7 | 7 | Carry 5,000 coins at once. | Fine |
-| feat:talk | Local Celebrity | 7 | 7 | Talk to 30 people in Stillwind. | Fine |
-| feat:quests | Seven Good Deeds | 7 | 7 | Finish all seven quests. | Fine |
-| feat:ten | A Bit of Everything | 7 | 7 | Reach level 10 in every skill. | Fine |
-| feat:one | One Thing Well | 7 | 7 | Reach level 25 in any skill. | Fine |
-| feat:die | Practice for Later | 7 | 7 | Lose a fight and wake at the Lantern Stone. | Fine |
-| feat:eat | Growing Star | 7 | 7 | Eat 60 times. | Fine |
-| feat:spark | Finders Keepers | 7 | 7 | Pick up 5 cooling sparks before anybody official does. | Fine |
-| feat:cart | Never Seen Before or Since | 7 | 7 | Buy something from the traveller by the south road. | Fine |
-| feat:dress | Dressed for It | 7 | 7 | Wear something in all nine places at once. | Fine |
-| feat:night | Cannot Sleep Either | 7 | 7 | Stand by the Lantern Stone at midnight. | Fine |
-| feat:book | Completely Normal Interest | 7 | 7 | Put 60 things in this book. | Fine |
-| feat:book2 | It Is Not Hoarding | 7 | 7 | Put 110 things in this book. | Fine |
-| feat:pal | Not Alone | 7 | 7 | Be followed home by something. | Fine |
+| feat:logs | Mostly Splinters | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:ore | Rock Bottom | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:fish | The One That Did Not | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:cook | Chef of Sorts | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:burn | A Bit Well Done | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:forge | Ringing in the Ears | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:charm | Fit to Be Tied | 7 | 8 | Good payoffs ("The herring have put up a sign with your face on it."), plain counts | A second step after the first |
+| feat:glint | Eye for a Glint | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:swing | In the Swing | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:dodge | Not There Any More | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:nib | Pest Control | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:chaff | The Last Straw | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:drip | Mopping Up | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:crow | No Strings | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:gloam | Lights Out | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:hog | Hedge Trimming | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:stone | Heavy Going | 7 | 7.5 | Seven of the same: defeat 15 to 50 | Swap two for a way of fighting, such as beating one unhurt |
+| feat:pocket | Light Fingers | 7 | 8 | "You walk like a church bell." | "Heavy Trousers" is met by carrying, not by earning |
+| feat:stall | Nothing to See Here | 7 | 8 | "You walk like a church bell." | "Heavy Trousers" is met by carrying, not by earning |
+| feat:coins | Heavy Trousers | 7 | 8 | "You walk like a church bell." | "Heavy Trousers" is met by carrying, not by earning |
+| feat:talk | Local Celebrity | 7 | 8 | "You walk like a church bell." | "Heavy Trousers" is met by carrying, not by earning |
+| feat:quests | Seven Good Deeds | 7 | 8 | "You walk like a church bell." | "Heavy Trousers" is met by carrying, not by earning |
+| feat:ten | A Bit of Everything | 7 | 8 | "If this town had one more job, you would be doing it badly by tonight." | Steps at 50 and 75 |
+| feat:one | One Thing Well | 7 | 8 | "If this town had one more job, you would be doing it badly by tonight." | Steps at 50 and 75 |
+| feat:die | Practice for Later | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:eat | Growing Star | 7 | 8.5 | Rewards playing with attention, or badly: "It went dark, and then it went chapel." | A small sign on your character when you earn one |
+| feat:spark | Finders Keepers | 7 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:cart | Never Seen Before or Since | 7 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:dress | Dressed for It | 7 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:night | Cannot Sleep Either | 7 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:book | Completely Normal Interest | 7 | 8 | "It is only odd if you name them." then "You have named them." | A last step at all 141 |
+| feat:book2 | It Is Not Hoarding | 7 | 8 | "It is only odd if you name them." then "You have named them." | A last step at all 141 |
+| feat:pal | Not Alone | 7 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
 | feat:watch | Deputised | - | 9 | Ilse's job: 9 gloamlings, 183 coins, a hint to bring a bow, and "Could I have a different job?" | Say where on the map |
-| feat:round | A drink for everybody | 0 | 8 | One of the small goals; a round bought in an inn earns it | A picture of its own |
-| feat:bench | A place to sit | 0 | 8 | Earned by paying for the bench | A picture of its own |
-| feat:pat | Patting the animals | 0 | 8 | Earned by patting one | Hold |
-| feat:pat2 | Patting all of them | 0 | 8 | Earned by patting every named animal | Hold |
-| feat:picture | Good Side | 0 | 7 | Earned by having your picture done. | Not judged by fresh eyes yet |
-| feat:caught | Catching what got loose | 0 | 8 | Earned by catching a runaway | Hold |
-| feat:returned | Returning what was lost | 0 | 8 | Earned by taking a found thing home | Hold |
+| feat:round | A drink for everybody | 0 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:bench | A place to sit | 0 | 8.5 | Odd little deeds: "It has a verse about your feet." | A clue line that hints without telling |
+| feat:pat | Patting the animals | 0 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
+| feat:pat2 | Patting all of them | 0 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
+| feat:picture | Good Side | 0 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
+| feat:caught | Catching what got loose | 0 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
+| feat:returned | Returning what was lost | 0 | 8.5 | "There is a queue, and some of it is geese." | A place in town that shows what you have earned |
 
 ### Followers (9)
 **Theirs:** Rare, useless, adored.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| pal:crumb | Crumb | 8 | 8 | Hiding behind a bigger nibbler. | Townsfolk talk to it |
-| pal:stubble | Stubble | 8 | 8 | Left over when a chaffling comes apart. | Townsfolk talk to it |
-| pal:scrap | Scrap | 8 | 8 | Tangled in a crowkite’s tail. | Townsfolk talk to it |
-| pal:puddle | Puddle | 8 | 8 | It comes up on the line and will not go back. | Townsfolk talk to it |
-| pal:dusk | Dusk | 8 | 8 | A shadow that has lost its shadow. | Townsfolk talk to it |
-| pal:thistle | Thistle | 8 | 8 | Asleep in the roots of something you were chopping. | Townsfolk talk to it |
-| pal:pebble | Pebble | 8 | 8 | You are sure it was just a rock. | Townsfolk talk to it |
-| pal:henrietta | Henrietta | 8 | 8 | Finish all four Paths. She likes people who finish things. | Townsfolk talk to it |
-| pal:bishop | Bishop | 8 | 8 | Earn 20 feats. He has been keeping count too. | Townsfolk talk to it |
+| pal:crumb | Crumb | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:stubble | Stubble | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:scrap | Scrap | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:puddle | Puddle | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:dusk | Dusk | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:thistle | Thistle | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:pebble | Pebble | 8 | 8.5 | Pebble trotted at my heels in the bank and stood by at the mill; "It is running as fast as it can." | At 1 in 1,100 few will meet Puddle, Thistle or Pebble; let one help a little |
+| pal:henrietta | Henrietta | 8 | 8.5 | "She has inspected your work. It will do." Earned, not lucky (read) | Show how close you are, 5 of 20, on their own page |
+| pal:bishop | Bishop | 8 | 8.5 | "She has inspected your work. It will do." Earned, not lucky (read) | Show how close you are, 5 of 20, on their own page |
 
 ### Badges (9)
 **Theirs:** (ours)
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| badge:hobb | Boot badge | 7.5 | 7.5 | Found your legs. | Fine |
-| badge:pim | Button badge | 7.5 | 7.5 | Got dressed. | Fine |
-| badge:ash | Leaf badge | 7.5 | 7.5 | Chopped and fished. | Fine |
-| badge:marl | Skillet badge | 7.5 | 7.5 | Cooked a sprat. | Fine |
-| badge:maud | Quill badge | 7.5 | 7.5 | Signed the records. | Fine |
-| badge:gritta | Hammer badge | 7.5 | 7.5 | Forged a sword. | Fine |
-| badge:brock | Whisker badge | 7.5 | 7.5 | Beat the rats. | Fine |
-| badge:tibb | Key badge | 7.5 | 7.5 | Used the bank. | Fine |
-| badge:wren | Paper badge | 7.5 | 7.5 | Cast a spell. | Fine |
+| badge:hobb | Boot badge | 7.5 | 8.5 | Boot and pan pictures read at once | Somewhere to wear or show them |
+| badge:pim | Button badge | 7.5 | 7.5 | The Button badge looks like a chef's hat, and the Leaf badge like a cauliflower | Draw a button, and one simple leaf |
+| badge:ash | Leaf badge | 7.5 | 7.5 | The Button badge looks like a chef's hat, and the Leaf badge like a cauliflower | Draw a button, and one simple leaf |
+| badge:marl | Skillet badge | 7.5 | 8.5 | Boot and pan pictures read at once | Somewhere to wear or show them |
+| badge:maud | Quill badge | 7.5 | 8 | One a tutor, one clear deed each (read) | Somewhere to wear them |
+| badge:gritta | Hammer badge | 7.5 | 8 | One a tutor, one clear deed each (read) | Somewhere to wear them |
+| badge:brock | Whisker badge | 7.5 | 8 | One a tutor, one clear deed each (read) | Somewhere to wear them |
+| badge:tibb | Key badge | 7.5 | 8 | One a tutor, one clear deed each (read) | Somewhere to wear them |
+| badge:wren | Paper badge | 7.5 | 8 | One a tutor, one clear deed each (read) | Somewhere to wear them |
 
 ### Pockets (5 kinds)
 **Theirs:** What is in a pocket tells you about the person.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mark:villager | Villagers | 6.5 | 6.5 | Level 1. Coins and scraps. | One odd thing in each person’s pocket |
-| mark:farmhand | Farm and craft folk | 6.5 | 6.5 | Level 6. Coins and scraps. | One odd thing in each person’s pocket |
-| mark:trader | Shopkeepers and traders | 6.5 | 6.5 | Level 12. Coins and scraps. | One odd thing in each person’s pocket |
-| mark:scholar | Scholars and clerks | 6.5 | 6.5 | Level 18. Coins and scraps. | One odd thing in each person’s pocket |
-| mark:warden | The Watch | 6.5 | 6.5 | Level 24. Coins and scraps. | One odd thing in each person’s pocket |
+| mark:villager | Villagers | 6.5 | 8 | Own shouts ("How dare you, statistically!") and an odd thing in each pocket | Loot between groups is close to the same; coins low for the levels asked |
+| mark:farmhand | Farm and craft folk | 6.5 | 8 | Own shouts ("How dare you, statistically!") and an odd thing in each pocket | Loot between groups is close to the same; coins low for the levels asked |
+| mark:trader | Shopkeepers and traders | 6.5 | 8 | Own shouts ("How dare you, statistically!") and an odd thing in each pocket | Loot between groups is close to the same; coins low for the levels asked |
+| mark:scholar | Scholars and clerks | 6.5 | 8 | Own shouts ("How dare you, statistically!") and an odd thing in each pocket | Loot between groups is close to the same; coins low for the levels asked |
+| mark:warden | The Watch | 6.5 | 8 | Own shouts ("How dare you, statistically!") and an odd thing in each pocket | Loot between groups is close to the same; coins low for the levels asked |
 
 
 ## First ten minutes
@@ -1488,8 +1488,8 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | first:fall | The fall | 8.5 | 9 | on the ground in about ten seconds (player critic 3) | Hold |
 | first:maker | Making yourself | 7.5 | 9 | above (player critic 3) | Hold |
 | first:minute | Fun in the first minute | 7 | 9 | first joke before the first tap (player critic 3) | Hold |
-| first:text | Too much text | 6 | 8.5 | two or three lines at a time (player critic 3) | Maud still runs to six |
-| first:lost | Getting lost | 8.5 | 8 | box, arrow, map star (player critic 3) | paper bird pen hidden behind a tree and the buttons (p3_57) |
+| first:text | Too much text | 6 | 8 | Lines are short and funny, "Skip ahead" is there | 28 steps of talk, tap, talk; the first fight is step 20 |
+| first:lost | Getting lost | 8.5 | 9 | "Good eye, but that comes later." names the next step when you wander; I was never lost | The trail through Marl |
 | first:farewell | The farewell | 8.5 | 9.5 | nine badges, nine tutors, group cheer (player critic 3) | Hold |
 | first:arrive | Arriving in Stillwind | 7 | 9 | light, name, crowd (player critic 3) | Hold |
 | first:next | Knowing what next | 7 | 9 | "Tamsin Vane needs somebody's help, 35 paces north-east" (player critic 3) | Hold |
@@ -1503,11 +1503,11 @@ Everything in the playable test run, one line each: **1176 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | tech:fps | Speed | 7 | 7 | 450,000 triangles in the market, 800,000 on shadow frames. Never run on a real iPhone. | Proved on the owner’s phone |
-| tech:load | Loading | 7.5 | 8.5 | fine on a slow machine (player critic 3) | Hold |
+| tech:load | Loading | 7.5 | 7.5 | Three files, 3.6 MB; 14 seconds to the front page here, on a slow machine | I saw no loading bar; prove it on a phone |
 | tech:save | Saving | 8.5 | 9 | reload mid-fight: same tile, same 7 health; mid-cooking: 2 cooked, 18 raw kept (player critic 3) | Hold |
-| tech:mid | Closing halfway | 8 | 8.5 | above, and closing panels mid-make is safe (player critic 3) | erase button |
+| tech:mid | Closing halfway | 8 | 9 | Reloaded mid-game: "Carry on as Isolt" with everything kept | Go straight back in after a short break, with no title page |
 | tech:battery | Battery | 6 | 6 | Unmeasured. | A calmer mode when idle |
-| tech:dup | Two people, one identity | 3 | 3 | Both Tibbs share the id "tibb", so meeting one counts as meeting the other. | Fixed, with a test |
+| tech:dup | Two people, one identity | 3 | 6 | A second tab offered the same "Carry on as Isolt" with no warning. I did not play both to see which save wins | Say "already open elsewhere" and lock the older one |
 | tech:tests | Automatic tests | 8 | 8 | 63 pass. | Tests for speech and lore |
-| tech:offline | Playing without signal | 7 | 7 | One page with everything inside it. | Installable later |
+| tech:offline | Playing without signal | 7 | 6 | Nothing is kept on the phone for opening without signal (no such helper was registered). My offline test itself did not finish | Store the three files so it opens in a tunnel |
 
