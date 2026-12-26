@@ -205,9 +205,9 @@ export interface Mark { name: string; level: number; coins: [number, number]; lo
 export const MARKS: Record<string, Mark> = {
   villager:{name:'Villagers',level:1,coins:[1,3],loot:[['twine',1,.08],['bread',1,.04]],hurt:1,shout:['Oi! Hands!','That is MY pocket!','I felt that!']},
   farmhand:{name:'Farm and craft folk',level:6,coins:[2,5],loot:[['barley',2,.15],['dough',2,.08]],hurt:2,shout:['Get off, you magpie!','I have a pitchfork, you know!']},
-  trader:{name:'Shopkeepers and traders',level:12,coins:[4,9],loot:[['mote',3,.1],['cloth_bolt',1,.03]],hurt:2,shout:['THIEF! Politely, but THIEF!','We are CLOSED!']},
-  scholar:{name:'Scholars and clerks',level:18,coins:[7,14],loot:[['mote',6,.15],['hum_quartz',1,.02]],hurt:3,shout:['I counted those!','How dare you, statistically!']},
-  warden:{name:'The Watch',level:24,coins:[11,22],loot:[['greyvane_bar',1,.06],['kitestone',1,.05]],hurt:4,shout:['You picked the WRONG pocket.','Oh, that is brave.']},
+  trader:{name:'Shopkeepers and traders',level:12,coins:[6,13],loot:[['mote',3,.1],['cloth_bolt',1,.03]],hurt:2,shout:['THIEF! Politely, but THIEF!','We are CLOSED!']},
+  scholar:{name:'Scholars and clerks',level:18,coins:[10,20],loot:[['mote',6,.15],['hum_quartz',1,.02]],hurt:3,shout:['I counted those!','How dare you, statistically!']},
+  warden:{name:'The Watch',level:24,coins:[16,32],loot:[['greyvane_bar',1,.06],['kitestone',1,.05]],hurt:4,shout:['You picked the WRONG pocket.','Oh, that is brave.']},
 };
 /** beats spent seeing stars after being caught */
 export const STUN = 8;
