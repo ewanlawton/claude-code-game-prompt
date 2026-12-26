@@ -86,6 +86,9 @@ Object.assign(CLIP, {
 });
 /** the same moves with the other arm, for people whose left hand is full */
 for (const n of ['gaze', 'scratch', 'hawk']) CLIP[n + 'R'] = {...CLIP[n], k: CLIP[n].k.map(([t, p]) => { const q = p.slice(); for (const c of ['x', 'o', 'i', 'f', 'w']) { q[I['r' + c as Key]] = p[I['l' + c as Key]]; q[I['l' + c as Key]] = 0; } for (const c of ['tw', 'hy', 'hz', 'sd', 'bx'] as Key[]) q[I[c]] = -p[I[c]]; q[I.lf] = -.4; return [t, q] as [number, Float32Array]; })};
+/** the same movement from a bench: hips down and forward over the seat, feet out under the table. Ask for it by adding S to the name */
+CLIP.seat = make(5, {}, [[0, {hx: .02, hy: -.12}], [.35, {hx: -.02, hy: .22, by: -.016}], [.7, {hx: .04, hy: -.05}], [1, {hx: .02, hy: -.12}]]);
+export const sat = (act: string) => { const c = CLIP[act]; if (!c) return sat('seat'); if (!CLIP[act + 'S']) CLIP[act + 'S'] = {...c, k: c.k.map(([t, p]) => { const q = p.slice(); q[I.by] = -.37 + p[I.by] * .4; q[I.bz] = .24 + p[I.bz] * .4; q[I.bx] = 0; q[I.Lz] = .62; q[I.Rz] = .56; q[I.Ly] = q[I.Ry] = q[I.Lp] = q[I.Rp] = 0; q[I.Lo] = q[I.Ro] = .05; q[I.py] *= .2; return [t, q] as [number, Float32Array]; })}; return act + 'S'; };
 /** which blow goes with which weapon; `n` counts, so the same one never comes twice running where there is a choice */
 export const blowFor = (shape: string, n: number) => shape === 'sword' ? n % 2 ? 'backhand' : 'swing' : shape === 'mace' ? 'smash' : shape === 'axe' || shape === 'pick' ? 'hew' : !shape ? n % 2 ? 'cross' : 'jab' : n % 2 ? 'smash' : 'swing';
 /** ways to stand about */

@@ -3,7 +3,7 @@ import {ODDITIES} from './oddities'; import {CIVIC} from './civic';
 import * as T from 'three';
 import {Geo, rand, shade} from './geo';
 import {FURNITURE} from './furniture';
-import {CLUTTER} from './clutter';
+import {CLUTTER} from './clutter'; import {FITTINGS, shelfFor} from './fittings';
 import {KEEPSAKES} from './keepsakes';
 import {TREE, VILLAGE} from './village';
 import type {ObjDef} from '../data/things';
@@ -116,7 +116,7 @@ export const MODEL: Record<string, Fn> = {
   sack: () => G().as('cloth').loft([[0, .2, .18], [.08, .28, .24], [.3, .27, .23], [.48, .14, .12], [.53, .08, .08], [.62, .13, .12]], ['#a8936a', '#b8a47a', '#b8a47a', '#a8936a', '#c4b088'], 10).tor(.085, .018, '#6b4526', 0, .53, 0, 1.57, 0, 0, 9),
   bench: () => Wd().box(1, .08, .34, PALE, 0, .42).box(1, .28, .06, PALE, 0, .7, -.16, -.15).box(.08, .42, .3, DARK, -.4, .21).box(.08, .42, .3, DARK, .4, .21),
   table: () => Wd().cyl(.44, .44, .08, '#b98550', 0, .62, 0, 0, 0, 0, 9).cyl(.08, .14, .6, DARK, 0, .3).cyl(.06, .05, .14, '#c79a45', .14, .73, .1).cyl(.12, .09, .04, '#f4ead0', -.14, .69, -.06),
-  shelf: () => { const g = Wd().box(.9, 1.4, .34, DARK, 0, .7, -.2); for (let y = 0; y < 3; y++) { g.box(.8, .05, .36, PALE, 0, .3 + y * .42, -.16); for (let i = 0; i < 4; i++) g.box(.12, .16 + i % 2 * .08, .14, ['#a43b32', '#4f7fa8', '#c79a45', '#6d9a3c', '#e8d9a8'][(i + y * 3) % 5], -.27 + i * .18, .42 + y * .42, -.04); } return g; },
+  shelf: c => { const own = shelfFor(c[0]); if (own) return own; const g = Wd().box(.9, 1.4, .34, DARK, 0, .7, -.2); for (let y = 0; y < 3; y++) { g.box(.8, .05, .36, PALE, 0, .3 + y * .42, -.16); for (let i = 0; i < 4; i++) g.box(.12, .16 + i % 2 * .08, .14, ['#a43b32', '#4f7fa8', '#c79a45', '#6d9a3c', '#e8d9a8'][(i + y * 3) % 5], -.27 + i * .18, .42 + y * .42, -.04); } return g; },
   /** a traveller's covered wagon: patched canvas, a lamp, pans on strings */
   wagon: () => { const g = Wd().box(1.9, .16, 1.05, WOOD, 0, .62).box(1.9, .34, .07, '#2f7f8a', 0, .86, .52).box(1.9, .34, .07, '#2f7f8a', 0, .86, -.52).box(.07, .34, 1.05, '#2a7480', -.93, .86).box(1.94, .05, .1, '#f0b83a', 0, 1.04, .52).box(1.94, .05, .1, '#f0b83a', 0, 1.04, -.52);
     for (const [x, r] of [[-.6, .42], [.6, .36]]) for (const s of [-1, 1]) { g.tor(r, .05, '#b8402e', x, r + .02, s * .64, 0, 0, 0, 18).cyl(.08, .08, .14, '#f0b83a', x, r + .02, s * .64, 1.57, 0, 0, 10); for (let i = 0; i < 4; i++) g.box(.035, r * 1.9, .035, PALE, x, r + .02, s * .64, 0, 0, i * .785); }
@@ -145,4 +145,4 @@ export function windmill(fixed: boolean) {
   const a = G(); a.ico(.3, DARK, 0, 0, 0).cyl(.12, .12, .8, DARK, 0, 0, -.35, 1.57); for (let i = 0; i < 4; i++) { if (i === 1 && !fixed) { a.box(.14, .8, .12, DARK, -.4, 0, 0, 0, 0, 1.57).box(.1, .4, .1, '#e0bd86', -.95, .1, 0, 0, 0, 1.2); continue; } const arm = G().box(.14, 3.2, .12, i === 1 ? '#8fa85a' : DARK, 0, 1.6).box(.85, 2.4, .05, i % 2 ? '#cdbf9f' : '#9c4a32', .48, 1.9); const r = i * Math.PI / 2, c = Math.cos(r), s = Math.sin(r); for (let k = 0; k < arm.p.length; k += 3) { const x = arm.p[k], y = arm.p[k + 1]; a.p.push(x * c - y * s, x * s + y * c, arm.p[k + 2]); } a.c.push(...arm.c); }
   return {tower: t, arms: a};
 }
-Object.assign(MODEL, FURNITURE, VILLAGE, CIVIC, CLUTTER, ODDITIES, KEEPSAKES); TREE.clump = clump;
+Object.assign(MODEL, FURNITURE, VILLAGE, CIVIC, CLUTTER, FITTINGS, ODDITIES, KEEPSAKES); TREE.clump = clump;
