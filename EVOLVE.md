@@ -113,11 +113,23 @@ What matters most to the owner: choosing your character, models, animation, grap
 **After round 6 (new eyes).** Overall 6.5. Title 7.5, town 7, night 7, buildings 7, rooms 6, people 6, faces 6.5, icons 6, bag 7, skills 7.5, shop 6.5, map 6, talk 7, quest list 5.5, quest box 5. Fixed since: sellers hidden behind awnings, a white hero, shop goods with no names, glowing windows by day, a half-empty weather hall, a quest list that said nothing.
 
 **After round 7 (another pair of new eyes).** Overall 6.5. Town 7, night 6.5, buildings 6.5, rooms 6.5, people 6.5, faces 5, character maker 5.5, icons 7, bag 6.5, skills 7, shop 7, map 6, talk 7, quest list 6, quest box 6. Fixed after it, and not yet scored by anyone new: rounder eyes, a lower hair line and a softer chin, face choices that really differ, bigger Boy and Girl cards, near roofs that melt away, fewer names in a crowd, dark windows at night, a quest list with faces and "Start here", whole rows in the skill panel and shop, a map key you can see. Still open:
-- [ ] The great vane still looks plain, and its letters tangle from some angles.
-- [ ] Large plain roofs and walls need wear and stains.
+- [x] The great vane's letters tangled: now on enamel plates that read from both sides.
+- [x] Large plain roofs and walls: patchy tiles, damp at the foot, rain streaks under the eaves.
 - [ ] Hair passes through puffed sleeves.
 - [ ] A stall's awning goes speckled when you stand right behind it.
 - [ ] Bread does not stack. That is on purpose, but it looks like a fault.
 
+**After round 8 (third pair of new eyes).** Overall 7. Town 7.5, night 7, buildings 7, rooms 7.5, people 6.5, faces 5, character maker 6, icons 7.5, bag 7.5, skills 7.5, shop 7.5, map 6.5, talk 8, quest list 7, quest box 6.5. Fixed after it, not yet scored by anyone new: softer and younger faces, no red band at the neck, jaws that no longer balloon, the maker panel whole on the screen, a map key with the arrow and the "!". Still open:
+- [ ] Yellow and green roofs are still loud. Moss sits in squares.
+- [ ] The boy and girl share too many features.
+- [ ] Posts at the edge of the picture lean, because the lens is wide.
+- [ ] The parchment of the maker against the slate of everything else: keep or match?
+- [ ] The place name says "High Town" when you are inside the Weather House.
+
 ## Needs the owner's decision
-(ideas for new quests and story go here, not into the game)
+None of these is in the game.
+- A new quest: the great vane in High Town has pointed south for ten years. Somebody is holding it.
+- A new quest: a boat that never left the harbour, and a passenger list with your name on it.
+- A house of your own in the West End to fill with what you find.
+- The name: "Victrix" is already used by other companies. A proper trademark check is needed before selling.
+- Accounts that work on more than one phone need a server, which costs money every month.
