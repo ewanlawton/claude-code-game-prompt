@@ -4,7 +4,7 @@ import {HAIRS, LEGS, SKINS, TOPS} from '../data/wardrobe';
 import {BUNDLE_BEATS, DAY_TICKS, DEATH_COIN_LOSS, STACK_MAX} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
 import {MARKS, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
-import {PEOPLE, PERSON, SIGNS, type Person} from '../data/people';
+import {PEOPLE, PERSON, SIGNS, SIGNS_SINCE, type Person} from '../data/people'; import {POCKET} from '../data/pockets';
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
@@ -275,7 +275,7 @@ export class Game {
     if (s.late && !this.s.flags[k] && h[k] && holds(this, s.late.when)) { this.s.flags[k] = true; learn(this, s.late.lore); this.emit('sound', {s: 'quest'}); return this.openLines(s.late.say); }
     const say = dark && s.night ? s.night : h[k] && s.again ? s.again : s.say; h[k] = (h[k] || 0) + 1; learn(this, s.lore); this.openLines(say);
   }
-  inspect(o: Obj) { const d = o.def; if (d.id === 'namebench') return this.openLines([BENCH.look]); if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); const seen = this.wantsLook(o) ? d.look : this.glance(d); this.say(seen, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : seen, name: d.id === 'liar_p' ? 'Look closely...' : d.name, need: this.needs(d)}); this.sig(`inspect:${d.kind}:${d.id}`); }
+  inspect(o: Obj) { const d = o.def; if (d.id === 'namebench') return this.openLines([BENCH.look]); if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines([...SIGNS[o.id], ...(SIGNS_SINCE[o.id] || []).filter(q => holds(this, q[0])).slice(-1).map(q => q[1])]); const seen = this.wantsLook(o) ? d.look : this.glance(d); this.say(seen, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : seen, name: d.id === 'liar_p' ? 'Look closely...' : d.name, need: this.needs(d)}); this.sig(`inspect:${d.kind}:${d.id}`); }
   /** what you need for a tree, rock or shoal, and whether you have it */
   needs(d: Obj['def']) { if (!d.skill || !d.level || !['tree', 'rock', 'fish'].includes(d.kind)) return ''; const has = this.lvl(d.skill); return `${SKILL_NAME[d.skill]} ${d.level}${has < d.level ? `. You have ${has}.` : ' ✓'}`; }
   gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
@@ -292,6 +292,7 @@ export class Game {
     if (this.rnd() < stealChance(lv, k.level) + this.knack('thieving', 'calm')) {
       if (this.lastMark !== n.p.id) { this.lastMark = n.p.id; m.flow = Math.min(5, m.flow + 1); m.flowAt = s.ticks; this.emit('flow', {n: m.flow}); } const c = Math.round((k.coins[0] + Math.floor(this.rnd() * (k.coins[1] - k.coins[0] + 1))) * (1 + m.flow * .1) * (1 + this.knack('thieving', 'purse'))); s.coins += c; this.say(`You pick ${n.p.name}’s pocket: ${c} coin${c > 1 ? 's' : ''}.`, 'item'); this.emit('sound', {s: 'coin'}); this.emit('robbed', {id: n.p.id, coins: c});
       for (const [i, q, ch] of k.loot) if (this.rnd() < ch && !this.add(i, q)) { this.say(`And ${q > 1 ? q + ' × ' : ''}${item(i).name.toLowerCase()}.`, 'item'); this.emit('gain', {id: i, n: q}); }
+      if (POCKET[n.p.id] && !s.heard['pocket:' + n.p.id]) { s.heard['pocket:' + n.p.id] = 1; this.say(POCKET[n.p.id], 'look'); this.emit('look', {text: POCKET[n.p.id], name: 'In ' + n.p.name + '’s pocket'}); }
       this.addXp('thieving', unitXp(k.level) * .75 * (1 + m.flow * .05)); this.sig('rob:' + n.p.mark);
     } else { n.face = Math.atan2(m.x - n.x, m.z - n.z); this.caught(n, k.shout[Math.floor(this.rnd() * k.shout.length)], k.hurt); }
   }

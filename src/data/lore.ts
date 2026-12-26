@@ -225,6 +225,7 @@ small_fitch Nettie and Hettie | Both leave out something nice for Fitch to steal
 small_stint Crispin Stint | He pays sixty coins to hear where the quiet ones drink. It takes no effort at all to tell him. That is the trouble with it.
 small_hands Bram | We all land with soft hands, he says, however old we are. As if nobody had ever used them.
 small_nose Lettie | I count backwards in my sleep. I stop at four, and hold on to the bed.
+small_ferrowmap Doctor Ferrow | He goes and stands where we will land, with a blanket. Then he hears the cart, and hangs it on a gate.
 small_told Lettie | I told Lettie Crane something, and she told one person. At a time. In a queue.
 small_sisters Odda and Mabel | Odda counts because it might matter. Mabel thinks that it already did. I was the one who said so out loud.
 small_letterhome Muddle | The rest of the half letter: “It does not matter about the bucket. It never did.” It was for a ferryman.

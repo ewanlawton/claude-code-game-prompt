@@ -210,4 +210,19 @@ export const SIGNS: Record<string, string[]> = {
   sign_sink:['note: SINKHOLE. Where the river went. Climb down at your own risk, and up at everyone’s relief.'],
   crater:['note: A shallow crater, long grown over. In the middle, one perfect bootprint, pointing up.'],
 };
+/** what somebody has added to a sign since. The last one whose conditions hold goes on after the sign's own words */
+export const SIGNS_SINCE: Record<string, [string, string][]> = {
+  sign_town: [['done:mill', 'note: “Wind: none” has been crossed out. Somebody has put “Wind: SOME (mill only)”.'], ['done:clouds', 'note: Under “Population: enough”, in chalk: “and one more. There was herring.”']],
+  sign_woods: [['kills:gloamling:5', 'note: Someone has added: “The shadows need MORE arrows. They have started to duck.”']],
+  sign_quarry: [['flag:holeShut', 'note: A new board: “HOLLOW CLOSED. Again. Do not knock. Do not answer.”'], ['flag:holeOpen', 'note: A new board: “HOLLOW OPEN. Bring the lamp back when you have finished with it.”']],
+  sign_cliff: [['done:clouds', 'note: Below, in a child’s writing: “WE DID SINGING HERE.” Below that, in a constable’s: “without a permit.”']],
+  sign_meadow: [['done:soup', 'note: Sorrel has added, very small: “The nettle is. Ask me how I know.”']],
+  sign_field: [['flag:newCrow', 'note: Underneath, freshly painted: “The new one is nice. Say good evening.”'], ['flag:noCrow', 'note: Underneath, freshly painted: “Just barley, now. We checked.”']],
+  sign_south: [['done:cell', 'note: Someone has scratched a small door on the post. It is shut. You did not see it last time.']],
+  sign_sink: [['flag:hoard', 'note: Somebody has chalked: “RIVER’S THINGS HAVE BEEN FOUND. RIVER HAS NOT.”']],
+  sign_heath: [['done:stones', 'note: One of the repairs has been ticked off the list. You did not see who by.']],
+  sign_high: [['flag:toldStint', 'note: A neat card has been pinned to it. “Sums owing will be collected. C.S.” It smells of new shoes.']],
+  sign_downs: [['done:stones', 'note: Dorrit has added: “The GREEN ones are not boulders. The HUMMING ones are not either, probably.”']],
+  sign_west: [['done:tatter', 'note: Somebody has nailed up an old straw hat. Under it: “Evening.”']],
+};
 export const NEAR_LINES = ['Lovely and still today.','Another drop, is it?','Mind your head. Star season.','Did you hear humming?'];

@@ -46,6 +46,12 @@ hi[done:clouds] They tell me there was singing, and herring. I stayed in and lis
 - It is dreadful tea. It is the company that has been making it worse.
 >h He’ll be furious.
 - (laugh) Ha. Oh, I do hope so. He goes a marvellous colour.
+? You carry two lunch vouchers. [pocket:cuthbert]
+- One is for him. If he comes back, and there is no voucher, then he will think that nobody had expected him.
+>k When do they run out?
+- They ran out some time ago. The canteen is very good about it. The canteen is also me.
+>h I’ll swap you a flatbread for it.
+- (quiet) ...No. No, thank you. It is a kind offer, and a good flatbread. No.
 @@ottilie
 hi[cold] Ssh. No, there is nobody else here. I simply prefer it.
 hi[done:soup] You helped Sorrel to an ending. I do not know that I approve. She came in after, and asked for a book with one.
@@ -103,6 +109,13 @@ hi[done:clouds] Heard about your supper! A whole herring boat’s worth, and Tan
 - (scared) You will NOT! ...What would she do, d’you think? With her face? What would it do?
 >k Send her a pie.
 - (happy) A pie. Ha. I’ll say it’s from the ship. She can’t be cross with a ship.
+? You’ve got nine tickets left over. [pocket:orla,heard:orla.who_was_aboard_that_night]
+- (cross) You’ve had your hand in my COAT? I’ve thrown men off a pier for that! We haven’t even got a pier!
+- (quiet) They paid for both ways. That’s what gets me. You don’t buy a return if you’re not coming back.
+>c What names were on them?
+- Ink ran. It didn’t rain, and the ink ran. I’ve still got the tickets because, legally, I still owe nine people a boat home.
+>k Then you’d better keep her ready.
+- (happy) Every morning. I sweep the gangplank. Don’t tell Tansy. She’ll think that I’ve got soft.
 @@magda
 hi[cold] ONE PIE. TWO COINS. NO CHAT.
 hi[flag:toastMe] TO THE COOK! I’VE HAD IT PAINTED UP OVER THE DOOR! I PUT “S” ON THE END! TO THE COOKS!
@@ -158,6 +171,13 @@ hi[done:clouds] I had a bit of your pie on Tuesday. I was on duty, so I ate it a
 - It is. I don’t tell Brisk. He’d want to come, and he’d want to know what it was for.
 >h So you do your round twice.
 - (laugh) Oh! ...Oh no. I do, don’t I?
+? You drew the vane. And then you wrote “it DID though”. [pocket:dobbs]
+- Oh! Oh, you’ve seen it. I’m glad, really. I’ve been carrying it about for ages. It’s heavy, for a drawing.
+- I wrote “no” because Sergeant Brisk asked me, and I wanted to be a good constable. And then I wrote the other because I wanted to be... well. A good one.
+>k I believe you.
+- (happy) Do you? Oh. Oh, that’s nice. I’m going to walk round again now. I think it’ll be a shorter one.
+>h Which way was it blowing?
+- (quiet) That’s just it. It wasn’t. It didn’t turn like something pushed it. It turned like something had said its name.
 @@hedley
 hi[cold] Keep to the path, would you? They can feel feet that don’t like them.
 hi[done:soup] You’ve been picking for Sorrel. I can tell, you pinch at the joint. Most folk pull. Most folk are thugs.
@@ -341,6 +361,12 @@ hi[done:soup] Sorrel brought me a jar of it. The soup. It’s on the shelf. I tu
 - Jealous.
 >k She’s looking after you.
 - I know she is, my love. I’ve never told her I know. You can’t go round thanking people. They’d stop.
+? I saw a bit of paper in your pocket. [pocket:una,mood:1]
+- (quiet) Did you. ...And what did it say, this bit of paper?
+>k Nothing. I must have dreamt it.
+- (happy) You’re a good one, you are. There’s a crusty loaf there with your name on it. Off you go.
+>c It had a number on it, like mine.
+- (quiet) Then you know. Fine. That’s two of you, and Nettie, who doesn’t know that I know she does. Shut the door, love. There’s a draught.
 @@ivo
 hi[cold] There’s a lot of string about up here. I’d mind where I stood, if I’d a tongue like yours.
 hi[done:stones] The kites rustled when that humming stopped. All of them. Then they stopped too. It was like when somebody comes into a room.
@@ -559,6 +585,17 @@ hi[cold] Subject is unpleasant. Was the subject unpleasant on landing? I must ch
 hi[flag:holeShut] You had it bricked up AGAIN? That is twice! That is a PATTERN! Do you know what you do with a pattern? You do NOT brick it UP!
 hi[done:soup] You drank it? All of it? What was your name? BEFORE. Quickly! ...No? No. I have three pages of “no”.
 hi[done:cell] Locked from OUR side. Then you were not thrown, and you did not slip. Somebody held it OPEN. (quiet) I have been measuring the wrong end.
+? There was a cross on your map. [pocket:ferrow] #small_ferrowmap
+- (scared) What map? I have no... Whose hand was that? Was that YOUR hand?
+>b You go out and wait for us.
+- (quiet) When it is one of the wide ones, I go and stand there. In the road, in the dark. I bring a blanket.
+- Then I hear the cart coming, and I leave the blanket on a gate, and I go home. I have lost nine blankets.
+>>k I’d have liked a blanket.
+- (sad) Would you? Was it cold? I never get to ask. That is not a scientific question. Was it very cold?
+>>b You could have told somebody.
+- Told WHOM? The council? They would put a lid on it! There would be a FORM to fall!
+>c The cross was empty. Nobody came.
+- (cross) No. I know. I stood there for an hour. (quiet) I have never been wrong before. I do not at all like what that means.
 // ---------------------------------------------------------------- the old town, again
 @@odda
 hi[flag:toldOdda,done:cell] I went round to Mabel’s. I said I’d stop if she stopped with the swan. We looked at each other. So that’s that. We’re both of us carrying on.
@@ -629,6 +666,13 @@ hi[done:clouds] They asked ME to lend the bunting! For the SUPPER! I didn’t ev
 - (happy) Don’t say a word to her. I’m going to do nothing about it! I’m going to do nothing about it ALL DAY!
 >h It’s probably gravel.
 - (cross) Get out of my shop! ...No, come back! Is it?
+? Who are the two old coins for? [pocket:corvin]
+- (scared) What coins? Those are... that’s the float! That is the shop’s FLOAT!
+- (quiet) It’s what she paid me. For the real one. If I ever find it, I shall buy it back, at cost. I’m very strict about it.
+>h At cost? You?
+- (cross) Don’t tell ANYBODY! I’ve got a reputation! It took me YEARS to get it this low!
+>b You could just tell her.
+- I could just walk off the cliff! Lovely view! Very quick!
 @@ilse
 hi[cold] Stand where I can see you. ...Fine. Now stand where I can’t.
 hi[flag:hidIlse] You folded that paper before the end. Eleven years of corridor, I know what a folded paper looks like. Tell me when you can. I’ll be up.
