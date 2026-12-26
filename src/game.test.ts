@@ -214,7 +214,7 @@ describe('sound', () => {
   });
   it('every creature has a voice of its own', () => { for (const m of Object.values(BEASTS)) if (!m.loose) expect(VOICE[m.id], m.id).toBeTruthy(); });
 });
-import {AGAIN} from './data/looks'; import {POCKET} from './data/pockets'; import {SIGNS_SINCE} from './data/people'; import {POWER} from './data/items'; import {OBJ as THINGS} from './data/things';
+import {AGAIN} from './data/looks'; import {POCKET} from './data/pockets'; import {REMARKS} from './data/remarks'; import {SIGNS_SINCE} from './data/people'; import {POWER} from './data/items'; import {OBJ as THINGS} from './data/things';
 describe('second looks and charms', () => {
   it('everything has something new to notice the second time', () => {
     for (const id of Object.keys(AGAIN)) expect(THINGS[id] || BEASTS[id], id).toBeTruthy(); for (const [id, l] of Object.entries(AGAIN)) for (const x of l) { expect(x.length, id + ': ' + x).toBeLessThan(142); expect(x).toMatch(/[.?!”]$/); }
@@ -225,5 +225,11 @@ describe('second looks and charms', () => {
   it('every pocket worth picking has one odd thing in it, and signs only talk about real things', () => {
     for (const p of PEOPLE.filter(p => p.mark)) expect(POCKET[p.id], p.id).toBeTruthy(); for (const [id, x] of Object.entries(POCKET)) { expect(PERSON[id]?.mark, id).toBeTruthy(); expect(x.length, id).toBeLessThan(119); }
     const g = new Game(newSave(), rng(5)); for (const [id, l] of Object.entries(SIGNS_SINCE)) { expect(SIGNS[id], id).toBeTruthy(); for (const [c, x] of l) { expect(typeof holds(g, c), c).toBe('boolean'); expect(holds(g, c), c).toBe(false); expect(x.length).toBeLessThan(142); } }
+  });
+  it('passers-by remark on real things, once each', () => {
+    for (const r of REMARKS) { for (const c of r.when) { const [k, a] = c.split(':'); if (/^(wear|has)$/.test(k)) expect(Object.keys(ITEMS).some(i => i.includes(a)), c).toBe(true); if (k === 'pal') expect(PALS.some(p => p.id === a), c).toBe(true); } if (r.who) expect(PERSON[r.who], r.who).toBeTruthy(); for (const x of r.say) expect(x.length).toBeLessThan(80); }
+    const g = new Game(newSave(), rng(5)); g.enter('windreach', [94, 73]); for (const p of PEOPLE) g.s.talked[p.id] = 1; g.s.gear.cape = {id: 'poppy_cape', n: 1}; const said = new Set<string>(); let twice = false;
+    for (let i = 0; i < 1500; i++) { if (!g.me.path.length && !g.me.ahead.length) g.act({k: 'tile', x: 94 + (i % 4 < 2 ? 5 : -5), z: 73 + i % 3 * 2}); g.tick(); for (const e of g.events.splice(0)) if (e.t === 'bubble' && REMARKS.some(r => r.say.includes(e.text))) { if (said.has(e.text)) twice = true; said.add(e.text); } }
+    expect(said.size).toBeGreaterThan(0); expect(twice).toBe(false);
   });
 });

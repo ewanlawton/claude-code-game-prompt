@@ -3,7 +3,7 @@ import type {Game, Choice} from './game';
 import type {Person} from '../data/people';
 import {TALK, type Reply, type Topic, type Manner} from '../data/talk';
 import {QUESTS} from '../data/quests';
-import {OVERHEARD} from '../data/speech/overheard';
+import {OVERHEARD} from '../data/speech/overheard'; import {REMARKS} from '../data/remarks';
 import {LORE_ID} from '../data/lore';
 import type {Skill} from './xp';
 export const AWAY = 6000; // about an hour of play
@@ -59,11 +59,17 @@ export function choices(g: Game, p: Person, page = false): Choice[] {
 // ------------------------------------------------------------ people talking to each other
 export interface Chat { l: string[]; i: number; t: number; ids: string[] }
 const near = (a: {x: number; z: number}, b: {x: number; z: number}) => Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z));
+/** somebody you walk past says something about you, over their head. Each line once, and never two close together */
+function passing(g: Game): boolean {
+  const s = g.s, t = s.ticks; if (s.map === 'cradle' || t < g.remarked || !/walk|run/.test(g.me.act)) return false; const w = g.world, in0 = w.buildingAt(g.me.x, g.me.z), by = g.npcs.filter(n => near(n, g.me) <= 3 && !n.chase && !n.back && !n.hold && s.talked[n.p.id] && w.buildingAt(n.x, n.z) === in0); if (!by.length) return false;
+  for (const r of REMARKS) { const n = r.who ? by.find(n => n.p.id === r.who) : by[t % by.length]; if (!n) continue; const k = r.say.findIndex((_, j) => !s.heard[`rem:${r.when.join()}${r.who || ''}:${j}`]); if (k < 0 || !all(g, r.when, n.p.id)) continue; s.heard[`rem:${r.when.join()}${r.who || ''}:${k}`] = 1; n.hold = 4; n.face = Math.atan2(g.me.x - n.x, g.me.z - n.z); g.emit('bubble', {id: n.p.id, text: r.say[k], say: true}); g.remarked = t + 130; return true; }
+  g.remarked = t + 40; return false;
+}
 /** starts and carries on the talk you overhear. Only near you, one at a time, and never the same twice in a row */
 export function tickChat(g: Game) {
   const c = g.chatter, t = g.s.ticks;
   if (c) { if (t < c.t) return; const l = c.l[c.i++]; const who = c.ids.map(i => g.npcs.find(n => n.p.id === i)!); if (!l || g.dlg || who.some(n => !n || near(n, g.me) > 11)) { g.chatter = null; return; } const j = l.indexOf(': '), id = l.slice(0, j), text = l.slice(j + 2), from = who.find(n => n.p.id === id), to = who.find(n => n.p.id !== id); if (from) { for (const n of who) n.hold = Math.max(n.hold, 9); if (to) { from.face = Math.atan2(to.x - from.x, to.z - from.z); to.face = Math.atan2(from.x - to.x, from.z - to.z); } g.emit('bubble', {id, text, say: true}); } c.t = t + 4 + Math.ceil(text.length / 16); return; }
-  if (t % 7 || g.dlg || t < g.hushed) return; const s = g.s, here = g.npcs.filter(n => near(n, g.me) <= 8 && !n.chase && !n.back), can: [number, typeof OVERHEARD[0], string[]][] = [];
+  if (t % 7 || g.dlg || t < g.hushed) return; if (passing(g)) return; const s = g.s, here = g.npcs.filter(n => near(n, g.me) <= 8 && !n.chase && !n.back), can: [number, typeof OVERHEARD[0], string[]][] = [];
   OVERHEARD.forEach((o, i) => { const ids = [...new Set(o.l.map(x => x.slice(0, x.indexOf(': '))))]; if (g.lately.includes(i) || !ids.every(id => here.some(n => n.p.id === id)) || !all(g, o.when || [], ids[0])) return; const a = here.find(n => n.p.id === ids[0])!, w = g.world; if (ids.some(id => { const b = here.find(n => n.p.id === id)!; return near(a, b) > 9 || w.buildingAt(a.x, a.z) !== w.buildingAt(b.x, b.z); })) return; can.push([i, o, ids]); });
   if (!can.length) return; can.sort((a, b) => (s.heard['over:' + a[0]] || 0) - (s.heard['over:' + b[0]] || 0)); const least = s.heard['over:' + can[0][0]] || 0, pool = can.filter(x => (s.heard['over:' + x[0]] || 0) === least), [i, o, ids] = pool[t % pool.length]; s.heard['over:' + i] = least + 1; g.lately.push(i); if (g.lately.length > 14) g.lately.shift(); g.chatter = {l: o.l, i: 0, t, ids}; g.hushed = t + 45; if (o.lore) learn(g, o.lore);
 }
