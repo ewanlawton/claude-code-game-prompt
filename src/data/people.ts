@@ -210,8 +210,19 @@ export const SIGNS: Record<string, string[]> = {
   sign_sink:['note: SINKHOLE. Where the river went. Climb down at your own risk, and up at everyone’s relief.'],
   crater:['note: A shallow crater, long grown over. In the middle, one perfect bootprint, pointing up.'],
 };
+/** what you find when you stop at the same board again, in turn */
+export const SIGNS_MORE: Record<string, string[]> = {
+  board: ['note: FOR SWAP: one left boot for one right boot. Both notes are in the same writing.', 'note: “To whoever is moving the notices one inch to the left every night: I have measured. Constable Reed.”', 'note: LOST: my temper, Tuesday, near the smithy. If found, leave it where it is.', 'note: ROOM TO LET. Quiet. Under it: “It is NOT quiet.” Under that: “It would be if you left.”'],
+  board2: ['note: BY ORDER: notices beginning “By order” must first be ordered. Nobody has signed it.', 'note: FOUND: one opinion, strongly held. The owner may collect it from the Weather House.', 'note: A small card, very neat: “Piano for sale. It knows one tune. So do the neighbours.”'],
+  board3: ['note: ROPE. ROPE. ROPE. That is the whole notice. It has been tied on.', 'note: WANTED: crew. Must have own ship. Must have own sea.', 'note: A child has drawn a ship with nine guns and a cat. Underneath: “REWORD FOR INFERMATION”.'],
+  vane: ['note: You look up until your neck hurts. It is still south. It is very sure of itself.', 'note: The chicken has been drawn by somebody who loves chickens. It is looking the other way.', 'note: Two hundred clerks paid for this. Their names go all the way round. One is spelt wrong, and knows it.'],
+};
 /** what somebody has added to a sign since. The last one whose conditions hold goes on after the sign's own words */
 export const SIGNS_SINCE: Record<string, [string, string][]> = {
+  board: [['done:soup', 'note: NEW: “Whoever has my good ladle: keep it. I know what you put in it. M.S.”'], ['done:mill', 'note: NEW: “FLOUR. Actual flour. Mill open. Bring your own bag and your own opinion of the smell.”'], ['done:tatter', 'note: NEW: “Barley safe to walk in. We think. Take a friend you are not fond of.”'], ['done:cell', 'note: NEW: a blank sheet, pinned at all four corners. People keep stopping to read it.']],
+  board2: [['done:clouds', 'note: NEW: “BY ORDER: singing on the cliff is now permitted between two and ten past.”'], ['done:cell', 'note: NEW: “BY ORDER: nobody is to ask what the Warden was asked.”']],
+  board3: [['kills:cagerat:10', 'note: NEW: “RATS: fewer. Whoever it is, there is a pie in it.” The pie has been drawn. It is a good drawing.'], ['done:clouds', 'note: NEW, in the same careful hand: “Gerald. There is herring now. N.”']],
+  vane: [['done:mill', 'note: In fresh chalk under the arrow: “MILL WENT ROUND. YOUR TURN.”'], ['done:stones', 'note: You put a hand on the base. It is humming, too low to hear. You get it in the teeth.'], ['done:cell', 'note: There is a clean line round the foot of the arrow, as thin as a hair. It has not moved. It has thought about it.']],
   sign_town: [['done:mill', 'note: “Wind: none” has been crossed out. Somebody has put “Wind: SOME (mill only)”.'], ['done:clouds', 'note: Under “Population: enough”, in chalk: “and one more. There was herring.”']],
   sign_woods: [['kills:gloamling:5', 'note: Someone has added: “The shadows need MORE arrows. They have started to duck.”']],
   sign_quarry: [['flag:holeShut', 'note: A new board: “HOLLOW CLOSED. Again. Do not knock. Do not answer.”'], ['flag:holeOpen', 'note: A new board: “HOLLOW OPEN. Bring the lamp back when you have finished with it.”']],

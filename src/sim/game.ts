@@ -4,7 +4,7 @@ import {HAIRS, LEGS, SKINS, TOPS} from '../data/wardrobe';
 import {BUNDLE_BEATS, DAY_TICKS, DEATH_COIN_LOSS, STACK_MAX} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
 import {MARKS, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
-import {PEOPLE, PERSON, SIGNS, SIGNS_SINCE, type Person} from '../data/people'; import {POCKET} from '../data/pockets';
+import {PEOPLE, PERSON, SIGNS, SIGNS_MORE, SIGNS_SINCE, type Person} from '../data/people'; import {POCKET} from '../data/pockets';
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
@@ -125,7 +125,7 @@ export class Game {
   spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
   // shops
   /** shopkeepers who like you take a tenth off, and ones who cannot stand you put it back on */
-  price(shop: string, id: string) { const v = item(id).value, k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -2 ? Math.ceil(v * 1.1) : v; }
+  price(shop: string, id: string) { const v = item(id).value, k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -1 ? Math.ceil(v * 1.1) : v; }
   /** what a thing is, less what everybody else would see and more what you did to it */
   described(id: string) { const f = this.s.flags; if (id === 'nobody_blade') return item(id).desc + (f.bladeNobody ? ' “NOBODY” is cut in it, very small.' : f.bladeName ? ` “${this.s.name}” is cut in it, small and deep.` : f.bladeRoom ? ' There is a space on it, a hand’s width, for a name.' : ''); return item(id).desc; }
   sellPrice(id: string, shop = 'general') { return Math.max(item(id).value ? 1 : 0, Math.floor(item(id).value * (shop === 'general' ? GENERAL_RATE : SELL_RATE))); }
@@ -275,7 +275,7 @@ export class Game {
     if (s.late && !this.s.flags[k] && h[k] && holds(this, s.late.when)) { this.s.flags[k] = true; learn(this, s.late.lore); this.emit('sound', {s: 'quest'}); return this.openLines(s.late.say); }
     const say = dark && s.night ? s.night : h[k] && s.again ? s.again : s.say; h[k] = (h[k] || 0) + 1; learn(this, s.lore); this.openLines(say);
   }
-  inspect(o: Obj) { const d = o.def; if (d.id === 'namebench') return this.openLines([BENCH.look]); if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines([...SIGNS[o.id], ...(SIGNS_SINCE[o.id] || []).filter(q => holds(this, q[0])).slice(-1).map(q => q[1])]); const seen = this.wantsLook(o) ? d.look : this.glance(d); this.say(seen, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : seen, name: d.id === 'liar_p' ? 'Look closely...' : d.name, need: this.needs(d)}); this.sig(`inspect:${d.kind}:${d.id}`); }
+  inspect(o: Obj) { const d = o.def; if (d.id === 'namebench') return this.openLines([BENCH.look]); if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) { const n = this.s.heard['sign:' + o.id] = (this.s.heard['sign:' + o.id] || 0) + 1, more = SIGNS_MORE[o.id], since = (SIGNS_SINCE[o.id] || []).filter(q => holds(this, q[0])).slice(-1).map(q => q[1]); /* the first look reads it all. Later ones find something you missed */ return this.openLines(n > 1 && more ? [...since, more[(n - 2) % more.length]] : [...SIGNS[o.id], ...since]); } const seen = this.wantsLook(o) ? d.look : this.glance(d); this.say(seen, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : seen, name: d.id === 'liar_p' ? 'Look closely...' : d.name, need: this.needs(d)}); this.sig(`inspect:${d.kind}:${d.id}`); }
   /** what you need for a tree, rock or shoal, and whether you have it */
   needs(d: Obj['def']) { if (!d.skill || !d.level || !['tree', 'rock', 'fish'].includes(d.kind)) return ''; const has = this.lvl(d.skill); return `${SKILL_NAME[d.skill]} ${d.level}${has < d.level ? `. You have ${has}.` : ' ✓'}`; }
   gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
@@ -601,7 +601,7 @@ export class Game {
   // ---------------------------------------------------------------- Paths
   /** the goal you are on in each Path, and whether its present is ready */
   path(id: string) { const p = PATHS.find(p => p.id === id)!, i = this.s.paths[id] || 0, goal = p.goals[i]; if (!goal) return {p, i, done: true, at: [1, 1] as [number, number], ready: false}; const at = goal.at(this); return {p, i, goal, at, ready: at[0] >= at[1], done: false}; }
-  claim(id: string) { const q = this.path(id); if (!q.ready || !q.goal) return; this.s.paths[id] = q.i + 1; this.s.coins += q.goal.coins || 0; for (const i in q.goal.items || {}) this.give(i, q.goal.items![i]); this.emit('parcel', {title: q.goal.text + ': done!', items: q.goal.items || {}, coins: q.goal.coins}); this.emit('sound', {s: 'quest'}); }
+  claim(id: string) { const q = this.path(id); if (!q.ready || !q.goal) return; this.s.paths[id] = q.i + 1; this.s.coins += q.goal.coins || 0; for (const i in q.goal.items || {}) this.give(i, q.goal.items![i]); this.emit('parcel', {title: q.goal.text + ': done!', items: q.goal.items || {}, coins: q.goal.coins, who: q.p.who, said: q.goal.said}); this.emit('sound', {s: 'quest'}); }
   /** something small may decide to come with you */
   private befriend(from: string) { if (this.s.map !== 'windreach') return; for (const p of PALS) if (p.from === from && p.odds && !this.s.pals.includes(p.id) && this.rnd() < 1 / p.odds) this.join(p); }
   private join(p: Pal) { const s = this.s; if (s.pals.includes(p.id)) return; s.pals.push(p.id); s.pal = p.id; this.say(`${p.name} has decided to follow you.`, 'rare'); this.emit('pal', {id: p.id}); }

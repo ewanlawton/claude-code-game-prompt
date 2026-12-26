@@ -284,6 +284,15 @@ again Ask me tomorrow. I will not know then either, but I will not know it diffe
 ? Does Aldo really charge you to stand in a boat?
 - He charges me a coin to stand in a boat and gives it back when I step out. We have done this all summer.
 - It is the same coin. I have marked it. I think it may be the most honest business in this town.
+? Is there anything you actually want?
+- (cross) The good pillow. Odda has one goose pillow. She gives it to whoever fell out of the sky most recently.
+- You did not even notice. You landed in HAY. You would have been happy with a brick.
+>h That’s it? A pillow?
+- (happy) You see? You were hoping for something about the stars. Everybody is. Nobody ever offers me a pillow.
+>k You can have it tonight.
+- Do not be kind about it. If I sleep well here once, I will have to keep coming back.
+>b Buy your own.
+- I did. In the Drownlands. It drowned.
 ? Who do you keep waving at?
 - Tobin. He guards the way in from the south and tells everybody that nobody comes in from the south. I wave to him every time.
 - He waves back. Then he writes down “nobody”. I am very proud of being his nobody.

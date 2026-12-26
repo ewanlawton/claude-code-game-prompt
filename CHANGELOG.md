@@ -5,6 +5,12 @@ Made from the full audit.
 
 - **Speech and lore:** everybody has things to talk about, gossip, opinions and secrets, and notices what you do, wear and carry. You answer kindly, bluntly, curiously or cheekily, and people mind. They talk to each other as you pass. Books, letters and scratchings to find, a journal that sorts what you learn, and dozens of small secrets nobody tells you about.
 - **Quests:** choices that people remember, and a supper that the whole town comes to.
+- **Paths have people behind them:** Gunnel, Wick, Dame Hilda and Fitch each watch one Path, and say something about every goal you finish.
+- **Rude answers cost you at once:** a shopkeeper you offend charges more straight away, and other people keep something back.
+- **Signs and noticeboards change** with what you have done, and a second look finds something new.
+- **The arrow is cleverer:** it leads to the thing you still need, or to the creature the Watch sent you after, and never covers the quest box.
+- **Shops** show the level you need and mark what beats what you wear. Names on dropped things no longer overlap.
+- **Weak spots are shared out** between swords, bows and magic. Caves: smooth dark rock, and the near wall no longer hides you.
 - **Knacks:** small lasting powers in every skill, all the way to level 100.
 - **Things that happen on their own:** a hen gets out, a cheese rolls past, a crow steals a hat, somebody's teeth turn up, somebody walks over with a question, it rains buttons.
 - **Animals:** thirty of them, with names. You can pat them.
