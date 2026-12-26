@@ -10,6 +10,7 @@ fall_hay Ferrow | Somebody left a haystack for the next one. “It was not me. I
 fall_steer Maudie | No wind that night, and I still came down on a haystack. Maudie thinks something had a hand under me.
 fall_carving Dorrit | At the bottom of the carving, small people are holding the others’ feet. Holding them down, or going too? Even the carver could not tell.
 fall_up Wick | He once hooked something with four hundred yards of line, straight UP. He cut it. He faces the other way now.
+fall_miss Hobb | Most of us land in the Cradle’s straw. A few go wide, through roofs and cabbages, and a closed cart brings them back to start again. It missed one. She was baking.
 fall_other Juno | On nine roads, nine of us asked the same thing: “Did you see the other one?” None of us knew why.
 fall_pockets Pim | We land in clothes with no pockets. Somebody made sure we could not carry anything.
 fall_tool Gunnel | A nameless tool from the river bed. It turns to point at people like me.
@@ -145,7 +146,7 @@ cradle_names2 Pim | He picks our names off the list he uses for trousers. There 
 cradle_beds Tansel | Thirty cottages, eleven people, and every bed turned down. There is always a hair on the pillow.
 cradle_gap Birdie | She put her hand through a gap in the wall and waved. Something shook it. It was wearing a ring.
 cradle_walls Ash | The trees were asked to be a wall. They are holding their breath.
-cradle_weave Wren | She sang the walls up in eleven days, and then she saw there was no door. They hold tighter now when she asks them to stop.
+cradle_weave Wren | She sang the walls up in ten days, and then she saw there was no door. They hold tighter now when she asks them to stop.
 cradle_birds Wren | The angry paper birds are her letters. They all say “I’m sorry about the wall”. There is no wind to carry them, so they come back.
 cradle_wren Sable | Nobody told Wren what the wall was for. The birds Sable gets are blank.
 cradle_fog Tibb Fallow | The Cradle had a standing order for fog, over the yard, on every landing night.
@@ -219,7 +220,7 @@ small_star Corvin | He once sold a REAL star, for two coins, by mistake. The bas
 small_star2 Isolde | She wears something on a cord under her collar. She has no idea what I am talking about.
 small_fitch Nettie and Hettie | Both leave out something nice for Fitch to steal. Neither knew that the other did.
 small_bread Nettie | Una bakes the bread. Nettie shouts it.
-small_axe Gunnel | Thirty years of selling axes. Has never cut down a tree. They have all been so sharp.
+small_axe Gunnel | Thirty years of selling axes. He has never cut down a tree. He says he is saving it up.
 small_sash Perrin | Posy sewed the sash herself. One simply never says a bad word about the sash.
 small_posy Posy | One of us once stood by her gate for an hour, saying “hello?”, and nobody came out. So now somebody comes out.
 small_perpetua High Town | Lady Perpetua has one dress and an empty box. Lettie puts in a stitch each week. The bank carries the box as if it were heavy.
@@ -244,7 +245,7 @@ small_fence Ned | He is burning Hollis’s fence, one plank a month. He pays in 
 small_letter Osbert | He fried his mother’s letter before he had read it. “It’s time I told you about your”...
 small_willa Willa | One thimble of the old sky blue. It moved my hair.
 small_margaret Granny Thimble | Margaret the hen goes to the empty weather station each night. Somebody there brushes her.
-small_wilmot Wilmot | Forty-four straight trees in front. Round the back, a small circle, because she liked them in a circle.
+small_wilmot Wilmot | Thirty-six straight trees in front. Round the back, a small circle, because she liked them in a circle.
 small_gloves Corvin’s notes | The star he sold was warm. She had grey gloves, and thanked him as if it were a kitten.
 small_hms Smithy wall | Somebody has listened to Bram for forty years, and written down all nine of his “Hm”s.
 small_sleeve Perrin, not sent | He wrote down that the cloth is Osric’s, and the finest he ever cut. He will never post it.

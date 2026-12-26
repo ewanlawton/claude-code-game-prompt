@@ -5,7 +5,7 @@ hi You’re back, 4,112. That’s good. I like it when a number comes back.
 hi Sit by the fire. Third chair. The second one has opinions about people’s backs.
 hi[died] (sad) There you are. I had my rubber out. Don’t do that to me again, I’ve only just learned your walk.
 hi[deaths:5] You’ve worn a path from that Lantern Stone to my door. I might charge the council for the carpet.
-hi[away] (happy) Forty-one evenings I’ve kept your stool! It wasn’t really forty-one. It felt like a number that size.
+hi[away] (happy) Sixteen evenings I’ve kept your stool! It wasn’t really sixteen. It felt like a number that size.
 hi[wear:tatter_hat] Take the hat off indoors, dear. No, leave it. It’s looking at the fire. Let it look.
 hi[total:60] You’ve stopped bumping into the lintel. That’s how I know you live here.
 bye Soft landings, 4,112.
@@ -17,7 +17,7 @@ again Same answer, dear. It’s a tally, not a story. It doesn’t change when y
 - One mark on this doorframe for every Fallen who comes through. Six Fenns have kept it. You’re three fingers up from the hinge.
 - (quiet) Great-great-gran started it. She started it at two. I always thought that was a slip of the knife.
 >k You remember all of us?
-- (happy) All that sat down. 3,006 sang. 2,951 paid me in buttons. 4,040 cried because the soup was hot, and somebody had made it.
+- (happy) All that sat down. Number 3,906 sang. 3,751 paid me in buttons. 4,040 cried because the soup was hot, and somebody had made it.
 >b It’s scratches on wood.
 - (cross) It’s four thousand people on wood. Wipe your feet.
 >c Why start at two?
@@ -282,7 +282,7 @@ again Ask me tomorrow. I will not know then either, but I will not know it diffe
 >h You’ve got the sheep.
 - (laugh) They count me at night. If the number is ever wrong, I would like to think they would mention it.
 ? What do you make of Aldo?
-- He charges me a coin to stand in a boat and gives it back when I step out. We have done this eleven times.
+- He charges me a coin to stand in a boat and gives it back when I step out. We have done this all summer.
 - (quiet) It is the same coin. I have marked it. I think it may be the most honest business in this town.
 ? What do you make of Tobin?
 - He guards the way in from the south and tells everybody that nobody comes in from the south. I wave to him every time.
@@ -314,17 +314,17 @@ again That one’s out of stock. I could do you a similar question in blue.
 >h This one’s still wet.
 - That’s celestial dew! It’s... don’t rub it. Please don’t rub it. Oh, now you’re blue.
 >k They’re quite pretty, actually.
-- (happy) Do you think so? I do the edges with a tiny brush. Nobody’s ever noticed the edges.
+- (happy) Do you think so? I do the edges with a tiny brush. You looked at the edges.
 >c Did you ever sell a real one? #small_star
 - * The smile stays where it is. The rest of his face leaves.
 - What a funny question. What a funny, funny... who’ve you been talking to?
 ? About that real star... [heard:corvin.are_these_star_fragments_real]
 - (sad) My second week. A tray of gravel, two coins each. I’d put a real one in without knowing. It was WARM. I thought it was the sun.
-- She said “oh, thank you”, as if I’d been kind. I’ve looked in every window in this town for that stone. Eleven years.
+- She said “oh, thank you”, as if I’d been kind. I’ve looked in every window in this town for that stone. Nine years.
 >k You were kind. By accident.
 - (quiet) That’s the worst thing you could have said. That’s going to keep me up.
 >h Two coins, though. No refunds?
-- (laugh) I’d give her forty. I’d give her the SHOP.
+- (laugh) I’d give her double. I’d give her the SHOP.
 >c Who bought it?
 - A small woman with a big basket. I only saw the basket. It could be anybody. It could be half of Southbank.
 ? What do you think of Isolde?
@@ -387,7 +387,7 @@ again Asked twice. That’s either an interrogation or you’re lonely. Go and s
 ? Is Constable Muddle any good?
 - She’s found every lost thing in this town for six years and never put in one report. I read her face instead. It’s all there.
 >h She got lost in High Town.
-- (sly) She got lost behind the vane. At midnight. Next to the only grate in High Town. Nobody ever asks what she was following.
+- (sly) She got lost behind the vane. At midnight. Next to the only grate in High Town. I did wonder what she was following.
 ? What do you think of Councillor Maud?
 - (cross) She smiles with all the doors shut.
 - She’s frightened. I’ve seen her check a sleeping person’s hands. I never found out for what.
@@ -415,7 +415,7 @@ again You’ve asked me that! Or I’ve told you twice! Between the two of us we
 again WHAT? I heard. I just like saying it, it makes me feel busy.
 ? What’s it like living up here?
 - It used to roar. You’d put a mug down and it’d walk off the table. Then one morning you could hear mice think.
-- I hung forty spoons from the beams to have something clink. There’s no wind to clink them. So I walk about and headbutt them.
+- I hung every spoon we had from the beams to have something clink. There’s no wind to clink them. So I walk about and headbutt them.
 >h That explains the forehead.
 - (laugh) That’s spoon number nine! He’s low!
 >k It must be hard, all that quiet.
@@ -438,7 +438,7 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 >c Where did she go?
 - South, same as you all. I gave her a loaf and a rope. She said she’d send the rope back.
 ? What do you make of Gunnel?
-- (laugh) She’s sold axes for thirty years and she holds one like it’s somebody’s baby! I’ve never let on. Don’t you either.
+- (laugh) He’s sold axes for thirty years and he holds one like it’s somebody’s baby! I’ve never let on. Don’t you either.
 ? Does Una buy your flour?
 - Three sacks a week, middle of the night. That woman’s up before the dough is. Never says a word about where she’s from.
 - I asked her once what her mam used to bake. She said “I expect it was nice.” I thought: hello.
@@ -486,7 +486,7 @@ again SAME ANSWER. Rocks don’t change their minds and neither do I.
 >h You and BRAM.
 - (cross) I HEARD YOU. I take him ore. He says Hm. It’s a perfectly good forty years, and I won’t have it poked.
 >k He notices, you know. That you bring it yourself.
-- * She is silent for eleven whole seconds. A pebble falls somewhere, embarrassed.
+- * She is silent for as long as it takes to swallow. A pebble falls somewhere, embarrassed.
 - ...DID HE SAY THAT? No. Don’t tell me. Did he?
 ? Did you see the carving properly? [done:stones] #fall_carving
 - I went back. ON MY OWN. There’s a row at the bottom, small. Little people with their arms up. Not falling. HOLDING THE OTHERS’ FEET.
@@ -553,7 +553,7 @@ bye Night, then. Whatever time it is.
 again I said. I did say.
 again Same as before, only the barley’s worse.
 ? What’s wrong with the barley?
-- Roots chewed. Tops pecked. Middle’s all right. Nobody ever wants to hear about the middle.
+- Roots chewed. Tops pecked. Middle’s all right. It’s got a middle. People skip it.
 >k Tell me about the middle.
 - (happy) ...It’s gold when the sun’s low. Whole field goes quiet and gold. I stand there like a lemon. Nobody’s ever asked.
 >h Have you tried cheering it up?
@@ -615,7 +615,7 @@ again You’re asking the same thing round and round. That’s hunger. Here.
 >c Where are the other six?
 - All over. One’s in the Drownlands, selling dry socks. She says it’s a gold mine.
 ? What do you give Fitch? #small_fitch
-- He pinches a bun, every day, eleven o’clock. I put the nice one on the left. He thinks he’s a master criminal.
+- He pinches a bun, every day, on the bell. I put the nice one on the left. He thinks he’s a master criminal.
 >h Hettie does the same.
 - (laugh) DOES she? The old turnip! She told me she wanted him hanged!
 ? What do you know about Una? [heard:nettie.is_this_your_bread]
@@ -626,7 +626,7 @@ again You’re asking the same thing round and round. That’s hunger. Here.
 ? Why is bread never cut here? #ways_bread
 - A KNIFE? On a LOAF? You’ll let the wind out! You break it, and you give away the big half. If you cut it you’ve got to measure.
 ? How was the Still Supper? [done:clouds]
-- (happy) Nobody left a crumb! Dov ate eleven herring and then apologised to the bones!
+- (happy) Nobody left a crumb! Dov ate nineteen herring and then apologised to the bones!
 - And Tansy sent a plate up from the harbour, empty, washed, with a cloth on it. That was for Gerald, that was. She didn’t say so.
 
 @perrin likes=cheeky hates=curious
@@ -718,7 +718,7 @@ hi Welcome back. We noticed you were gone. We noted the hour.
 hi One customer. Two elbows. Ten fingers. All present. Good afternoon.
 hi[rich] Our dear, valued, heavy friend. Do sit. Do not lean.
 hi[poor] You have fewer than five coins. We are not judging. We are only subtracting.
-hi[died] You died, and some of your coins did not come home. We held a short silence. It was eleven seconds.
+hi[died] You died, and some of your coins did not come home. We held a short silence. It was one minute. We had it valued.
 hi[away] Your account has been very quiet. We went in and talked to it.
 bye We shall be here. We have checked.
 bye Good day. That is one good day, received with thanks.
@@ -821,7 +821,7 @@ again I’ve answered that. What d’you want, a leaflet?
 ? What’s wrong with the drains?
 - What’s RIGHT with them? The river went out like a bath and nobody asked what the pipes thought. I’ve got a sinkhole. I’ve got an ELBOW joint, with feelings.
 >b Can it be mended?
-- (happy) ...Now there’s a question. Yes. With forty foot of clay pipe, two lads and a dry week. We’ve had nothing BUT dry weeks. I’ve got no lads.
+- (happy) ...Now there’s a question. Yes. With sixty foot of clay pipe, two lads and a dry week. We’ve had nothing BUT dry weeks. I’ve got no lads.
 >k That sounds hard.
 - (cross) Don’t pat me. I’m a grown man with a plunger.
 >h Have you tried singing to it?
@@ -850,7 +850,7 @@ again I’ve answered that. What d’you want, a leaflet?
 ? What have you got against Lumen?
 - He sings. At my drains. He calls my gutter “a humble river”. I’ve been called some things, but I’ve never been called a parish.
 ? Barnaby says you two are friends.
-- We sit on the same bench. He gets everything backwards and I tell him so. It’s forty years now. If that’s a friend, it wants looking at by a plumber.
+- We sit on the same bench. He gets everything backwards and I tell him so. It’s most of our lives now. If that’s a friend, it wants looking at by a plumber.
 ? What did you think of the scrap? [done:cell]
 - One saves it, one ends it, and nobody can tell which. That’s not a prophecy. That’s EVERYBODY. That’s Tuesday.
 
@@ -872,13 +872,13 @@ again I’ve only got the one answer for that and you’ve seen it.
 >k You belong here.
 - (sad) Do I? Hollis said “mind out, Fitch” yesterday. FITCH. He didn’t say drop. I went round the corner and had a moment.
 >b You gave up.
-- (sad) Yeah. ...Yeah. It’s sort of nice, though? Nobody ever says that part.
+- (sad) Yeah. ...Yeah. It’s sort of nice, though? They leave that part off the card.
 >h You’re living the dream.
 - (laugh) I’m living the bit after the dream where you’ve got crumbs.
 ? About that candle...
 - It was beeswax! It smelled like honey! It was from the CHAPEL. I ate a holy thing. It was for one of us. I ate somebody’s LIGHT.
 >k I’m sure they won’t mind.
-- I lit another one. And then another. I’ve done forty now, to be safe. Winna’s so pleased. She thinks I’m religious.
+- I lit another one. And then another. I’ve done dozens now, to be safe. Winna’s so pleased. She thinks I’m religious.
 >h How was it?
 - (laugh) Honestly? Six out of ten. Bit waxy.
 ? What’s the dream about the door? #knock_dream

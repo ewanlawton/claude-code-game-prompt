@@ -5,7 +5,7 @@ hi You’re aboard, then. Stow yourself.
 hi Mind that rope. That rope’s older than the council and it’s got more sense.
 hi[died] Went under, did you? I’ve known better sailors stay there. Good lad. Good lass. Whichever.
 hi[kills:wharfrat:15] You’ve thinned the south yard. Foreman’s put a notice up. In crayon. It’s about you.
-hi[lvl:fishing:25] You’ve a harbour in your hands now. I’d give you a berth. I’ve forty empty.
+hi[lvl:fishing:25] You’ve a harbour in your hands now. I’d give you a berth. I’ve thirty empty.
 hi[night] Lamps lit, ropes checked, tide out. All’s well. All’s well enough.
 bye Soft landings. That’s for you lot. We say “dry feet”, and we don’t mean it kindly any more.
 bye Go on. And look up now and then. That’s where it’ll come from.
@@ -56,7 +56,7 @@ again Round and round! That’s how you get a noose!
 >c Who tied them?
 - (quiet) I did. In my sleep. I woke up on the Still Night with rope burns, and there they were. I don’t KNOW those knots. They’re gorgeous. They haven’t got an end. #night_knots
 >b Cut them.
-- * She puts herself between you and the back room, which is forty feet away.
+- * She puts herself between you and the back room, which is right across the shop.
 ? Did you make a ladder for the Heath station? #gerald_ladder
 - (quiet) For Tilda Marrow. Sixty rungs. She said it was for “getting up to somewhere people don’t want you”. She was laughing. She had a pencil behind each ear.
 - I check my knots, you know. I check every one. I checked those twice. It’ll have held. It was good rope. It’ll have held.
@@ -82,7 +82,7 @@ bye Come back when you’re peckish! Or when you’re a hat!
 again Said that already. It’s hung. It’s cured.
 again Same as before. Only browner.
 ? What’s your secret?
-- Wood! It’s all in the wood! There’s a bit of fence I use that’s got a FLAVOUR you wouldn’t believe. Forty years of bad temper, soaked right in.
+- Wood! It’s all in the wood! There’s a bit of fence I use that’s got a FLAVOUR you wouldn’t believe. A lifetime of bad temper, soaked right in.
 >c Whose fence? #small_fence
 - (scared) *cough* Found it. In a... it was lying down. In an upright way.
 >h Hollis is missing a fence.
@@ -108,7 +108,7 @@ bye Go on, you’re letting the hot out!
 again Asked it! Poured it! It’s SET!
 again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE!
 ? What’s the lump in the corner? #night_lump
-- That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I’ve had him in the big furnace eleven days. He wasn’t even warm.
+- That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I’ve had him in the big furnace since Tuesday week. He wasn’t even warm.
 >c And now?
 - (quiet) Now he’s out of the furnace, and he’s warm. He’s always warm. I don’t like it. I put a blanket on him. I don’t know why I put a blanket on him.
 >h Maybe he’s an egg.
@@ -157,7 +157,7 @@ again Same shade as last time you asked.
 >c And Ambrose Tick?
 - (scared) I don’t know. He’s a different one when I look back.
 ? Is it true about the Watch’s undershirts?
-- (scared) It was ONE red sock! ...Forty pairs. They’re a lovely pink. Dobbs has asked for the socks to match.
+- (scared) It was ONE red sock! ...Three dozen pairs. They’re a lovely pink. Dobbs has asked for the socks to match.
 ? What about the Fallen?
 - You come down with no colour on you at all. Like cloth before anything’s happened to it. Then you go and get grass on your knees, and I think, there. It’s started.
 
@@ -191,7 +191,7 @@ again No. Still no.
 ? Who are the quiet ones at the back? #living_tansy
 - Customers.
 >c Are they Fallen?
-- They’re people who like the back. Nobody asks them what number they are. You could sit there. If you got tired of it.
+- They’re people who like the back. They haven’t got numbers. You could sit there. If you got tired of it.
 >b Fallen, then.
 - (cross) I said customers.
 ? Do you like anybody, Tansy?
@@ -199,7 +199,7 @@ again No. Still no.
 - * She straightens your chair as you get up, so that it will be just right the next time.
 
 @dov likes=curious hates=blunt
-hi You lift with the legs. But you put down with the heart. Morning.
+hi You lift with the legs. You put down with the legs too, and that’s where folk get it wrong. Morning.
 hi This one’s been to there and back. So have I. We’re none the worse.
 hi[died] You put yourself down for a bit. That’s allowed. Everybody does the lifting and nobody practises the putting down.
 hi[lvl:might:20] You could have a job here. It’s all boxes. But it’s different boxes, if you know how to look.
@@ -245,8 +245,8 @@ again You asked me that, love. We were just here.
 again Round we go. That’s how you make a net.
 ? How do you mend a net?
 - You find the hole, and you go round the outside of it till it’s smaller. You never fill it. You only make it so nothing falls through.
->k That’s a good way to look at it.
-- (happy) That’s sixty years, that is. That’s not a way to look at it. That’s a sore wrist.
+>k That is wise, Nan.
+- (laugh) It’s not wise, love. It’s sixty years. It’s a sore wrist.
 >c Twyla says you leave one hole.
 - Does she, the tattletale? It’s so there’s a way home. A net with no way out’s a wicked thing.
 ? What’s Gerald like?
@@ -255,7 +255,7 @@ again Round we go. That’s how you make a net.
 >k He sounds lovely.
 - He’s a dreadful man. He cuts his toenails in the kitchen. I’d give my arm.
 >c When did you last hear the whistle?
-- * She does eleven stitches before she answers.
+- * She does a whole row before she answers.
 - He’ll have lost it. He loses everything. Pass me that twine.
 ? Is it hard, waiting? [mood:2] #gerald_nan
 - (quiet) Tansy pours his cup. Brannagh shouts his name. Morrow wraps his fish. They think I don’t know, love.
@@ -275,7 +275,7 @@ hi Quick, what haven’t I fried? Say anything! ...I’ve done that!
 hi[died] You DIED? You want to try being dipped! It seals it all in!
 hi[lvl:cooking:15] You’ve got the wrist! You TOSSED that! I saw you! I had to hold on to the door!
 hi[has:gale_log] Is that gale ash? Is it dry? Can I smell it? Can I fry it?
-hi[night] Best chips are the midnight chips! Nobody knows why! I think they’re scared!
+hi[night] Best chips are the midnight chips! I don’t know why! I think they’re scared!
 bye Mind the oil!
 bye It’s HOT! I say that to everyone and nobody LISTENS!
 again You’ve had that one! It’s gone soft!

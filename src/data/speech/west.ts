@@ -132,7 +132,7 @@ again I’m old. I haven’t got the time to say it twice. You’re using it up.
 >c Where does she go? #small_margaret
 - Up the Heath. The old weather station. Every night. She comes back at dawn stinking of candles, with her feathers all brushed. I don’t brush her. WHO’S BRUSHING HER?
 >k You must worry about her.
-- (cross) I do NOT. I’ve had eleven chickens and three husbands and I’ve never worried about one of them.
+- (cross) I do NOT. I’ve had fourteen chickens and three husbands and I’ve never worried about one of them.
 ? What are the lights in the weather station? [heard:thimble.whats_margaret_done_now] #gerald_lights
 - One candle. Upstairs. I’ve got good eyes for far off. There was that girl up there, Tilda. Lovely manners. She used to wave a lamp at me, goodnight, twice.
 - (quiet) It’s twice now, too. Every night. I’ve never been up. My knees. ...It’s not my knees.
@@ -170,5 +170,5 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 - One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get” and they said “sorry, where am I?”
 - (sad) I didn’t know what to say. I live here. I’ve always lived here. I said “Tuesday”.
 ? What do you do of an evening?
-- Look at the trees. Forty-four. I had a wife who liked them in a circle. ...I’ve kept one. Round the back. It’s only a small circle. #small_wilmot
+- Look at the trees. Thirty-six. I had a wife who liked them in a circle. ...I’ve kept one. Round the back. It’s only a small circle. #small_wilmot
 `;

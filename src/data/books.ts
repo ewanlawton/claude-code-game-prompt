@@ -62,7 +62,7 @@ Dear Sable. How are the candles?
 Dear Sable. I was asked to make something to keep them safe, and I have been thinking about the word “them”.
 ---
 Dear Sable. Suppose it was never the newcomers they meant. Suppose it was everybody else.
-I have folded this into a bird eleven times. I keep unfolding it.
+I have folded this into a bird six times. I keep unfolding it.
 #cradle_them
 = excuses | list | Why I Am Not Ready Yet | Dob | cot1:bookpile
 1. Legs.
@@ -143,7 +143,7 @@ YOU: not up yet.
 = flatbread | list | Nettie’s Own Flatbread | Nettie Crumb | cottage:dresser
 1. Get up at four.
 2. Go round to the Second Oven, by the BACK.
-3. Say, “Una, love, forty of the flat.”
+3. Say, “Una, love, two dozen of the flat.”
 4. Shout about it all day.
 ---
 There is a fifth line, in a floury thumb and somebody else’s spelling: “5. Look suprised when she thanks you.”
@@ -275,7 +275,7 @@ Forty years back, in the father’s hand: “Clock, no maker’s name. Goes back
 “Not repaired. I do not think it is broken.”
 #hood_clock
 = swan | scratch | A Page From a Sketch Book | Hedley | gardener:table
-A swan. A swan’s wing. Forty feathers, each with a number. A swan looking over her shoulder at somebody.
+A swan. A swan’s wing. Ninety feathers, each with a number. A swan looking over her shoulder at somebody.
 ---
 On the back is a drawing of a hedge that is not a swan at all, by anybody’s measure. It has been drawn with much more care than the others. He has put in every lump.
 #small_sketch
@@ -287,7 +287,7 @@ One is ringed in red, with no day beside it. “If they know this one, open the 
 The word has been burned out with a hot nail.
 #night_password
 = candles | book | Orders, Wax and Wane | The candlemaker | candle:shelf
-CHAPEL: forty, short. SABLE: six, and she wants to talk to them first. WEATHER HOUSE: two, to read “Still” by.
+CHAPEL: sixty, short. SABLE: six, and she wants to talk to them first. WEATHER HOUSE: two, to read “Still” by.
 ---
 HEATH STATION: one a week, long. Paid for in feathers, left on the step before light. Nice clean feathers. Somebody has brushed them.
 I have not mentioned it. It is empty, the Heath station. Everybody says so. But that is a lot of candle, for empty.

@@ -4,14 +4,14 @@ import {DAY_TICKS, DEATH_COIN_CAP, DEATH_COIN_LOSS, STACK_MAX} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
 import {MARKS, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
 import {PEOPLE, PERSON, SIGNS, type Person} from '../data/people';
-import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step} from '../data/quests';
+import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
 import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {choices, greet, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, watchWork} from './watch'; import {choices, greet, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -21,7 +21,7 @@ export interface Loot { uid: number; id: string; n: number; x: number; z: number
 export type Target = {k: 'obj'; id: string} | {k: 'npc'; id: string} | {k: 'mob'; id: number} | {k: 'loot'; id: number} | {k: 'tile'; x: number; z: number};
 export interface Intent { target: Target; verb: string }
 export interface Choice { label: string; go: () => void; /** how it is drawn: star, shop, new, old, chat, more, bye, or a manner of speaking */ as?: string }
-export interface Dialogue { lines: {who: string; name: string; text: string; /** how they say it */ mood?: string}[]; i: number; choices?: Choice[]; end?: () => void; /** the same words as before, with something else to say to them */ still?: boolean }
+export interface Dialogue { lines: {who: string; name: string; text: string; /** how they say it */ mood?: string}[]; i: number; choices?: Choice[]; end?: () => void; /** the same words as before, with something else to say to them */ still?: boolean; /** what they thought of what you just said: 1 liked it, -1 did not */ felt?: number }
 const ORDER: Record<Style, Style> = {melee: 'ranged', ranged: 'magic', magic: 'melee'}; // each style beats the next
 export const WEAPON_SKILL: Record<Style, Skill> = {melee: 'might', ranged: 'aim', magic: 'spellcraft'};
 const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
@@ -111,10 +111,14 @@ export class Game {
   dropAll(id: string) { let any = false; this.s.bag.forEach((b, i) => { if (b?.id === id) { this.s.bag[i] = null; this.spill(id, b.n, this.me.x, this.me.z); any = true; } }); if (any) this.emit('sound', {s: 'drop'}); }
   spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
   // shops
+  /** shopkeepers who like you take a tenth off, and ones who cannot stand you put it back on */
+  price(shop: string, id: string) { const v = item(id).value, k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -2 ? Math.ceil(v * 1.1) : v; }
+  /** what a thing is, less what everybody else would see and more what you did to it */
+  described(id: string) { const f = this.s.flags; if (id === 'nobody_blade') return item(id).desc + (f.bladeNobody ? ' “NOBODY” is cut in it, very small.' : f.bladeName ? ` “${this.s.name}” is cut in it, small and deep.` : f.bladeRoom ? ' There is a space on it, a hand’s width, for a name.' : ''); return item(id).desc; }
   sellPrice(id: string, shop = 'general') { return Math.max(item(id).value ? 1 : 0, Math.floor(item(id).value * (shop === 'general' ? GENERAL_RATE : SELL_RATE))); }
   /** what a shop has today. The traveller’s cart is packed afresh every morning */
   stock(shop: string) { const l = SHOPS[shop].stock; if (shop !== 'cart') return l; const d = Math.floor((this.s.time - DAY_TICKS / 4) / DAY_TICKS), rest = l.slice(3); return [l[((d % 3) + 3) % 3], ...[0, 1, 2, 3, 4].map(i => rest[(((d * 5 + i * 3) % rest.length) + rest.length) % rest.length])].filter((x, i, a) => a.indexOf(x) === i); }
-  buy(shop: string, id: string, n = 1) { if (!this.stock(shop).includes(id)) return; const c = item(id).value; let k = Math.min(n, c ? Math.floor(this.s.coins / c) : n); if (!k) return this.say('You cannot afford that.', 'warn'); const left = this.add(id, k); k -= left; if (!k) return this.say('Your bag is full.', 'warn'); this.s.coins -= k * c; this.sig('buy:' + id); if (shop === 'cart') this.s.flags.carted = true; this.emit('sound', {s: 'coin'}); this.say(`You buy ${k > 1 ? k + ' × ' : ''}${item(id).name}.`, 'item'); }
+  buy(shop: string, id: string, n = 1) { if (!this.stock(shop).includes(id)) return; const c = this.price(shop, id); let k = Math.min(n, c ? Math.floor(this.s.coins / c) : n); if (!k) return this.say('You cannot afford that.', 'warn'); const left = this.add(id, k); k -= left; if (!k) return this.say('Your bag is full.', 'warn'); this.s.coins -= k * c; this.sig('buy:' + id); if (shop === 'cart') this.s.flags.carted = true; this.emit('sound', {s: 'coin'}); this.say(`You buy ${k > 1 ? k + ' × ' : ''}${item(id).name}.`, 'item'); }
   sell(id: string, n = 1, shop = 'general') {
     const k = Math.min(n, this.count(id)); if (!k || item(id).key) return; if (!wants(shop, id)) { const b = SHOPS[buyerOf(id)].name; this.emit('sound', {s: 'miss'}); return this.say(shop === 'cart' ? 'The traveller only sells. The cart is full enough.' : `They have no use for that here. ${b} would buy it.`, 'warn'); }
     this.take(id, k); this.s.coins += k * this.sellPrice(id, shop); this.emit('sound', {s: 'coin'}); }
@@ -196,7 +200,7 @@ export class Game {
     if (t.k === 'loot') {
       const l = this.loot.find(l => l.uid === t.id); if (!l) return this.done();
       if (!this.reach((x, z) => x === l.x && z === l.z, [l.x, l.z])) return;
-      if (this.add(l.id, l.n)) this.say('Your bag is full.', 'warn'); else { if (l.id === 'spark') this.sig('spark'); this.loot.splice(this.loot.indexOf(l), 1); this.say(`You pick up ${l.n > 1 ? l.n + ' × ' : ''}${item(l.id).name}.`, 'item'); this.emit('sound', {s: 'pick'}); } m.act = 'pick'; return this.done();
+      if (this.add(l.id, l.n)) this.say('Your bag is full.', 'warn'); else { if (l.id === 'spark') this.sig('spark'); this.loot.splice(this.loot.indexOf(l), 1); this.say(`You pick up ${l.n > 1 ? l.n + ' × ' : ''}${item(l.id).name}.`, 'item'); this.emit('sound', {s: 'pick'}); } m.act = 'pick'; this.done(); const more = this.loot.find(q => cheb(q.x, q.z, l.x, l.z) <= 1 && (this.space() > 0 || item(q.id).stack && this.count(q.id))); /* one tap clears the whole heap */ if (more && !m.queue.length) m.intent = {target: {k: 'loot', id: more.uid}, verb: 'main'} as any; return;
     }
     if (t.k === 'npc') {
       const n = this.npcs.find(n => n.p.id === t.id); if (!n) return this.done(); n.hold = Math.max(n.hold, 2);
@@ -370,7 +374,7 @@ export class Game {
     const s = this.s, d = b.def; b.dead = s.ticks + d.respawn; b.on = false; b.tele = undefined; b.stun = 0; this.me.fight = null; s.kills[d.id] = (s.kills[d.id] || 0) + 1; this.emit('die', {uid: b.uid});
     const c = d.coins[0] + Math.floor(this.rnd() * (d.coins[1] - d.coins[0] + 1)); if (c) { s.coins += c; this.say(`You find ${c} coins.`, 'item'); }
     for (const [id, a, z, tier] of d.drops) if (this.rnd() < TIER[tier]) { this.spill(id, a + Math.floor(this.rnd() * (z - a + 1)), b.x, b.z); if (tier === 'rare' || tier === 'very rare') { this.say(`${tier === 'rare' ? 'Rare' : 'VERY RARE'} drop: ${item(id).name}!`, 'rare'); this.emit('rare', {id, tier}); } }
-    this.befriend('kill:' + d.id); this.done(); this.sig(`kill:${d.id}:${style}`); if (style === 'ranged' && !this.penned()) this.sig(`kill:${d.id}:safe`);
+    this.befriend('kill:' + d.id); count(this, d.id); this.done(); this.sig(`kill:${d.id}:${style}`); if (style === 'ranged' && !this.penned()) this.sig(`kill:${d.id}:safe`);
   }
   private hurt(n: number, by: string) { const s = this.s; if (!n) this.me.wary = true; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n, by}); if (s.hp <= 0) this.die(by); }
   die(by: string) {
@@ -477,6 +481,7 @@ export class Game {
     const q = this.offerFrom(p.id), c: Choice[] = [];
     if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', as: 'star', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, as: 'star', go: () => this.startQuest(q.id)}, {label: 'Not just now.', as: 'bye', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!], undefined, choices(this, p))});
     if (p.shop) c.push({label: 'Show me what you sell.', as: 'shop', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
+    c.push(...watchWork(this, p));
     for (const [q2, a] of p.ask || []) if (!this.s.heard['ask:' + q2]) c.push({label: q2, as: 'new', go: () => { this.s.heard['ask:' + q2] = 1; this.openLines(a, undefined, choices(this, p)); }});
     if (p.star && !this.s.heard['star:' + p.id]) c.push({label: 'What do you make of us lot?', as: 'new', go: () => { this.s.heard['star:' + p.id] = 1; this.openLines(p.star!, undefined, choices(this, p)); }});
     return c;
@@ -509,7 +514,7 @@ export class Game {
   checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
   private finishStep(q: Quest) {
     const S = this.s, qs = S.quests[q.id], st = this.stepOf(q); if (st.take) for (const i in st.take) this.take(i, st.take[i]);
-    if (st.say) this.openLines(st.say); if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
+    if (st.say) { if (st.pick) { /* a real choice: what you decide is kept, and people bring it up */ const done = (p: Pick) => { if (st.pick!.some(x => S.flags[x.flag])) return false; S.flags[p.flag] = true; S.manner[p.as] = (S.manner[p.as] || 0) + 1; for (const i in p.give || {}) this.give(i, p.give![i]); this.emit('flags', {}); return true; }; this.openLines(st.say, () => { done(st.pick![0]); }, st.pick.map(p => ({label: this.fill(p.t), as: p.as as any, go: () => { if (done(p)) this.openLines(p.say); }}))); } else this.openLines(st.say); } if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
     qs.s++; qs.c = {}; qs.t = S.ticks; if (qs.s >= q.steps.length) qs.done = true;
     if (st.badge && !S.badges.includes(st.badge)) { S.badges.push(st.badge); this.emit('badge', {id: st.badge}); }
     if (st.flag) { S.flags[st.flag] = true; this.applyFlags(); }

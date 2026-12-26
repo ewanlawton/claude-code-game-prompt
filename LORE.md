@@ -23,7 +23,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 | Before counting | Somebody stood the humming stones and carved the hollow. The chapel altar is this old. | Three humming stones, the carving, the altar. The word on it has been scratched out and "whoever" written in |
 | Before counting | The quarry hollow was bricked up, **from outside** | The seam wall |
 | About 300 | Number One fell. Nobody wrote down the name. | Grave: "Number 1. We are sorry." |
-| About 300 | The council grew the Cradle's walls out of trees, "to keep them safe". Great-great-gran Fenn began a tally at the inn, starting at two. | The woven walls, the tally |
+| About 300 | The council built the Cradle's first walls, "to keep them safe". They have been woven again since: the last time by Wren, when Wren was twenty-six. Great-great-gran Fenn began a tally at the inn, starting at two. | The woven walls, the tally |
 | About 280 | Number 311 saved a cat, and died of it. People still bring flowers. | The second grave |
 | About 200 | High Town was built, with the wall, the Great Vane and the Weather House. Two hundred clerks. | All of it. Three clerks now |
 | 100 | The fountain was piped from the river. | Dry fountain |
@@ -44,6 +44,8 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 - **Welcome them:** Posy, Pell, Odda, Nettie. **Make money from them:** Corvin, Gunnel, Perrin. **Sick of them:** Hollis, Reed, Brisk. **Uneasy:** Ilse, Dorrit, Jory. **Worship them:** Lumen. **Study them:** Ferrow, Basil.
 - **Fallen who live here:** Fitch, Sorrel, and Una Crust (who tells nobody). Others keep quiet about it. Odda knows and will not say how many.
 - **Customs:** touching a Fallen person's elbow is lucky. A boot is nailed over the door so the next one lands elsewhere. A candle is lit in the chapel for every landing. You always say "mind the step".
+- **Where they land:** nearly always in the Cradle's straw. A few go wide (roofs, cabbages, a henhouse). The council's closed cart fetches those back to the Cradle to start properly. It missed Una, who was already baking. The cart and Jory's straw cart are the only ways in; nobody else goes through that door.
+- **Leaving:** the pedestal sends a worthy one straight into the town. In the old days they were walked to the south road at the Water Gate, which the Watch opened for them and shut again. It has been shut since the Still Night.
 - **Names:** nobody arrives with one. The Cradle keeps a list, which is why there are two Unas.
 - **Bodies:** they land soft, they heal fast, and nobody can quite say how old they are. Sorrel: "eighty, or possibly four hundred".
 
@@ -157,6 +159,20 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 
 ## 8. The people of the Cradle
 **Hobb** fluffs the straw, believes the leaflet, and once found a door missing and did not mention it. **Maud** is frightened of you and hides it as cheer. **Pim** gives out names and trousers from the same list. **Ash** talks to trees and trusts them more than the council. **Gritta** has sent four hundred swords south and seen none again. **Marl** came to cook for a week. **Brock** names every rat "no", and cries. **Tibb** is the other Tibb. **Wren** wove the walls and is sorry. The birds are her letters. They come back. **Dob, Una, Osk, Tansel, Birdie** wait to be worthy, or hide from it. **Mossop** is number 3,551.
+
+## 8b. What you decide
+The last step of each quest asks one question. The answer is kept as a flag, and people bring it up (`src/data/speech/deeds.ts`).
+| Quest | You decide | Flags |
+|---|---|---|
+| The Mill That Stopped | Let the mill clatter all night, or put the brake on | `clatter`, `brake` |
+| Ringing Stones | Leave the hollow open (with a lamp), or brick it up again | `holeOpen`, `holeShut` |
+| A Blade for Nobody | What is cut in the blade | `bladeNobody`, `bladeName`, `bladeRoom` |
+| Fishing the Clouds | Who the town drinks to | `toastRiver`, `toastWind`, `toastMe` |
+| Bitter Soup | Who gets the last cup. A sleeve is all anybody ever remembers | `soupFitch`, `soupMe`, `soupAway` |
+| Something in the Grain | A new scarecrow, or an empty post | `newCrow`, `noCrow` |
+| The Empty Cell | Read Ilse all of the scrap, or only the kind half | `toldIlse`, `hidIlse` |
+
+**Eleven and forty are clues.** Eleven belongs to the clocks, the hooded passengers, the counting sheep, the mill turning backwards, Ilse's doors and years, and the Fallen who live here. Forty belongs to the Year of the Hood and the kites. Do not use either number for anything else.
 
 ## 9. Things in the world that prove it
 The worn doorframe at the inn. The patch on the mill. Forty-one kites. A whole town of boots over doors. Gerald's cup. Two cups on Drizzle's desk. The clocks. The chalk marks at the harbour. A crate for Warehouse Two. The five-armed orrery. Fresh flowers on 311.

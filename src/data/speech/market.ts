@@ -71,7 +71,7 @@ again Told you. It hasn’t grown back.
 >b Just tell her.
 - I’ve got shears in my hand, and I’m scared of my sister. There. That’s the size of it.
 ? How do you know number 311 did it?
-- Cat’s real. Grave’s real. World’s still here, isn’t it? Nobody’s ever shown me a better one.
+- Cat’s real. Grave’s real. World’s still here, isn’t it? I’m open to offers.
 ? How many slugs today?
 - Forty-one. There’s one that’s back. I put it over the wall on Monday. It’s got a scratch on its hat.
 >c Slugs don’t have hats.
@@ -207,7 +207,7 @@ again Heard it, answered it, sold it. NEXT!
 >h How much for the disappointment?
 - (laugh) That’s free with everything!
 >b It’s a turnip.
-- It’s eleven months old and it hasn’t gone off. It hasn’t DARED.
+- It’s five months old and it hasn’t gone off. It hasn’t DARED.
 >c Does Hollis know?
 - He comes by every morning and they look at each other. Neither of them’s ever blinked.
 ? You know Fitch steals from you. #small_fitch
@@ -220,7 +220,7 @@ again Heard it, answered it, sold it. NEXT!
 >h Hanging’s too good for him.
 - (laugh) That’s what I say! Boil him! With a bit of butter!
 ? What happened to your cabbages?
-- One of your lot. Straight down on the cart. Forty of ’em. I had coleslaw to the KNEES.
+- One of your lot. Straight down on the cart. A whole cartful. I had coleslaw to the KNEES.
 - Polite boy. He said “where am I”, and I said “you’re in my cabbages”, and do you know, he said “thank goodness”. I’ve never got over that.
 ? What have you got against Corvin?
 - He polished a potato. He POLISHED a potato and sold it to a clerk as a “moon egg”. It was one of MINE.
@@ -358,7 +358,7 @@ again You’ve. Heard it.
 ? What are you waiting for?
 - One shot. Something quick. That knows I’m here. The straw man’s very good but. His heart’s not in it.
 ? What do you think of Brannagh?
-- She threw a boathook at a rat. Forty paces. From a chair. I took a day off. To think about it.
+- She threw a boathook at a rat. Thirty paces. From a chair. I took a day off. To think about it.
 ? Could you hit somebody falling?
 - (cross) I’ve worked it out. That’s not the same. As wanting to. ...Two arrow lengths ahead. And you’d have to not be looking at their face.
 
@@ -412,7 +412,7 @@ bye Mind the law. It is everywhere. It is mostly me.
 again I have that in my notebook. You asked it, I answered it, you signed it.
 again Asking the same question twice is not a crime. I have checked.
 ? How is the crime rate?
-- One bun. Daily. Eleven o’clock. We are closing in.
+- One bun. Daily. On the bell. We are closing in.
 >b You know it’s Fitch.
 - Knowing is not evidence. Hettie wants him flogged. I have hidden behind that stall four times, and each time she sneezes, very loudly, just before he gets there.
 >h It could be an inside bun.
@@ -565,7 +565,7 @@ again I’ve told you, and I’ve told the sheets, and none of you listen.
 ? Whose smalls are those on the line?
 - Garrick’s. He won’t claim them. Every day he walks past, and looks at the sky, and whistles. INDOORS he’d be arrested.
 ? Do you know Maudie at the Weather House?
-- Lovely woman. Every noon for forty years, one little gust, straight down the drying green. I never knew it was HER. I found out when it stopped. I took her a pillowcase.
+- Lovely woman. Every noon for fifty years, one little gust, straight down the drying green. I never knew it was HER. I found out when it stopped. I took her a pillowcase.
 ? What do you miss about the wind?
 - The snap. You’d hang out a double sheet and it’d go CRACK, like it was glad. (I’ve started flapping them myself. Mornings, when there’s nobody about.)
 
@@ -590,8 +590,8 @@ again I gave you the wrong answer last time. I’ll give you the other wrong one
 ? Do you get it wrong on purpose? [mood:2] #small_barnaby
 - * He looks left. He looks right. For a moment his face is very clear, and rather younger.
 - (sly) Course I do. When you get it right, folk say “mm”. When you get it wrong, they sit down next to you and explain.
->k That’s clever, and a bit sad.
-- That’s being old, that is. It’s about half and half.
+>k I like sitting here either way.
+- (happy) Do you? Then I’ll get one right for you. It’s going to be a nice evening. ...There. Took it out of me, that did.
 >h I’ll sit down next time.
 - (happy) You’ll have to tell me how many shops there were. I’ll say one pie.
 ? How long since the wind stopped? #still_barnaby
@@ -668,7 +668,7 @@ again Ask me something heavier!
 @ferrow likes=curious hates=kind
 hi Quickly, before you forget: when you landed, which ear was coldest?
 hi Hold out your arms. Drop them. Hm. Slower than mine. Do it again. Slower than mine AGAIN.
-hi[died] How long were you dead? Did you count? Nobody ever counts!
+hi[died] How long were you dead? Did you count? And I had a CHART for it!
 hi[done:stones] UP? You are certain? Up? I have to go and turn four hundred pages the other way round.
 hi[lvl:vigour:25] You are sturdier than you were. Measurably. I measured you while you were buying onions.
 bye Do not fall! Or do, but tell me first!
@@ -686,7 +686,7 @@ again Repeat the question, by all means. That is how one gets an average.
 ? Can you tell where the next one will land? #fall_map
 - No! Certainly not. Nobody could.
 >b You’re lying.
-- (scared) ...To the yard. Every one, for six years. I have a map. I stood in Hollis’s lane the night before his chimney, with a blanket, and I lost my nerve, and I went home.
+- (scared) ...To the very chimney. Every one, for six years. I have a map. I stood in Hollis’s lane the night before his chimney, with a blanket, and I lost my nerve, and I went home.
 >c What would happen if people knew?
 - They would put up a net, or a wall, or a cannon. I have met people. I thought it best that only I should feel sick about it.
 >k That’s a lot to carry.

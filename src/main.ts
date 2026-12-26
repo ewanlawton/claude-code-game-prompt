@@ -66,8 +66,14 @@ let drag: {el: HTMLElement; y: number; go: boolean} | null = null; const hudEl =
 /** the obvious thing to do */
 function tap(x: number, y: number) {
   if (making) return; if (game.dlg) { game.walkAway(); pump(); if (making || game.dlg) return; } const house = view.houseAt(x, y), p = view.picks(x, y)[0] as any; if (hud.tab) hud.close(); if (p?.target.k === 'pal') { game.petPal(); hud.spot(x, y, 'Say hello to ' + p.name, true); sound.fx('tap'); pump(); return; }
+  if (p && crowded(x, y)) return;
   if (p && p.target.k !== 'pal' && !(house && p.target.k !== 'npc' && p.target.k !== 'mob')) { const e = p.ent, d = p.target.k === 'obj' ? OBJ[e.def.id] : null, look = !!d && game.wantsLook(e); game.act(p.target as Target, look ? 'look' : 'main'); hud.spot(x, y, d ? (look ? 'Look over ' : d.kind === 'look' ? 'Look at ' : (d.verb || 'Use') + ' ') + d.name.toLowerCase() : {mob: 'Attack ', npc: game.me.intent?.verb === 'rob' ? 'Pickpocket ' : 'Talk to ', loot: 'Take '}[p.target.k as 'mob'] + (p.target.k === 'mob' ? e.def.name : p.name), true); sound.fx('tap'); hurry(); return; }
   const t = house ? inside(house) : view.tileAt(x, y); if (!t) return; walk(t, x, y);
+}
+/** two people, or a person and their stall, right under one finger: ask which, instead of guessing */
+function crowded(x: number, y: number) {
+  if (game.me.fight || game.lesson() < 99) return false; const [a, b] = view.picks(x, y) as any[]; if (!b || a.d < .24 || b.d - a.d > .09) return false; const k = [a, b].map(p => p.target.k + (p.target.k === 'obj' ? (p.ent.def.steal || p.ent.def.shop || p.ent.def.station ? '+' : '') : '')).sort().join(); if (!/^(npc,npc|npc,obj\+)$/.test(k)) return false;
+  const label = (p: any) => p.target.k === 'npc' ? 'Talk to ' + p.name : (p.ent.def.verb || 'Use') + ' ' + p.name.toLowerCase(); hud.menu('Which one?', [a, b].map(p => ({label: label(p), go: () => { game.act(p.target as Target, 'main'); sound.fx('tap'); hurry(); }})), x / hud.k, y / hud.k); sound.fx('open'); return true;
 }
 function walk(t: [number, number], x: number, y: number) { game.act({k: 'tile', x: t[0], z: t[1]}); if (x >= 0) hud.spot(x, y, '', false); sound.fx('tap'); hurry(); }
 /** If you are standing still, a tap starts the next beat at once instead of waiting for it. */

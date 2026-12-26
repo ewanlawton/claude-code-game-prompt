@@ -57,6 +57,7 @@ S('lantern','Lantern Stone','lantern','Touch','Warm. When you lose a fight, you 
 S('mirror','Tall mirror','mirror','Change your look','Perrin says it adds nothing. Perrin is being kind.');
 S('sign','Signpost','sign','Read','A signpost.');
 S('windarm','Windmill arm','windarm','Examine','One great arm has snapped clean through.',{w:5,d:5});
+S('oldpost','The empty post','post','Look at','A field post with nobody on it. The ground round it has been kept weeded.');
 S('vice','Bending post','vice','Test wood','Clamp a log in and lean on it. That is the whole test.');
 S('humstone','Humming stone','humstone','Listen','It hums when the wind crosses it.');
 S('seam','Sealed seam','seam','Break open','A wall of rock, bricked up from the outside. The hum is loudest here.',{w:3});
@@ -81,7 +82,7 @@ stall('stall_fish','Fish stall','stallfish','fish',17,15,[['raw_herring',1],['ra
 stall('stall_gem','Charm stall','stallgem','gems',23,34,[['kitestone',2],['hum_quartz',1],['cloudsalt',1]],'It twinkles. So does Isolde, until you touch something.');
 stall('stall_pie','Pie stall','stallpie','pie',12,14,[['skypie',1],['bread',1]],'Every pie has a face. Some of the faces are worried.');
 stall('stall_flower','Flower stall','stallflower','flower',5,9,[['bellmint',2],['sorrowlily',1],['windwort',1]],'It smells of spring, and slightly of wasp.');
-stall('stall_rope','Rope stall','stallrope','rope',6,10,[['twine',3]],'Forty kinds of string. The sign says forty-one.');
+stall('stall_rope','Rope stall','stallrope','rope',6,10,[['twine',3]],'Fourteen kinds of string. The sign says forty-one.');
 stall('stall_smoke','Smoked fish stall','stallsmoke','smoke',15,14,[['herring',1],['skate',1]],'You will smell of this until Thursday.');
 S('vane','The Great Vane','greatvane','Read','It points south. It has pointed south for ten years.',{w:3,d:3});
 S('exhibit','Glass case','exhibit','Read','Something that fell. Do not lean on the glass.');

@@ -21,6 +21,13 @@ again I did say. You were still a bit upside down.
 - ...It’s luckier. Everyone knows that. Did I say I like your hair?
 >b There’s a door missing.
 - (quiet) I came on shift, and there was a hole where a door had been, and a cold sort of a feeling. I put a curtain up. I’ve not mentioned it. You’re the first that’s looked.
+? Does everybody land here? #fall_miss
+- (happy) Near enough! You’d never believe the aim! Fourteen a year, and most of them bang in the straw!
+- Now and then one goes wide. Roofs. Cabbages. There was a henhouse. So the council sends the closed cart, and brings them back here to start off PROPERLY.
+>c What if they don’t want to come back?
+- They’ve just been through a roof. Mostly they want a sit down.
+>b So nobody gets missed.
+- (scared) Nobody gets missed! That’s the whole point of the cart! ...One did. She’d taken up baking by the time they got there. I put down “no answer”.
 ? What happens to the old straw?
 - Farmer takes it. Nice chap. Says everything twice. He wanted it for a scarecrow. I thought, that’ll be cheerful!
 
@@ -43,7 +50,7 @@ again Lovely question. Lovely the first time, too.
 ? Why are you looking at my hands?
 - (scared) Was I? They’re very... there are two of them. Good. We like there to be two.
 >k You seem worried.
-- (quiet) I have met four thousand of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
+- (quiet) I have met more than four hundred of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
 >b What are you afraid of?
 - The same thing as you, dear. Being wrong about you. #cradle_maud
 ? What happens if I am not worthy?
@@ -70,7 +77,7 @@ again I’ve got that down. In beige.
 - Nothing. Not even pocket. They come down in clothes with no pockets. Four thousand people, and somebody made sure not one of you could carry anything.
 
 @ash likes=curious hates=blunt
-hi You came back to look at a tree. Good. Sit. It will do something in about eleven years.
+hi You came back to look at a tree. Good. Sit. It will do something in about nine years.
 hi Quietly. That one is asleep.
 bye Walk between them. Not at them.
 bye If it creaks, creak back.
@@ -125,7 +132,7 @@ again Same recipe, my friend.
 - Now and then, something. I’d a girl take one mouthful of plum tart, and say “oh, it’s her birthday”. She couldn’t tell me whose.
 - (sad) I made it every day for a month after. She never got the next bit. #fall_tart
 ? What’s your favourite thing to cook?
-- For a crowd. I lay forty places in there. There’s never forty. I like the look of it.
+- For a crowd. I lay sixty places in there. There’s never sixty. I like the look of it.
 
 @brock likes=blunt hates=kind
 hi Stand up. You were slouching. I could hear it from here.
@@ -140,7 +147,7 @@ again Repeat it back to me. Good. Now go.
 - No.
 - (quiet) Gregory. He used to wait by the gate. He could stand on two legs. I do not want to talk about Gregory.
 >h Hello, No.
-- * Eleven rats look up.
+- * Every rat in the room looks up.
 >k You’re softer than you look.
 - (cross) I am EXACTLY as soft as I look. That is a leather shirt.
 ? How do I not die?
@@ -167,7 +174,7 @@ again Duplicate.
 ? Have you got a brother? #living_tibbs2
 - I have a younger brother, who believes that he is the elder. He works in Fog. He would say he “sort of” works in Fog. We are not close. He is never close. He is always sort of over there.
 ? Do you ever open the boxes?
-- Never. One box here came to us already addressed. “For whoever asks.” In eleven years nobody has asked. I have been very careful to mention it to no one.
+- Never. One box here came to us already addressed. “For whoever asks.” In seven years nobody has asked. I have been very careful to mention it to no one.
 >c May I...
 - No. You would have had to ask before I told you.
 
@@ -179,7 +186,7 @@ bye Look up, sometimes. I always meant there to be more sky in it.
 again I said something about that. Did I say too much? I usually do.
 again Same, I’m afraid. I’m always the same.
 ? Did you make these walls? #cradle_weave
-- (sad) They said, “Something to keep them safe.” I was twenty-six. I’d never been asked to do anything big. I asked the trees so nicely. It took eleven days, and I sang to them.
+- (sad) They said, “The old walls have gone thin. Something to keep them safe.” I was twenty-six. I asked the trees so nicely. It took ten days, and I sang to them.
 - And I stood back, and I thought, it’s the best thing I’ll ever do. And then I saw that there wasn’t a door. I’d asked about the door. They’d said “later”.
 >k You didn’t know.
 - (quiet) I knew by the Thursday.
@@ -272,7 +279,7 @@ again I told you at the last corner. Was that you? Was it me?
 - There’s a gap! It’s about as big as a hand. I put my hand through, and it’s cold on the other side, and I waved.
 >c Did anything wave back?
 - (scared) ...It shook it. It was ever so polite. It had a ring on.
-- I went back the next day and it had grown over. I’ve been round eleven times. I only want to say sorry for pulling my hand away.
+- I went back the next day and it had grown over. I’ve been round so often there’s a path. I only want to say sorry for pulling my hand away.
 ? Did you really meet yourself?
 - I was coming round the corner and I was already THERE. Same hair, same bag, same leaf in it. I said “hello”, and she said “not yet”. And I blinked, and it was a bush. #fall_double
 

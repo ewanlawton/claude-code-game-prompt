@@ -16,7 +16,7 @@ again We have issued a statement. It was “still”.
 >k You kept everything going.
 - (quiet) If one stops writing it down, one is agreeing with it.
 >c What did the two hundred do?
-- Clouds were forty desks. Rainbows were one man, very moody. There was a girl who did only the smell just before a storm. I think of her most.
+- Clouds were thirty desks. Rainbows were one man, very moody. There was a girl who did only the smell just before a storm. I think of her most.
 >h You could forecast a surprise.
 - (laugh) I put “surprise” on Tuesday. The town was in a state for a week. It was the happiest I have seen them.
 >b That’s pointless.
@@ -74,7 +74,7 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 >h Which one is the good Tibb?
 - He keeps other people’s boxes. I keep one empty jar. You decide...
 ? Is it hard, being seen?
-- I had eleven years of nobody noticing I hum. It turns out I hum all the time. Maudie’s been so polite about it...
+- I had two years of nobody noticing I hum. It turns out I hum all the time. Maudie’s been so polite about it...
 ? What do you think of the Fallen?
 - You come from a place nobody can see into. I think I’d have liked it there. Was there... could you see your hands?
 
@@ -92,7 +92,7 @@ again Once is a gust and twice is a draught, dear.
 ? What was the wind like, to work with?
 - Late. Always sorry about it. It brought me things: leaves, a wedding invitation, once a whole kipper. You can’t stay cross with that.
 >k You were fond of it.
-- (sad) Forty years, dear. I was married for eleven. I know which one I’d know on the stairs.
+- (sad) Thirty-eight years, dear. I was married for nine. I know which one I’d know on the stairs.
 >h Was the kipper for you?
 - (laugh) It was addressed to Hedley!
 >b It’s only air.
@@ -188,7 +188,7 @@ again I do not renew answers.
 ? May I see the atlas?
 - You may. It ends at the Drownlands. A cousin of mine drew it. In the margin he put “it does not”. He was a truthful man and it cost him the job. #lands_atlas
 ? Is Hollis really nine hundred coins overdue?
-- “A Practical Guide to Drains”. Nine hundred years at one coin a year. He says it was his ancestor. I believe he has read it more than any person has read anything.
+- “A Practical Guide to Drains”. Ninety years at one coin a year. He says it was his grandfather’s. I believe he has read it more than any person has read anything.
 - (quiet) I tore the end out of that one too. He finished it himself. In the margins. It is better.
 ? Do you like anybody, Ottilie?
 - I like the people who are sad when it is closing time.
@@ -380,7 +380,7 @@ again You’ve had that, and it’s wilted.
 >k That’s a bit unkind.
 - (quiet) It is, isn’t it? It’s only that if I stop, people buy a daffodil and go. ...Nobody stays for the daffodil.
 >b Any gossip about you?
-- (scared) About me? No. What have you heard? Nobody ever has any. That’s what’s so dreadful.
+- (scared) About me? No. What have you heard? They never have any on them. That’s what’s so dreadful.
 ? Who buys flowers for the graves? #page_fenwick
 - A gentleman. He pays in exact change, and he swears me to secrecy, and he’s got plunger on his boots. That’s all I’ll say.
 >h Hollis?
@@ -405,9 +405,9 @@ again Yes! Same! To three places!
 ? Is it a competition with your sister?
 - NO! Absolutely not. We are one bank. She has had 61 today and I have had four.
 >k You’re doing really well.
-- (happy) Am I? She sends a card saying “very well, CONSIDERING”. I’ve got eleven of them. I keep them face down.
+- (happy) Am I? She sends a card saying “very well, CONSIDERING”. I’ve got a drawer of them. I keep them face down.
 >c Have you ever beaten her?
-- (quiet) Eleven times. I’ve got a list. I never sent it. She’d be so nice about it. She’d go home and count everything in her house.
+- (quiet) Seven times. I’ve got a list. I never sent it. She’d be so nice about it. She’d go home and count everything in her house.
 >h I’d say you’re the better half.
 - (scared) That’s point five! That’s exactly point FIVE!
 ? Tell me about the robber.
@@ -557,7 +557,7 @@ hi Good, you are here. Hold this end. Walk that way until I say something alarmi
 hi[died] You were taller before you died. By a hair. I am not saying it means anything. I have written it in red.
 hi[done:stones] The hollow is bigger inside than the hill it is in. I measured the hill. I measured it again. I have asked for a chair.
 hi[night] Shadows are no use to anybody. I measure them anyway. That one is longer than you are, and it is not yours.
-bye That is eleven steps to the corner. TEN! It was eleven!
+bye That is nine steps to the corner. EIGHT! It was nine!
 bye Goodbye! To the nearest foot!
 again That is the same question to within a tenth of an inch!
 again I measured that answer. It has not grown.

@@ -28,8 +28,9 @@ export function greet(g: Game, p: Person): string[] {
   const s = g.s, t = TALK[p.id], use = (k: string) => { s.heard[k] = (s.heard[k] || 0) + 1; };
   if (!s.talked[p.id] || !t) return s.talked[p.id] ? [smallTalk(g, p)] : p.hello;
   for (const q of QUESTS) if (s.quests[q.id]?.done && p.after?.[q.id] && !s.heard[`after:${p.id}:${q.id}`]) { use(`after:${p.id}:${q.id}`); return p.after[q.id]; }
+  if (holds(g, 'cold', p.id) && t.hi.some(h => h.when[0] === 'cold') && (s.talked[p.id] || 0) % 2 === 0) return t.hi.find(h => h.when[0] === 'cold')!.say;
   // what they notice. A thing is only remarked on once, except dying and long absences, which can happen again
-  const i = t.hi.findIndex((h, i) => h.when.length && all(g, h.when, p.id) && !s.heard[key(g, p, i)]); if (i >= 0) { use(key(g, p, i)); return t.hi[i].say; }
+  const i = t.hi.findIndex((h, i) => h.when.length && h.when[0] !== 'cold' && all(g, h.when, p.id) && !s.heard[key(g, p, i)]); if (i >= 0) { use(key(g, p, i)); return t.hi[i].say; }
   const plain = t.hi.filter(h => !h.when.length); return plain.length ? plain[(s.talked[p.id] - 1) % plain.length].say : [smallTalk(g, p)];
 }
 const key = (g: Game, p: Person, i: number) => { const w = TALK[p.id].hi[i].when; return `hi:${p.id}:${i}` + (w.includes('died') ? ':' + g.s.deaths : w.includes('away') ? ':' + Math.floor(g.s.ticks / AWAY) : ''); };
@@ -38,7 +39,7 @@ export function smallTalk(g: Game, p: Person): string { const s = g.s, pool = [.
 export function learn(g: Game, ids: string[]) { for (const id of ids) if (!g.s.lore[id] && LORE_ID[id]) { g.s.lore[id] = Math.max(1, g.s.ticks); g.emit('lore', {id}); } }
 const warm = (g: Game, id: string, n: number) => { g.s.mood[id] = Math.max(-3, Math.min(6, (g.s.mood[id] || 0) + n)); };
 function replies(g: Game, p: Person, l: Reply[], back: () => Choice[]): Choice[] {
-  return l.map(r => ({label: r.t, as: r.m, go: () => { const t = TALK[p.id]; g.s.manner[r.m] = (g.s.manner[r.m] || 0) + 1; if (r.m === t.likes) warm(g, p.id, 1); if (r.m === t.hates) warm(g, p.id, -1); learn(g, r.lore); g.openLines(r.say, undefined, r.more.length ? replies(g, p, r.more, back) : back()); }}));
+  return l.map(r => ({label: r.t, as: r.m, go: () => { const t = TALK[p.id]; g.s.manner[r.m] = (g.s.manner[r.m] || 0) + 1; const felt = r.m === t.likes ? 1 : r.m === t.hates ? -1 : 0, was = g.s.mood[p.id] || 0; if (felt) warm(g, p.id, felt); learn(g, r.lore); g.openLines(r.say, undefined, r.more.length ? replies(g, p, r.more, back) : back()); /* you can see that it mattered */ if (felt && g.dlg && g.s.mood[p.id] !== was) { g.dlg.felt = felt; const now = g.s.mood[p.id]; if (p.shop && (now === 2 && felt > 0 || now === -2 && felt < 0)) g.say(now > 0 ? `${p.name} likes you. Everything in the shop is a little cheaper.` : `${p.name} has gone off you. Everything in the shop costs a little more.`, now > 0 ? 'good' : 'warn'); } }}));
 }
 /** things that change hands in a conversation */
 function swap(g: Game, act: string[]) { for (const a of act) { const [k, v, n = '1'] = a.split(':'); if (k === 'take') g.take(v, +n); else if (k === 'give') g.give(v, +n); else if (k === 'coins') { g.s.coins += +v; g.emit('sound', {s: 'coin'}); g.say(`You receive ${v} coins.`, 'loot'); } else if (k === 'flag') g.s.flags[v] = true; else throw Error('No such swap: ' + a); } }
