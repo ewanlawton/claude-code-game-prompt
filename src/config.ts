@@ -4,7 +4,7 @@ export const GAME_NAME = 'VICTRIX';
 export const TICK_MS = 600;
 /** Change this for every test build sent out: a new build opens as a first launch. */
 export const BUILD = 'stage1-f';
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 export const MAX_LEVEL = 100;
 export const BAG_SLOTS = 28;
 /** the most of one kind that fits in one space */

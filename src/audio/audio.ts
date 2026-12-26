@@ -18,13 +18,13 @@ export class Sound {
   }
   volumes(v = this.vol) { this.vol = v; if (!this.ctx) return; const t = this.ctx.currentTime; this.music.gain.setTargetAtTime(v.music * .8, t, .05); this.sfx.gain.setTargetAtTime(v.sfx, t, .05); this.nature.gain.setTargetAtTime(v.nature, t, .05); }
   sleep(on: boolean) { if (!this.ctx) return; if (on) this.ctx.suspend().catch(() => {}); else this.ctx.resume().catch(() => {}); }
-  play(tune: string) { tune = tune.startsWith('cr_') ? 'cradle' : tune; this.want = TUNES[tune] ? tune : 'town'; if (this.ctx) this.wind.gain.setTargetAtTime(({town: 0, cradle: 0, hill: .5, cliff: .55, gate: .4, sky: .6, woods: .16, quarry: .3, fields: .25, meadow: .18, patch: .25, deep: .22, boss: .2} as any)[tune] || 0, this.ctx.currentTime, 1.2); }
+  play(tune: string) { tune = tune.startsWith('cr_') ? 'cradle' : tune; this.want = TUNES[tune] ? tune : ({south: 'harbour', orchard: 'fields', downs: 'cliff'} as any)[tune] || 'town'; if (this.ctx) this.wind.gain.setTargetAtTime(({town: 0, cradle: 0, hill: .5, cliff: .55, gate: .4, sky: .6, woods: .16, quarry: .3, fields: .25, meadow: .18, patch: .25, downs: .5, heath: .35, harbour: .42, south: .12, high: .12, orchard: .2, deep: .22, boss: .2} as any)[tune] || 0, this.ctx.currentTime, 1.2); }
   // ------------------------------------------------ music
   private pump() {
     const c = this.ctx!; if (c.state !== 'running') return; const t = c.currentTime;
     if (this.want !== this.now) { if (this.bus) { const b = this.bus; b.gain.cancelScheduledValues(t); b.gain.setTargetAtTime(0, t, .5); setTimeout(() => b.disconnect(), 5000); } this.now = this.want; this.bar = 0; this.at = t + .5; this.bus = c.createGain(); this.bus.gain.setValueAtTime(0, t); this.bus.gain.linearRampToValueAtTime(TUNES[this.now].soft || 1, t + 2.2); this.bus.connect(this.music); this.bus.connect(this.wet); this.bodyOut.disconnect(); this.bodyOut.connect(this.bus); }
     if (this.at < t - 1) this.at = t + .1; while (this.at < t + .4) this.playBar(TUNES[this.now]);
-    if (t > this.bird) { this.bird = t + (this.night ? 1.2 : 2.5) + Math.random() * (this.night ? 3 : 8); if (['town', 'meadow', 'woods', 'hill', 'fields'].includes(this.now)) this.night ? this.cricket() : this.chirp(); }
+    if (t > this.bird) { this.bird = t + (this.night ? 1.2 : 2.5) + Math.random() * (this.night ? 3 : 8); if (['town', 'meadow', 'woods', 'hill', 'fields', 'high', 'west', 'heath'].includes(this.now)) this.night ? this.cricket() : this.chirp(); }
   }
   /** Three rounds, then again: the tune, the tune with a second voice, then the lute takes it while the lead rests. */
   private playBar(u: Tune) {

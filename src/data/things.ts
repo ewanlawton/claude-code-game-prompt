@@ -78,6 +78,13 @@ stall('stall','Bread stall','stall','food',8,11,[['bread',1],['broth',1]],'Smell
 stall('stall_cloth','Cloth stall','stallcloth','cloth',13,15,[['cloth_bolt',1]],'Every colour, and one that has not been named.');
 stall('stall_fish','Fish stall','stallfish','fish',17,15,[['raw_herring',1],['raw_skate',1]],'They are all looking at you.');
 stall('stall_gem','Charm stall','stallgem','gems',23,34,[['kitestone',2],['hum_quartz',1],['cloudsalt',1]],'It twinkles. So does Isolde, until you touch something.');
+stall('stall_pie','Pie stall','stallpie','pie',12,14,[['skypie',1],['bread',1]],'Every pie has a face. Some of the faces are worried.');
+stall('stall_flower','Flower stall','stallflower','flower',5,9,[['bellmint',2],['sorrowlily',1],['windwort',1]],'It smells of spring, and slightly of wasp.');
+stall('stall_rope','Rope stall','stallrope','rope',6,10,[['twine',3]],'Forty kinds of string. The sign says forty-one.');
+stall('stall_smoke','Smoked fish stall','stallsmoke','smoke',15,14,[['herring',1],['skate',1]],'You will smell of this until Thursday.');
+S('vane','The Great Vane','greatvane','Read','It points south. It has pointed south for ten years.',{w:3,d:3});
+S('exhibit','Glass case','exhibit','Read','Something that fell. Do not lean on the glass.');
+S('ledger','Open book','orderbook','Read','Somebody left it open at the good bit.');
 S('stores','Pim’s stores','stores','Look','One of everything, and a form to go with it.',{w:3});
 S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');
@@ -89,7 +96,7 @@ S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose o
 S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
 // ------------------------------------------------------------------ enemies
-export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
+export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** built on this creature, in other colours and another size: see COUSINS in beasts.ts */ like?: string; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
 export interface Tell { shape: 'line'|'plus'|'ring'|'square'|'cross'|'checker'; every: number; beats: number; name: string; tip: string }
 export type Tier = 'always'|'common'|'uncommon'|'rare'|'very rare';
 /** Chance of each tier, rolled per drop line. */
@@ -108,7 +115,16 @@ M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'magic',max
 M({id:'tatter',name:'Old Tatter',level:15,hp:78,style:'melee',weak:'magic',max:5,acc:9,def:5,speed:5,range:1,respawn:80,look:'He was put up to scare the crows. The crows moved out. He did not stop.',coins:[60,140],drops:[['straw',4,9,'always'],['greyvane_shield',1,1,'uncommon'],['kite_staff',1,1,'rare'],['straw_heart',1,1,'rare'],['starglass',1,1,'very rare']],boss:true});
 M({id:'doorkeeper',name:'The Doorkeeper',level:16,hp:72,style:'magic',weak:'ranged',max:4,acc:8,def:6,speed:5,range:5,respawn:60,look:'A lock that learned to stand up. It has no face, only a keyhole.',coins:[80,160],drops:[],boss:true});
 
+// five tougher cousins for the edges of the map: `like` is the creature they are built on
+M({id:'wharfrat',like:'cagerat',name:'Wharf rat',level:3,hp:12,style:'melee',weak:'ranged',max:2,acc:2,def:1,speed:5,range:1,respawn:24,look:'It has a hat, a job and a grudge. Weak to ranged.',coins:[2,7],drops:[['twine',1,2,'common'],['raw_minnow',1,1,'common'],['dough',2,4,'uncommon'],['cloth_bolt',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'galecrow',like:'crowkite',name:'Gale crow',level:20,hp:44,style:'ranged',weak:'melee',max:8,acc:17,def:13,speed:4,range:6,respawn:36,look:'It has the last breeze in Stillwind and it is not sharing. Weak to melee.',coins:[14,40],drops:[['feather',2,6,'always'],['greyvane_arrow',5,14,'common'],['windwort',1,2,'common'],['horn_bow',1,1,'uncommon'],['harrier_legs',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'thornback',like:'bramblehog',name:'Thornback hog',level:21,hp:58,style:'melee',weak:'magic',max:9,acc:17,def:15,speed:5,range:1,aggro:3,respawn:38,look:'A bramble hog that somebody let get out of hand. Weak to magic.',coins:[14,42],drops:[['hide',2,3,'always'],['honeybulb',1,3,'common'],['duskberry',1,3,'common'],['greyvane_bar',1,2,'uncommon'],['harrier_body',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'mossback',like:'stoneback',name:'Mossback',level:26,hp:80,style:'melee',weak:'magic',max:11,acc:20,def:21,speed:6,range:1,respawn:46,look:'Two hundred years of sitting still. You are what happened next. Weak to magic.',coins:[24,70],drops:[['hush_ore',1,3,'common'],['starmoss',1,1,'uncommon'],['skyglass',1,1,'uncommon'],['hush_mace',1,1,'rare'],['hush_shield',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'longshade',like:'gloamling',name:'Long shadow',level:30,hp:74,style:'magic',weak:'ranged',max:12,acc:24,def:18,speed:5,range:6,aggro:4,respawn:46,look:'It is longer than whatever is making it. Nothing is making it. Weak to ranged.',coins:[26,80],drops:[['gloam',2,4,'common'],['ember_mote',12,30,'common'],['cloudsalt',1,2,'uncommon'],['duskweave_body',1,1,'rare'],['kite_staff',1,1,'rare'],['starglass',1,1,'very rare']]});
+
 const TELLS: Record<string, Tell> = {
+  galecrow: {shape: 'line', every: 3, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.'}, thornback: {shape: 'line', every: 3, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is even worse at corners.'},
+  mossback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.'}, longshade: {shape: 'plus', every: 3, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.'},
   crowkite: {shape: 'line', every: 4, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.'}, gloamling: {shape: 'plus', every: 4, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.'},
   bramblehog: {shape: 'line', every: 4, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is not good at corners.'}, stoneback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.'},
   tatter: {shape: 'square', every: 3, beats: 4, name: 'lifts his rake', tip: 'Get off the red squares.'}, doorkeeper: {shape: 'cross', every: 3, beats: 4, name: 'feels its keyhole glow', tip: 'Get off the red squares.'}};
@@ -157,6 +173,14 @@ export const SHOPS: Record<string, {name: string; art: string; sells: string; st
   cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','landing_boots','larkhide_head','kiteweave_head']},
   fish:{name:'Low Tide Fish',art:'fish',sells:'Raw fish, rods and bait',stock:['raw_minnow','raw_herring','herring','dough','feather','line_rod','kite_rod']},
   cart:{name:'Anything, Once',art:'bag',sells:'Different every day. Gone by dark',stock:['patch_cape','night_cape','poppy_cape','skypie','duskwine','honeycake','eel','cloudsalt','hum_quartz','starmoss','feather','windwort','hush_ore','greyvane_arrow','thunder_log','gale_rod']},
+  armour:{name:'Dent and Daughters',art:'helm',sells:'Helmets, shields and heavy armour',stock:['ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_helm','greyvane_plate','greyvane_greaves','greyvane_shield','hush_helm','hush_shield']},
+  ship:{name:'The Becalmed Ship',art:'mug',sells:'Supper, stories and duskwine',stock:['duskwine','broth','honeycake','skate','bread','eel']},
+  pie:{name:'Suet’s Pies',art:'pie',sells:'Pies, hot or thereabouts',stock:['skypie','honeycake','bread','flour','raw_skate']},
+  flower:{name:'Bloom’s Blooms',art:'flower',sells:'Herbs, flowers, one wasp',stock:['bellmint','nettle','windwort','sorrowlily','honeybulb','duskberry']},
+  rope:{name:'The Loose End',art:'rope',sells:'Twine, rods, bait and feathers',stock:['twine','line_rod','kite_rod','dough','feather','cloth_bolt','straw']},
+  smoke:{name:'Brine’s Smokery',art:'fish',sells:'Smoked and raw fish',stock:['herring','skate','raw_minnow','raw_herring','raw_skate','dough']},
+  foundry:{name:'Cinder Yard',art:'bar',sells:'Ore, bars and maces',stock:['ruddle_ore','ruddle_bar','greyvane_ore','greyvane_bar','greyvane_mace','hush_ore']},
+  bakery:{name:'The Second Oven',art:'bread',sells:'Bread, cakes and flour',stock:['bread','honeycake','flour','dough','barley']},
   gems:{name:'The Bright Tray',art:'gem',sells:'Stones and charms',stock:['kitestone','hum_quartz','twig_charm','nettle_charm','kitestone_charm','honey_charm']},
 };
 // ------------------------------------------------------------------ pockets
@@ -178,6 +202,7 @@ const METAL = /^(ruddle|greyvane|hush)_/, WANTS: Record<string, (i: Item) => boo
   food: i => !!i.food || ['flour', 'dough', 'barley'].includes(i.id), clothes: i => ['cape', 'boots', 'cap', 'jerkin', 'robe', 'wizhat'].includes(i.shape) || /^(larkhide|harrier|kiteweave|duskweave)_/.test(i.id) || ['cloth_bolt', 'hide', 'twine', 'feather'].includes(i.id),
   bows: i => ['bow', 'arrow', 'feather', 'log'].includes(i.shape) || /^(larkhide|harrier)_/.test(i.id), magic: i => ['staff', 'mote', 'wizhat', 'robe', 'star'].includes(i.shape) || /^(kiteweave|duskweave)_/.test(i.id) || ['starmoss', 'star_fragment', 'hum_quartz'].includes(i.id),
   veg: i => ['herb', 'bulb', 'berry', 'grain'].includes(i.shape) || i.id === 'flour', cloth: i => ['cloth_bolt', 'twine', 'kite_ribbon', 'feather', 'hide'].includes(i.id) || ['cape', 'boots', 'cap', 'jerkin', 'robe'].includes(i.shape), fish: i => ['fish', 'cooked', 'rod', 'feather'].includes(i.shape), gems: i => ['gem', 'charm'].includes(i.shape) || i.id === 'star_fragment', cart: () => false,
+  armour: i => METAL.test(i.id) && !['arrow', 'axe', 'pick', 'sword'].includes(i.shape), ship: i => !!i.food || i.id === 'duskberry', pie: i => !!i.food || ['flour', 'cloudsalt', 'raw_skate'].includes(i.id), flower: i => ['herb', 'bulb', 'berry'].includes(i.shape), rope: i => ['twine', 'cloth_bolt', 'feather', 'straw', 'kite_ribbon', 'hide'].includes(i.id) || i.shape === 'rod', smoke: i => ['fish', 'cooked'].includes(i.shape) || i.shape === 'log', foundry: i => ['ore', 'bar'].includes(i.shape) && i.id !== 'star_fragment' || i.shape === 'mace', bakery: i => ['flour', 'dough', 'barley', 'bread', 'honeycake', 'honeybulb'].includes(i.id),
 };
 export const wants = (shop: string, id: string) => !ITEMS[id].key && (shop === 'general' || SHOPS[shop].stock.includes(id) || !!WANTS[shop]?.(ITEMS[id]));
 /** who would rather have this than the general store: for the line that turns you away */

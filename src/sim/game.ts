@@ -342,7 +342,7 @@ export class Game {
     const sp = this.spell(), fuel = this.fuel(); if (style === 'magic' && this.count(fuel) < sp.cost) { if (!m.dry) { m.dry = true; this.say(`You are out of ${item(fuel).name.toLowerCase()}s, so you hit things with the staff.`, 'warn'); } style = 'melee'; range = 1; } else m.dry = false;
     if (b.def.id === 'cagerat' && this.lesson() === 21 && this.penned()) { this.emit('astray', {why: 'From OUTSIDE the cage. That is the whole trick.', todo: 'Go out through the gate first.'}); m.fight = null; return this.done(); }
     // you have stepped aside from something big: wait for it to land before going back in
-    if (b.tele && cheb(m.x, m.z, b.x, b.z) > range && !b.tele.tiles.some(([x, z]) => x === m.x && z === m.z)) { this.facing(b.x, b.z); m.act = 'ready'; return; }
+    if (b.tele && (cheb(m.x, m.z, b.x, b.z) > range || m.x === b.x && m.z === b.z) && !b.tele.tiles.some(([x, z]) => x === m.x && z === m.z)) { this.facing(b.x, b.z); m.act = 'ready'; return; }
     if (!this.reach((x, z) => cheb(x, z, b.x, b.z) <= range && (x !== b.x || z !== b.z) && (range > 1 || this.world.canStep(x, z, b.x - x, b.z - z)), [b.x, b.z])) return;
     const moved = m.act === 'walk' || m.act === 'run'; this.facing(b.x, b.z); if (moved) return; m.act = 'ready';
     if (m.cd > 0) return; m.cd = w.speed!; if (m.swift > 0) { m.swift--; m.cd = Math.max(2, m.cd - 2); } m.act = {melee: 'swing', ranged: 'shoot', magic: 'cast'}[style]; b.on = true;
@@ -395,7 +395,7 @@ export class Game {
         else if (!dist) this.stepMob(b, b.x + (this.rnd() < .5 ? 1 : -1), b.z + (this.rnd() < .5 ? 1 : -1));
         else if (b.cd <= 0) {
           b.cd = d.speed; b.swings++;
-          const turn = d.boss ? this.act2(b) : 0; if (d.tell && b.swings % (d.tell.every + (d.id === 'doorkeeper' && !turn ? 1 : 0)) === 0) { const p = d.id === 'doorkeeper' ? turn : 0; this.windup(b, p === 1 ? 'checker' : p === 2 ? 'cross' : d.tell.shape, p === 2 ? 'checker' : undefined); continue; }
+          const turn = d.boss ? this.act2(b) : 0; if (d.tell && b.swings % (d.tell.every + (d.id === 'doorkeeper' && !turn ? 1 : 0)) === 0 && /* one big move at a time: two at once could leave nowhere to step */ !this.mobs.some(q => q !== b && q.tele)) { const p = d.id === 'doorkeeper' ? turn : 0; this.windup(b, p === 1 ? 'checker' : p === 2 ? 'cross' : d.tell.shape, p === 2 ? 'checker' : undefined); continue; }
           b.act = 'attack'; if (d.style !== 'melee') this.emit('shot', {kind: d.style === 'magic' ? 'dark' : 'quill', from: [b.x, b.z], to: [m.x, m.z], uid: -1});
           this.hurt(this.rnd() < this.mobChance(d) ? 1 + Math.floor(this.rnd() * d.max) : 0, d.name);
           if (s.retaliate && !m.intent && !this.making && s.ticks > this.safe) this.begin({target: {k: 'mob', id: b.uid}, verb: 'main'});
@@ -531,7 +531,7 @@ export class Game {
   petPal() { const p = PAL[this.s.pal]; if (!p) return; const t = p.look[this.petted++ % p.look.length]; this.say(`${p.name}: ${t}`, 'look'); this.emit('petted', {id: p.id, text: t}); }
   private booked = false;
   private tickBook() {
-    const s = this.s; if (s.map !== 'windreach' || s.ticks % 5 !== 2) return; if (cheb(this.me.x, this.me.z, 50, 45) <= 3 && (this.hour() >= 23.8 || this.hour() < .4)) s.flags.midnight = true;
+    const s = this.s; if (s.map !== 'windreach' || s.ticks % 5 !== 2) return; if (cheb(this.me.x, this.me.z, 94, 79) <= 3 && (this.hour() >= 23.8 || this.hour() < .4)) s.flags.midnight = true;
     if (PATHS.every(p => (s.paths[p.id] || 0) >= p.goals.length)) this.join(PAL.henrietta); if (s.feats.length >= 20) this.join(PAL.bishop);
     const won = FEATS.filter(f => { if (s.feats.includes(f.id)) return false; const [a, b] = f.at(this); return a >= b; }); if (!won.length) { this.booked = true; return; } for (const f of won) s.feats.push(f.id);
     if (!this.booked && won.length > 2) this.say(`Your Book of Finds counts ${won.length} feats you had already managed.`, 'good'); else for (const f of won) { this.say(`Feat: ${f.name}.`, 'good'); this.emit('feat', {id: f.id}); } this.booked = true;

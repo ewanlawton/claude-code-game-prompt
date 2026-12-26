@@ -30,6 +30,8 @@ const MIGRATE: Record<number, (s: any) => void> = {
   4: s => { s.found = {}; const put = (id?: string) => { if (id) s.found[id] = 1; }; for (const b of [...(s.bag || []), ...(s.bank || []), ...Object.values(s.gear || {})] as any[]) put(b?.id); for (const k in s.tally || {}) { const m = /^(?:gather|make):(.+)$/.exec(k); if (m) put(m[1]); } s.feats = []; s.pals = []; s.pal = ''; s.perk = null; },
   // 5 to 6: nobody tires any more and everybody is the same height, and each staff burns its own motes (whoever has the Kitestone staff is given as many ember motes as they had air motes)
   5: s => { delete s.energy; delete s.running; if (s.look) s.look.k = 1; s.track = ''; const all = [...(s.bag || []), ...(s.bank || []), ...Object.values(s.gear || {})] as any[]; if (all.some(b => b?.id === 'kite_staff')) { const n = all.reduce((a, b) => a + (b?.id === 'mote' ? b.n : 0), 0); if (n) { const e = s.bag.indexOf(null); if (e >= 0) s.bag[e] = {id: 'ember_mote', n: Math.min(9999, n)}; else s.bank.push({id: 'ember_mote', n}); } } },
+  // 6 to 7: Stillwind grew. Wherever you were standing has moved, so you are put back in the same part of the bigger map, or by the Lantern Stone if there is nothing solid there
+  6: s => { if (s.map !== 'windreach') return; const [x, z] = s.x >= 108 ? [124, 0] : s.x >= 71 ? [118, 22] : s.x < 18 && s.z > 33 ? [16, 34] : [44, 34]; s.x += x; s.z += z; },
 };
 export function fixSave(raw: any): Save {
   if (!raw || typeof raw !== 'object' || !raw.xp || !raw.bag) throw Error('That is not a save.');
