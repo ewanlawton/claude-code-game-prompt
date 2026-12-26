@@ -1,5 +1,11 @@
 # Changelog
 
+## Audit round 4
+- Have your picture done: a button beside your gear. Choose a pose, the light, and whether everybody else waves or goes away, then keep or send a postcard with your name, levels and a line about the place. A small goal comes with it.
+- Taps, doors, bags, swings, arrows and dodges can be heard on a phone speaker now (measured; most were too low or too quiet).
+- Axes say "Bite" and pickaxes say "Crack" when they do extra damage, and work on the bigger cousins of what they already worked on.
+- Woodland ferns cost half as much to draw.
+
 ## Audit round 3, second half
 - A double tap on "Start a new game" can no longer wipe a character. The safe answer sits where the first button was, the other is red, and "Bring back" swaps you with the last character you put away.
 - Losing a fight has its own card: who beat you, a dry line about it, what you kept, what is lying out there, and one button. It waits for you.

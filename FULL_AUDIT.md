@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1159 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1164 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -17,12 +17,12 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | Items, drops and shops | 182 | 6.6 | 8.3 |
 | Speech and characters | 98 | 5.1 | 8.5 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 450 | 6.4 | 8.1 |
+| The world | 454 | 6.4 | 8.1 |
 | Graphics | 17 | 7.4 | 9.1 |
 | Characters and animation | 72 | 6.6 | 8.6 |
 | Interface | 30 | 7.0 | 8.5 |
 | Sound and music | 59 | 6.8 | 6.8 |
-| Reasons to keep playing | 90 | 6.8 | 7.4 |
+| Reasons to keep playing | 91 | 6.8 | 7.4 |
 | First ten minutes | 8 | 7.5 | 8.9 |
 | Technical | 8 | 6.9 | 7.1 |
 
@@ -732,6 +732,10 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | decor:altar | altar | 5.5 | 8 | Solid, matching style | Two or three versions of each; the bottle shelf is in almost every shop |
+| decor:depthpost | Depth post | 0 | 7 | Shows how deep the river was, by a road of dust. | Not judged by fresh eyes yet |
+| decor:drychair | Chair on the mud | 0 | 7 | Somebody still sits here to watch the water that is not there. | Not judged by fresh eyes yet |
+| decor:buoy | Buoy on its side | 0 | 7 | Lying where the river put it down. | Not judged by fresh eyes yet |
+| decor:toyfleet | Toy boats | 0 | 7 | Left in a row on dry mud. | Not judged by fresh eyes yet |
 | decor:armour | armour | 5.5 | 7 | Good, but the same white stand is in the tailor's, both smithies, guardhouse and museum | Per-room versions |
 | decor:banner | banner | 5.5 | 9 | everywhere (art critic 3) | Hold |
 | decor:barrel | barrel | 5.5 | 9 | everywhere (art critic 3) | Hold |
@@ -1416,6 +1420,7 @@ Everything in the playable test run, one line each: **1159 things**. The brief i
 | feat:bench | A place to sit | 0 | 8 | Earned by paying for the bench | A picture of its own |
 | feat:pat | Patting the animals | 0 | 8 | Earned by patting one | Hold |
 | feat:pat2 | Patting all of them | 0 | 8 | Earned by patting every named animal | Hold |
+| feat:picture | Good Side | 0 | 7 | Earned by having your picture done. | Not judged by fresh eyes yet |
 | feat:caught | Catching what got loose | 0 | 8 | Earned by catching a runaway | Hold |
 | feat:returned | Returning what was lost | 0 | 8 | Earned by taking a found thing home | Hold |
 

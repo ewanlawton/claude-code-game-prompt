@@ -59,7 +59,7 @@ export const FEATS: Feat[] = [
   {id: 'dress', name: 'Dressed for It', how: 'Wear something in all nine places at once.', at: g => [Object.values(g.s.gear).filter(Boolean).length, 9]}, {id: 'night', name: 'Cannot Sleep Either', how: 'Stand by the Lantern Stone at midnight.', at: yes(g => g.s.flags.midnight)},
   {id: 'book', name: 'Completely Normal Interest', how: 'Put 60 things in this book.', at: g => [Math.min(60, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 60]}, {id: 'book2', name: 'It Is Not Hoarding', how: 'Put 110 things in this book.', at: g => [Math.min(110, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 110]},
   {id: 'round', name: 'On Me', how: 'Buy a round for a whole inn.', at: yes(g => g.s.tally.rounds)}, {id: 'bench', name: 'Sat Here', how: 'Have a bench made with your name on it.', at: yes(g => g.s.flags.bench)},
-  {id: 'pat', name: 'Popular With Hens', how: 'Pat 12 different animals.', at: g => [Math.min(12, Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length), 12]}, {id: 'pat2', name: 'Known to All Sheep', how: 'Pat all 30 animals in the Air lands.', at: g => [Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length, 30]},
+  {id: 'picture', name: 'Good Side', how: 'Have your picture done, from the page with your gear on it.', at: g => [Math.min(1, g.s.tally.picture || 0), 1]}, {id: 'pat', name: 'Popular With Hens', how: 'Pat 12 different animals.', at: g => [Math.min(12, Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length), 12]}, {id: 'pat2', name: 'Known to All Sheep', how: 'Pat all 30 animals in the Air lands.', at: g => [Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length, 30]},
   {id: 'caught', name: 'Quick Hands', how: 'Catch 5 things that got loose.', at: T(/^caught$/, 5)}, {id: 'returned', name: 'Lost Property', how: 'Give back 6 things that people have lost.', at: T(/^returned$/, 6)},
   {id: 'pal', name: 'Not Alone', how: 'Be followed home by something.', at: yes(g => g.s.pals.length)},
 ];
@@ -101,6 +101,7 @@ export const WON: Record<string, string> = {
   round: 'One drink for everybody. One song about you. It has a verse about your feet.',
   bench: 'It has your name on it. A pigeon has already read it.',
   pat: 'Twelve. Word has got round. There is a queue, and some of it is geese.',
+  picture: 'The painter is very small and lives in your bag. You have decided not to ask.',
   pat2: 'All thirty. If the sheep had a mayor, you would be stood next to it.',
   caught: 'Five things caught. Two of them were grateful, and one was cheese.',
   returned: 'Six things given back. Somebody has their teeth in because of you.',

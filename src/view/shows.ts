@@ -5,7 +5,7 @@ import {halo} from './fire';
 import {image} from './pictures';
 import type {Scene} from './scene';
 /** while one of these is running, the picture belongs to it */
-export interface Show { t: number; /** what you are doing, in place of the game's own idea */ me?: string; /** the camera looks here */ at: T.Vector3; frame(dt: number, v: Scene): void; /** moves and poses other people; returns what they are doing */ who?(id: string, a: import('./actors').Actor): string | null }
+export interface Show { t: number; /** you keep hold of your weapon and shield */ armed?: boolean; /** what you are doing, in place of the game's own idea */ me?: string; /** the camera looks here */ at: T.Vector3; frame(dt: number, v: Scene): void; /** moves and poses other people; returns what they are doing */ who?(id: string, a: import('./actors').Actor): string | null }
 const MID = new T.Vector3(), cl = (v: number) => Math.max(0, Math.min(1, v)), ease = (v: number) => { v = cl(v); return v * v * (3 - 2 * v); }, mix = (a: number, b: number, k: number) => a + (b - a) * k;
 /** down out of the sky, off the haystack, and on to your own two feet */
 export function landing(v: Scene, sound: (s: string) => void, done: () => void): Show {

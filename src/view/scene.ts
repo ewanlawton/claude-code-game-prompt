@@ -40,6 +40,8 @@ export class Scene {
     this.ring = tileMark('#ffe27a', .42); this.ring.visible = false; this.foot = tileMark('#f2d66a', .14); this.s.add(this.ring, this.foot);
   }
   size(W: number, H: number) { this.W = W; this.H = H; this.applyRatio(); this.r.setSize(W, H, false); this.cam.aspect = W / H; this.cam.fov = W / H > 1.6 ? 42 : 48; this.post.size(); if (this.me) this.post.draw(this.s, this.cam); }
+  /** draws one frame big enough to keep, and hands it over before the screen goes back to normal */
+  snapshot(use: (c: HTMLCanvasElement) => void) { this.r.setPixelRatio(Math.max(1, 1600 / this.W)); this.r.setSize(this.W, this.H, false); this.post.size(); this.frame(1 / 60); use(this.r.domElement); this.applyRatio(); this.r.setSize(this.W, this.H, false); this.post.size(); this.frame(0); }
   applyRatio() { this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * this.ratio); }
   /** soft round shadows under everybody, for when the real ones are switched off: without them people float */
   private blobs: T.InstancedMesh | null = null;
@@ -162,7 +164,7 @@ export class Scene {
     k.step(dt, this.f, this.speed); p.x = k.x; p.z = k.z; a.pace = k.speed; if (k.went) { a.dist += k.went; a.moving = .07; this.turn(a, k.face, dt); } else { a.moving -= dt; this.turn(a, e.face, dt); } p.y = this.h(p.x, p.z);
   }
   /** you, held where you were for a moment while the rules have already moved on: falling down, or fading away */ still: {act: string; t: number; then: () => void} | null = null;
-  /** how fast the mill is turning */ spin = 0;
+  /** how fast the mill is turning */ spin = 0; /** having your picture done: the camera may come right up to you */ snapping = false;
   linger(act: string, t: number, then: () => void) { if (this.speed > 1 || this.show) return then(); this.gest = null; this.still = {act, t, then}; }
   /** a short flourish, done as soon as your hands are free */ private gest: {act: string; t: number; hold: string; wait: number} | null = null; private blows = 0; private blowAs = 'swing'; private fishing = 0;
   gesture(act: string, t: number, hold = '') { this.gest = {act, t, hold, wait: 3}; }
@@ -190,7 +192,7 @@ export class Scene {
     if (act === 'fish') { this.fishing += dt; if (this.fishing < 1.1) act = 'castline'; } else this.fishing = 0; if (act === 'swing') { if (!CLIPS.blows.has(this.me.act)) this.blowAs = blowFor(ITEMS[g.s.gear.weapon?.id || '']?.shape || '', this.blows++); act = this.blowAs; }
     const G1 = this.gest; if (G1) { if (act === 'idle' || act === 'ready' || G1.act === 'reel' && act === 'fish') { act = G1.act; prop = G1.hold || prop; if ((G1.t -= dt) <= 0) this.gest = null; } else if ((G1.wait -= dt) <= 0) this.gest = null; } if (this.still) act = this.still.act; if (this.studio && !this.gest) act = 'idle';
     const tool = {chop: 'axe', mine: 'pick', fish: 'rod', smith: 'hammer', cook: 'none', fry: 'none', craft: 'none', pick: 'none'}[tooling]; const best = (k: string) => { let id = '', t = -1; for (const b of [...g.s.bag, g.s.gear.weapon]) { const u = b && ITEMS[b.id].tool; if (u && u.kind === k && u.tier > t) { t = u.tier; id = b!.id; } } return id; };
-    this.me.hold(this.studio || act === 'steal' ? '' : prop ? prop : tool === 'none' || this.show ? '' : tool === 'hammer' ? 'hammer' : tool ? best(tool) : g.s.gear.weapon?.id || '', tool || this.show || this.studio ? '' : g.s.gear.shield?.id || ''); this.piece(); if (CLIPS.blows.has(act) && this.me.act !== act) this.slash(this.me, act === 'jab' || act === 'cross' ? '' : '#fff4d8', act); animate(this.me, act, beat, dt); this.blink(this.me); this.show?.frame(dt, this);
+    this.me.hold(this.studio || act === 'steal' ? '' : prop ? prop : tool === 'none' || this.show && !this.show.armed ? '' : tool === 'hammer' ? 'hammer' : tool ? best(tool) : g.s.gear.weapon?.id || '', tool || this.show && !this.show.armed || this.studio ? '' : g.s.gear.shield?.id || ''); this.piece(); if (CLIPS.blows.has(act) && this.me.act !== act) this.slash(this.me, act === 'jab' || act === 'cross' ? '' : '#fff4d8', act); animate(this.me, act, beat, dt); this.blink(this.me); this.show?.frame(dt, this);
     const V2 = 38 * 38, far = (x: number, z: number) => (x - mp.x) ** 2 + (z - mp.z) ** 2 > V2;
     // a room with its roof on is shut: nothing in it is drawn, and nobody in it either
     this.shut.clear(); for (const q of this.roofs) if (q.k >= .999) this.shut.add(q.b); const hid = (x: number, z: number) => { if (far(x, z)) return true; if (!this.shut.size) return false; const b = g.world.buildingAt(x, z); return !!b && this.shut.has(b); };
