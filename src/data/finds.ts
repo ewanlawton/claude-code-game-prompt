@@ -58,6 +58,8 @@ export const FEATS: Feat[] = [
   {id: 'spark', name: 'Finders Keepers', how: 'Pick up 5 cooling sparks before anybody official does.', at: T(/^spark$/, 5)}, {id: 'cart', name: 'Never Seen Before or Since', how: 'Buy something from the traveller by the south road.', at: yes(g => g.s.flags.carted)},
   {id: 'dress', name: 'Dressed for It', how: 'Wear something in all nine places at once.', at: g => [Object.values(g.s.gear).filter(Boolean).length, 9]}, {id: 'night', name: 'Cannot Sleep Either', how: 'Stand by the Lantern Stone at midnight.', at: yes(g => g.s.flags.midnight)},
   {id: 'book', name: 'Completely Normal Interest', how: 'Put 60 things in this book.', at: g => [Math.min(60, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 60]}, {id: 'book2', name: 'It Is Not Hoarding', how: 'Put 110 things in this book.', at: g => [Math.min(110, Object.keys(g.s.found).filter(i => INBOOK.has(i)).length), 110]},
+  {id: 'pat', name: 'Popular With Hens', how: 'Pat 12 different animals.', at: g => [Math.min(12, Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length), 12]}, {id: 'pat2', name: 'Known to All Sheep', how: 'Pat all 30 animals in the Air lands.', at: g => [Object.keys(g.s.heard).filter(k => k.startsWith('pat:')).length, 30]},
+  {id: 'caught', name: 'Quick Hands', how: 'Catch 5 things that got loose.', at: T(/^caught$/, 5)}, {id: 'returned', name: 'Lost Property', how: 'Give back 6 things that people have lost.', at: T(/^returned$/, 6)},
   {id: 'pal', name: 'Not Alone', how: 'Be followed home by something.', at: yes(g => g.s.pals.length)},
 ];
 export const FEAT = Object.fromEntries(FEATS.map(f => [f.id, f]));

@@ -12,7 +12,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {PETS} from '../data/pets'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -576,6 +576,8 @@ export class Game {
   callPal(id: string) { const s = this.s; s.pal = s.pal === id || !s.pals.includes(id) ? '' : id; this.emit('gear'); }
   private petted = 0;
   /** a word about the small creature at your heels */
+  /** a pat for one of the animals about the place */
+  pat(i: number) { const p = PETS[i]; if (!p) return; const k = 'pat:' + i, n = this.s.heard[k] || 0; this.s.heard[k] = n + 1; const t = p[1 + n % (p.length - 1)]; this.me.act = 'pick'; this.say(`${p[0]}: ${t}`, 'look'); this.emit('patted', {id: i, text: t}); }
   petPal() { const p = PAL[this.s.pal]; if (!p) return; const t = p.look[this.petted++ % p.look.length]; this.say(`${p.name}: ${t}`, 'look'); this.emit('petted', {id: p.id, text: t}); }
   private booked = false;
   private tickBook() {
