@@ -32,7 +32,7 @@ export class Bot {
   *get(id: string, n: number): Run {
     const g = this.g; this.want.add(id); let guard = 0;
     while (g.carries(id) < n && guard++ < 400) {
-      const bk = g.s.bank.find(b => b.id === id); if (bk && g.s.map === 'windreach') { yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.withdraw(id, n); continue; }
+      const bk = g.s.bank.find(b => b.id === id); if (bk && g.s.map === 'windreach') { if (guard % 5 === 4) yield* this.roomy(3); yield* this.until(() => this.close('bankbox'), () => this.near('bankbox')); g.withdraw(id, n); continue; }
       const def = Object.values(OBJ).find(o => o.item === id && (!o.skill || o.level! <= g.lvl(o.skill))); if (def && g.world.objs.some(o => o.def.id === def.id)) { yield* this.gatherOnce(def.id); continue; }
       const r = RECIPES.find(r => r.out === id && r.level <= g.lvl(r.skill)), shop = Object.keys(SHOPS).find(k => k !== 'cart' && SHOPS[k].stock.includes(id)), cost = item(id).value * (n - g.carries(id));
       if (shop && g.s.coins >= cost && (!r || /axe|pick/.test(id) || id === 'dough')) { yield* this.roomy(1); yield* this.shop(shop); g.buy(shop, id, n - g.carries(id)); yield; continue; }
