@@ -13,10 +13,11 @@ export interface Save {
   stance: 'power'|'even'|'guard'; spell: string; retaliate: boolean; talked: Record<string, number>; made: boolean; tested?: boolean;
   /** given by the tutors of the Cradle, in the order you earned them */ badges: string[]; /** how often each thing has been gathered or made */ tally: Record<string, number>; /** how many goals of each Path have been collected */ paths: Record<string, number>;
   /** the Book of Finds: what you have ever had, and on which beat you first did */ found: Record<string, number>; feats: string[]; /** small creatures that follow you, and which one is out */ pals: string[]; pal: string; /** the quest the arrow follows, out of all the ones you have on */ track: string; /** what your last good meal is doing for you, and until when */ perk: {id: string; until: number} | null;
+  /** what you have already asked, been told and overheard */ heard: Record<string, number>; /** what each person thinks of you, from -3 to 6 */ mood: Record<string, number>; /** how you tend to answer people */ manner: Record<string, number>; /** journal pages, and the beat you learned each on */ lore: Record<string, number>; /** when you last spoke to each person */ met: Record<string, number>; /** the last time you were beaten, and by what */ fell: {t: number; by: string} | null;
 }
 export const newSave = (): Save => ({v: SAVE_VERSION, build: BUILD, name: 'Nobody', look: {...PLAIN}, map: 'cradle', x: 8, z: 46,
   xp: Object.fromEntries(SKILLS.map(s => [s, 0])) as Record<Skill, number>, hp: 20, bag: Array(BAG_SLOTS).fill(null), gear: {}, bank: [], keys: [], coins: 0,
-  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}, found: {}, feats: [], pals: [], pal: '', track: '', perk: null});
+  quests: {}, flags: {}, time: 900, ticks: 0, deaths: 0, kills: {}, stance: 'power', spell: 'gust', retaliate: true, talked: {}, made: false, badges: [], tally: {}, paths: {}, found: {}, feats: [], pals: [], pal: '', track: '', perk: null, heard: {}, mood: {}, manner: {}, lore: {}, met: {}, fell: null});
 
 /** Old saves are brought up to date here. Add a step for each new SAVE_VERSION; never remove one. */
 const MIGRATE: Record<number, (s: any) => void> = {

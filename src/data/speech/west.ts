@@ -1,0 +1,169 @@
+/** The West End, the bakery, the kites and the farms. How to write these lines is explained at the top of ../talk.ts. */
+export const WEST = `
+@plod likes=cheeky hates=blunt
+hi Morning. No horses. Same as yesterday. Good, steady business.
+hi Mind the... no, there isn’t any. It’s only habit, stepping over it.
+hi[died] Died, did you? We’d a horse did that. He was putting it on, to get out of a carrot.
+hi[has:feather] That’s a feather. You want to watch that. That’s how birds start.
+hi[night] They sleep standing up, horses. So do I now. I’m keeping their place.
+bye Whoa. I mean, bye.
+bye Mind the door, it bolts. Ha. He didn’t, though. He walked.
+again You’ve been round that field.
+again I’ve told you that one from the horse’s mouth.
+? Where did the horses go?
+- Just the one. He gave notice.
+>h Did he work out his neigh-tice?
+- * He leans on the fork. He looks at the floor for a while.
+- That’s very good. I wish he’d been here for that.
+>c Really, though. Where?
+- (quiet) Uphill. The Still Night. I’d left the half-door off. He went out past me, no hurry, and he got to the top of the lane, and he looked back. #night_horse
+- Every horse I ever knew runs AWAY from a thing. He was going to see what it was.
+>b Horses don’t give notice.
+- That’s what I told him.
+? Do you miss him?
+- He was called Admiral. He’d a cold nose. He used to stand on my foot when he’d something to say. I’ve still got the foot.
+>k I hope he writes.
+- (happy) He’ll be busy. It’s the quarter end.
+? What about the sheep?
+- Juno’s got them counting. I heard them at it. They get to eleven, and then they all look at the same bit of hedge. #ways_sheep
+? Who’s your neighbour?
+- Una. Up at three, banging. I like it. It’s like having somebody in the next stall.
+- She came in once and asked me what a mother’s kitchen smells like. I said, how should I know, I was brought up in here. She laughed till she had to sit down.
+
+@una likes=kind hates=curious
+hi Hello, my love. Mind, that’s hot, that’s hotter, and that’s just me.
+hi You’re up early. Or I’m up late. It’s all one in here.
+hi[died] Oh, sweetheart. Knocked back, were you? That’s all right. Dough does better for a knock.
+hi[lvl:cooking:20] You smell of good crust. I could put you in the window.
+hi[has:bread] Is that one of mine? ...It’s got my thumb in it. I always leave a thumb.
+hi[night] I like it now. Everybody’s asleep, and all the bread’s awake.
+bye Go warm.
+bye Take that end one. It’s only going to sit there feeling left out.
+again I said, my love. It’s proved already, leave it be.
+again You’re kneading that one flat.
+? What happened to the first oven?
+- She went up. (I say she.) Two in the morning, whoof, door through the roof. I was only out the back, looking at the stars.
+- I went back in, and I thought: I ought to be crying. And I thought: oh, I’ve done this before. I’ve lost all of it before. It’s only bricks.
+>k That’s a strange thing to be good at.
+- (quiet) Isn’t it just?
+>c What had you lost before?
+- (scared) Did I say before? I’m up at three, my love, I say all sorts. Mind that tray.
+? Who taught you to bake?
+- My auntie. Auntie... Pru.
+>h Nettie says you’ve got nine.
+- (scared) NINE? I must have... it’s a big family. They’re all bakers. It’s all aunts and yeast.
+>k It’s all right if there wasn’t one.
+- * She puts both hands in the flour and keeps them there.
+- (quiet) I landed, love. Same as you. I woke up in the straw, and the only thing I knew in the world was how much salt. #living_una
+- They’d a list of names. “Una,” they said, “that’s free again.” I never found out what happened to the one who’d had it. Don’t tell Nettie.
+>b You’re one of us.
+- (scared) Keep your voice DOWN. ...How? Is it the hands?
+? Does Nettie know? [heard:una.who_taught_you_to_bake]
+- No! She asks after my aunties every single day. She remembers all their names. I have to write them on the flour bin.
+>k I think she might know.
+- * She goes very still. Somewhere behind her, a loaf sighs.
+- (happy) ...Do you know, she sent a card for Auntie Pru’s birthday? I never told her when it was.
+? There’s a new girl in the Cradle called Una. #cradle_names
+- (sad) Is there? ...What’s she like? Can she cook?
+>h She cooked a boot.
+- (laugh) Oh, bless her! With salt?
+>b She’s got your name.
+- It was only ever a lend. You tell her it’s a good one. It’s warm. I’ve looked after it.
+? What are you listening for?
+- The crust. It talks when it comes out. Little cracks. Tamsin’s flour chatters. Shop flour only mutters.
+
+@ivo likes=curious hates=cheeky
+hi Come in, mind your head, they’re low today. They’re always low. It’s a sort of a joke we have.
+hi You’ve brought a draught in with you. No you haven’t. I always check.
+hi[done:mill] The mill! I saw it from the roof! I ran round the loft telling all of them! ...All the kites, I mean.
+hi[has:kite_ribbon] That’s a kite ribbon. Is there a name on it? ...Would you mind if I read it? Thank you.
+hi[has:feather] Galecrow, that. They’ve got the only wind there is, and they use it to steal sandwiches.
+hi[died] You went, and you came back down. I don’t know if that’s good luck or bad manners.
+hi[night] I sit up with them, some nights. Just so there’s a light on.
+bye Up and away. ...It’s what we say.
+bye Hold on to your hat. Please. I’d love you to have to.
+again We’ve flown that one.
+again It only goes round so many times, and then you’ve got to reel it in.
+? What are all the kites for?
+- Birthdays! Sundays! Impressing girls! That one’s a herring, it’s for a wedding. I don’t ask.
+>c And those, at the back?
+- (quiet) Those aren’t for sale. Don’t touch the ribbons, if you wouldn’t mind.
+? Whose names are on the ribbons? [heard:ivo.what_are_all_the_kites_for] #kites_ivo
+- (sad) Forty-one people. When somebody dies here, we sew them in, and put the name on, and wait for a good wind, and let go. That’s it. That’s the whole of what we do.
+- And then there wasn’t a wind. So I said, bring them to me. It’s dry. I said, it’ll only be a week or so.
+>k They’re lucky to have you.
+- I dust them. I tell them what the weather’s doing. (quiet) It doesn’t take long.
+>c Do you know all of them?
+- Winna’s Tom’s by the window, he liked a view. That’s the little Harrow boy, he’s on a red one. Top corner’s Brannagh’s mother. She’s waiting to go out over the water.
+>b You can’t keep them for ever.
+- (cross) What do you suggest? ...No. You’re right. I lie there and I think, what if it never comes back? What do I SAY to them all?
+? I found a ribbon, in the hills. [has:kite_ribbon]
+- Can I see? The crows pull them off. ...Oh. Oh, that’s Edie Pike. That’s Morrow’s gran. I thought we’d lost which one was her.
+- (happy) That’s forty-one kites, and forty-one names. That’s the first time they’ve all been in. Thank you. I’m going to go up and tell her. #kites_edie
+? Who taught you to make kites?
+- My mum did the frames, my dad did the tails, and I did the falling off roofs. They’re both upstairs. They’re on the same string. They’d have a fit if they weren’t.
+? Is Granny Thimble a friend?
+- She brings me eggs and tells me I’m wasting my life. She’s got her own one picked out. It’s yellow. She’s had me redo the tail twice.
+? What do you make of the Fallen?
+- You come from where they’re all trying to get to. I look at you lot and I think, was it nice? Did you see anybody?
+>k I wish I could tell you.
+- That’s all right. I ask everyone. It’s only so they know somebody asked.
+
+@thimble likes=blunt hates=kind
+hi What d’you want? If it’s eggs, no. If it’s Margaret, WHERE?
+hi You again. You’ve got chicken on your shoe.
+hi[died] You died? At YOUR age? I’ve been putting it off for years, you’ve got to be FIRM with it.
+hi[has:feather] That’s a feather. Whose feather’s that? I know my feathers. Don’t you lie to me with a feather in your bag.
+hi[night] They’re all in but one. There’s ALWAYS one. You know who. SHE knows who.
+hi[has:honeycake] Is that honeycake? Is it for me? It is, though. That’s manners, that is. Leave it on the wall.
+bye Shut the gate. SHUT IT. That’s how it starts.
+bye Go on, then. Clear off. ...Come back Thursday, there’ll be cake.
+again Are you deaf, or am I? One of us has done this.
+again I’m old. I haven’t got the time to say it twice. You’re using it up.
+? What’s Margaret done now?
+- What HASN’T she? She opened a latch. With her FOOT. She sat on the vicar. She ate a page of the parish accounts and then she LAID one.
+>b She’s a chicken.
+- (sly) That’s what she’d like you to think.
+>c Where does she go? #small_margaret
+- Up the Heath. The old weather station. Every night. She comes back at dawn stinking of candles, with her feathers all brushed. I don’t brush her. WHO’S BRUSHING HER?
+>k You must worry about her.
+- (cross) I do NOT. I’ve had eleven chickens and three husbands and I’ve never worried about one of them.
+? What are the lights in the weather station? [heard:thimble.whats_margaret_done_now] #gerald_lights
+- One candle. Upstairs. I’ve got good eyes for far off. There was that girl up there, Tilda. Lovely manners. She used to wave a lamp at me, goodnight, twice.
+- (quiet) It’s twice now, too. Every night. I’ve never been up. My knees. ...It’s not my knees.
+>b You’re scared it isn’t her.
+- I’m scared it IS, and she never came down for a cup of tea.
+? How long has the wind been gone? #still_thimble
+- Since the spring. This one. I’d just had the washing out. ...Don’t look at me like that. I know when my own SPRING was.
+? What do you make of the Fallen?
+- One came through my henhouse. Six eggs in one go. He stood there with yolk on his ears and said “sorry, are these yours?” I gave him a towel. I’ve met worse people who used the DOOR.
+? Have you got a kite picked out?
+- Course I have. Yellow. I’m not going up in BEIGE. I’ve told Ivo, I want a long tail and a bell on it, so they know I’m coming.
+
+@wilmot likes=blunt hates=cheeky
+hi OI! ...Oh. It’s you. You’re allowed. That’s annoying.
+hi GET OFF MY... no, you’re off it. By an inch. I measured.
+hi[died] They told me you’d died. I said, “Not on my land.” I was quite worried, as it goes.
+hi[kills:crowkite:15] Fewer crows. I’ve nothing to shout at before breakfast. I had to shout at the breakfast.
+hi[lvl:woodcutting:20] That’s a good axe. You keep it pointed AWAY from my trees.
+hi[night] WHO’S THERE? ...What time d’you call this? No, really. My clock’s one of Ambrose’s.
+bye Stick to the path!
+bye And stay orf! ...Mind how you go.
+again I’ve shouted that already. It’s still echoing.
+again I’m not saying it twice. I’m only on my second-best voice as it is.
+? Why do your trees have to be straight?
+- Because THAT’s straight, and THAT’s straight, and if THAT one’s straight as well then I know where I am in the morning.
+>b That one’s leaning.
+- (scared) You can SEE it? Everyone’s been so polite.
+- I stake it. Every night. Every morning it’s gone over again. Same way. Up the hill. Toward that Cradle. It’s pulled the stake OUT. #ways_tree
+>h Maybe it wants to leave.
+- (cross) It’s a PEAR!
+? What have you got against Jory?
+- That scarecrow! It used to stand there and wave! I told him, a scarecrow’s meant to put things OFF! It was WELCOMING them!
+- (quiet) He’s not been eating. I put a bit of soup on the wall. I shouted, so he’d know it wasn’t being nice.
+? Do people really walk on your grass?
+- One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get” and they said “sorry, where am I?”
+- (sad) I didn’t know what to say. I live here. I’ve always lived here. I said “Tuesday”.
+? What do you do of an evening?
+- Look at the trees. Forty-four. I had a wife who liked them in a circle. ...I’ve kept one. Round the back. It’s only a small circle. #small_wilmot
+`;

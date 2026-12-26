@@ -11,6 +11,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
+import {choices, greet, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -19,8 +20,8 @@ export interface Npc extends Mover { p: Person; path: Pt[]; hold: number; leg: n
 export interface Loot { uid: number; id: string; n: number; x: number; z: number; until: number }
 export type Target = {k: 'obj'; id: string} | {k: 'npc'; id: string} | {k: 'mob'; id: number} | {k: 'loot'; id: number} | {k: 'tile'; x: number; z: number};
 export interface Intent { target: Target; verb: string }
-export interface Choice { label: string; go: () => void }
-export interface Dialogue { lines: {who: string; name: string; text: string}[]; i: number; choices?: Choice[]; end?: () => void }
+export interface Choice { label: string; go: () => void; /** how it is drawn: star, shop, new, old, chat, more, bye, or a manner of speaking */ as?: string }
+export interface Dialogue { lines: {who: string; name: string; text: string; /** how they say it */ mood?: string}[]; i: number; choices?: Choice[]; end?: () => void; /** the same words as before, with something else to say to them */ still?: boolean }
 const ORDER: Record<Style, Style> = {melee: 'ranged', ranged: 'magic', magic: 'melee'}; // each style beats the next
 export const WEAPON_SKILL: Record<Style, Skill> = {melee: 'might', ranged: 'aim', magic: 'spellcraft'};
 const HAIR: Record<string, string> = {}, TOP: Record<string, string> = {};
@@ -31,7 +32,7 @@ export class Game {
   events: GEvent[] = []; world: World; mobs: Mob[] = []; npcs: Npc[] = []; loot: Loot[] = [];
   me: Mover & {act: string; path: Pt[]; /** on the way to a thing: the steps still to come */ ahead: Pt[]; /** 1 walking, 2 running */ gait: number; intent: Intent | null; queue: Intent[]; cd: number; work: number; combo: number; fight: number | null; /** seeing stars until this beat */ stun: number; /** whose pocket you were last in */ last: {id: string; until: number} | null; /** your swing, 0 to 5: glints caught one after another. Each step is a little more XP */ flow: number; flowAt: number; /** something has just missed you, so a sword answers */ wary: boolean; /** quick blows left from a tailwind */ swift: number; /** already told that the motes have run out */ dry: boolean} = {x: 0, z: 0, trail: [], face: 0, act: 'idle', path: [], ahead: [], gait: 0, intent: null, queue: [], cd: 0, work: 0, combo: 0, fight: null, stun: 0, last: null, flow: 0, flowAt: 0, wary: false, swift: 0, dry: false};
   /** the last lesson is over and the screen is showing the farewell: whoever sets this calls depart() */ staged = false;
-  dlg: Dialogue | null = null; uid = 1; safe = 0; private chat: Record<string, number> = {};
+  dlg: Dialogue | null = null; uid = 1; safe = 0; /** the talk you are overhearing, and which ones you have heard lately */ chatter: Chat | null = null; hushed = 0; lately: number[] = [];
   constructor(public s: Save = newSave(), public rnd: () => number = Math.random) { this.enter(s.map, [s.x, s.z]); }
 
   // ---------------------------------------------------------------- basics
@@ -179,7 +180,7 @@ export class Game {
     if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
     if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear(); if (s.map === 'cradle' && this.lesson() === 21 && !this.penned()) { this.sig('outside'); this.applyFlags(); }
     if (m.flow && s.ticks > m.flowAt + 90) this.slack();
-    this.tickMobs(); this.tickNpcs(); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky();
+    this.tickMobs(); this.tickNpcs(); tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky();
     if (s.map === 'cradle' && s.quests.cradle?.done && s.quests.cradle.t < s.ticks && !this.dlg && !this.staged) this.depart();
   }
   /** the leaving kit: everything the Cradle lent you goes back, and you start the mainland with the bare necessities */
@@ -363,7 +364,7 @@ export class Game {
   }
   private hurt(n: number, by: string) { const s = this.s; if (!n) this.me.wary = true; if (s.map === 'cradle') n = Math.min(n, s.hp - 1); s.hp -= n; this.emit('ouch', {n, by}); if (s.hp <= 0) this.die(by); }
   die(by: string) {
-    const s = this.s, loss = Math.min(DEATH_COIN_CAP, Math.floor(s.coins * DEATH_COIN_LOSS)); s.coins -= loss; s.deaths++; s.hp = this.maxHp(); this.stop(); this.making = null;
+    const s = this.s, loss = Math.min(DEATH_COIN_CAP, Math.floor(s.coins * DEATH_COIN_LOSS)); s.coins -= loss; s.deaths++; s.fell = {t: s.ticks, by: by || ''}; s.hp = this.maxHp(); this.stop(); this.making = null;
     const [x, z] = this.world.plan.wake; Object.assign(this.me, {x, z, trail: []}); s.x = x; s.z = z; this.mobs.forEach(b => { b.on = false; b.tele = undefined; if (!b.dead) { b.hp = b.def.hp; b.x = b.home[0]; b.z = b.home[1]; b.trail = []; } });
     this.emit('death', {by, loss}); this.say(`${by} got the better of you. You wake at the Lantern Stone${loss ? `, ${loss} coins lighter` : ''}.`, 'warn'); this.safe = s.ticks + 10;
   }
@@ -439,14 +440,15 @@ export class Game {
   // ---------------------------------------------------------------- talking
   private fill(t: string) { return t.replace(/\{name\}/g, this.s.name).replace(/\{hair\}/g, (HAIR[this.s.look.hair] || 'odd') + (this.s.look.style === 'bald' ? ' once, now none' : '')).replace(/\{top\}/g, TOP[this.s.look.top] || 'odd'); }
   openLines(lines: string[], end?: () => void, choices?: Choice[]) {
-    const parsed = lines.map(l => { const i = l.indexOf(': '), who = l.slice(0, i); return {who, name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2))}; });
+    if (!lines.length && this.lastLine) { this.dlg = {lines: [this.lastLine], i: 0, end, choices, still: true}; this.emit('dlg'); return; }
+    const parsed = lines.map(l => { const i = l.indexOf(': '), who = l.slice(0, i); const m = /^\((\w+)\) /.exec(l.slice(i + 2)); return {who, mood: m?.[1], name: who === 'me' ? this.s.name : who === 'note' ? '' : PERSON[who]?.name || who, text: this.fill(l.slice(i + 2 + (m ? m[0].length : 0)))}; });
     if (this.dlg) { this.dlg.lines.push(...parsed); const old = this.dlg.end; if (end) this.dlg.end = () => { old?.(); end(); }; if (choices) this.dlg.choices = choices; return; }
     this.dlg = {lines: parsed, i: 0, end, choices}; this.emit('dlg');
   }
   /** Next line of the conversation. */
   next() { const d = this.dlg; if (!d) return; if (d.i < d.lines.length - 1) { d.i++; this.emit('dlg'); } else if (!d.choices?.length) this.closeDlg(); }
   skipDlg() { const d = this.dlg; if (!d) return; if (d.choices?.length) { d.i = d.lines.length - 1; this.emit('dlg'); } else this.closeDlg(); }
-  choose(i: number) { const c = this.dlg?.choices?.[i]; if (!c) return; this.dlg = null; this.emit('dlg'); c.go(); }
+  choose(i: number) { const c = this.dlg?.choices?.[i]; if (!c) return; this.lastLine = this.dlg!.lines[this.dlg!.lines.length - 1]; this.dlg = null; this.emit('dlg'); c.go(); }
   /** you walked off in the middle of a conversation: it ends there, but anything it was leading up to still happens */
   walkAway() { for (let i = 0; i < 5 && this.dlg; i++) this.closeDlg(); }
   closeDlg() { const d = this.dlg; this.dlg = null; this.emit('dlg'); d?.end?.(); }
@@ -457,17 +459,17 @@ export class Game {
       const miss = st.goals.find(h => h !== g && !this.goalMet(q, h)); if (miss) { this.say(this.goalText(q, miss), 'warn'); break; }
       const lack = st.take && Object.entries(st.take).find(([i, n]) => this.count(i) < n); if (lack) { this.say(`${p.name} needs ${lack[1]} × ${item(lack[0]).name}.`, 'warn'); break; }
       this.s.quests[q.id].c['talk:' + p.id] = 1; this.checkSteps(); return; }
-    const first = !this.s.talked[p.id]; this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; const say = first ? p.hello : [this.smallTalk(p)]; this.menu(p, this.lesson() < 99 && BADGE_IDS.includes(p.id) ? [...say, `${p.id}: But you want the mainland, so: ${this.stepOf(QUEST.cradle).log}`] : say);
+    const say = greet(this, p), tutor = this.lesson() < 99 && BADGE_IDS.includes(p.id); this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; this.s.met[p.id] = this.s.ticks; this.openLines(tutor ? [...say, `${p.id}: But you want the mainland, so: ${this.stepOf(QUEST.cradle).log}`] : say, undefined, choices(this, p));
   }
-  private smallTalk(p: Person) { const done = QUESTS.filter(q => this.s.quests[q.id]?.done).flatMap(q => p.after?.[q.id] || []).reverse(), pool = [...done, ...p.chat], n = this.chat[p.id] = (this.chat[p.id] ?? -1) + 1; return pool[n % pool.length]; }
-  private menu(p: Person, lines: string[]) {
+  private lastLine?: Dialogue['lines'][0];
+  /** what they need, and what they sell */
+  business(p: Person): Choice[] {
     const q = this.offerFrom(p.id), c: Choice[] = [];
-    if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, go: () => this.startQuest(q.id)}, {label: 'Not just now.', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!])});
-    if (p.shop) c.push({label: 'Show me what you sell.', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
-    if (p.star) c.push({label: 'What do you make of the Starfallen?', go: () => this.openLines(p.star!, () => this.menu(p, [this.smallTalk(p)]))});
-    for (const [q2, a] of p.ask || []) c.push({label: q2, go: () => this.openLines(a, () => this.menu(p, [this.smallTalk(p)]))});
-    c.push({label: 'How are things?', go: () => this.menu(p, [this.smallTalk(p)])}, {label: 'Goodbye.', go: () => {}});
-    this.openLines(lines, undefined, c);
+    if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', as: 'star', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, as: 'star', go: () => this.startQuest(q.id)}, {label: 'Not just now.', as: 'bye', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!], undefined, choices(this, p))});
+    if (p.shop) c.push({label: 'Show me what you sell.', as: 'shop', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
+    for (const [q2, a] of p.ask || []) if (!this.s.heard['ask:' + q2]) c.push({label: q2, as: 'new', go: () => { this.s.heard['ask:' + q2] = 1; this.openLines(a, undefined, choices(this, p)); }});
+    if (p.star && !this.s.heard['star:' + p.id]) c.push({label: 'What do you make of us lot?', as: 'new', go: () => { this.s.heard['star:' + p.id] = 1; this.openLines(p.star!, undefined, choices(this, p)); }});
+    return c;
   }
 
   // ---------------------------------------------------------------- quests

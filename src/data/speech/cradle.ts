@@ -1,0 +1,298 @@
+/** The Cradle: the jail that says it is not a jail. How to write these lines is explained at the top of ../talk.ts. */
+export const CRADLE = `
+@hobb likes=kind hates=blunt
+hi Morning! Sleep all right? I did you a double fluff.
+hi Straw’s fresh. Well, it’s turned.
+bye Off you go! Not that way. That way’s a wall.
+bye Soft landings! Too late for that, I know. It’s the thought.
+again It’s all in the leaflet. I love that leaflet.
+again I did say. You were still a bit upside down.
+? Is this a jail? #cradle_jail
+- No! It’s a WELCOME CENTRE. With bars, for the... for the ivy.
+>b There’s a guard. With a spear.
+- That’s me! It’s a welcoming spear. You should’ve seen it before the ribbon.
+>k You make it nice, though.
+- (happy) D’you think so? I put the flower in that bucket. Then somebody used the bucket.
+>h Do you do breakfast in bed?
+- (laugh) I did, once! He thought it was the end of the world! Poor lad threw a crumpet at me!
+? What’s in cell one? #one_hobb
+- (scared) Nothing. There isn’t one. They go two, three, four.
+>c Then why start at two?
+- ...It’s luckier. Everyone knows that. Did I say I like your hair?
+>b There’s a door missing.
+- (quiet) I came on shift, and there was a hole where a door had been, and a cold sort of a feeling. I put a curtain up. I’ve not mentioned it. You’re the first that’s looked.
+? What happens to the old straw?
+- Farmer takes it. Nice chap. Says everything twice. He wanted it for a scarecrow. I thought, that’ll be cheerful!
+
+@maud likes=blunt hates=curious
+hi Still here! Splendid. Still yourself? Good, good.
+hi Ah! You! With your own face and everything!
+bye Onward! Not too far onward.
+bye Do run along. Where I can see you.
+again That has been answered in the leaflet, by not being in it.
+again Lovely question. Lovely the first time, too.
+? What is the prophecy? #page_maud
+- “...and one who falls shall save the world.” Isn’t that jolly? It could be you! Statistically it is not.
+>c Is that all of it?
+- (scared) What an odd thing to ask. Yes. No. There is some admin at the end.
+>b Read me the last page.
+- * Her smile does not move. Everything behind it does.
+- The last page is being cleaned.
+>h Do I get a badge?
+- (happy) You get NINE! We find that people ask fewer questions when they have something to pin.
+? Why are you looking at my hands?
+- (scared) Was I? They’re very... there are two of them. Good. We like there to be two.
+>k You seem worried.
+- (quiet) I have met four thousand of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
+>b What are you afraid of?
+- The same thing as you, dear. Being wrong about you. #cradle_maud
+? What happens if I am not worthy?
+- There are cottages! They are very comfortable! Nobody has ever complained about the cottages twice.
+
+@pim likes=cheeky hates=blunt
+hi Boots still on the right feet? That’s better than most.
+hi You need anything else? It’s beige.
+bye Sign here! ...You did? Did I ask that already?
+bye Mind the trousers. They split if you’re happy.
+again It’s on the form. Everything’s on the form. The form’s on another form.
+again I’ve got that down. In beige.
+? Who picks our names? #cradle_names2
+- There’s a list. Same list I do the trousers from. If you’re a thirty-two long, you’re probably a Dave.
+>c What if a name’s taken?
+- It isn’t, usually. Once they’ve gone out the gate we cross them off and it’s free again. We’ve had nine Unas.
+>h What size am I?
+- (laugh) You’re a medium with ideas!
+>k That must be a big job.
+- (quiet) I give them their name, and they say “thanks”, and they try it out. Out loud. A couple of times. I always listen for that bit.
+? Have you got anything that isn’t beige?
+- I had a red scarf. A lad asked for it. Quiet lad. It was a cold night. He never signed it back in.
+? What do people have in their pockets when they land? #fall_pockets
+- Nothing. Not even pocket. They come down in clothes with no pockets. Four thousand people, and somebody made sure not one of you could carry anything.
+
+@ash likes=curious hates=blunt
+hi You came back to look at a tree. Good. Sit. It will do something in about eleven years.
+hi Quietly. That one is asleep.
+bye Walk between them. Not at them.
+bye If it creaks, creak back.
+again I told you. The tree heard me tell you.
+again Ask the willow. It is slower, but it does not mind repeating.
+? Do trees really mind being chopped?
+- The ones outside, no. They have been arguing with axes since there were axes. They fall over and they get up again. You have that in common.
+>c And the walls?
+- They were asked to be a wall. Nobody asked if they wanted to. When I put my hand on them they are holding their breath. #cradle_walls
+>h Do they bark?
+- * She looks at you. Behind her, a branch snaps. It may have been laughing.
+? Do you trust the council?
+- I trust that pine.
+>k Is it hard, working here?
+- I teach them to fish and to cut wood, and I tell nobody why I teach the fishing first. A person who can feed themselves may leave when they like.
+? How did you come here?
+- I came to see the walls. That was nine years ago. I am still seeing them.
+
+@gritta likes=cheeky hates=kind
+hi Fingers? Ten? Good lesson, then!
+hi You smell of burnt sleeve. That’s how it starts!
+bye Hot end AWAY from you!
+bye Go and hit something useful!
+again I said that at the top of my voice next to an anvil. How’d you miss it?
+again Rock, fire, hammer. Still.
+? How many swords have you sent south?
+- Four hundred, near enough. Every one of you that leaves, I give a good blade. Told them all: “Send it back when you’re done, I’ll put a new edge on.”
+- (sad) Not one. Not ONE’s come back for a sharpen. Either they’re the best swords ever made or... pass me that bucket.
+>k I’ll bring mine back.
+- (cross) Don’t you say that. You go and lose it somewhere stupid, like a normal person.
+>h Maybe they’re all really bad at posting.
+- (laugh) HA! Four hundred of ’em! Stood in one long queue with the wrong stamp!
+? Have you met Bram Tuck?
+- Never been let out to! But I’ve seen a nail of his. Came in on a cart. Lovely nail. I’ve got it on a string.
+? Do you like it here?
+- I’ve a fire, a hammer and a constant supply of idiots. What’s not to like?
+
+@marl likes=kind hates=blunt
+hi Hungry? Don’t answer that. Your stomach’s already told me.
+hi Sit. Eat. Burn something. We’ve all day.
+bye Chew!
+bye Take a bun for the road. It’s a short road. Take one anyway.
+again That’s in the pot already. Stir what you’ve got.
+again Same recipe, my friend.
+? How long have you been a cook here?
+- I came for the week. One week. The other cook had a cold.
+>c How long ago was that?
+- (quiet) He’s still got it. I’ve stopped asking. I send him soup. The bowl comes back clean, and washed, and I’ve never once seen who brings it. #cradle_cook
+>h Must be some cold.
+- (laugh) I’ve been very strict with him about blankets!
+? What do people remember when they eat?
+- Now and then, something. I’d a girl take one mouthful of plum tart, and say “oh, it’s her birthday”. She couldn’t tell me whose.
+- (sad) I made it every day for a month after. She never got the next bit. #fall_tart
+? What’s your favourite thing to cook?
+- For a crowd. I lay forty places in there. There’s never forty. I like the look of it.
+
+@brock likes=blunt hates=kind
+hi Stand up. You were slouching. I could hear it from here.
+hi You are still alive. Do that again tomorrow.
+bye Shield up. Chin down. Mouth shut.
+bye Go. Do not look back. It is bad for the neck.
+again I said it once. That is one more time than the rat will.
+again Repeat it back to me. Good. Now go.
+? Why are all the rats called “no”?
+- So that nobody gets fond of them.
+>c Did you ever name one? #cradle_rat
+- No.
+- (quiet) Gregory. He used to wait by the gate. He could stand on two legs. I do not want to talk about Gregory.
+>h Hello, No.
+- * Eleven rats look up.
+>k You’re softer than you look.
+- (cross) I am EXACTLY as soft as I look. That is a leather shirt.
+? How do I not die?
+- Move. Eat. Do not stand on the red. That is all fighting is. The rest is shouting.
+? Were you a soldier?
+- I was a dancer.
+>b You’re joking.
+- * He moves his left foot four inches. It is the most graceful thing you have seen since you landed.
+- Nobody laughs at a man called Trainer.
+
+@tibb likes=blunt hates=cheeky
+hi Your number. ...Thank you. I knew it. I like to hear people say it correctly.
+hi Nothing of yours has moved. I would know.
+bye Good day. Sign the... no. You signed.
+bye Do not lose your key. There is no key. Do not lose it.
+again I have that question on file. I shall fetch you the answer. It is the one you had before.
+again Duplicate.
+? How can every bank have my things?
+- It is one room.
+>c There are banks everywhere.
+- There are DOORS everywhere. It is one room. I should not go looking for the walls. A colleague did. He sends us a card at midwinter. #cradle_room
+>h Can I sleep in it?
+- That is on page one of what not to ask, in red.
+? Have you got a brother? #living_tibbs2
+- I have a younger brother, who believes that he is the elder. He works in Fog. He would say he “sort of” works in Fog. We are not close. He is never close. He is always sort of over there.
+? Do you ever open the boxes?
+- Never. One box here came to us already addressed. “For whoever asks.” In eleven years nobody has asked. I have been very careful to mention it to no one.
+>c May I...
+- No. You would have had to ask before I told you.
+
+@wren likes=kind hates=blunt
+hi Oh! Hello. I was only folding. I fold when I... I was only folding.
+hi You’re walking about. Good. That’s good. I like to see people walking about.
+bye Take a bird. They’re only paper. They only bite a bit.
+bye Look up, sometimes. I always meant there to be more sky in it.
+again I said something about that. Did I say too much? I usually do.
+again Same, I’m afraid. I’m always the same.
+? Did you make these walls? #cradle_weave
+- (sad) They said, “Something to keep them safe.” I was twenty-six. I’d never been asked to do anything big. I asked the trees so nicely. It took eleven days, and I sang to them.
+- And I stood back, and I thought, it’s the best thing I’ll ever do. And then I saw that there wasn’t a door. I’d asked about the door. They’d said “later”.
+>k You didn’t know.
+- (quiet) I knew by the Thursday.
+>b You built a cage.
+- * She nods. She has had it said to her before, by herself.
+- Yes.
+>c Could you unmake them?
+- (scared) Shh. ...They’ve stopped listening to me. I ask, and they only hold on tighter. I think they’ve got frightened of what’s outside. I think somebody told them.
+? What are the paper birds?
+- Letters. I fold one every night. “I’m sorry about the wall.” I let them go over the top.
+- They come back. All of them. There’s no wind to take them. So now there’s a great many of them, and they’ve all read each other, and they’re FURIOUS. #cradle_birds
+>h Return to sender.
+- (laugh) Oh dear. Yes. With claws.
+? Do you know Sable Wickham?
+- (happy) Is she well? Does she still talk to the candles? She used to say I’d do something so big one day that I’d be frightened of it. I send her birds. I can never think what to write.
+
+@new1 likes=cheeky hates=curious
+hi I’ve got the hang of it! You hold it by the... ow.
+hi Have you seen my axe? It was in my hand. It was in my OTHER hand.
+bye See you at the saving!
+bye Mind out, I’m swinging!
+again I don’t know! I didn’t know LAST time!
+again That’s a hard one. Can I hit something instead?
+? Are you worthy yet?
+- They said my chopping had “character”. The guard I hit said something else.
+>h Was it “timber”?
+- (laugh) It was AFTER!
+>k You’ll get there.
+- (happy) That’s what I think! I think you just keep hitting it, and one day it’s a tree!
+? Do you remember anything from before?
+- A smell. Like hot dust. And somebody saying “mind your fingers”. I think I was allowed to help with something.
+
+@new2 likes=blunt hates=cheeky
+hi Boot number four. I’ve got two pairs now.
+hi It’s nearly not on fire.
+bye If you find a hat in the pond, it’s mine. I want the set.
+bye Don’t eat the grey one.
+again Asked that. Still boot.
+again No idea. Same as before.
+? How’s the fishing?
+- Everything I pull up is something somebody dropped. Boot. Buckle. A badge with a number on it. 2,077.
+- (quiet) I put that one back. It felt like somebody’d want to come and get it. #one_badge
+? Do you like your name?
+- They gave it me off a list. It’s got a crease in it, like it’s been somebody else’s. I don’t mind. It’s been worn in.
+>k It suits you.
+- (happy) I’ve been saying it to the fish. “Una.” They don’t argue.
+
+@new3 likes=kind hates=blunt
+hi Sorry. Was I in the way? Sorry. I’ll be over there. Is that all right? Sorry.
+hi The rat let me have a go of the cheese.
+bye Bye. Sorry.
+bye You go first.
+again I said, didn’t I? Did I say it wrong? I’ll say it again if you like.
+again Sorry. It’s the same. Sorry.
+? Did you name the rat?
+- (quiet) Don’t tell Trainer Brock. He’s called Little No.
+>k That’s a good name.
+- (happy) He knows it! He does! I say “Little No” and ALL of them look, but he looks the NICEST.
+? What are you worried about?
+- What if it’s me? The one? I’d have to do it in front of people.
+>k You’d manage.
+- Would you come? You could just stand at the side. You wouldn’t have to do any of it.
+>b It probably isn’t.
+- (happy) Oh, thank goodness.
+
+@new4 likes=cheeky hates=blunt
+hi Shh. If anyone asks, I’m a cushion.
+hi You look busy. Stop it.
+bye If I’m asleep when you save the world, don’t wake me. Leave a note.
+bye Shut the door. No, from the outside.
+again You’ve asked. I’ve napped since.
+again Mm. Same. Budge up.
+? Why don’t you want to leave?
+- It’s warm. There’s soup. Out there you’ve got to be SOMEBODY.
+>h You’re somebody. You’re a cushion.
+- (laugh) A good one, though!
+>c Doesn’t it bother you?
+- (quiet) There’s thirty cottages. There’s eleven of us. They’re all made up, with the bed turned down. I sleep in a different one every week. There’s always a hair on the pillow. #cradle_beds
+? What do you think is out there?
+- Mossop’s watched four hundred go through. He waves. Then he sits down, and he counts something on his fingers. I’ve asked him what. He says “postage”.
+
+@new5 likes=curious hates=blunt
+hi I’ve found a corner! It’s the same corner! But I’ve found it from the OTHER SIDE!
+hi Walk with me, I’m not lost, I’m checking.
+bye If you meet me, say hi!
+bye Left! Then left!
+again I’d have to go round again to check.
+again I told you at the last corner. Was that you? Was it me?
+? Is there a way out? #cradle_gap
+- There’s a gap! It’s about as big as a hand. I put my hand through, and it’s cold on the other side, and I waved.
+>c Did anything wave back?
+- (scared) ...It shook it. It was ever so polite. It had a ring on.
+- I went back the next day and it had grown over. I’ve been round eleven times. I only want to say sorry for pulling my hand away.
+? Did you really meet yourself?
+- I was coming round the corner and I was already THERE. Same hair, same bag, same leaf in it. I said “hello”, and she said “not yet”. And I blinked, and it was a bush. #fall_double
+
+@new6 likes=kind hates=blunt
+hi Still here? So am I. It creeps up on you. You sit down for a minute.
+hi Budge up. There’s a bit of sun on this end.
+bye Go on, then. Write, will you? They all say they will.
+bye I’ll be here. I’ll be exactly here.
+again You asked me that. Forty years ago, I think. You were taller.
+again It hasn’t got any truer.
+? You were called worthy? #cradle_mossop
+- 3,551. All nine badges. They’d the pedestal ready, and a bit of cake. I said, “I’ll just get my breath.” I sat down there. That’s the dent.
+>c Why didn’t you go?
+- (quiet) I could see her face. Maud’s mother, it was then. All the others she’d sent off smiling. She wasn’t smiling at me. She was checking my hands. She said “it might be this one”. So I sat down.
+>k It was a good minute’s rest.
+- (laugh) Best I ever had. I’ve got a cushion now.
+>b You were scared.
+- Terrified. Still am. But I’ve a lovely view of it.
+? Do you know Odda Fenn?
+- Her mother’s got me down in the doorframe. A mark, and no tick. They only tick you when you walk out. I expect I spoil the look of it.
+? What’s your advice?
+- Go before you’re ready. If you wait until you’re ready, there’s a chair.
+`;
