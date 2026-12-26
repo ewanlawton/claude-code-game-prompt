@@ -130,8 +130,6 @@ export class Game {
     if (target.k === 'npc' && verb === 'main' && m.last?.id === target.id && m.last.until > this.s.ticks && !this.pointing()) verb = 'rob';
     const it: Intent = {target, verb};
     if (queue && (m.intent || m.path.length)) { if (m.queue.length < 6) m.queue.push(it); return; }
-    // a glint on the bench while you are making something
-    if (target.k === 'obj' && verb === 'main' && this.making) { const o = this.world.byId.get(target.id); if (o && o.def.station === this.making.r.station && o.glint > this.s.ticks) { o.glint = 0; this.making.fine = true; this.swing(); return this.say('Just right! The next one will be your best work.', 'good'); } }
     // tapping a glinting tree or rock you are already working gives a bonus
     if (target.k === 'obj' && verb === 'main') { const o = this.world.byId.get(target.id); if (o && o.glint > this.s.ticks && m.intent?.target.k === 'obj' && m.intent.target.id === o.id) return this.catchGlint(o); }
     const foe = target.k === 'tile' && m.fight !== null && this.mobs.find(b => b.uid === m.fight && b.tele); m.queue = []; this.begin(it); if (foe) m.queue = [{target: {k: 'mob', id: foe.uid}, verb: 'main'}]; // step aside, then straight back to it
@@ -328,13 +326,14 @@ export class Game {
   make(id: string, n = 1) { const r = RECIPES.find(r => r.id === id)!; this.making = {r, n, next: this.s.ticks + 2}; this.me.act = r.skill === 'smithing' ? 'smith' : 'cook'; }
   making: {r: Recipe; n: number; next: number; /** the next one is your best work */ fine?: boolean} | null = null;
   canMake(r: Recipe) { return this.lvl(r.skill) >= r.level && r.use.every(([i, k]) => this.count(i) >= k); }
+  /** working by hand: a tap on the dial at the right moment makes the piece in front of you your best work. A bad one only costs you your swing */
+  strike(ok: boolean) { const k = this.making; if (!k || k.fine) return; if (ok) { k.fine = true; this.swing(); this.sig('fine:' + k.r.skill); } else { this.slack(Math.max(0, this.me.flow - 1)); this.emit('sound', {s: 'miss'}); } }
   private tickMake() {
     const k = this.making; if (!k) return; if (this.me.intent || this.dlg) { this.making = null; return; } const r = k.r; this.me.act = r.station === 'anvil' ? 'smith' : 'cook';
     if (this.s.ticks < k.next) return; k.next = this.s.ticks + 3;
     if (!this.canMake(r)) { this.making = null; this.say(this.lvl(r.skill) < r.level ? `You need ${SKILL_NAME[r.skill]} ${r.level} for that.` : 'You have run out of materials.', 'warn'); return; }
     const fine = k.fine; k.fine = false; r.use.forEach(([i, c], x) => this.take(i, fine && x === 0 && c > 1 ? c - 1 : c)); const lv = this.lvl(r.skill), up = (fine ? 1.5 : 1) * (1 + this.me.flow * .05);
     const burn = this.s.map === 'cradle' ? 0 : Math.max(0, (r.burn || 0) - (lv - r.level) * .04);
-    const bench = this.world.objs.find(o => o.def.station === r.station && this.world.gap(o, this.me.x, this.me.z) <= 3); if (bench) { if (bench.glint && bench.glint <= this.s.ticks) { bench.glint = 0; this.slack(Math.max(0, this.me.flow - 1)); } if (!bench.glint && k.n > 1 && this.s.map === 'windreach' && this.rnd() < (this.perk()?.luck ? .4 : .22)) { bench.glint = this.s.ticks + 6; this.emit('glint', {id: bench.id}); } }
     if (!fine && this.rnd() < burn) { this.sig('burn'); this.give('burnt'); this.say(`You burn the ${item(r.out).name.toLowerCase()}. It happens.`, 'warn'); this.emit('sound', {s: 'hiss'}); this.addXp(r.skill, r.xp * .2); }
     else { this.give(r.out, r.n); this.addXp(r.skill, r.xp * up); this.emit('sound', {s: r.station === 'anvil' ? 'smith' : r.station === 'cook' ? 'cook' : 'get'}); this.sig('make:' + r.out); }
     if (--k.n <= 0 || !this.canMake(r)) this.making = null;
@@ -504,7 +503,7 @@ export class Game {
   goalText(q: Quest, g: Goal): string { const [a, b] = this.progress(q, g); if ('ev' in g) return b > 1 ? `${g.label}: ${a}/${b}` : g.label; if ('have' in g) return Object.entries(g.have).map(([i, n]) => `${item(i).name}: ${Math.min(n, this.carries(i))}/${n}`).join(', '); if ('level' in g) return `${SKILL_NAME[g.level]} level: ${a}/${b}`; if ('gear' in g) return g.label; return `Talk to ${PERSON[g.talk].name}`; }
   /** Tells every active quest that something happened. */
   sig(ev: string) {
-    if (/^(gather|make|rob|lift):|^(deposit|burn|dodge|glint|spark|eat)$/.test(ev)) this.s.tally[ev] = (this.s.tally[ev] || 0) + 1;
+    if (/^(gather|make|rob|lift|fine):|^(deposit|burn|dodge|glint|spark|eat)$/.test(ev)) this.s.tally[ev] = (this.s.tally[ev] || 0) + 1;
     for (const q of this.active()) { const c = this.s.quests[q.id].c; for (const g of this.stepOf(q).goals) { if (!('ev' in g) || !(g.ev === ev || (g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))))) continue;
       if (g.distinct) { const l = (c[g.ev] as string[]) || []; if (!l.includes(ev)) { l.push(ev); this.emit('progress', {q: q.id}); } c[g.ev] = l; } else { c[g.ev] = ((c[g.ev] as number) || 0) + 1; this.emit('progress', {q: q.id}); } } }
     this.checkSteps();

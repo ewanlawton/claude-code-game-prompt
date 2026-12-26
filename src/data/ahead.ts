@@ -13,9 +13,9 @@ export const HOW: Record<Skill, string[]> = {
   mining: ['Carry a pickaxe and tap a rock. The Quarry, north of town, has the most.', 'Tap a rock when it glints. Better pickaxes work faster.'],
   fishing: ['Carry a rod and tap a fishing spot. The badge over the water shows which fish it is.', 'Most of Stillwind’s fish are at Cloud’s Edge, west of town. Better fish want bait.'],
   thieving: ['Hold a finger on a person and choose Pickpocket. Tap them again to go on.', 'Steal from a stall while its keeper’s back is turned. If you are caught, you see stars, and the Watch comes running.'],
-  smithing: ['Smelt ore into bars at a furnace, then forge the bars at an anvil.', 'Tuck’s smithy has both, side by side. Make the hardest thing you can.'],
-  cooking: ['Tap a range or a hearth with raw food in your bag.', 'You burn less as you improve. The inn has a range. Fish as you go, then cook the lot.'],
-  binding: ['Turn plants, stones and logs into charms at a loom. Charms are worn round the neck.', 'Later on, the same loom makes clothes from cloth, and bows and staffs from the better trees.', 'Stitch’s shop has a loom.'],
+  smithing: ['Smelt ore into bars at a furnace, then forge the bars at an anvil.', 'Tuck’s smithy has both, side by side. Make the hardest thing you can.', 'Tap the dial as the needle crosses the gold. That piece is your best work: half as much XP again, and often less metal.'],
+  cooking: ['Tap a range or a hearth with raw food in your bag.', 'You burn less as you improve. The inn has a range. Fish as you go, then cook the lot.', 'Tap the dial on the gold to turn the fish at just the right moment. It cannot burn.'],
+  binding: ['Turn plants, stones and logs into charms at a loom. Charms are worn round the neck.', 'Later on, the same loom makes clothes from cloth, and bows and staffs from the better trees.', 'Stitch’s shop has a loom. Tap the dial on the gold to pull the knot tight for more XP.'],
 };
 const METAL: [string, number, string, number][] = [['Tidesteel', 30, 'hush', -50], ['Emberglass', 42, 'ruddle', -18], ['Thunderiron', 55, 'hush', 40], ['Nightgold', 68, 'ruddle', 30], ['Dawnsteel', 82, 'greyvane', 170], ['Starfall', 95, 'hush', 85]];
 const HIDE: [string, number, number][] = [['Reedskin', 30, 60], ['Emberhide', 44, -25], ['Stormfeather', 60, 160], ['Moonhide', 76, 200], ['Starhide', 92, 250]], ROBE: [string, number, number][] = [['Tideweave', 30, 60], ['Ashweave', 44, -40], ['Stormweave', 60, 110], ['Moonweave', 76, 200], ['Starweave', 92, 160]];
