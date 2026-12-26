@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1191 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1194 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -17,7 +17,7 @@ Everything in the playable test run, one line each: **1191 things**. The brief i
 | Items, drops and shops | 182 | 6.6 | 8.5 |
 | Speech and characters | 98 | 5.1 | 8.6 |
 | Lore and secrets | 38 | 5.6 | 8.8 |
-| The world | 481 | 6.4 | 8.3 |
+| The world | 484 | 6.4 | 8.3 |
 | Graphics | 17 | 7.4 | 9.1 |
 | Characters and animation | 72 | 6.6 | 8.6 |
 | Interface | 30 | 7.0 | 8.7 |
@@ -1014,6 +1014,9 @@ Everything in the playable test run, one line each: **1191 things**. The brief i
 | decor:rubble | Rubble | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
 | decor:chalkheap | Chalk | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
 | decor:flints | Flints | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
+| decor:mendboat | The Nearly | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
+| decor:strandbarge | The Patience | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
+| decor:swingoak | Sorrel’s oak | - | 7 | new in round 5, seen in the game by me only | a fresh reviewer has not scored it yet |
 | decor:cutface | Cut stone | - | 8.5 | decor5: chalk strokes with crossings-out, golden lumps, mixing pole | fryer hood floats free with no chimney or bracket |
 | decor:spoil | Spoil heap | - | 8 | decor5: clear jobs, fair lines ("It was the one holding up the others") | cargo is one brown; label the sides THIS WAY UP as the words say |
 | decor:blockstack | Dressed stone | - | 8 | decor5: clear jobs, fair lines ("It was the one holding up the others") | cargo is one brown; label the sides THIS WAY UP as the words say |
