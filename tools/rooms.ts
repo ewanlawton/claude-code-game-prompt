@@ -1,6 +1,6 @@
-/** Prints the floor plan of a building: what stands where, and which tiles nobody can walk on. `npx tsx tools/rooms.ts inn smithy` */
+/** Prints the floor plan of a building: what stands where, and which tiles nobody can walk on. `npx tsx tools/rooms.ts inn smithy`, and with MAP=cradle for the first town */
 import {Game} from '../src/sim/game'; import {newSave} from '../src/sim/state';
-const s = newSave(); s.map = 'windreach'; const g = new Game(s), w = g.world, p = w.plan;
+const s = newSave(); s.map = (process.env.MAP || 'windreach') as any; const g = new Game(s), w = g.world, p = w.plan;
 for (const id of process.argv.slice(2)) { const b = p.buildings.find(b => b.id === id); if (!b) { console.log('no', id, p.buildings.map(b => b.id).join(' ')); continue; }
   console.log(`\n${id} "${b.name}" ${b.x},${b.z} ${b.w}x${b.d} door ${b.door}`); const inn = (o: {x: number; z: number}) => o.x > b.x - .5 && o.x < b.x + b.w - .5 && o.z > b.z - .5 && o.z < b.z + b.d - .5;
   for (let z = b.z; z < b.z + b.d; z++) console.log(String(z).padStart(4), Array.from({length: b.w}, (_, i) => { const x = b.x + i, o = w.objs.find(o => o.x === x && o.z === z), n = g.npcs.some(n => n.x === x && n.z === z); return n ? '@' : o ? 'O' : x === b.door[0] && z === b.door[1] ? 'D' : w.free(x, z) ? '.' : '#'; }).join(''));

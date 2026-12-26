@@ -38,7 +38,8 @@ function sign(kind: string, c: string): Geo {
   if (kind === 'sack') d(q => q.as('cloth').loft([[-.6, .4, .1], [-.2, .56, .14], [.2, .4, .12], [.34, .16, .08], [.55, .3, .1]], '#e6cfa0', 9)); if (kind === 'loaf') d(q => { q.as('plain').loft([[-.3, .7, .1], [0, .8, .16], [.3, .55, .12]], '#e8a850', 10); for (const x of [-.35, 0, .35]) q.box(.08, .4, .3, '#fbe3b0', x, .05, .03, 0, 0, .4); }); if (kind === 'scroll') d(q => { q.as('plain').box(.9, 1, .1, '#f6e8c4', 0, 0, .02).cyl(.12, .12, 1.1, '#e4cf9c', 0, .52, .05, 0, 0, 1.57, 8).cyl(.12, .12, 1.1, '#e4cf9c', 0, -.52, .05, 0, 0, 1.57, 8); for (let i = 0; i < 4; i++) q.box(.6 - i % 2 * .16, .06, .12, '#7a4a3a', 0, .28 - i * .18, .02); });
   return g;
 }
-export function house(b: Building) {
+/** `hung` holds the wall tiles with something tall or framed against them on the inside: a window there would be behind a picture, so it moves along one, or goes */
+export function house(b: Building, hung = new Set<string>()) {
   // w,d count tiles; walls run through the middle of the outer tiles, so the house is w-1 by d-1
   const S = base(b), O = own(b), low = new Geo(), top = new Geo(), W = b.w - 1, D = b.d - 1, H = S.h, L = 1, beam = DARK, door = [b.door[0] - b.x, b.door[1] - b.z], out = door[1] === D ? [0, 1] : door[1] === 0 ? [0, -1] : door[0] === 0 ? [-1, 0] : [1, 0], cx = W / 2, cz = D / 2, vents: number[][] = [];
   let sd = b.x * 71 + b.z * 131 + b.w * 17 + 5; const R = () => { sd = (sd * 16807 + 11) % 2147483647; return (sd & 0xffff) / 65535; }, J = (k: number) => (R() - .5) * k;
@@ -56,6 +57,7 @@ export function house(b: Building) {
   const flowers = (x: number, y: number, z: number, ox: number, oz: number, dx: number, dz: number) => { const bx = x + ox * .32, bz = z + oz * .32, ry = dz ? 1.5708 : 0; top.as('wood').box(.92, .2, .28, '#7d5030', bx, y, bz, 0, ry, 0, .06).as('leaf'); for (let q = 0; q < 4; q++) top.ico(.15, ['#5f9440', '#4c8038'][q % 2], bx + dx * (q - 1.5) * .24, y + .14, bz + dz * (q - 1.5) * .24, 0, .2); top.as('plain'); const c = [['#ff7a5c', '#ffd65c'], ['#f7f0ff', '#c98cf0'], ['#ff9ac0', '#fff3d8']][Math.floor(R() * 3)]; for (let q = 0; q < 7; q++) top.ico(.075, c[q % 2], bx + dx * (q - 3) * .14 + ox * .09, y + .22 + q % 3 * .05, bz + dz * (q - 3) * .14 + oz * .09, 0); };
   const run = (x0: number, z0: number, x1: number, z1: number) => { // one side, tile by tile
     const n = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)), dx = Math.sign(x1 - x0), dz = Math.sign(z1 - z0), ry = dz ? 1.5708 : 0, ox = dz ? (x0 ? 1 : -1) : 0, oz = dx ? (z0 ? 1 : -1) : 0;
+    const near = (i: number) => Math.abs(x0 + dx * i - door[0]) + Math.abs(z0 + dz * i - door[1]) <= 1, wins = new Set<number>(); for (let i = 1; i < n; i += 2) { const c = [i, i + 1, i - 1].find(c => c > 0 && c < n && !near(c) && !hung.has((x0 + dx * c) + ',' + (z0 + dz * c)) && ![c - 1, c, c + 1].some(q => wins.has(q))); if (c) wins.add(c); }
     for (let i = 0; i <= n; i++) {
       const x = x0 + dx * i, z = z0 + dz * i, isDoor = x === door[0] && z === door[1], len = i === 0 || i === n ? .5 : 1, off = i === 0 ? .25 : i === n ? -.25 : 0, px = x + dx * off, pz = z + dz * off;
       if (isDoor) {
@@ -70,9 +72,9 @@ export function house(b: Building) {
       { let u = -len / 2; while (u < len / 2 - .05) { const w = Math.min(len / 2 - u, .3 + R() * .3), h = .34 + R() * .22; stone(low, px + dx * (u + w / 2) + ox * .03, h / 2, pz + dz * (u + w / 2) + oz * .03, w + .04, h, .42 + R() * .12, ry); u += w; } }
       low.as(S.high === 'ashlar' || S.high === 'stone' ? 'ashlar' : 'wood').box(len + .03, .11, .33, S.high === 'ashlar' || S.high === 'stone' ? shade(foot, .72) : shade(beam, 1.2), px, L - .03, pz, 0, ry, 0, .02); // a rail that finishes the wall off when the top is cut away
       if (S.beams) { low.as('wood').box(len + .02, .15, .34, beam, px, .62, pz, 0, ry, 0, .02); top.as('wood').box(len + .02, .2, .36, beam, px, H - .1, pz, 0, ry, 0, .02); } else if (S.low !== 'boards') top.as('ashlar').box(len + .02, .17, .4, shade(foot, 1.3), px, H - .08, pz, 0, ry, 0, .02); else top.as('wood').box(len + .02, .16, .34, beam, px, H - .08, pz, 0, ry);
-      const nearDoor = Math.abs(x - door[0]) + Math.abs(z - door[1]) <= 1, win = len === 1 && i % 2 === 1 && !nearDoor;
+      const win = wins.has(i);
       if (win) { const g = S.win === 'glass', y = g ? 1.95 : S.win === 'slit' ? 1.95 : 1.62; if (S.win === 'round') for (const yy of S.kind === 'spire' ? [1.75, 3.5] : [1.5]) pane(x, yy, z, dz, 'round', S.kind === 'spire' ? .62 : .56, 0); else pane(x, y, z, dz, S.win, g ? .5 : .56, g ? 1.3 : S.win === 'arch' ? .6 : .72); if (O.boxes && S.win !== 'glass' && R() < .75) flowers(x, y - .52, z, ox, oz, dx, dz); }
-      else if (len === 1 && S.beams) { top.as('wood').box(.2, H - L, .33, beam, x, (H + L) / 2, z, 0, ry, 0, .03); low.as('wood').box(.2, L - .6, .33, beam, x, (L + .6) / 2, z, 0, ry); if (!nearDoor) for (const s of [-1, 1]) { const p = (t: number, y: number, r: number) => [x + dx * s * t, y, z + dz * s * t, r]; top.tube([p(.08, 1.25, .075), p(.2, 1.7, .08), p(.44, H - .2, .075)], shade(beam, 1.1), 4); } }
+      else if (len === 1 && S.beams) { top.as('wood').box(.2, H - L, .33, beam, x, (H + L) / 2, z, 0, ry, 0, .03); low.as('wood').box(.2, L - .6, .33, beam, x, (L + .6) / 2, z, 0, ry); if (!near(i)) for (const s of [-1, 1]) { const p = (t: number, y: number, r: number) => [x + dx * s * t, y, z + dz * s * t, r]; top.tube([p(.08, 1.25, .075), p(.2, 1.7, .08), p(.44, H - .2, .075)], shade(beam, 1.1), 4); } }
       else if (len === 1 && S.kind !== 'gable' && S.low === 'ashlar' && i % 2 === 0) { low.as('ashlar').box(.44, L, .58, shade(foot, 1.2), x + ox * .05, L / 2, z + oz * .05, 0, ry, 0, .04); top.as('ashlar').box(.38, H - L - .3, .48, shade(foot, 1.2), x + ox * .03, (H + L - .3) / 2, z + oz * .03, 0, ry, 0, .04); }
     }
   };

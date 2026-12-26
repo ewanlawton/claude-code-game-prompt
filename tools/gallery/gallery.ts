@@ -1,6 +1,7 @@
 /** A test page that photographs people, creatures, scenery and things side by side. Dev server only: the game never loads it. */
 import * as T from 'three';
 import {animate, Actor, creature, person} from '../../src/view/actors';
+import {CLIP, sat} from '../../src/view/motion';
 import {MODEL} from '../../src/view/models';
 import {itemGeo} from '../../src/view/pictures';
 import {house} from '../../src/view/houses';
@@ -27,11 +28,12 @@ W.sheet = (cells: Cell[], cols: number, w: number, h: number, bg = '#7f8f86') =>
     else if (c.obj) { const d = (OBJ as any)[c.obj]; o = mesh(MODEL[d.model] ? MODEL[d.model](d.c || [], c.v ?? .2, d) : itemGeo('sprat')); name ||= d.name; }
     else if (c.house) { const b = (MAPS as any)[c.house[0]].buildings[c.house[1]], m = house(b); o = new T.Group(); o.add(mesh(m.low), mesh(m.top)); o.position.set(-b.w / 2, 0, -b.d / 2); H = Math.max(b.w, b.d) * 1.15 + 3; mid = 2.4; name ||= b.name || b.style; }
     else { o = mesh(itemGeo(c.item!)); name ||= c.item!; }
-    if (c.model || c.obj || c.item) { const b = new T.Box3().setFromObject(o), z = b.getSize(new T.Vector3()), m = b.getCenter(new T.Vector3()); H = Math.max(z.y, Math.max(z.x, z.z)) * 1.25; mid = m.y; if (c.item) o.position.set(-m.x, 0, -m.z); }
+    if (c.model || c.obj || c.item) { const b = new T.Box3().setFromObject(o), z = b.getSize(new T.Vector3()), m = b.getCenter(new T.Vector3()); H = Math.max(z.y, Math.max(z.x, z.z)) * 1.25; mid = m.y; const a = c.yaw ?? .5; o.position.set(-m.x * Math.cos(a) - m.z * Math.sin(a), 0, m.x * Math.sin(a) - m.z * Math.cos(a)); }
     o.rotation.y += c.yaw ?? .5; s.add(o); H /= c.zoom || 1; if (c.y !== undefined) mid = c.y;
     const cam = new T.PerspectiveCamera(24, w / h, .1, 200), D = H / 2 / Math.tan(.2094) / Math.min(1, w / h * 1.15), tilt = c.zoom && c.zoom > 2 ? .06 : .24; cam.position.set(0, mid + D * Math.sin(tilt), D * Math.cos(tilt)); cam.lookAt(0, mid, 0);
     const x = i % cols * w, y = (rows - 1 - (i / cols | 0)) * h; r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.render(s, cam); labels.push(name); a?.dispose();
   });
   document.querySelectorAll('.lb').forEach(e => e.remove()); labels.forEach((t, i) => { const d = document.createElement('div'); d.className = 'lb'; d.textContent = t; d.style.cssText = `position:absolute;left:${i % cols * w + 4}px;top:${(i / cols | 0) * h + 2}px;font:12px sans-serif;color:#fff;text-shadow:0 1px 2px #000`; document.body.append(d); }); return [cols * w, rows * h];
 };
+for (const k of Object.keys(CLIP)) sat(k);
 loadSurfaces(url).then(() => { W.ready = true; });

@@ -1,6 +1,12 @@
 # Changelog
 
 ## Audit round 4
+- Rooms that look like whoever lives there: the vault is lined with numbered boxes and iron bars, the Second Pillow has one pillow a bed and a cupboard that will not shut, Sorrel has a bench of roots, Stook's barn has a hay loft with a pulley, the Fenns have a doorframe with everybody's height on it, the smaller bank has a smaller counter.
+- No window is ever behind a map, a shelf or a picture any more.
+- About sixty pieces of furniture and street things rebuilt, and now they show what their descriptions say (the barricade really says CLOSED, one crate is upside down, a child has breathed on the mirror).
+- Cooking, mending, wringing, making, forking hay, talking and listening are all different movements now. Being hit looks like being hit.
+- Clearer pictures for arrows, robes, charms, bread, herbs and notes.
+- Your health bulb beats when a fight is going badly.
 - Have your picture done: a button beside your gear. Choose a pose, the light, and whether everybody else waves or goes away, then keep or send a postcard with your name, levels and a line about the place. A small goal comes with it.
 - Taps, doors, bags, swings, arrows and dodges can be heard on a phone speaker now (measured; most were too low or too quiet).
 - Axes say "Bite" and pickaxes say "Crack" when they do extra damage, and work on the bigger cousins of what they already worked on.

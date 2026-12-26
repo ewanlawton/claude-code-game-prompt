@@ -196,11 +196,11 @@ const LAID: Record<string, string> = {
   // the scarf has been going since the river stopped
   bank_b: 'scarf 2,2, cot 1,1x2 #8a4a5a, larder n2~, stove n3, spinwheel e2, basket e3~, gallery n4~, sidetable n4, basket w3~',
   // a cage with its door open, and a chair to watch it from
-  bank_d: 'boxbed n1+2 #8a5a2c, stove n3, birdcage 3,3, armchair w3 #a8703a, hanging w2~ #8a5a2c, sidetable e2, rug 2,2.2~ #8a5a2c',
+  bank_d: 'boxbed n1+2 #8a5a2c, stove n3, birdcage 3,2, armchair w3 #a8703a, hanging w2~ #8a5a2c, sidetable e2, rug 2,2.2~ #8a5a2c',
   // the whole town, built by one person who does not go out in it
   bank_e: 'bigbed 1,1+2x2 #3f5f8a, tinytown 3.5,2+2, clock n3, stove n4, bookcase n5, armchair e3 #3f5f8a, papers 2,3~, stool 4,3~ 0, hanging e2~ #3f5f8a',
   // everybody was coming
-  bank_f: 'cookery n1+2 #a87a8a, stove n3, dresser n4, cake 3,3, stool 2,3~ 0, stool 4,3~ 1, cot 1,3x2 #a84a6a, gallery w2~, hanging e2~ #a84a6a, basket e4~, rug 3,3~ #a84a6a',
+  bank_f: 'cookery n1+2 #a87a8a, stove n3, dresser n4, cake 2.5,3, stool 1.6,3.6~ 0, stool 4,3~ 1, cot 1,3x2 #a84a6a, gallery w2~, hanging e2~ #a84a6a, basket e4~, rug 3,3~ #a84a6a',
   // they write to everyone who ever left
   verger: 'trunk n1 #7a4a34, stove n2, bigbed 3,1+2x2 #7a4a6a, parcels 4,3, sidetable 3,3, armchair w3 .4 #7a4a6a, papers 2,3~, bookpile 1,2.9~, gallery n1~',
   // a painter: the bed is behind the screen, and the good light is not
@@ -215,15 +215,36 @@ const LAID: Record<string, string> = {
   net_e: 'bigbed 1,1+2x2 #a86a5a, larder n4~, stove n5, pigbasket 5,2, cookery 4.5,3+2 3.1416 #8a7a5a, armchair w3 .6 #a86a5a, basket 2,3~',
   // a coat with forty pockets, and what goes in them
   west_b: 'cot 1,1x2 #5a7a8a, stove n2, trunk n3 #5a7a8a, pocketcoat n4, workbench 3.5,3+2, stool e2~ 0, papers w3~, foldscreen 1,3 0 #8fb0b8, hanging n3~ #5a7a8a',
+  // one long room, one long game, and nobody has ever moved the pins
+  west_e: 'cot 1,1x2 #8a5a7a, basket n2~, hanging n3~ #8a5a7a, dresser e1, skittles 4.2,2.9~ @.85, sidetable w3, stool 3,3.4~ 0, broom e3~',
+  // seven hens. They came with the house, or it came with them
+  west_a: 'cot 1,1x2 #c99a3a, stove n2, hens n3+2 @.82, sidetable n5, supper 3,3 #5a7a4a, stool 2.1,2.9~ 0, stool 4,3.2~ 1, dresser e2, basket e3~, washstand w3, strawbits 4,2~, rug 3,2.7~ #a8483a, broom e4~',
   // supper for eight, for a house of one
   west_d: 'boxbed n1+2 #b86a4a, cookery n4+2 #b8946a, steamers e2, supper 2,3 #b86a4a, stool 1,3~ 0, stool 3,3~ 1, sack e3, larder w2~, basket 4,3~',
+  // she knows what everything in here does, and has written none of it down
+  hut: 'rootbench n1+2, herbline n1+2~, bookcase n4, cot 1,2x2 #5f7a4a, cauldron e3, basket e2~, broom s2~',
+  // a family that keeps count
+  cottage2: 'cot 1,1x2 #5f7a4a, growthpost n3~, stove n4, bookpile n5, clock e2, potswan 1,4, armchair e4 #5f7a4a, supper 3.5,3 #5f7a4a, stool 2.4,3~ 0, basket w3~, rug 3,3~ #5f7a4a',
+  // a mason: the bridge on the bench is the one he would have built
+  rusk: 'cot 1,1x2 #6a8a9a, stove n2, bookpile n3, dresser n4, bridgemodel 2.5,3+2, blockstack 1,3, papers 2,2~, hanging w2~ #4f6f86, runner 4,3~ #4f6f86',
+  // the second cousin of a second cousin still writes
+  bank_c: 'boxbed n1+2 #5f7a4a, stove n3, clock n4, washstand n5, bookcase w3, supper 3.5,2 #5f7a4a, stool 5,2~ 1, larder e2~, basket e3~, rug 3,3~ #5f7a4a',
+  net_a: 'cot 1,1x2 #2f6f86, bookpile n2, netloom n3+2, stove n5, supper 3,3 #4f86a0, stool 2,3~ 0, stool 4,3~ 1, lobsterpot 5,4, ropecoil w3~, dresser e2, washstand 1,4 1.5708, rug 3,3~ #2f6f86',
+  // one big kitchen, one big bed, and boots for whoever turns up
+  farmhouse: 'dresser n1, larder n2~, cookery n5+2 #c9a05a, supper 4.5,3 #a8703a, stool 3.4,3~ 0, stool 5.6,3~ 1, stool 4.5,3.9~ 2, bigbed 1,3+2x2 #a8703a, bootrow e3+2, basket e2~, sack e1, runner 4,1~ #a8703a, runner 4,2~ #a8703a, hanging w2~ #a8703a, broom s4~',
+  barn: 'hayloft n1+3, hay 5,1, hens e3, sack e2, barrel e4, hay 1,4, ropecoil 2,3.6~, basket s2~, strawbits 3,3~, strawbits 2,4~',
+  guard: 'spears n1, coatpegs n2+2~, rack n4, cardtable 4,3, stool 3.2,3.4~ 0, broom e2~, basket w1~',
   // ---- shops and trades: each one has the things that only that trade has
   // a drawer for every wind there ever was, and somebody has been trying to make one with a bellows
   weatherw: 'cardindex n1+2, kiteframe n4, bellows e2, desk 2,3+2, stool 2.5,4.1~ 0, bookpile 1,5, windsock 5,5, hanging w2~ #2f6fa0, papers s1~, rug 3,5~ #2f6fa0',
   // all the rain that is left, in jars, and a seat by the stove to look at it from
   weathere: 'rainjars n1+2, umbrellas n3, stove n5, readtable 2,3, stool 1,3.2~ 0, stool 3,3.2~ 1, raingauge 5,5, basket s1~, papers e3~, scarf w2~, rug 3,5~ #5f7f9a',
   // the Office of Fog is one jar, one chair and one sheet that nobody lifts
-  towerw: 'readtable 1,1, sheeted 3,1, stool 2,1.3~ 0, candles e3, hanging w3~ #8fa0b0, rug 2,2.5~ #8fa0b0',
+  towerw: 'readtable 1,1, barometer n2~, sheeted 3,1, stool 2,1.6~ 0, candles e3, hanging w3~ #8fa0b0, rug 2,2.6~ #8fa0b0',
+  // the smaller branch
+  bank2: 'depositwall n1+2, bookcase n4, depositwall e1+2, scales w3, tinycounter 3,3, stool 2.2,1.6~ 0, queuerope 3,5~, rug 3,2~ #2f5f6f, plantpot s1, plantpot s5',
+  // every trade has a corner, and one table to argue at
+  trades: 'hanging n2~ #a8483a, handloom 1.5,1+2, basket n3~, bellows n6, bookcase n7, ingots e2, hanging e3~ #3f4a58, dipping w5+2, hanging w4~ #c99a3a, workbench 6.5,6+2 3.1416, sawhorse e5, hanging e4~ #5a7a4a, longtable 3,4+3, stool 3,4.9~ 0, stool 5,4.9~ 1, stool 4,3.1~ 2, stool 2.8,3.1~ 0, rug 4,4~ #7a4a34, ropecoil s4~',
   // somebody sleeps up here in case one falls, and has worn out the floor by the glass
   towere: 'cot 1,1x2 #2f3f7a, scope 3,1, scrolls e3, papers w3~, stool 2,1.4~ 0, rug 2,2.6~ #2f3f7a',
   // everything in its place, except whatever Gunnel lent to Fitch
@@ -246,12 +267,7 @@ function laid(k: Kit) {
   for (const [id, m, c] of [['guard', 'spears', ''], ['barracks', 'armour', 'leather'], ['smithy', 'armour', 'copper'], ['foundry', 'handles', '']]) { const b = k.buildings.find(q => q.id === id)!; for (const d of k.decor) if (d.m === 'armour' && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1) { d.m = m; d.c = c || undefined; } }
   // the homes with a book to find keep their places, but not everybody owns the same bed, fire and table
   for (const [id, swap] of Object.entries({net_a: {bed: 'cot #2f6f86', fireplace: 'stove', table: 'supper #4f86a0'}, west_a: {bed: 'cot #c99a3a', table: 'supper #5a7a4a', shelf: 'dresser'}, bank_c: {table: 'supper #5f7a4a', fireplace: 'stove'}, cottage2: {bed: 'cot #5f7a4a', fireplace: 'stove'}, rusk: {bed: 'cot #6a8a9a', washstand: 'trunk #4f6f86'}, west_e: {bed: 'cot #8a5a7a'}, farmhouse: {table: 'supper #a8703a', bed: 'cot #8a5a2c'}, net_d: {bed: 'cot #a8483a'}} as Record<string, Record<string, string>>)) { const b = k.buildings.find(q => q.id === id); if (b) for (const d of k.decor) if (swap[d.m] && d.x > b.x && d.x < b.x + b.w - 1 && d.z > b.z && d.z < b.z + b.d - 1) { const [m, c] = swap[d.m].split(' '); d.m = m; if (c) d.c = c; } }
-  for (const [id, plan] of Object.entries(LAID)) {
-    const b = k.buildings.find(q => q.id === id)!, inside = (x: number, z: number) => x > b.x && x < b.x + b.w - 1 && z > b.z && z < b.z + b.d - 1; for (let i = k.decor.length; i--;) if (inside(k.decor[i].x, k.decor[i].z)) k.decor.splice(i, 1); for (let i = k.solid.length; i--;) if (inside(k.solid[i][0], k.solid[i][1])) k.solid.splice(i, 1);
-    for (const line of plan.split(', ')) { const [m, where, ...rest] = line.split(' '), turn = rest.find(r => /^-?[.\d]+$/.test(r)), c = rest.find(r => /^[#a-z]/.test(r)), q = /^([nwes]?)([\d.]+)(?:,([\d.]+))?(?:\+(\d))?(?:x(\d))?(~?)$/.exec(where)!, side = q[1], a = +q[2], w = +(q[4] || 1), d = +(q[5] || 1), t = +(turn || 0);
-      let x = a, z = +(q[3] || 0), r = t; const mid = a + (side ? (w - 1) / 2 : 0); if (side === 'n') [x, z] = [mid, .6]; if (side === 's') [x, z, r] = [mid, b.d - 1.6, Math.PI + t]; if (side === 'w') [x, z, r] = [.6, mid, Math.PI / 2 + t]; if (side === 'e') [x, z, r] = [b.w - 1.6, mid, t - Math.PI / 2];
-      const X = side ? x : q[4] && Number.isInteger(a) ? a + (w - 1) / 2 : a, Z = side ? z : m === 'bigbed' ? z - .4 : z + (d - 1) / 2; k.deco(m, b.x + X, b.z + Z, r, 1, false, c); if (q[6]) continue;
-      const x0 = side === 'w' ? 1 : side === 'e' ? b.w - 2 : side ? a : Number.isInteger(a) ? a : a - (w - 1) / 2, z0 = side === 'n' ? 1 : side === 's' ? b.d - 2 : side ? a : z; for (let i = 0; i < (side === 'w' || side === 'e' ? 1 : w); i++) for (let j = 0; j < (side === 'w' || side === 'e' ? w : d); j++) k.solid.push([b.x + x0 + i, b.z + z0 + j]); } }
+  for (const [id, plan] of Object.entries(LAID)) { k.lay(id, plan); }
 }
 /** the big rooms, each made for the one thing that happens in it */
 function grand(k: Kit) {
@@ -313,7 +329,7 @@ function southbank(k: Kit) {
     ['ropes', 'The Loose End', 156, 118, 12, 5, [161, 118], '#d8b888', '#7a6a4a', 'plank', '#4a6a4a', 'craft', PLANK], ['foundry', 'Cinder Yard', 174, 116, 9, 7, [178, 116], '#a89a8c', '#5f554e', 'stone', '#5a4632', 'forge', FLAG], ['dyer', 'Madder and Woad', 138, 119, 7, 6, [141, 119], '#f0dcc0', '#7a4fa0', 'plaster', '#c23a6a', 'craft', TILE],
     ['net_a', 'Netmender’s cottage', 160, 104, 7, 6, [163, 109], '#e8dcc0', '#4f7f8a', 'thatch', '#2f7f9a', 'home'], ['net_b', 'Tar cottage', 139, 126, 6, 5, [144, 128], '#dcd0b4', '#7a5a3a', 'thatch', '#3f5f78', 'home'], ['net_c', 'Barnacle cottage', 154, 127, 7, 6, [157, 127], '#f0e0c8', '#b0603a', 'plaster', '#4f7f86', 'home', TILE], ['net_d', 'The Lodgers', 164, 127, 6, 6, [167, 127], '#d8c0a0', '#6a7a8a', 'timber', '#6a4a2c', 'rich'], ['net_e', 'Low cottage', 173, 127, 7, 5, [176, 127], '#e4d8b8', '#a89050', 'thatch', '#7a8a4a', 'home'], ['cook2', 'The Fry House', 174, 106, 7, 6, [177, 111], '#f4e4c0', '#c0622f', 'plaster', '#d9793f', 'craft', TILE]]);
   // the harbour front: boats tied up to nothing much, a crane, and nets drying
-  for (const [x, z, r, s] of [[110, 111.6, .1, 1], [116, 118.7, 3.1, 1], [112, 121.8, .05, .9], [117, 127.6, 3.2, 1]] as number[][]) { k.decor.push({m: 'skiff', x, z, rot: r, k: s, y: -.35}); } deco('crane', 121, 110, -.5, 1, true); for (const [x, z] of [[121, 119], [120, 121], [122, 108], [121, 128]] as Pt[]) if (g(x, z)) deco('coil', x, z, x, 1, true); for (const [x, z] of [[123, 108], [124, 112], [123, 126], [124, 124], [120, 113], [119, 123]] as Pt[]) if (g(x, z)) deco(z % 2 ? 'crate' : 'barrel', x, z, x, 1, true); deco('nets', 123, 121, 1.57, 1, true); deco('nets', 122, 112.4, 0, 1, true);
+  for (const [x, z, r, s] of [[110, 111.6, .1, 1], [116, 118.7, 3.1, 1], [112, 121.8, .05, .9], [117, 127.6, 3.2, 1]] as number[][]) { k.decor.push({m: 'skiff', x, z, rot: r, k: s, y: -.35}); } deco('crane', 121, 110, -.5, 1, true); for (const [x, z] of [[121, 119], [120, 121], [122, 108], [121, 128]] as Pt[]) if (g(x, z)) deco('coil', x, z, x, 1, true); for (const [x, z] of [[123, 108], [124, 112], [123, 126], [124, 124], [120, 113], [119, 123]] as Pt[]) if (g(x, z)) deco(z % 2 ? 'crate' : 'barrel', x, z, x, 1, true); for (const [x, z, r] of [[113, 109, 0], [118, 116, .6], [114, 124, -.3], [119, 130, .2], [111, 119, 0]] as number[][]) { const e = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, -1], [1, 1], [1, -1]].map(([a, b]) => [x + a, z + b] as Pt).find(([a, b]) => g(a, b) === PLANK && !k.used.has(a + ',' + b)); if (e) deco('moorpost', e[0], e[1], r, 1, true); } deco('nets', 123, 121, 1.57, 1, true); deco('nets', 122, 112.4, 0, 1, true);
   const edge: Pt[] = []; for (let x = 104; x < 126; x++) for (let z = 106; z < 132; z++) if (!g(x, z) && [[1, 0], [0, 1], [0, -1], [-1, 0]].some(([a, b]) => g(x + a, z + b) === PLANK)) edge.push([x, z]); const spots = (d: string, n: number) => { for (let i = 0; i < n; i++) { const e = edge[Math.floor(k.R() * edge.length)]; k.objs.push({def: d, x: e[0], z: e[1], alts: edge}); } }; spots('minnow_f', 2); spots('herring_f', 2); spots('skate_f', 2); spots('eel_f', 1);
   // Netmarket
   put('stall_smoke', 141, 110, {}, 3, 1); put('stall_rope', 147, 111, {}, 3, 1); put('noticeboard', 150, 116, {id: 'board3'}); deco('well', 145, 115, .2, 1, true); put('sign', 139, 105, {id: 'sign_south2'}); deco('bunting', 145, 112.4, .1, 1.2);
@@ -331,7 +347,7 @@ function westEnd(k: Kit) {
   build(k, 0, [
     ['west_a', 'Thimble cottage', 55, 70, 7, 6, [58, 75], '#efdcb4', '#bd974a', 'thatch', '#a4532f', 'home'], ['west_b', 'Pocket cottage', 47, 71, 6, 5, [49, 75], '#e4e0c4', '#8a9a4e', 'thatch', '#4f7f86', 'home'], ['west_c', 'The Kite Loft', 37, 69, 7, 7, [40, 75], '#d8c0a0', '#7a4a5a', 'plank', '#e8a93a', 'craft', PLANK], ['west_d', 'Dumpling cottage', 54, 84, 7, 5, [57, 84], '#f0e0c8', '#b0603a', 'plaster', '#5f7a4a', 'home', TILE], ['west_e', 'Long cottage', 41, 84, 8, 5, [45, 84], '#e6d4b4', '#a89050', 'thatch', '#7a3f4c', 'home'],
     ['stables', 'Plod’s Stables', 30, 86, 8, 7, [37, 89], '#b0623a', '#7a6a5a', 'plank', '#5a4632', 'stable', STRAW], ['tannery', 'Hyde and Seeker', 41, 93, 8, 6, [48, 96], '#c8a880', '#6a5a4a', 'timber', '#4a6a4a', 'craft', FLAG], ['bakery', 'The Second Oven', 57, 92, 7, 6, [57, 95], '#f4e2bc', '#c07a3a', 'plaster', '#d9793f', 'craft', TILE]]);
-  put('range', 60, 93, {id: 'west_range'}, 2); put('hearth', 43, 87, {id: 'west_hearth'}); put('sign', 62, 77, {id: 'sign_west'}); fence([[29, 94], [29, 101], [46, 101]], [[38, 101]], 'rail'); fence([[38, 93], [38, 94]], [], 'rail'); fence([[53, 90], [61, 90]], [[56, 90]], 'hedge'); fence([[46, 69], [54, 69]], [], 'hurdle'); fence([[40, 83], [36, 83]], [], 'hurdle'); fence([[62, 70], [62, 74]], [], 'hedge');
+  put('range', 60, 93, {id: 'west_range'}, 2); put('hearth', 46, 85, {id: 'west_hearth'}); put('sign', 62, 77, {id: 'sign_west'}); fence([[29, 94], [29, 101], [46, 101]], [[38, 101]], 'rail'); fence([[38, 93], [38, 94]], [], 'rail'); fence([[53, 90], [61, 90]], [[56, 90]], 'hedge'); fence([[46, 69], [54, 69]], [], 'hurdle'); fence([[40, 83], [36, 83]], [], 'hurdle'); fence([[62, 70], [62, 74]], [], 'hedge');
   for (const [x, z] of [[60, 77], [52, 77], [44, 78], [36, 77], [52, 86], [53, 95], [36, 82]] as Pt[]) deco('lamp', x, z, 0, 1, true); for (const [x, z] of [[53, 76], [61, 82], [45, 76], [39, 91], [49, 93], [56, 91], [36, 75], [50, 83]] as Pt[]) deco(x % 2 ? 'barrel' : 'crate', x, z, x, 1, true); for (const [x, z] of [[48, 68], [49, 68], [50, 68], [51, 68], [49, 67], [50, 67], [55, 82], [59, 82], [42, 91], [43, 91], [44, 91]] as Pt[]) if ([GRASS, MEADOW].includes(g(x, z))) deco('veg', x, z, 0, 1);
   deco('washing', 50, 91, 0, 1); deco('cart', 40, 78, .3, 1, true); deco('woodpile', 62, 86, 0, 1, true); deco('hay', 31, 95, 0, 1, true); deco('hay', 33, 99, 1, 1, true); deco('kitemast', 47, 82); for (let x = 46; x < 49; x++) for (let z = 81; z < 84; z++) k.solid.push([x, z]); k.take(45, 80, 5, 4); deco('bigtree', 39, 81, 0, .62); k.solid.push([39, 81]); deco('bench', 53, 82, 3.14, 1, true); deco('kitefly', 34, 74, .4, 1); deco('kitefly', 41, 66, 2, 1); deco('well', 60, 80.4, 0, 1, true);
   for (const [x, z] of [[63, 67], [57, 66], [35, 68], [52, 98], [58, 101], [47, 104], [62, 90]] as Pt[]) if (g(x, z) === GRASS && !k.used.has(x + ',' + z)) put(x % 2 ? 'whitebeam' : 'galeash', x, z);
