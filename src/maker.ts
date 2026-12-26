@@ -10,11 +10,11 @@ interface Row { k: Key; n: string; list: Opt[]; shot?: Shot }
 interface Page { n: string; icon: string; aim: [height: number, dist: number]; rows: Row[]; tint: [Key, string, string[]][] }
 const c = (l: Opt[]) => l.map(q => q[0]);
 export const PAGES: Record<string, Page> = {
-  body: {n: 'Body', icon: 'mk-body', aim: [1.0, 5.3], rows: [{k: 'sex', n: 'Boy or girl', list: BODY, shot: 'big'}, {k: 'build', n: 'Build', list: SHAPES, shot: 'all'}], tint: [['skin', 'Skin', SKINS]]},
+  body: {n: 'Body', icon: 'mk-body', aim: [1.02, 4.75], rows: [{k: 'sex', n: 'Boy or girl', list: BODY, shot: 'big'}, {k: 'build', n: 'Build', list: SHAPES, shot: 'all'}], tint: [['skin', 'Skin', SKINS]]},
   face: {n: 'Face', icon: 'mk-face', aim: [1.93, 1.34], rows: [{k: 'face', n: 'Face', list: FACES, shot: 'face'}, {k: 'snout', n: 'Nose', list: NOSES, shot: 'nose'}, {k: 'lids', n: 'Eyes', list: EYESHAPES, shot: 'eyes'}, {k: 'brows', n: 'Brows', list: BROWS, shot: 'eyes'}, {k: 'mouth', n: 'Mouth', list: MOUTHS, shot: 'lips'}, {k: 'mark', n: 'Marks', list: MARKS, shot: 'face'}], tint: [['eye', 'Eyes', c(EYES)]]},
   hair: {n: 'Hair', icon: 'mk-hair', aim: [1.9, 1.8], rows: [{k: 'style', n: 'Hair', list: HAIRDOS, shot: 'head'}, {k: 'fuzz', n: 'Beard', list: BEARDS, shot: 'head'}], tint: [['hair', 'Colour', c(HAIRS)]]},
   top: {n: 'Top', icon: 'mk-top', aim: [1.52, 3.5], rows: [{k: 'fit', n: 'Top', list: CUTS, shot: 'top'}, {k: 'arms', n: 'Sleeves', list: SLEEVES, shot: 'top'}], tint: [['top', 'Cloth', c(TOPS)], ['trim', 'Edging', c(TRIMS)]]},
-  low: {n: 'Legs', icon: 'mk-low', aim: [.62, 3.3], rows: [{k: 'low', n: 'Legs', list: BOTTOMS, shot: 'low'}, {k: 'shoes', n: 'Boots', list: SHOES, shot: 'feet'}], tint: [['leg', 'Legs', c(LEGS)], ['boot', 'Boots', c(BOOTS)]]},
+  low: {n: 'Legs', icon: 'mk-low', aim: [.46, 2.66], rows: [{k: 'low', n: 'Legs', list: BOTTOMS, shot: 'low'}, {k: 'shoes', n: 'Boots', list: SHOES, shot: 'feet'}], tint: [['leg', 'Legs', c(LEGS)], ['boot', 'Boots', c(BOOTS)]]},
 };
 const NAMES = ['Wick', 'Tansy', 'Bracken', 'Orrin', 'Perl', 'Moss', 'Juniper', 'Fennick', 'Linnet', 'Rook', 'Sorrow', 'Thimble', 'Bramwell', 'Isolt', 'Cobb', 'Marrow', 'Teasel', 'Wren'];
 /** `again`: an old hand changing how they look. They keep their name, and may walk away. */
@@ -27,7 +27,7 @@ export function openMaker(o: {hud: Hud; view: Scene; game: Game; sound: Sound; r
   const work = () => { if (dead) return; const t = performance.now(); while (jobs.length && performance.now() - t < 9) jobs.shift()!(); if (jobs.length) requestAnimationFrame(work); };
   /** the usual hair goes with the choice, unless they have already picked their own */ const swap = (k: string, v: string): Partial<Style> => k !== 'sex' ? {[k]: v} : {sex: v as 'm'|'f', ...(v === 'f' ? {fuzz: 'none', ...(L.style === 'short' ? {style: 'long'} : {})} : L.style === 'long' ? {style: 'short'} : {})};
   const val = (k: Key) => String(L[k] ?? ''), draw = (fresh = true) => {
-    const P = PAGES[page], i = sub[page] || 0, r = P.rows[i]; { /* tall hair needs a step back, so the name above never covers it */ const [Y, D] = P.rows[i].shot === 'feet' ? [.42, 2.3] : P.aim, up = /topknot|spikes|cloud|crest|buns|bun/.test(L.style || '') && Y > 1.5 ? .07 : 0; view.aim = [Y + up, D + up * 2]; }
+    const P = PAGES[page], i = sub[page] || 0, r = P.rows[i]; { /* tall hair needs a step back, so the name above never covers it */ const [Y, D] = P.rows[i].shot === 'feet' ? [.27, 2.1] : P.aim, up = /topknot|spikes|cloud|crest|buns|bun/.test(L.style || '') && Y > 1.5 ? .07 : 0; view.aim = [Y + up, D + up * 2]; }
     $('.ribs').innerHTML = Object.entries(PAGES).map(([k, q]) => `<button data-a="mkpage:${k}" class="${k === page ? 'on' : ''}" aria-label="${q.n}">${pic(q.icon)}<span>${q.n}</span></button>`).join('');
     $('.head').innerHTML = `${P.rows.map((q, n) => `<button data-a="mkrow:${n}" class="${n === i ? 'on' : ''}">${q.n}</button>`).join('')}`; $('.tag').textContent = r.list.find(q => q[0] === val(r.k))?.[1] || '';
     $('.inks').innerHTML = P.tint.map(([k, n, l]) => `<div><small>${n}</small>${l.map(q => `<button data-a="mk" data-k="${k}" data-c="${q}" class="${val(k) === q ? 'on' : ''}" style="background:${q}" aria-label="${n}"></button>`).join('')}</div>`).join('');
