@@ -83,3 +83,8 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **Houses:** no two alike. Shape says who lives there: height, roof, awning, sign, chimney, ivy.
 - **Camera:** a little lower than the old game (`pitch` .66), so fronts, faces and sky show. A roof beside the camera melts away.
 - **Low graphics** keeps shapes, colours and the ink line. It loses sharpness, shadows and glow.
+
+## Choices made during the full audit
+- **Knacks instead of more items.** Something new was needed between levels and past 25, but new loot needs the owner's yes. Three ideas: a point tree to spend (menus, and easy to get wrong), skill capes and titles (nothing to feel), or **small lasting powers that simply arrive (chosen)**. They give things, never experience, so levelling speed does not move. They are switched off in the Cradle.
+- **Happenings are never needed.** Nothing in them is a quest, nothing is lost by walking past, and they wait while you talk, fight, craft or are indoors. One every seven to thirteen minutes. The robot player turns them off.
+- **Shops never shut on you.** At night the stallholders are in the inn and will still trade there. Night lasts under three minutes.

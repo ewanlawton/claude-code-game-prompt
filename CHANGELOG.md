@@ -1,5 +1,16 @@
 # Changelog
 
+## Next build (being made)
+Made from the full audit.
+
+- **Speech and lore:** everybody has things to talk about, gossip, opinions and secrets, and notices what you do, wear and carry. You answer kindly, bluntly, curiously or cheekily, and people mind. They talk to each other as you pass. Books, letters and scratchings to find, a journal that sorts what you learn, and dozens of small secrets nobody tells you about.
+- **Quests:** choices that people remember, and a supper that the whole town comes to.
+- **Knacks:** small lasting powers in every skill, all the way to level 100.
+- **Things that happen on their own:** a hen gets out, a cheese rolls past, a crow steals a hat, somebody's teeth turn up, somebody walks over with a question, it rains buttons.
+- **Animals:** thirty of them, with names. You can pat them.
+- **Evenings:** the stalls pack up and three inns fill with people.
+- **The Far Orchard** has pears to pick and somebody who pays for them.
+
 ## stage1-g
 Made from the owner's evolve brief and their written playtest of `stage1-f`.
 
