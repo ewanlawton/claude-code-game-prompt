@@ -281,3 +281,6 @@ h3.near{margin:8px 2px 4px;font-size:17px}
 #tabs button u{text-decoration:none;font:700 10.5px/1 'Alegreya Sans';color:#e9dcb8;text-shadow:0 1px 2px #000;margin-top:-2px;pointer-events:none}#tabs .ic{width:27px;height:27px}#tabs button{align-content:center}
 
 .paper .said{margin:-2px 0 6px 18px;padding-left:8px;border-left:2px solid #b5762f;font-style:italic;color:#6d3a16}
+
+.gives .heals{color:#ff9d8a;margin-right:6px;font-weight:700}.row .no[data-a]{text-decoration:underline dotted;text-underline-offset:2px}.row .no i{font-style:normal;color:var(--gold,#f2c063)}
+#compass{width:44px;height:44px;left:-12px;top:-7px}#compass svg{width:25px;height:25px}

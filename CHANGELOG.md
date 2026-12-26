@@ -1,5 +1,18 @@
 # Changelog
 
+## Audit round 5
+- Each district now has something you can steer by: a chalk kite as big as a field cut into the Downs, a fallen giant kite and singing stones on the Heath, an old waterway on the Water Gate road, a half-mended river boat in Southbank, a barge that sat down when the river went, and Sorrel's oak with a swing in the meadow.
+- Heather on the Heath, chalk floor and wagon rails in the quarries, four sorts of tree in the Cradle woods, painted cloud along the skyline.
+- People only offer to talk about something once it has come up. Three bigger contradictions in the stories are mended. The last scene of the clouds quest has a choice.
+- Juno haggles, and moves her pitch from day to day.
+- Names and street talk no longer show through roofs. The first sword looks like steel. The long shadow has an edge of light.
+- "Play now" is the big button for somebody new. Accounts come second.
+- A finished quest shows what you chose. The journal opens at the newest note.
+- Recipes show how much a dish heals. Tap a missing ingredient to learn where to get it.
+- Four feats are different jobs now, not longer counts. Better coins from harder pockets.
+- The ground beside a person is ground: tapping along the trail no longer starts a chat.
+- The compass is bigger.
+
 ## Audit round 4
 - Rooms that look like whoever lives there: the vault is lined with numbered boxes and iron bars, the Second Pillow has one pillow a bed and a cupboard that will not shut, Sorrel has a bench of roots, Stook's barn has a hay loft with a pulley, the Fenns have a doorframe with everybody's height on it, the smaller bank has a smaller counter.
 - No window is ever behind a map, a shelf or a picture any more.

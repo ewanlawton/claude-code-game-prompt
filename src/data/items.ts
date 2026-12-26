@@ -42,7 +42,7 @@ I('worn_pick','Worn pickaxe','pick','#9b8a78 #c2b4a2',4,'The handle remembers ma
 I('line_rod','Line rod','rod','#b27a44 #e2694a',6,'A stick, a string and some patience.',{tool:{kind:'rod',tier:0}});
 I('kite_rod','Kite rod','rod','#a86b38 #4f9fb5',30,'The kite carries the hook out to the clouds.',{tool:{kind:'rod',tier:1}});
 I('gale_rod','Gale rod','rod','#6d4426 #e8a93a',160,'Braced with greyvane. Does not mind a storm.',{tool:{kind:'rod',tier:2},need:{fishing:8}});
-I('council_blade','Cradle blade','sword','#a9a39a #d8d2c6',8,'Council property. They will not want it back.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:3,pow:3}});
+I('council_blade','Cradle blade','sword','#77848f #cfd9e0',8,'Council property. They will not want it back.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:3,pow:3}});
 I('nobody_blade','Nobody’s Blade','sword','#8fd0d6 #e6ffff',900,'Forty years late. It fits your hand exactly.',{eq:{slot:'weapon',style:'melee',speed:4,range:1,acc:11,pow:9}});
 // ---- ranged and magic
 I('ash_bow','Ash bow','bow','#c89a5a #efe0b8',40,'Creaks when it is thinking.',{eq:{slot:'weapon',style:'ranged',speed:4,range:6,acc:4,pow:3}});

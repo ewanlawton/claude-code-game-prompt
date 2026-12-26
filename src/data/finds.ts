@@ -1,8 +1,8 @@
 /** The Book of Finds: every creature met, every thing found, feats, and the small creatures that decide to follow you home.
  *  Pages are worked out from the other data files, so anything new in the game turns up here by itself. */
 import type {Game} from '../sim/game';
-import {ITEMS} from './items';
-import {MARKS, MOBS, OBJ, RECIPES, SHOPS} from './things';
+import {ITEMS, several} from './items';
+import {MARKS, MOBS, OBJ, RECIPES, SHOPS, STATION} from './things';
 import {QUESTS} from './quests';
 import {PEOPLE} from './people';
 import {SKILL_NAME} from '../sim/xp';
@@ -48,7 +48,7 @@ export const FEATS: Feat[] = [
   {id: 'glint', name: 'Eye for a Glint', how: 'Catch 25 glints.', at: T(/^glint$/, 25)},
   {id: 'swing', name: 'In the Swing', how: 'Fill your swing: five glints without letting one go.', at: yes(g => g.s.flags.swing5)},
   {id: 'dodge', name: 'Not There Any More', how: 'Step out of the way of 15 big blows.', at: T(/^dodge$/, 15)},
-  {id: 'nib', name: 'Pest Control', how: 'Defeat 50 nibblers.', at: K('nibbler', 50)}, {id: 'chaff', name: 'The Last Straw', how: 'Defeat 30 chafflings.', at: K('chaffling', 30)}, {id: 'drip', name: 'Mopping Up', how: 'Defeat 25 driplings.', at: K('dripling', 25)}, {id: 'crow', name: 'No Strings', how: 'Defeat 25 crowkites.', at: K('crowkite', 25)}, {id: 'gloam', name: 'Lights Out', how: 'Defeat 25 gloamlings.', at: K('gloamling', 25)}, {id: 'hog', name: 'Hedge Trimming', how: 'Defeat 20 bramble hogs.', at: K('bramblehog', 20)}, {id: 'stone', name: 'Heavy Going', how: 'Defeat 15 stonebacks.', at: K('stoneback', 15)},
+  {id: 'nib', name: 'Pest Control', how: 'Defeat 50 nibblers.', at: K('nibbler', 50)}, {id: 'chaff', name: 'The Last Straw', how: 'Defeat 30 chafflings.', at: K('chaffling', 30)}, {id: 'drip', name: 'Mopping Up', how: 'Defeat 10 driplings without one of them touching you.', at: T(/^clean:dripling$/, 10)}, {id: 'crow', name: 'No Strings', how: 'Bring down 15 crowkites with arrows.', at: T(/^with:crowkite:ranged$/, 15)}, {id: 'gloam', name: 'Lights Out', how: 'Defeat 10 gloamlings after dark, when they are at home.', at: T(/^dark:gloamling$/, 10)}, {id: 'hog', name: 'Hedge Trimming', how: 'Beat a bramble hog three ways: by hand, by bow and by spell.', at: g => [['melee', 'ranged', 'magic'].filter(w => g.s.tally['with:bramblehog:' + w]).length, 3]}, {id: 'stone', name: 'Heavy Going', how: 'Defeat 15 stonebacks.', at: K('stoneback', 15)},
   {id: 'watch', name: 'Deputised', how: 'Do 10 jobs for the Watch. Ask Warden Ilse or Sergeant Brisk.', at: T(/^bounty$/, 10)},
   {id: 'pocket', name: 'Light Fingers', how: 'Pick 50 pockets.', at: T(/^rob:/, 50)}, {id: 'stall', name: 'Nothing to See Here', how: 'Steal from all five kinds of stall.', at: g => [Object.keys(g.s.tally).filter(k => /^lift:/.test(k)).length, 5]},
   {id: 'coins', name: 'Heavy Trousers', how: 'Carry 5,000 coins at once.', at: g => [Math.min(5000, g.s.coins), 5000]}, {id: 'talk', name: 'Local Celebrity', how: 'Talk to 30 people in Stillwind.', at: g => [Math.min(30, Object.keys(g.s.talked).filter(k => g.npcs.some(n => n.p.id === k)).length), 30]},
@@ -111,7 +111,8 @@ export const FEAT = Object.fromEntries(FEATS.map(f => [f.id, f]));
 
 /** where a thing comes from, in one short line, so the book helps you fill it */
 export function whence(id: string): string {
-  const o = Object.values(OBJ).find(o => o.item === id && o.level); if (o) return `${SKILL_NAME[o.skill!]} level ${o.level}: ${o.name.toLowerCase()}.`; const r = RECIPES.find(r => r.out === id); if (r) return `${SKILL_NAME[r.skill]} level ${r.level}.`;
+  const o = Object.values(OBJ).find(o => o.item === id && o.level && o.skill); if (o) return `${SKILL_NAME[o.skill!]} level ${o.level}: ${o.name.toLowerCase()}.`; const wild = Object.values(OBJ).find(o => o.item === id && o.kind === 'plant'); if (wild) return 'It grows wild. Look by the paths and in the woods.';
+  const r = RECIPES.find(r => r.out === id), k0 = Object.keys(SHOPS).find(k => SHOPS[k].stock.includes(id)), who = k0 && PEOPLE.find(p => p.shop === k0)?.name; if (r) return `${STATION[r.station].verb} ${r.use.map(([i, n]) => several(i, n)).join(' and ')} at ${/^[aeiou]/i.test(STATION[r.station].title) ? 'an' : 'a'} ${STATION[r.station].title.toLowerCase()}: ${SKILL_NAME[r.skill]} level ${r.level}.${who ? ` ${who} sells it ready made.` : ''}`;
   if (id === 'burnt') return 'Cook with confidence.'; if (id === 'spark') return 'They fall now and then. Listen for them.'; const m = Object.values(MOBS).filter(m => m.drops.some(d => d[0] === id)); if (m.length) return `Carried by the ${m.slice(0, 2).map(m => m.name.toLowerCase()).join(' and the ')}.`;
   const s = Object.keys(SHOPS).find(k => SHOPS[k].stock.includes(id)); if (s) return `${PEOPLE.find(p => p.shop === s)?.name || SHOPS[s].name} sells it${s === 'cart' ? ', some days' : ''}.`; const q = QUESTS.find(q => q.items?.[id]); if (q) return `A thank-you for ${q.name}.`; const t = PATHS.find(p => p.goals.some(g => g.items?.[id])); if (t) return `Along the ${t.name}.`;
   if (Object.values(MARKS).some(m => m.loot.some(l => l[0] === id))) return 'In somebody’s pocket.'; return 'Nobody will say.';

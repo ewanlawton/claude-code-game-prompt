@@ -101,6 +101,12 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **Stint's price is real:** sixty coins for a list of names, ninety to buy it back, and three people treat you differently either way. It is not a quest.
 - **Two High Town lawns** hold the Wind Garden and the First Dent. The museum says the first of the Fallen landed there. Oswin and others say it was a cow. Nobody will ever be told which.
 
+## Added in audit round 5
+- **One landmark for each district,** big enough to see from the next one. Each has a name on the examine line and a story somebody else tells.
+- **A topic waits until it has come up** (`met:`, `heard:`, `later:`). Nobody offers to discuss a person you have never heard of.
+- **Playing comes before accounts.** They are only on the phone, so they must not look compulsory.
+- **Feats ask for a different way of playing,** not a longer count.
+
 ## Added in audit round 3
 - **Quests can fork without changing length.** A step's `pick` sets a flag, and later steps swap their words and jobs through `alts`. The number of steps never changes, so old saves still fit.
 - **A secret is never the first answer.** The first question gets a dodge or a lie. The second needs you to have asked, and to be liked.

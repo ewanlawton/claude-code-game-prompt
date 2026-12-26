@@ -32,5 +32,6 @@ At the start of every session and every round, re-read `PROGRESS.md`, `FULL_AUDI
 - `npm run build && npm run preview -- --port 4173`, then `node tools/browser-run.cjs` (whole game in the real build) and `node tools/touch.cjs [portrait]` (tutorial by finger taps; `FROM` and `UNTIL` split it: use 6, 11, 16, 21, three at a time, as each run stops after 72 seconds) and `node tools/desktop.cjs [keys|save]` (mouse, keys, dragging, opening a real save from the last version, `tools/old-save.json`).
 - Quest steps may have `alts: {flag: {...}}`, which replace parts of the step once a `pick` has set the flag. Read steps through `stepOf`, never from the list directly.
 - Talk conditions also include `feat:ID` and `echo:FLAG` (somebody has already greeted you about that flag).
+- `later:FLAG` is true about nine hundred beats after that flag was set. `Person.rounds` moves somebody's pitch by the day (`PITCH`). `chalkKite` in `mapkit.ts` is the twin of the shape in the ground shader: change both. `whence` in `finds.ts` says where a thing comes from. `public/sw.js` keeps the built game for use without a signal.
 - Street cries are in `src/data/cries.ts`. A new person needs some.
 - `node tools/hear.cjs fx1|fx2|hits|beasts|tunes` measures sounds as a phone would play them (dev server running, Playwright on `NODE_PATH`).
