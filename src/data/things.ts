@@ -34,6 +34,7 @@ plant('dusk_p','Duskberry bush','duskberry','#6a4a9a #4f7038',4,'Duskberry. Ripe
 plant('wind_p','Windwort','windwort','#8fc3c0 #ffffff',1,'Windwort. Leaning into a wind that is not there.');
 plant('lily_p','Sorrow lily','sorrowlily','#8fa0e8 #e6ecff',3,'Sorrow lily. Try not to make eye contact.');
 plant('moss_p','Starmoss','starmoss','#4a5a8a #ffe9a0',5,'Starmoss. Only grows in craters.');
+plant('pear_tree','Pear tree','stillpear','#6f9f42 #e6c84a',0,'Ripe since the wind stopped. Nothing here has ever dropped. You have to go and ask.',40); Object.assign(OBJ.pear_tree, {model: 'peartree', solid: true, lasts: 3});
 plant('vine_p','Creeping vine','twine','#8fae4a #d8e39a',5,'Good for twine.',14);
 const spot = (id: string, name: string, level: number, fish: string, look: string, bait?: string) => O({id, name, kind:'fish', verb:'Fish', model:'fishspot', skill:'fishing', level, item: 'raw_'+fish, xp: unitXp(level), lasts: 14, respawn: 3, look, solid: false, bait});
 spot('sprat_f','Pond sprats',1,'sprat','Something small is thinking about something small.');
@@ -146,7 +147,7 @@ R('furnace','smithing','ruddle_bar',1,14,'ruddle_ore*2'); R('furnace','smithing'
 R('anvil','smithing','gale_rod',9,60,'greyvane_bar,gale_log,twine*2');
 ([['sprat',1],['minnow',1],['herring',4],['skate',10],['eel',15],['pike',20],['moonfin',24]] as [string, number][]).forEach(([f, l]) => R('cook','cooking',f,l,Math.round(unitXp(l) * 1.4),'raw_'+f,1,.42));
 R('cook','cooking','bread',1,13,'flour',1,.35); R('cook','cooking','dough',1,4,'flour',6,0); R('cook','cooking','broth',6,28,'nettle*2,bellmint',1,.35);
-R('cook','cooking','honeycake',12,44,'honeybulb,flour',1,.35); R('cook','cooking','duskwine',14,46,'duskberry*2',1,.25); R('cook','cooking','skypie',18,74,'raw_skate,flour,cloudsalt',1,.35);
+R('cook','cooking','peartart',7,30,'stillpear*2,flour',1,.3); R('cook','cooking','honeycake',12,44,'honeybulb,flour',1,.35); R('cook','cooking','duskwine',14,46,'duskberry*2',1,.25); R('cook','cooking','skypie',18,74,'raw_skate,flour,cloudsalt',1,.35);
 R('mill','cooking','flour',1,3,'barley*2');
 ([['twig_charm',1,'beam_log,twine'],['nettle_charm',4,'nettle*2,twine'],['kitestone_charm',7,'kitestone,twine*2'],['honey_charm',10,'honeybulb*2,kitestone,twine*2'],['hum_charm',13,'hum_quartz,twine*3'],['salt_charm',17,'cloudsalt*2,windwort,twine*3'],['lily_charm',21,'sorrowlily*2,hum_quartz,twine*3'],['sky_charm',24,'skyglass,starmoss,twine*4']] as [string, number, string][]).forEach(([o, l, u]) => R('loom','binding',o,l,Math.round(unitXp(l) * 2),u));
 // clothes, bows and staffs: what the good trees, bolts of cloth, bristles, gloam dust and walking straw are for

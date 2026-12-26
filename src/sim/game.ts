@@ -12,7 +12,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, watchWork} from './watch'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -32,6 +32,7 @@ HAIRS.forEach(([c, n]) => HAIR[c] = n); TOPS.forEach(([c, n]) => TOP[c] = n);
 export class Game {
   events: GEvent[] = []; world: World; mobs: Mob[] = []; npcs: Npc[] = []; loot: Loot[] = [];
   me: Mover & {act: string; path: Pt[]; /** on the way to a thing: the steps still to come */ ahead: Pt[]; /** 1 walking, 2 running */ gait: number; intent: Intent | null; queue: Intent[]; cd: number; work: number; combo: number; fight: number | null; /** seeing stars until this beat */ stun: number; /** whose pocket you were last in */ last: {id: string; until: number} | null; /** your swing, 0 to 5: glints caught one after another. Each step is a little more XP */ flow: number; flowAt: number; /** something has just missed you, so a sword answers */ wary: boolean; /** quick blows left from a tailwind */ swift: number; /** already told that the motes have run out */ dry: boolean} = {x: 0, z: 0, trail: [], face: 0, act: 'idle', path: [], ahead: [], gait: 0, intent: null, queue: [], cd: 0, work: 0, combo: 0, fight: null, stun: 0, last: null, flow: 0, flowAt: 0, wary: false, swift: 0, dry: false};
+  /** the Still Supper: how far along it is, and whose turn it is to shout */ supped = 0; said = 0;
   /** the last lesson is over and the screen is showing the farewell: whoever sets this calls depart() */ staged = false;
   dlg: Dialogue | null = null; uid = 1; safe = 0; /** the talk you are overhearing, and which ones you have heard lately */ chatter: Chat | null = null; hushed = 0; lately: number[] = [];
   constructor(public s: Save = newSave(), public rnd: () => number = Math.random) { this.enter(s.map, [s.x, s.z]); }
@@ -58,7 +59,7 @@ export class Game {
   }
   /** how far through the tutorial you are; 99 once it is over */
   lesson() { const q = this.s.quests.cradle; if (!q && !this.s.made && this.s.map === 'cradle') return 0; return q && !q.done && this.s.map === 'cradle' ? q.s : 99; }
-  private spotOf(p: Person, leg: number): Pt { if (p.later && this.lesson() < 99 && this.lesson() >= p.later[0]) return [p.later[1], p.later[2]]; const d = p.day[leg]; return [d[1], d[2]]; }
+  private spotOf(p: Person, leg: number): Pt { const sup = seatOf(this, p.id); if (sup) return [sup.x, sup.z]; if (p.later && this.lesson() < 99 && this.lesson() >= p.later[0]) return [p.later[1], p.later[2]]; const d = p.day[leg]; return [d[1], d[2]]; }
   applyFlags(quiet = false) { const f = this.s.flags, w = this.world, now = this.lesson(); for (const o of w.objs) if (o.def.gate) { const open = now >= (o.need || 0) && !(o.id === 'gate_pen' && (now > 21 && now < 99 || now === 21 && !this.penned())); if (open !== o.open) { w.swing(o, open); this.emit('node', {id: o.id}); if (open && !quiet) { this.emit('sound', {s: 'equip'}); this.emit('gate', {id: o.id}); } } } if (f.roadOpen && w.byId.has('barricade')) { const b = w.byId.get('barricade')!; w.remove(b); } if (f.seamOpen) w.byId.get('seam')!.out = 1e9; this.emit('flags'); }
   legOf(p: Person) { const h = this.hour(); let l = p.day.length - 1; p.day.forEach((d, i) => { if (h >= d[0]) l = i; }); return p.day.some(d => h >= d[0]) ? l : p.day.length - 1; }
 
@@ -187,7 +188,7 @@ export class Game {
     if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
     if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear(); if (s.map === 'cradle' && this.lesson() === 21 && !this.penned()) { this.sig('outside'); this.applyFlags(); }
     if (m.flow && s.ticks > m.flowAt + 90) this.slack();
-    this.tickMobs(); this.tickNpcs(); tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky();
+    this.tickMobs(); tickSupper(this); this.tickNpcs(); if (this.supped < 2) tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky();
     if (s.map === 'cradle' && s.quests.cradle?.done && s.quests.cradle.t < s.ticks && !this.dlg && !this.staged) this.depart();
   }
   /** the leaving kit: everything the Cradle lent you goes back, and you start the mainland with the bare necessities */
@@ -243,7 +244,7 @@ export class Game {
     if (this.rnd() > (d.kind === 'plant' ? .8 : gatherChance(lv, d.level!, tier))) return;
     this.yield_(o, 1); if (--o.left <= 0 || (d.kind === 'tree' && this.rnd() < .12)) this.deplete(o);
   }
-  private yield_(o: Obj, n: number) { const d = o.def; if (d.bait) this.take(d.bait, 1); this.add(d.item!, n); if (d.skill) { this.addXp(d.skill, d.xp! * n * (1 + this.me.flow * .05)); this.befriend('gather:' + d.skill); } this.emit('gain', {id: d.item, n}); this.emit('sound', {s: 'get'}); this.sig('gather:' + d.item); }
+  private yield_(o: Obj, n: number) { const d = o.def; if (d.bait) this.take(d.bait, 1); this.add(d.item!, n); if (d.skill) { this.addXp(d.skill, d.xp! * n * (1 + this.me.flow * .05)); this.befriend('gather:' + d.skill); } this.emit('gain', {id: d.item, n}); this.emit('sound', {s: 'get'}); this.sig('gather:' + d.item); if (d.item === 'stillpear' && !this.s.flags.pearShout && this.npcs.some(q => q.p.id === 'wilmot' && cheb(q.x, q.z, this.me.x, this.me.z) < 14)) { this.s.flags.pearShout = true; this.emit('bubble', {id: 'wilmot', text: 'OI! ...Oh, go ON, then.', say: true}); this.say('Wilmot Harrowgate: “OI! ...Oh, go ON, then. The LOW ones!”', 'info'); } }
   private deplete(o: Obj) { const d = o.def; o.left = d.lasts!; o.glint = 0; if (o.alts) { this.moveSpot(o); this.say('The fish drift off to another spot.'); } else o.out = this.s.ticks + d.respawn!; this.emit('node', {id: o.id}); this.done(); const m = this.me; /* you go on to the next one yourself, if it is close */ if (d.kind === 'rock' && !m.queue.length && this.space()) { const next = this.world.objs.filter(q => q !== o && q.def === d && q.out <= this.s.ticks && !q.gone && cheb(q.x, q.z, m.x, m.z) <= 4).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0]; if (next) m.intent = {target: {k: 'obj', id: next.id}, verb: 'main'} as any; } }
   private moveSpot(o: Obj) { for (let i = 0; i < 20; i++) { const a = o.alts![Math.floor(this.rnd() * o.alts!.length)]; if (!this.world.objs.some(p => p !== o && p.def.kind === 'fish' && cheb(p.x, p.z, a[0], a[1]) < 3) && this.world.around(o, 0) && [[1,0],[-1,0],[0,1],[0,-1],[2,0],[0,2],[0,-2]].some(([p, q]) => this.world.free(a[0] + p, a[1] + q))) { o.x = a[0]; o.z = a[1]; return; } } }
   private catchGlint(o: Obj) { o.glint = 0; if (o.def.bait && !this.count(o.def.bait) || (!item(o.def.item!).stack && !this.space())) return; this.say('Perfect timing! You find a bit extra.', 'good'); this.swing(); this.yield_(o, 1); }
@@ -455,11 +456,12 @@ export class Game {
       n.trail = []; const taken = (x: number, z: number) => this.npcs.some(o => o !== n && o.x === x && o.z === z) || (this.me.x === x && this.me.z === z), leg = this.legOf(n.p), [tx, tz] = this.spotOf(n.p, leg), key = tx * 1000 + tz;
       if (n.hold <= 0 && taken(n.x, n.z)) { const d = DIRS.find(([a, b]) => this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); if (d && !n.path.length) { n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; continue; } }
       if (n.chase) { if (this.hunt(n)) continue; }
+      const seat = this.supped ? seatOf(this, n.p.id) : null; if (seat && n.x === seat.x && n.z === seat.z) { n.path = []; n.goal = key; if (n.hold > 0) n.hold--; else n.face = seat.face; continue; }
       if (n.hold > 0) { n.hold--; continue; }
       if (n.p.stall && !n.path.length) { n.turn = (n.turn ?? 8) - 1; if (n.turn <= 0) { n.back = !n.back; n.turn = n.back ? 8 + Math.floor(this.rnd() * 5) : 10 + Math.floor(this.rnd() * 8); } if (n.x === tx && n.z === tz) n.face = n.back ? Math.PI : -.45; /* beside the stall, half towards it */ }
-      if (n.p.walk) { if (n.path.length) { /* on the way */ } else if ((n.rest = (n.rest ?? Math.floor(this.rnd() * 12)) - 1) <= 0) { n.stop = ((n.stop ?? 0) + 1) % n.p.walk.length; const [a, b] = n.p.walk[n.stop]; n.path = this.world.path(n.x, n.z, (x, z) => x === a && z === b, [a, b]) || []; n.rest = 5 + Math.floor(this.rnd() * 14); } else { if (n.p.mark === 'warden' && this.s.ticks % 6 === 0) n.face += this.rnd() < .5 ? 1.2 : -1.2; continue; } } else
+      if (n.p.walk && !seat) { if (n.goal !== undefined) { n.goal = undefined; n.path = []; } if (n.path.length) { /* on the way */ } else if ((n.rest = (n.rest ?? Math.floor(this.rnd() * 12)) - 1) <= 0) { n.stop = ((n.stop ?? 0) + 1) % n.p.walk.length; const [a, b] = n.p.walk[n.stop]; n.path = this.world.path(n.x, n.z, (x, z) => x === a && z === b, [a, b]) || []; n.rest = 5 + Math.floor(this.rnd() * 14); } else { if (n.p.mark === 'warden' && this.s.ticks % 6 === 0) n.face += this.rnd() < .5 ? 1.2 : -1.2; continue; } } else
       if (n.goal === undefined) n.goal = key; if (key !== n.goal) { n.goal = key; n.leg = leg; n.path = this.world.path(n.x, n.z, (x, z) => x === tx && z === tz, [tx, tz]) || []; }
-      if (n.path.length) { if (this.s.ticks % 2) continue; const [x, z] = n.path[0]; if (taken(x, z)) { if ((n.wait = (n.wait || 0) + 1) < 3) continue; n.wait = 0; const end = n.path[n.path.length - 1], d = DIRS.find(([a, b]) => (n.x + a !== x || n.z + b !== z) && this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); /* step round them */ if (!d || n.path.length < 2) { n.path = []; continue; } n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; n.path = this.world.path(n.x, n.z, (p, q) => p === end[0] && q === end[1], end) || []; continue; } n.wait = 0; n.path.shift(); n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
+      if (n.path.length) { if (this.s.ticks % 2 && !seat) continue; const [x, z] = n.path[0]; if (taken(x, z)) { if ((n.wait = (n.wait || 0) + 1) < 3) continue; n.wait = 0; const end = n.path[n.path.length - 1], d = DIRS.find(([a, b]) => (n.x + a !== x || n.z + b !== z) && this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); /* step round them */ if (!d || n.path.length < 2) { n.path = []; continue; } n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; n.path = this.world.path(n.x, n.z, (p, q) => p === end[0] && q === end[1], end) || []; continue; } n.wait = 0; n.path.shift(); n.face = Math.atan2(x - n.x, z - n.z); n.trail = [[n.x, n.z], [x, z]]; n.x = x; n.z = z; continue; }
       const r = n.p.roam || 0;
       if (r && this.rnd() < .07) { const [a, b] = DIRS[Math.floor(this.rnd() * 4)]; if (cheb(n.x + a, n.z + b, tx, tz) <= r && !taken(n.x + a, n.z + b) && this.world.canStep(n.x, n.z, a, b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)) { n.face = Math.atan2(a, b); n.trail = [[n.x, n.z], [n.x + a, n.z + b]]; n.x += a; n.z += b; } }
       else if (n.p.mutter && this.rnd() < .008) this.emit('bubble', {id: n.p.id, text: n.p.mutter[Math.floor(this.rnd() * n.p.mutter.length)]});
@@ -497,7 +499,7 @@ export class Game {
     const q = this.offerFrom(p.id), c: Choice[] = [];
     if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', as: 'star', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, as: 'star', go: () => this.startQuest(q.id)}, {label: 'Not just now.', as: 'bye', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!], undefined, choices(this, p))});
     if (p.shop) c.push({label: 'Show me what you sell.', as: 'shop', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
-    c.push(...watchWork(this, p));
+    c.push(...watchWork(this, p), ...orchardWork(this, p));
     for (const [q2, a] of p.ask || []) if (!this.s.heard['ask:' + q2]) c.push({label: q2, as: 'new', go: () => { this.s.heard['ask:' + q2] = 1; this.openLines(a, undefined, choices(this, p)); }});
     if (p.star && !this.s.heard['star:' + p.id]) c.push({label: 'What do you make of us lot?', as: 'new', go: () => { this.s.heard['star:' + p.id] = 1; this.openLines(p.star!, undefined, choices(this, p)); }});
     return c;

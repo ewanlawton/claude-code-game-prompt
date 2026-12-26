@@ -122,6 +122,8 @@ fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks 
 eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: true, ticks: 300}); eaten('pike', {text: 'Hit harder for two minutes.', pow: 4, ticks: 200}); eaten('moonfin', {text: 'Hit straighter for two minutes, and notice more glints.', acc: 5, luck: true, ticks: 200});
 I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
+I('stillpear','Stillpear','bulb','#e6c84a #8fae3f',4,'A pear that never fell. It is a little proud of it. Heals 3.',{...st,food:3});
+I('peartart','Pear tart','bread','#e6c84a #c98a4a',26,'Six slices, perfectly straight. Heals 11.',{food:11,perk:{text:'Steady hands: you hit straighter for two minutes.',acc:4,ticks:200}});
 I('broth','Nettle broth','pot','#6d9a3c #cfe07a',22,'Green, and good for you. Heals 10.',{food:10,perk:{text:'Warm all the way through: better armour for a minute.',arm:3,ticks:100}});
 I('honeycake','Honey cake','bread','#e8a93a #fff0b0',40,'Heals 13, and most sulks.',{food:13,perk:{text:'Glints turn up twice as often for two minutes.',luck:true,ticks:200}});
 I('skypie','Sky pie','pot','#d6934a #8fc3d6',75,'Fish, flour and altitude. Heals 20.',{food:20,perk:{text:'Better armour for two minutes.',arm:5,ticks:200}});
