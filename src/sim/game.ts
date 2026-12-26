@@ -37,6 +37,8 @@ export class Game {
   /** the last lesson is over and the screen is showing the farewell: whoever sets this calls depart() */ staged = false;
   dlg: Dialogue | null = null; uid = 1; safe = 0; /** the talk you are overhearing, and which ones you have heard lately */ chatter: Chat | null = null; hushed = 0; lately: number[] = [];
   constructor(public s: Save = newSave(), public rnd: () => number = Math.random) { this.enter(s.map, [s.x, s.z]); }
+  /** another save opened in the middle of this one: everything half-finished is forgotten, waits and grudges too */
+  restore(s: Save) { const uid = this.uid, calm = (this as any).calm, me = Object.assign(this.me, {}), f = new Game(s, this.rnd); Object.assign(this, f, {uid, calm, me: Object.assign(me, f.me)}); this.events.length = 0; this.enter(s.map, [s.x, s.z]); }
 
   // ---------------------------------------------------------------- basics
   emit(t: string, o: any = {}) { if (t === 'bubble') o.text = o.text.replace(BARE, ''); this.events.push({t, ...o}); if (this.events.length > 400) this.events.shift(); }

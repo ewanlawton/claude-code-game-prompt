@@ -73,6 +73,10 @@ describe('shops and bank', () => {
   it('buys, sells, stores and returns', () => { const g = ready(); g.s.bag.fill(null); g.s.coins = 1000; const id = SHOPS.general.stock[0]; g.buy('general', id, 1); expect(g.count(id)).toBe(1); const c = g.s.coins; g.sell(id, 1); expect(g.s.coins).toBe(c + g.sellPrice(id)); g.add('ruddle_sword'); const d = g.s.coins; g.sell('ruddle_sword', 1, 'food'); expect(g.s.coins).toBe(d); expect(g.sellPrice('ruddle_sword', 'smith')).toBeGreaterThan(g.sellPrice('ruddle_sword')); g.sell('ruddle_sword', 1, 'smith'); expect(g.count('ruddle_sword')).toBe(0); expect(g.s.coins).toBeGreaterThan(d); g.add('mote', 20000); expect(g.count('mote')).toBe(9999); g.s.bag.fill(null); g.add('ruddle_ore', 3); g.depositAll(); expect(g.space()).toBe(g.s.bag.length); g.withdraw('ruddle_ore', 3); expect(g.count('ruddle_ore')).toBe(3); });
 });
 describe('saving', () => {
+  it('a save opened in the middle of a fight starts clean', () => {
+    const g = ready(12); g.s.ticks = 90000; const b = g.mobs.find(m => m.def.id === 'nibbler') || g.mobs[0]; g.me.fight = b.uid; g.me.cd = 99999; g.me.stun = 99999; g.me.last = {id: 'hettie', until: 99999}; const old = g.mobs[0].uid, s = fixSave(JSON.parse(JSON.stringify(ready(12).s))); g.restore(s);
+    expect(g.s).toBe(s); expect(g.me.fight).toBeNull(); expect(g.me.last).toBeNull(); expect(g.me.stun).toBe(0); expect(g.me.cd).toBeLessThan(50); expect(g.mobs[0].uid).toBeGreaterThan(old); expect(g.mobs.every(m => m.hp === m.def.hp)).toBe(true);
+  });
   it('exports and imports exactly', () => { const g = ready(); g.s.name = 'Zoë'; expect(importCode(exportCode(g.s))).toEqual(g.s); expect(() => importCode(exportCode(g.s).slice(0, -9))).toThrow(); expect(() => fixSave({})).toThrow(); });
   it('fills in anything an older save is missing', () => { const s: any = newSave(); delete s.kills; delete s.xp.binding; s.bag.length = 10; const f = fixSave(s); expect(f.kills).toEqual({}); expect(f.xp.binding).toBe(0); expect(f.bag.length).toBe(28); expect(SKILLS.every(k => f.xp[k] >= 0)).toBe(true); });
 });
