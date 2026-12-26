@@ -88,3 +88,14 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **Knacks instead of more items.** Something new was needed between levels and past 25, but new loot needs the owner's yes. Three ideas: a point tree to spend (menus, and easy to get wrong), skill capes and titles (nothing to feel), or **small lasting powers that simply arrive (chosen)**. They give things, never experience, so levelling speed does not move. They are switched off in the Cradle.
 - **Happenings are never needed.** Nothing in them is a quest, nothing is lost by walking past, and they wait while you talk, fight, craft or are indoors. One every seven to thirteen minutes. The robot player turns them off.
 - **Shops never shut on you.** At night the stallholders are in the inn and will still trade there. Night lasts under three minutes.
+
+## Choices made during the full audit
+- **Dying:** your things wait in a bundle where you fell. Nothing is ever lost for good.
+- **Charms are powers, not numbers.** Each is one sentence you can plan around (`POWER` in `items.ts`). They sleep in the Cradle, so the tutorial stays the same for everybody.
+- **No wind noise on land.** The wind has stopped, so the only air you hear is over the cloud sea and at the gate. Birds, fires, clocks and animals fill the quiet.
+- **Tunes are collected by going places**, and any you have can be pinned.
+- **Rooms:** `LAID` in `city.ts` places furniture by hand for every home and shop. Books hang on furniture, so never take away a piece that `BOOKS` names.
+- **Every look has a second look.** The first is dry and short, the next notices something.
+- **Stint's price is real:** sixty coins for a list of names, ninety to buy it back, and three people treat you differently either way. It is not a quest.
+- **Two High Town lawns** hold the Wind Garden and the First Dent. The museum says the first of the Fallen landed there. Oswin and others say it was a cow. Nobody will ever be told which.
+

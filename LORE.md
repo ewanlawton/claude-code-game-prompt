@@ -48,6 +48,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 - **Leaving:** the pedestal sends a worthy one straight into the town. In the old days they were walked to the south road at the Water Gate, which the Watch opened for them and shut again. It has been shut since the Still Night.
 - **Names:** nobody arrives with one. The Cradle keeps a list, which is why there are two Unas.
 - **Bodies:** they land soft, they heal fast, and nobody can quite say how old they are. Sorrel: "eighty, or possibly four hundred".
+- **The First Dent:** the House of Fallen Things says the first of them landed on its lawn. Somebody has scratched “or a cow” on the plate. Never settled.
 
 ## 4. The prophecy
 - Thirty pages, on very ordinary paper. Older than the tally. The council keeps it in the Cradle.

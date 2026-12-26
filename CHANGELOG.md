@@ -10,6 +10,13 @@ Made from the full audit.
 - **Animals:** thirty of them, with names. You can pat them.
 - **Evenings:** the stalls pack up and three inns fill with people.
 - **The Far Orchard** has pears to pick and somebody who pays for them.
+- **Every room is somebody's.** Homes, shops and offices are laid out by hand, and you can tell whose they are.
+- **New sights:** Ivo's mast, the brass ear, a quarry that looks dug, a mural on the rock, the Wind Garden and the First Dent.
+- **Crispin Stint** pays for a list of names. People remember if you sell him one.
+- **Sound:** every creature has a voice, floors have footsteps, fires crackle as you pass. Twenty tunes, with a page that collects them. There is no wind on land any more, because there is no wind.
+- **Charms** each do something of their own, such as stinging back or keeping a spell from costing motes.
+- **Look twice.** Everything has something new to notice the second and third time.
+- **Low graphics** keeps a soft shadow under people and animals.
 
 ## stage1-g
 Made from the owner's evolve brief and their written playtest of `stage1-f`.
