@@ -17,6 +17,7 @@ fall_museum Basil | A door knocker fell once. If you knock on it, it knocks back
 fall_case Basil | A glass case fell with nothing in it. There is a smudge on the inside. The smudge moves.
 fall_tart Marl | One of us ate plum tart and said “oh, it’s her birthday”. She never found out whose.
 fall_double Birdie | She met herself in the hedge. Herself said “not yet”.
+fall_spoons Basil’s theory | Ninety-one spoons, and all the handles point up. You only get a bend like that by stirring.
 = living Who stayed?
 living_fitch Fitch | A year ago Fitch fell over Posy’s basket and decided to save the world tomorrow.
 living_una Una Crust | Una landed in the straw like me, and all she knew was how much salt. There are no aunties. Do not tell Nettie. (Nettie knows.)
@@ -25,6 +26,7 @@ living_reed Reed | Three of us have papers. A few more change the subject. Reed 
 living_tansy Tansy | There is a table at the back of the Dry Dock where nobody asks you your number.
 living_tibbs Tibb Fallow | There are two Tibbs. Their mother was tired. This one says he came first.
 living_tibbs2 Clerk Tibb | The other Tibb says HE came first.
+living_osbert What is left of a letter | “There was a great bang in the yard, and...” The rest is batter. I do not think Osbert knows.
 = words What do they call us?
 words_drop Hollis | Drop. A useless one is a drip. A splash is one that landed on somebody. A good one is called a neighbour. There have been about three.
 words_jetsam Brannagh | Jetsam: what a ship throws over so that it stays afloat. “You want to be asking what ship.”
@@ -35,6 +37,9 @@ one_hobb Hobb | Cells go two, three, four. He put a curtain over the gap and hop
 one_altar Winna | A name was scratched off the altar stone BEFORE there was a chapel. Somebody has written “whoever”.
 one_flowers Fenwick | Nobody buys flowers for grave number one. The leftovers go there. They last three weeks, as if nobody has told them.
 one_badge Una, in the Cradle | She fished up badge 2,077 and put it back. Odda’s gran wrote beside that number: “Runs a hat shop now.”
+one_drawer Under a drawer | “You looked here last time.” I make my sevens that way too.
+one_roster Ilse’s roster | She numbers the cells from two to twelve. Where the first should be, the pencil has gone through the paper.
+one_pie The first Fenn’s diary | Four men from the council were there when Number One landed, with a blanket, before anybody could have told them.
 == The prophecy
 = page What does it mean?
 page_maud Maud | “...and one who falls shall save the world.” Is that all of it? “There is some admin at the end.”
@@ -48,11 +53,15 @@ page_nan Nan | When the fall goes out it takes what it is owed. When it comes in
 page_brannagh Brannagh | She chalks where the tide would be. It was two foot one last week. It is two foot four now. There is no water.
 page_wind Almira | The WIND is the one who falls. Any clerk could have told us. Nobody asked them.
 page_ottilie Ottilie | Nobody has asked who WROTE it. She saw one page. “Shall” is written twice. That is somebody copying in a hurry.
+page_lunch The Prophecy Explained | He asked the Cradle to show him page thirty. They gave him lunch. He does not remember lunch.
 = knock What is knocking?
 knock_dream Fitch | He dreams of a door with light underneath it, and somebody’s feet. The feet have his boots on.
 knock_corridor Sorrel | A long corridor. Lanterns, none of them flickering. We queued in twos. Somebody held her hand.
 knock_hymns Sorrel | She has not told Winna that the hymns are about HER corridor.
 knock_winna Winna | Thirty-one hymns, and all of them end “and then they shut the door”. Winna always stops before the last note.
+knock_32 Winna’s new hymn | “And somebody left the door...” She cannot finish the line. She wants to know who the somebody was.
+knock_pew Under a pew | Cut deep, long ago: “IT WAS NOT THE WIND WE SHUT OUT.”
+knock_story The Kind Door | A bedtime story. The first door said: “No. You are already inside.”
 = hood Who came forty years ago?
 hood_sword Bram | Hooded. Ordered my sword in one breath, as if they had said it before.
 hood_scared Bram | They kept looking up, through the ceiling. They paid it all. They said sorry. Bram was too frightened to ask what for.
@@ -61,6 +70,9 @@ hood_box Quill | They left a box at the bank for one night. The bank says it is 
 hood_counting Quill | Something inside the box was counting. Backwards.
 hood_hum Dorrit | The hill started to hum in the same week.
 hood_barnaby Barnaby | He pointed the wrong way, for a joke. It said “you always do that”, and went the right way.
+hood_guest The inn’s guest book | Name: “It does not matter.” Bed: “Not used.” They were glad that it was still the same clock.
+hood_number The box log | The box says one number each midnight, one less each time. They locked the paper up. It was not a large number.
+hood_clock The clockmaker’s book | The hooded one left a clock too. It goes backwards, very well. “To be collected when it gets to the end.”
 == The Still Night
 = still How long ago was it?
 still_lettie Lettie | A week! (One of her sheets has moss on it.)
@@ -75,6 +87,7 @@ still_odda Odda | Ten years. A hundred and forty marks on the door since.
 still_maggs Maggs | Ten years of trying to melt the same lump.
 still_ambrose Ambrose | Forty minutes. He may be reading the wrong clock.
 still_barnaby Barnaby | Before the pie. There has only ever been the one pie.
+still_pile Tobin’s letters | Hundreds of first reminders, all dated Monday. The ink at the bottom has gone brown.
 = night What happened?
 night_plug Pell | It went GLUG, and Pell’s bath went too.
 night_called Aldo | The river did not rush. It went like a dog that has heard its name. Somebody was humming, downhill.
@@ -89,6 +102,12 @@ night_lump Maggs | A lump of iron came through her roof. It will not melt. Now i
 night_knots Twyla | She woke with rope burns, and two knots she does not know. They have no ends.
 night_shell Hedley | The fountain coughed up a sea shell, sixty miles from the sea. Put it to your ear and you hear somebody else, listening.
 night_hole Kip | Down the river hole there is a chair, in the dark, facing where the water was.
+night_hat Complaints, volume 212 | The last complaint about the weather: “I am sorry about what I said. Please may we have it back.”
+night_drain A guide to drains | A leak is when water gets out. If a whole river goes, something has pulled the plug.
+night_password The Wall Watch’s list | One password has been burned out. “If they know this one, open the gate, and do not look at their faces.”
+night_draught Twyla’s drawings | Her two unknown knots are the same knot, from two sides. She put a finger in. There was a draught.
+night_drip Maggs’s list | She talked to the lump about her mum. There was a drip. It ran up the wall.
+night_postscript A letter “from the horse” | “Do not let anybody else come up to look. Not until it has finished getting ready.”
 = gerald Who is missing?
 gerald_brannagh Brannagh | Gerald Tarry went down the harbour steps that night to fetch the river back. Everybody says he is about somewhere. I am to say so too.
 gerald_tansy Tansy | She pours his cup, so it is not empty when Nan comes. She drinks it herself. She does not even like stout.
@@ -102,6 +121,12 @@ gerald_lights Granny Thimble | There is a candle in the empty station. It says g
 gerald_rain Cuthbert | Rain went to lunch. He said a friend had sent for him. Cuthbert has not touched his pen.
 gerald_passengers Orla | Eleven hooded passengers. In the morning the cabins were empty, and bolted on the inside.
 gerald_crate Dov | A crate for Warehouse Two, “not before the river returns”. There is no Warehouse Two. There is a warm wall.
+gerald_note Rain’s note | “A friend has sent for me. I am not sure it is somebody I know.” After all this time the ink is still wet.
+gerald_book Gerald’s own book | The river had started saying one word at night. It was not his name. He thought she was answering somebody.
+gerald_coins Orla’s log | The hooded passengers left a coin on each pillow. The coins have the wrong number of sides.
+gerald_candle Wax and Wane, orders | Somebody pays for a long candle each week for the empty Heath station. In feathers.
+gerald_label A label in Warehouse Three | The crate for Warehouse Two was sent BY Warehouse Two. “Sender will collect.”
+gerald_list Nan’s shopping list | One herring. No, two. On the back: “Remember to complain about his boots.”
 == The Cradle
 = cradle Is it a jail?
 cradle_jail Hobb | It is a welcome centre. The bars are for the ivy.
@@ -121,6 +146,12 @@ cradle_fog Tibb Fallow | The Cradle had a standing order for fog, over the yard,
 cradle_cook Marl | He came for a week, while the other cook had a cold. The other cook’s bowl comes back clean. He has never seen who brings it.
 cradle_rat Brock | He does not want to talk about Gregory.
 cradle_room Clerk Tibb | Every bank in the world is one room. A colleague went to look for the walls. He sends a card at midwinter.
+cradle_leaflet So You Have Fallen, a leaflet | “Is this a jail? Please see page four.” There is no page four.
+cradle_soup The other cook’s book | Some of us say a name in our sleep. It is mostly the same six names. The council was not to be told.
+cradle_vote Minutes of the council | They voted on telling us. For, one. Against, eight. Nobody would own up to being the one.
+cradle_them Wren, not sent | “Suppose it was never the newcomers they meant to keep safe. Suppose it was everybody else.”
+cradle_pillow Tansel’s list | The list in the pillow already has the name of the next one. They are not due until spring.
+cradle_eighth Over Una’s oven | The Cradle asked for her name back. She has written “NO” on it, in flour, and hung it up.
 = hollow What was in the hill?
 hollow_bricks Dorrit | It was bricked up from outside, by somebody careful. A brick fell out when she was nineteen. It was warm in there. She put it back.
 = tatter What was Old Tatter?
@@ -134,6 +165,7 @@ kites_ivo Ivo | Forty-one of them are in his loft, waiting. He tells them what t
 kites_edie Ivo | The ribbon I found belonged to Edie Pike. That is forty-one kites, and forty-one names.
 kites_stones Winna | Only the Fallen get stones. “They came down, so down they stay.” She has never thought it was kind.
 kites_reed Reed | He was a gravedigger’s boy in a town with no graves. He had a lot of time to read.
+kites_blank Ivo’s list | A forty-second ribbon came in the post. It is blank, and the right length for somebody his height.
 = ways How do they do things here?
 ways_elbow Sorrel | A Fallen elbow is lucky. She charges a coin. She has bought a wheelbarrow.
 ways_bread Nettie | Never cut a loaf. It lets the wind out. Break it, and give away the big half.
@@ -151,6 +183,8 @@ ways_sheep Hob Plod | The sheep count to eleven. Then they all look at the same 
 ways_tree Wilmot | One pear tree leans toward the Cradle, however he stakes it. It has pulled the stake out.
 ways_lid Ned | His smoke goes up dead straight, and then it stops, as if there were a lid.
 ways_pell Kip | Kip got taller. Pell did not. Kip rubbed out the mark.
+ways_noon Maudie’s field guide | The Noon Gust used to come and sit in her in-tray. She was not heavy.
+ways_blue Willa’s recipe | You hung wool on the line, on a day with a big wind in it, and it came in sky blue. Now it stays white.
 == Far away
 = lands What are the other lands like?
 lands_drown Juno | The Drownlands stand on legs. By every door is a chair, facing the water, that nobody sits in. “Not yet.”
@@ -164,9 +198,11 @@ lands_hush Dame Hilda | Hushmetal is from the Glasslands. Drop it, and you have 
 lands_atlas Ottilie | The atlas ends at the Drownlands. In the margin: “it does not”. It cost the man his job.
 lands_below Wick | He let down a mile of line off the cliff. It came back wet.
 lands_road Juno | The south road is shut. She came in by it. She closed the gate after her.
+lands_chair A letter for Bess | One of us landed in the Drownlands, and sat straight down in the empty chair. “Am I late?”
 = fifth Is there a fifth?
 lands_orrery Almira | The brass machine has an arm for each land. There are four lands. There are five arms. We are going to leave it there.
 lands_fifth Juno | “Did I say five? Sometimes I count the one I am standing on twice.”
+fifth_gap An honest history | The old stones stood in a ring, with a gap, as if one had got up and gone home. The gap is the size of a door.
 == Things I should not know
 = small Small secrets
 small_hollis Odda | Hollis leaves two coins too many, and tells her she cannot add up.
@@ -200,6 +236,12 @@ small_letter Osbert | He fried his mother’s letter before he had read it. “I
 small_willa Willa | One thimble of the old sky blue. It moved my hair.
 small_margaret Granny Thimble | Margaret the hen goes to the empty weather station each night. Somebody there brushes her.
 small_wilmot Wilmot | Forty-four straight trees in front. Round the back, a small circle, because she liked them in a circle.
+small_gloves Corvin’s notes | The star he sold was warm. She had grey gloves, and thanked him as if it were a kitten.
+small_hms Smithy wall | Somebody has listened to Bram for forty years, and written down all nine of his “Hm”s.
+small_sleeve Perrin, not sent | He wrote down that the cloth is Osric’s, and the finest he ever cut. He will never post it.
+small_sketch Hedley’s sketch book | He has drawn Mabel’s hedge more carefully than any of his swans. He put in every lump.
+small_eggs Granny Thimble’s egg book | Margaret has never laid an egg. When she was shown one, she laughed.
+small_lodger The Lodgers’ notice | Nobody has met the one in the top room. They have. It was a nice evening. They all cried a little.
 `;
 export interface Note { id: string; page: string; who: string; text: string }
 export interface Page { id: string; subject: string; title: string; notes: Note[] }

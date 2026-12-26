@@ -85,6 +85,7 @@ stall('stall_smoke','Smoked fish stall','stallsmoke','smoke',15,14,[['herring',1
 S('vane','The Great Vane','greatvane','Read','It points south. It has pointed south for ten years.',{w:3,d:3});
 S('exhibit','Glass case','exhibit','Read','Something that fell. Do not lean on the glass.');
 S('ledger','Open book','orderbook','Read','Somebody left it open at the good bit.');
+/** something to read, kept on a piece of furniture: see books.ts */ S('book','Something to read','nothing','Read','Somebody has left it where you could reach it.',{solid:false});
 S('stores','Pim’s stores','stores','Look','One of everything, and a form to go with it.',{w:3});
 S('altar','Altar','altar','Look','“For whoever is up there.” Someone has crossed out “whoever”.');
 S('mural','Old painting','mural','Look','Very old paint. Somebody has been back to touch up the eyes.');

@@ -11,7 +11,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {choices, greet, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {choices, greet, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -239,7 +239,9 @@ export class Game {
   private deplete(o: Obj) { const d = o.def; o.left = d.lasts!; o.glint = 0; if (o.alts) { this.moveSpot(o); this.say('The fish drift off to another spot.'); } else o.out = this.s.ticks + d.respawn!; this.emit('node', {id: o.id}); this.done(); }
   private moveSpot(o: Obj) { for (let i = 0; i < 20; i++) { const a = o.alts![Math.floor(this.rnd() * o.alts!.length)]; if (!this.world.objs.some(p => p !== o && p.def.kind === 'fish' && cheb(p.x, p.z, a[0], a[1]) < 3) && this.world.around(o, 0) && [[1,0],[-1,0],[0,1],[0,-1],[2,0],[0,2],[0,-2]].some(([p, q]) => this.world.free(a[0] + p, a[1] + q))) { o.x = a[0]; o.z = a[1]; return; } } }
   private catchGlint(o: Obj) { o.glint = 0; if (o.def.bait && !this.count(o.def.bait) || (!item(o.def.item!).stack && !this.space())) return; this.say('Perfect timing! You find a bit extra.', 'good'); this.swing(); this.yield_(o, 1); }
-  inspect(o: Obj) { const d = o.def; if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
+  /** you got to the end of something: what it told you goes in the journal */
+  read(id: string) { const b = BOOK[id]; if (!b) return; if (!this.s.heard['book:' + id]) this.s.heard['book:' + id] = Math.max(1, this.s.ticks); learn(this, b.lore); }
+  inspect(o: Obj) { const d = o.def; if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
   gateText() { const L = this.levels(), n = SKILLS.filter(k => !COMBAT.includes(k) && L[k] >= 25).length; return `Needs Fighting Level 25 (you: ${this.fighting()}) and three other skills at 25 (you: ${n}). It stays shut for now.`; }
 
   // ---------------------------------------------------------------- light fingers
@@ -287,6 +289,7 @@ export class Game {
   private useObj(o: Obj) {
     const m = this.me, d = o.def; if (o.to) return this.climb(o); if (d.gate) { this.done(); if (o.open) return; const q = this.tracking(); return this.say('The gate stays shut for now. ' + (q ? this.stepOf(q).log : ''), 'warn'); } for (const q of this.active()) { const st = this.stepOf(q); for (const g of st.goals) if ('ev' in g && (g.ev === 'use:' + d.id || g.ev === 'use:@' + o.id) && !this.goalMet(q, g)) return this.questUse(o, st, g); }
     this.done(); m.act = 'pick';
+    if (d.id === 'book') { this.emit('open', {panel: 'read', id: o.id.slice(5)}); return; }
     if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]);
     if (d.id === 'liar_p') return;
     if (d.id === 'mural') { this.s.flags.mural = true; return this.openLines(['note: Tiny painted people fall out of a painted sky. Below them, a long table is laid for one.', 'note: One of the falling people is not falling. That one is climbing back up.', 'note: Somebody has scratched a word underneath, over and over, in the same hand: SORRY.']); }
