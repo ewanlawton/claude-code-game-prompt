@@ -10,7 +10,7 @@ const out = readFileSync(F, 'utf8').split('\n').map(l => {
   seen.add(c[0]); const s = sums[cat] ||= {n: 0, g: {}}; s.n++; (s.g[group] ||= []).push([+c[2], +c[3]]); if (+c[3] < 9) low.push([c[0], c[1], +c[3]]); return `| ${c.join(' | ')} |`;
 });
 if (set.size) { console.log('No such lines:', [...set.keys()].join(', ')); process.exitCode = 1; }
-const av = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length, table = Object.entries(sums).map(([k, s]) => { const g = Object.values(s.g); return `| ${k} | ${s.n} | ${av(g.map(r => av(r.map(x => x[0])))).toFixed(1)} | ${av(g.map(r => av(r.map(x => x[1])))).toFixed(1)} |`; });
+const av = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length, table = Object.entries(sums).map(([k, s]) => { const g = Object.values(s.g); return `| ${k} | ${s.n} | ${av(g.map(r => r.filter(x => !isNaN(x[0]))).filter(r => r.length).map(r => av(r.map(x => x[0])))).toFixed(1)} | ${av(g.map(r => av(r.map(x => x[1])))).toFixed(1)} |`; });
 const a = out.findIndex(l => l.startsWith('| Category')); let b = a; while (out[b].startsWith('|')) b++; out.splice(a + 2, b - a - 2, ...table); const total = Object.values(sums).reduce((x, s) => x + s.n, 0);
 writeFileSync(F, out.join('\n').replace(/\*\*\d+ things\*\*/, `**${total} things**`));
 const need: string[] = [], add = (k: string, ids: string[]) => ids.forEach(i => { if (!seen.has(k + i)) need.push(k + i); });

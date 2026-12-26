@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1008 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1087 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -12,17 +12,17 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | Movement and controls | 19 | 6.9 | 6.9 |
 | The rhythm | 5 | 7.0 | 7.0 |
 | Skills and levels | 26 | 6.6 | 6.6 |
-| Combat | 41 | 7.2 | 7.2 |
+| Combat | 44 | 7.2 | 7.1 |
 | Quests | 13 | 6.5 | 6.5 |
-| Items, drops and shops | 167 | 6.6 | 6.6 |
+| Items, drops and shops | 174 | 6.6 | 6.6 |
 | Speech and characters | 97 | 5.1 | 5.1 |
 | Lore and secrets | 38 | 5.6 | 5.6 |
-| The world | 326 | 6.6 | 6.6 |
+| The world | 394 | 6.6 | 6.5 |
 | Graphics | 17 | 7.4 | 7.4 |
 | Characters and animation | 71 | 6.6 | 7.0 |
 | Interface | 30 | 7.0 | 7.0 |
 | Sound and music | 59 | 6.8 | 6.8 |
-| Reasons to keep playing | 83 | 7.0 | 7.0 |
+| Reasons to keep playing | 84 | 7.0 | 7.0 |
 | First ten minutes | 8 | 7.5 | 7.5 |
 | Technical | 8 | 6.9 | 6.9 |
 
@@ -193,6 +193,9 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | spell:home | Homeward | 7.5 | 7.5 | To the Lantern Stone. | Fine |
 | spell:mend | Mending Breeze | 7 | 7 | Heals 12. | Fine |
 | spell:fleet | Tailwind | 7 | 7 | Six quick blows. | See the wind on you |
+| spell:fetch | Come Here | - | 6 | New. “Whatever is lying about nearby blows into your bag.” | Not judged by fresh eyes yet |
+| spell:warm | Warm Hands | - | 6 | New. “Cooks one raw thing where you stand. It never burns.” | Not judged by fresh eyes yet |
+| spell:listen | Listening Wind | - | 6 | New. “Leans toward the nearest thing that nobody has told you about.” | Not judged by fresh eyes yet |
 
 ### Creatures (16)
 **Theirs:** Each has a look, a noise, a habit and one thing you hope it drops.
@@ -392,6 +395,13 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | item:hum_core | Tuned quartz | 6 | 6 | “Dorrit tuned it by shouting at it.” Same as plain hum quartz; A quest wants it | Its own picture |
 | item:cell_key | Humming key | 7 | 7 | “It pulls towards the guardhouse.” A quest wants it | Somebody in town has an opinion about it |
 | item:page_scrap | Scrap of a page | 6 | 6 | ““…and one shall fall who—” and then it is torn.” A whole scroll, not a scrap | Its own picture |
+| item:copper_bow | Copperleaf bow | - | 6 | New. “The string sings a little flat. It says that is the arrow’s fault.” | Not judged by fresh eyes yet |
+| item:thunder_bow | Thunder bow | - | 6 | New. “You hear it a moment after you see it.” | Not judged by fresh eyes yet |
+| item:sky_staff | Skyroot staff | - | 6 | New. “Let go, and it falls up. Hold on to it.” | Not judged by fresh eyes yet |
+| item:gloam_arrow | Gloam arrow | - | 6 | New. “Very quiet. It goes round armour rather than through it.” | Not judged by fresh eyes yet |
+| item:hook_arrow | Hook arrow | - | 6 | New. “Twine on one end, regret on the other. Whatever it hits comes on slower.” | Not judged by fresh eyes yet |
+| item:stillpear | Stillpear | - | 6 | New. “A pear that never fell. It is a little proud of it. Heals 3.” | Not judged by fresh eyes yet |
+| item:peartart | Pear tart | - | 6 | New. “Six slices, perfectly straight. Heals 11.” | Not judged by fresh eyes yet |
 
 ### Shops (20)
 **Theirs:** A shop has a person, a speciality and a reason to walk there. Stock runs out and prices move.
@@ -860,6 +870,59 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | decor:circle | circle | 7 | 7 | Reads at once at phone size (model sheet). | A second look rewards you |
 | decor:greatvane | greatvane | 7 | 7 | Lovely model. | A dry line when you look at it |
 | decor:exhibit | exhibit | 7 | 7 | Lovely model. | A dry line when you look at it |
+| decor:windsock | Windsock | - | 6 | New. “It points straight at the floor. The office has logged this every hour for ten years.” | Not judged by fresh eyes yet |
+| decor:readtable | Reading table | - | 6 | New. “Four books, all open at the same page. It is blank.” | Not judged by fresh eyes yet |
+| decor:raingauge | Rain gauge | - | 6 | New. “Nothing in it but a drowned beetle. You wonder what it drowned in.” | Not judged by fresh eyes yet |
+| decor:shipwheel | Ship’s wheel | - | 6 | New. “You give it a small turn to the left. A long way below, something creaks.” | Not judged by fresh eyes yet |
+| decor:figurehead | Figurehead | - | 6 | New. “She has the captain’s nose. The captain says it is the other way round.” | Not judged by fresh eyes yet |
+| decor:hammock | Hammock | - | 6 | New. “It is swinging, just a little. There is no wind.” | Not judged by fresh eyes yet |
+| decor:dentrow | Dented helmets | - | 6 | New. “Each has a label. “Goat.” “Goat.” “Low door.” “Goat, but he was asking for it.”” | Not judged by fresh eyes yet |
+| decor:scales | Scales | - | 6 | New. “A heap of coins on one side, one button on the other. The button is winning.” | Not judged by fresh eyes yet |
+| decor:clockwall | Clocks | - | 6 | New. “Eight clocks and eight opinions. They all tick together, though. It gets into your teeth.” | Not judged by fresh eyes yet |
+| decor:gears | Gears | - | 6 | New. “Left over from putting a clock back together. The clock goes better without them.” | Not judged by fresh eyes yet |
+| decor:umbrellas | Umbrella stand | - | 6 | New. “Five umbrellas, all waiting. One has moths. One is still in its paper.” | Not judged by fresh eyes yet |
+| decor:marbles | Marbles | - | 6 | New. “The big one is winning.” | Not judged by fresh eyes yet |
+| decor:scarf | Scarf | - | 6 | New. “It was going to be a scarf. She has not been able to find the end of it, and has stopped l” | Not judged by fresh eyes yet |
+| decor:rainjars | Jars of rain | - | 6 | New. “Eighteen jars, all from the same cousin. Tuesday. Tuesday (worse). Thursday, with frog. Th” | Not judged by fresh eyes yet |
+| decor:birdcage | Birdcage | - | 6 | New. “The door is wired open. There is fresh seed in the bowl, and one blue feather.” | Not judged by fresh eyes yet |
+| decor:tinytown | A very small Stillwind | - | 6 | New. “Every house is in it, and Number 5 as well. You bend down to look in its window. Somebody ” | Not judged by fresh eyes yet |
+| decor:cake | Cake | - | 6 | New. “Nine candles, never lit. The glass is dusted every week. The cake is not mentioned.” | Not judged by fresh eyes yet |
+| decor:bunk | Bunk | - | 6 | New. “The top one has been won in a card game. Several times.” | Not judged by fresh eyes yet |
+| decor:coatpegs | Coat pegs | - | 6 | New. “Five pegs and four coats. Nobody has hung anything on the middle one.” | Not judged by fresh eyes yet |
+| decor:dipping | Candle rack | - | 6 | New. “Eighteen candles, by smell: beeswax, honey, rose, rain, and one that somebody has labelled” | Not judged by fresh eyes yet |
+| decor:seedtrays | Seed trays | - | 6 | New. “Labelled YES, NO and WE SHALL SEE.” | Not judged by fresh eyes yet |
+| decor:potswan | Hedge in a pot | - | 6 | New. “It is a swan. It is so much a swan that you feel you ought to give it bread.” | Not judged by fresh eyes yet |
+| decor:bigcrate | Chained crate | - | 6 | New. “DO NOT OPEN. Under that: “I mean it, Dov.” There is a breathing hole.” | Not judged by fresh eyes yet |
+| decor:sheeted | Something under a sheet | - | 6 | New. “It is as tall as you are. One stone foot sticks out. It was the left one yesterday.” | Not judged by fresh eyes yet |
+| decor:kegs | Kegs | - | 6 | New. “Stout, ale, and one that says NOT YET.” | Not judged by fresh eyes yet |
+| decor:bigfish | A very big fish | - | 6 | New. “The plaque says who caught it. The name has been crossed out, and another put in, and that” | Not judged by fresh eyes yet |
+| decor:ingots | Bars | - | 6 | New. “Stacked while still warm. You can feel it on your shins.” | Not judged by fresh eyes yet |
+| decor:dyelines | Dyed cloth | - | 6 | New. “Still dripping. The puddle underneath is a colour you do not have a name for.” | Not judged by fresh eyes yet |
+| decor:netloom | Net | - | 6 | New. “There is a hole in it the size of a person. She is mending round it.” | Not judged by fresh eyes yet |
+| decor:boatbed | Boat bed | - | 6 | New. “He says he cannot sleep on land. He has never been off it.” | Not judged by fresh eyes yet |
+| decor:shells | Shells | - | 6 | New. “You hold one to your ear. It is not the sea. It is somebody humming.” | Not judged by fresh eyes yet |
+| decor:lobsterpot | Lobster pot | - | 6 | New. “The lobster is a pet. It is called Dinner, so that nobody gets attached.” | Not judged by fresh eyes yet |
+| decor:chalkline | Chalk line | - | 6 | New. “It goes across the floor, up the wall and over the ceiling. One sock lies across it, like ” | Not judged by fresh eyes yet |
+| decor:pigbasket | Pig | - | 6 | New. “Asleep. It has the best place by the fire, and a blanket with its name on. The name is Mot” | Not judged by fresh eyes yet |
+| decor:hens | Hens | - | 6 | New. “Five of them look at you, and then at each other, and one laughs.” | Not judged by fresh eyes yet |
+| decor:pocketcoat | Coat of pockets | - | 6 | New. “Eight pockets on the outside. There is a carrot in one and a letter in another. Something ” | Not judged by fresh eyes yet |
+| decor:kiterack | Kites | - | 6 | New. “Red, yellow, blue, purple. Every one of them has been mended in the same place.” | Not judged by fresh eyes yet |
+| decor:kiteframe | Unfinished kite | - | 6 | New. “It wants its last corner. The silk for it is on the table, cut out, and there is dust on i” | Not judged by fresh eyes yet |
+| decor:steamers | Steamers | - | 6 | New. “Six baskets. The lid lifts by itself, breathes out, and sits down again.” | Not judged by fresh eyes yet |
+| decor:skittles | Skittle alley | - | 6 | New. “The house was built round it. There is a small sad hole in the end wall.” | Not judged by fresh eyes yet |
+| decor:saddles | Saddles | - | 6 | New. “Three saddles and one horse. Plod is an optimist.” | Not judged by fresh eyes yet |
+| decor:hides | Hides | - | 6 | New. “Two, stretched to dry. The smell introduces itself.” | Not judged by fresh eyes yet |
+| decor:breadrack | Bread | - | 6 | New. “Still warm. You are being watched, somehow, by a loaf.” | Not judged by fresh eyes yet |
+| decor:fruitladder | Picking ladder | - | 6 | New. “Three legs, so that it can stand up to a pear tree without asking for help.” | Not judged by fresh eyes yet |
+| decor:fruitcrate | Crate of pears | - | 6 | New. “Every pear faces the same way. He has done that on purpose.” | Not judged by fresh eyes yet |
+| decor:fruitpress | Cider press | - | 6 | New. “Big wooden screw, stone tub. The last drops smell of autumn, and slightly of shouting.” | Not judged by fresh eyes yet |
+| decor:beehive | Beehive | - | 6 | New. “It hums, a bit flat. You put your ear to it, and it stops.” | Not judged by fresh eyes yet |
+| decor:maptable | Table of maps | - | 6 | New. “The land from above, with little brass weights on it. One of the weights is a boot.” | Not judged by fresh eyes yet |
+| decor:bridgemodel | Model bridge | - | 6 | New. “Nine stones. The one at the top is blue. He has left a very small hammer beside it.” | Not judged by fresh eyes yet |
+| decor:parcels | Parcels | - | 6 | New. “Five, tied up with red string. They are all addressed to next week.” | Not judged by fresh eyes yet |
+| decor:easel | Painting | - | 6 | New. “The view from the hill, half done. There is a small red figure in it. You look out of the ” | Not judged by fresh eyes yet |
+| decor:faces | Vegetables on cushions | - | 6 | New. “Four of them, with faces. They grew like that. The Baron does not care for you.” | Not judged by fresh eyes yet |
+| decor:bootrow | Boots | - | 6 | New. “Very big ones underneath, and on top the same boots, smaller.” | Not judged by fresh eyes yet |
 
 ### Things you can use (80)
 **Theirs:** Same.
@@ -946,6 +1009,21 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | obj:ladder_up | Ladder | 6.5 | 6.5 | “Daylight, at the top.” | A second line when you look again |
 | obj:range | Kitchen range | 6.5 | 6.5 | “Big enough to cook a cow, or to lose one.” | A second line when you look again |
 | obj:dummy | Straw dummy | 6.5 | 6.5 | “It has seen things. Mostly sticks.” | A second line when you look again |
+| obj:pear_tree | Pear tree | - | 6 | New. “Ripe since the wind stopped. Nothing here has ever dropped. You have to go and ask.” | Not judged by fresh eyes yet |
+| obj:oldpost | The empty post | - | 6 | New. “A field post with nobody on it. The ground round it has been kept weeded.” | Not judged by fresh eyes yet |
+| obj:book | Something to read | - | 6 | New. “Somebody has left it where you could reach it.” | Not judged by fresh eyes yet |
+| obj:odd_grate | Iron grating | - | 6 | New. “Iron bars, older than the paving round them. There is a scrape on the stone where somebody” | Not judged by fresh eyes yet |
+| obj:odd_warmbench | Bench | - | 6 | New. “You sit down. It is warm all along, except for the bit you are sitting on.” | Not judged by fresh eyes yet |
+| obj:odd_two | Brass plate | - | 6 | New. “This is the back wall of Warehouse Three. Over there is Warehouse One. There is a brass pl” | Not judged by fresh eyes yet |
+| obj:odd_lump | Lump under a blanket | - | 6 | New. “A lump of something, the size of a sleeping dog, under a tartan blanket. It is as warm as ” | Not judged by fresh eyes yet |
+| obj:odd_candle | Candle | - | 6 | New. “One long candle, new this week. There is no dust round it. Everything else here is dust.” | Not judged by fresh eyes yet |
+| obj:odd_pear | Leaning pear tree | - | 6 | New. “Every tree here stands up like a soldier, except this one. It leans toward the Cradle, wit” | Not judged by fresh eyes yet |
+| obj:odd_mabels | Hedge, clipped | - | 6 | New. “Somebody has clipped this. It has a sort of neck, and a sort of a lot of legs.” | Not judged by fresh eyes yet |
+| obj:odd_handgap | Gap in the woven wall | - | 6 | New. “There is a gap in the wall here, as wide as a hand. The wood round it is worn as smooth as” | Not judged by fresh eyes yet |
+| obj:odd_holechair | A chair | - | 6 | New. “A kitchen chair, down here, in the dark. It faces the place where all the water went.” | Not judged by fresh eyes yet |
+| obj:odd_smalldoor | Very small door | - | 6 | New. “Down by the step there is a door as high as your ankle. It has a knocker. It has a letterb” | Not judged by fresh eyes yet |
+| obj:odd_fitchshoe | A shoe | - | 6 | New. “One shoe, in the long grass. It is a left shoe, and it has a right shoe’s expression.” | Not judged by fresh eyes yet |
+| obj:odd_fieldman | Scarecrow | - | 6 | New. “An old scarecrow in a good coat. There is a hole in the front of him, the size of a fist. ” | Not judged by fresh eyes yet |
 
 ### The world going about its business
 **Theirs:** The world does not need you. Things happen on their own.
@@ -1267,6 +1345,7 @@ Everything in the playable test run, one line each: **1008 things**. The brief i
 | feat:book | Completely Normal Interest | 7 | 7 | Put 60 things in this book. | Fine |
 | feat:book2 | It Is Not Hoarding | 7 | 7 | Put 110 things in this book. | Fine |
 | feat:pal | Not Alone | 7 | 7 | Be followed home by something. | Fine |
+| feat:watch | Deputised | - | 6 | New. “Do 10 jobs for the Watch. Ask Warden Ilse or Sergeant Brisk.” | Not judged by fresh eyes yet |
 
 ### Followers (9)
 **Theirs:** Rare, useless, adored.

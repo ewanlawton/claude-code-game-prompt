@@ -6,7 +6,7 @@ import {BEARDS, BOOTS, BOTTOMS, CUTS, HAIRDOS, HAIRS, LEGS, SHOES, SLEEVES, TOPS
 import {Game} from './sim/game'; import {Bot} from './sim/bot'; import {rng} from './sim/rng'; import {exportCode, fixSave, importCode, newSave} from './sim/state'; import {jumpTo, finishStep} from './sim/debug';
 import {levelForXp, SKILLS, targetHours, xpForLevel} from './sim/xp'; import {ITEMS} from './data/items'; import {BADGES, BADGE_IDS} from './data/badges'; import {MARKS, MOBS, OBJ, RECIPES, SHOPS, TIER} from './data/things'; import {PEOPLE, SIGNS} from './data/people'; import {QUESTS} from './data/quests'; import {PATHS} from './data/paths'; import {cheb} from './sim/world'; import {hasArt} from './view/pictures';
 import {Accounts} from './account'; import {AHEAD, HOW} from './data/ahead';
-import {PERSON} from './data/people'; import {TALK, type Talk, type Reply} from './data/talk'; import {holds, learn} from './sim/talker'; import {OVERHEARD} from './data/speech/overheard'; import {LORE_ID} from './data/lore'; import {BOOKS} from './data/books'; import {SECRETS} from './data/secrets'; import {DECOR, LOOKED} from './data/looks'; import {buildMap} from './data/maps';
+import {PERSON} from './data/people'; import {TALK, type Talk, type Reply} from './data/talk'; import {holds, learn} from './sim/talker'; import {OVERHEARD} from './data/speech/overheard'; import {LORE_ID} from './data/lore'; import {BOOKS} from './data/books'; import {SECRETS} from './data/secrets'; import {DECOR, LOOKED} from './data/looks'; import {buildMap} from './data/maps'; import {seatOf} from './sim/supper'; import {GUESTS, TABLE_TALK} from './data/supper'; import {orchardWork} from './sim/watch';
 const run = (g: Game, gen: Generator<any>, max = 60000) => { let t = 0; while (!gen.next().done) { g.tick(); g.events.length = 0; if (++t > max) throw Error('too long'); } };
 const ready = (seed = 1) => { const g = new Game(undefined, rng(seed)); jumpTo(g, 'mill'); return g; };
 describe('XP', () => {
@@ -78,8 +78,8 @@ describe('saving', () => {
 });
 describe('quests', () => {
   it('can all be finished from a fresh save, closing and reopening the game every 400 beats', () => {
-    let g = new Game(undefined, rng(11)), b = new Bot(g), t = 0, loads = 0; const order = ['cradle', 'mill', 'stones', 'blade', 'clouds', 'soup', 'tatter', 'cell'];
-    for (const q of order) { let gen = q === 'cradle' ? (g.s.quests.cradle || g.startQuest('cradle'), b.quest(q)) : b.quest(q); for (;;) { if (gen.next().done) { if (q === 'cradle') for (let i = 0; i < 20 && g.s.map === 'cradle'; i++) g.tick(); break; } g.tick(); g.events.length = 0; if (++t > 70000) throw Error('too long in ' + q); if (t % 400 === 0 && !g.dlg && g.s.quests[q]) { g = new Game(fixSave(JSON.parse(JSON.stringify(g.s))), rng(t)); b = new Bot(g); gen = b.quest(q); loads++; } } }
+    let g = new Game(undefined, rng(11)), b = new Bot(g), t = 0, loads = 0, due = 400; const order = ['cradle', 'mill', 'stones', 'blade', 'clouds', 'soup', 'tatter', 'cell'];
+    for (const q of order) { let gen = q === 'cradle' ? (g.s.quests.cradle || g.startQuest('cradle'), b.quest(q)) : b.quest(q); for (;;) { if (gen.next().done) { if (q === 'cradle') for (let i = 0; i < 20 && g.s.map === 'cradle'; i++) g.tick(); break; } g.tick(); g.events.length = 0; if (++t > 70000) throw Error('too long in ' + q); if (t >= due && !g.dlg && g.s.quests[q]) { due = t + 400; g = new Game(fixSave(JSON.parse(JSON.stringify(g.s))), rng(t)); b = new Bot(g); gen = b.quest(q); loads++; } } }
     expect(order.every(q => g.s.quests[q].done)).toBe(true); expect(loads).toBeGreaterThan(5);
   }, 60000);
   it('every ladder leads somewhere and the way back is known', () => { for (const map of ['cradle', 'windreach'] as const) { const g = ready(8); g.s.quests = {}; g.enter(map); const l = g.world.objs.filter(o => o.to); expect(l.length).toBeGreaterThan(1); for (const o of l) { expect(g.world.free(...o.to!), o.id).toBe(true); expect(g.world.ladder(o.to!, [o.x, o.z]), o.id).toBeTruthy(); } } });
@@ -137,5 +137,17 @@ describe('small secrets that change once you know more', () => {
       const g = new Game(); g.s.made = true; g.enter(s.map); const o = g.world.byId.get('odd_' + s.id)!; expect(o, s.id).toBeTruthy(); const look = () => { g.inspect(o); const l = g.dlg!.lines.map(l => l.text).join(' '); g.skipDlg(); return l; };
       const first = look(), id = s.late!.when.split(':')[1]; expect(look()).not.toBe(s.late!.say[0]); expect(LORE_ID[id], id).toBeTruthy(); learn(g, [id]); const told = look(); expect(told).not.toBe(first); for (const l of s.late!.lore) expect(g.s.lore[l], l).toBeTruthy(); expect(look()).not.toBe(told);
     }
+  });
+});
+
+describe('the Still Supper and the orchard', () => {
+  it('brings the whole town to the table, sets the sun, and sends them home', () => {
+    const g = ready(4); g.s.bag.fill(null); g.startQuest('clouds'); g.skipDlg(); const t = g.world.objs.find(o => o.def.id === 'feast')!; g.s.time = 2400 * 3 + 1500; g.s.quests.clouds = {s: 4, c: {}, t: g.s.ticks, done: false} as any; g.enter('windreach', [t.x + 1, t.z + 1]); const sat = () => g.npcs.filter(n => { const s = seatOf(g, n.p.id); return s && n.x === s.x && n.z === s.z; }).length;
+    for (let i = 0; i < 60; i++) g.tick(); expect(g.supped).toBe(1); expect(sat()).toBeGreaterThanOrEqual(3); g.s.quests.clouds.s = 5; g.s.flags.feast = true; for (let i = 0; i < 90; i++) g.tick(); expect(g.supped).toBe(2); expect(sat()).toBeGreaterThanOrEqual(15); expect(g.hour()).toBeGreaterThan(18);
+    for (const q of GUESTS) expect(PERSON[q.id], q.id).toBeTruthy(); for (const [who, l] of TABLE_TALK) { expect(PERSON[who], who).toBeTruthy(); expect(l.length).toBeLessThan(60); }
+    g.s.quests.clouds.done = true; g.s.quests.clouds.t = g.s.ticks; for (let i = 0; i < 400; i++) g.tick(); expect(g.supped).toBe(0); expect(g.npcs.filter(n => Math.abs(n.x - t.x) < 7 && Math.abs(n.z - t.z) < 4).length).toBeLessThan(13);
+  });
+  it('has thirty-six trees less the one that moved, a small circle round the back, and Wilmot pays by the dozen', () => {
+    const g = ready(4), trees = g.world.objs.filter(o => o.def.id === 'pear_tree'); expect(trees.filter(o => o.x >= 200).length).toBe(35); expect(trees.filter(o => o.x < 200).length).toBe(7); g.s.bag.fill(null); g.give('stillpear', 13); const c = g.s.coins, w = orchardWork(g, PERSON.wilmot); w[0].go!(); expect(g.count('stillpear')).toBe(1); expect(g.s.coins).toBe(c + 60); expect(g.count('peartart')).toBe(2); expect(orchardWork(g, PERSON.wilmot)[0].label).toMatch(/want any/);
   });
 });

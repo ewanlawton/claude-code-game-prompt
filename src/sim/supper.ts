@@ -13,7 +13,7 @@ export function seatOf(g: Game, id: string): (Guest & {x: number; z: number; fac
 const far = (a: {x: number; z: number}, b: {x: number; z: number}) => Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z));
 /** the ones who live a long way off are already most of the way here: just out of sight, and hurrying */
 function fetch(g: Game, n: Npc) {
-  const s = seatOf(g, n.p.id)!; if (far(n, s) < 13) return; const near = g.world.path(s.x, s.z, (x, z) => Math.hypot(x - g.me.x, z - g.me.z) > 12 && !g.world.buildingAt(x, z) && !g.npcs.some(o => o !== n && o.x === x && o.z === z)); const p = near && near[near.length - 1]; if (p) { n.x = p[0]; n.z = p[1]; n.path = []; n.goal = -1; n.trail = []; n.hold = 0; }
+  const s = seatOf(g, n.p.id)!; n.goal = -1; n.path = []; if (far(n, s) < 13) return; const near = g.world.path(s.x, s.z, (x, z) => Math.hypot(x - g.me.x, z - g.me.z) > 12 && !g.world.buildingAt(x, z) && !g.npcs.some(o => o !== n && o.x === x && o.z === z)); const p = near && near[near.length - 1]; if (p) { n.x = p[0]; n.z = p[1]; n.path = []; n.goal = -1; n.trail = []; n.hold = 0; }
 }
 export function tickSupper(g: Game) {
   const k = supper(g); if (k !== g.supped) { const was = g.supped; g.supped = k; if (k) { for (const n of g.npcs) if (seatOf(g, n.p.id)) fetch(g, n); } else if (was) g.say('The supper breaks up. Somebody is singing, all the way home.', 'info'); }
