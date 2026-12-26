@@ -4,10 +4,10 @@ export const TEXT = `
 ~
 reed: Hands out of your pockets, Fitch.
 fitch: They’re cold!
-reed: They are in MY pockets.
+reed: They’re in MY pockets.
 ~
 hettie: THIEF! STOP! ...Has he got it?
-reed: You are waving at him, madam.
+reed: You’re waving at him, love.
 hettie: I’m waving in a FURY.
 ~
 corvin: Genuine star fragments! From the heavens!
@@ -59,13 +59,13 @@ garrick: Go on, then.
 aldo: ...Missed you by inches.
 ~
 muddle: I’ve lost the hut, Reed.
-reed: You are leaning on it.
+reed: You’re leaning on it.
 muddle: Oh, good.
 ~
 muddle: Anything to report?
 reed: One lamp. Lit. Patient.
 muddle: Patient?
-reed: It is a TECHNICAL term.
+reed: It’s a TECHNICAL term.
 ~
 lumen: O sister of the wick!
 winna: Morning, Lumen. You’ve got jam on your robe.
@@ -162,7 +162,7 @@ nock: Your hat’s. Moving.
 sable: Kiteweave. It dreams.
 nock: Lucky hat.
 ~
-col: (whispering) Morning.
+col: Shh. Morning.
 bess: MORNING COL!
 col: Shh! You’ve flattened a row!
 ~
@@ -192,7 +192,7 @@ almira: ...Leave it.
 ~
 magda: PIES!
 fenwick: Magda, petal, you’ve wilted my tulips.
-magda: SORRY! (whispering) SORRY!
+magda: SORRY! ...SORRY!
 ~
 fenwick: Did you hear about Perpetua?
 magda: NO! WHAT ABOUT PERPETUA?

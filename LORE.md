@@ -14,7 +14,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 | 6 | Where do the Fallen go afterwards? | 4,112 have come through. Eleven live in Stillwind. The rest walked south. Nobody writes. More cottages in the Cradle than people. | Ewan to decide |
 | 7 | What does the rest of the page say? | The scrap from the door. The council has the other half. Lumen has read twenty-nine pages of thirty. | Ewan to decide |
 | 8 | What is the extra arm for? | The brass orrery has five arms. There are four lands. Nobody likes to mention it. Four tunes in the hum, then a gap where a fifth should go. | Ewan to decide |
-| 9 | Who is missing? | Gerald. Rain (the clerk). The station keeper. A crate addressed to Warehouse Two. A chair, a peg or a mug kept for each of them. | Ewan to decide |
+| 9 | Who is missing? | Gerald. Rain (the clerk). The station keeper. A crate addressed to Warehouse Two. A chair, a peg or a mug kept for each of them. Tell the Heath candle about the bucket and *something* answers in Tilda's hand; tell the plate marked TWO about its crate and it knocks fourteen times. Neither says who. | Ewan to decide |
 | 10 | What was Old Tatter remembering? | Straw from the cells. He said goodnight to Pell. | It soaked up what the Fallen forgot. Whose goodnight it was: Ewan to decide |
 
 ## 2. Timeline (years back from now, late summer)
@@ -182,3 +182,8 @@ A week: Lettie. "Monday": Tobin, Posy, Hedley. Tuesday: Garrick, Almira's desk. 
 
 ## 11. Rules for writing
 Under 142 letters a box, one or two sentences. Spoken aloud. A strange exact detail beats a grand statement. No ancient evil, no "greetings, adventurer", no riddling strangers. Nobody explains what both people know. Everybody knows less than they think.
+
+## Things that knock, breathe or turn (keep them different)
+Not everything strange is warm and polite. **Friendly:** the hand in the Cradle wall, the warm bench, the very small door. **Rude:** Warehouse Two kicks, the leaning pear tree throws a pear, something bites the cushion under the hill. **Wrong:** the hollow breathed in and did not breathe out, the door handle in Muddle's helmet tries itself, the wet tool points at you, the box in the bank is counting down, it is bitter cold behind Dov's wall.
+## How people let a secret out (keep them different)
+Lie badly (Gunnel, Nettie, Tamar), boast (Decimal, Posy, Basil), are cross about it (Hettie, Hollis, Lettie, Mabel, Tansy), cannot whisper (Tamsin, Dorrit, Magda), change the story until it is true (Garrick), laugh (Hilda). Only a few go quiet: Odda, Bram's hands, Ilse, Lumen, Winna, Ottilie, Orla.

@@ -20,10 +20,11 @@ fall_tart Marl | One of us ate plum tart and said “oh, it’s her birthday”.
 fall_double Birdie | She met herself in the hedge. Herself said “not yet”.
 fall_spoons Basil’s theory | Ninety-one spoons, and all the handles point up. You only get a bend like that by stirring.
 fall_pear The Far Orchard | One pear tree leans toward the Cradle with its arms out. Nine stakes, pulled up and laid down neatly.
+fall_pear2 The Far Orchard | I tried to shake hands with it. It threw a pear at me.
 = living Who stayed?
 living_fitch Fitch | A year ago Fitch fell over Posy’s basket and decided to save the world tomorrow.
 living_una Una Crust | Una landed in the straw like me, and all she knew was how much salt. There are no aunties. Do not tell Nettie. (Nettie knows.)
-living_roof Tamsin | One of us went through the mill roof and mended it with a door. She walked south. She said she would send the rope back.
+living_roof Tamsin | One of us went through the mill roof and mended it with a door. The council’s cart came for her. She said she would send the rope back.
 living_reed Reed | Three of us have papers. A few more change the subject. Reed has not asked, because he is tired, not cruel.
 living_tansy Tansy | There is a table at the back of the Dry Dock where nobody asks you your number.
 living_tibbs Tibb Fallow | There are two Tibbs. Their mother was tired. This one says he came first.
@@ -112,7 +113,7 @@ night_draught Twyla’s drawings | Her two unknown knots are the same knot, from
 night_drip Maggs’s list | She talked to the lump about her mum. There was a drip. It ran up the wall.
 night_postscript A letter “from the horse” | “Do not let anybody else come up to look. Not until it has finished getting ready.”
 night_warm The foundry | The lump is as warm as a dog. The blanket always slips off on the same side.
-night_seat Under the hill | I sat in the chair that faces where the water went. The legs were wet. The cushion was warm.
+night_seat Under the hill | I sat in the chair that faces where the water went. The legs were wet. Something had bitten the cushion.
 = gerald Who is missing?
 gerald_brannagh Brannagh | Gerald Tarry went down the harbour steps that night to fetch the river back. Everybody says he is about somewhere. I am to say so too.
 gerald_tansy Tansy | She pours his cup, so it is not empty when Nan comes. She drinks it herself. She does not even like stout.
@@ -125,15 +126,17 @@ gerald_letter Muddle | Muddle carries half a letter: “Dear Tilda, about the bu
 gerald_lights Granny Thimble | There is a candle in the empty station. It says goodnight twice, the way Tilda did.
 gerald_rain Cuthbert | Rain went to lunch. He said a friend had sent for him. Cuthbert has not touched his pen.
 gerald_passengers Orla | Eleven hooded passengers. In the morning the cabins were empty, and bolted on the inside.
-gerald_crate Dov | A crate for Warehouse Two, “not before the river returns”. There is no Warehouse Two. There is a warm wall.
+gerald_crate Dov | A crate for Warehouse Two, “not before the river returns”. There is no Warehouse Two. There is a wall, and it is cold on that side.
 gerald_note Rain’s note | “A friend has sent for me. I am not sure it is somebody I know.” After all this time the ink is still wet.
 gerald_book Gerald’s own book | The river had started saying one word at night. It was not his name. He thought she was answering somebody.
 gerald_coins Orla’s log | The hooded passengers left a coin on each pillow. The coins have the wrong number of sides.
 gerald_candle Wax and Wane, orders | Somebody pays for a long candle each week for the empty Heath station. In feathers.
 gerald_label A label in Warehouse Three | The crate for Warehouse Two was sent BY Warehouse Two. “Sender will collect.”
 gerald_list Nan’s shopping list | One herring. No, two. On the back: “Remember to complain about his boots.”
-gerald_two The harbour | There is a brass plate that says TWO, on a wall, with no door. I knocked. Somebody knocked back.
+gerald_two The harbour | There is a brass plate that says TWO, on a wall, with no door. I knocked. Somebody knocked back. Somebody else kicked.
+gerald_fourteen The harbour | I told the wall about its crate. It knocked fourteen times. Give or take.
 gerald_pencil The Heath station | A new candle, a brushed feather, and a pencil on a string. Everything else is dust.
+gerald_bucket The Heath station | I told the candle that Wick was sorry about the bucket. “SO HE SHOULD BE.”
 == The Cradle
 = cradle Is it a jail?
 cradle_jail Hobb | It is a welcome centre. The bars are for the ivy.
@@ -161,7 +164,7 @@ cradle_pillow Tansel’s list | The list in the pillow already has the name of t
 cradle_eighth Over Una’s oven | The Cradle asked for her name back. She has written “NO” on it, in flour, and hung it up.
 cradle_hand The woven wall | I put my hand through the gap in the wall, and somebody shook it. They let go first.
 = hollow What was in the hill?
-hollow_bricks Dorrit | It was bricked up from outside, by somebody careful. A brick fell out when she was nineteen. It was warm in there. She put it back.
+hollow_bricks Dorrit | It was bricked up from outside, by somebody careful. A brick fell out when she was nineteen. Something in there breathed in. She put it back.
 = tatter What was Old Tatter?
 tatter_straw Jory | He was stuffed with straw from the cells. Every bed. Every night. What they would have cried into.
 tatter_jory Jory | He talked about doors, and lanterns, and somebody’s little one he had promised to be back for. Jory told him about turnips.
@@ -230,7 +233,7 @@ small_pie Magda and Hettie | Hettie fills the pies. Magda is a lid woman, and sh
 small_skate Morrow | He tells the skate about his day. She looks as if she thinks he did his best.
 small_nock Tamar Nock | The best shot in the city is afraid of ladders. She pays a boy to be her, on the wall.
 small_reed Reed | He writes poems on the charge sheets. “O lamp, O patient lamp.”
-small_muddle Muddle | She finds everything, and tells nobody. Her helmet has a warm door handle in it.
+small_muddle Muddle | She finds everything, and tells nobody. There is a door handle in her helmet. It turns.
 small_hinge Ada | The hinge is for a blue door she does not have yet. She is starting with the hinge.
 small_pockets Lettie | She knows everybody by their pockets. Ilse’s had wax earplugs in them, for years.
 small_barnaby Barnaby | He gets it wrong on purpose. When you are right, people say “mm”. When you are wrong, they sit down.
@@ -253,6 +256,7 @@ small_sketch Hedley’s sketch book | He has drawn Mabel’s hedge more carefull
 small_eggs Granny Thimble’s egg book | Margaret has never laid an egg. When she was shown one, she laughed.
 small_lodger The Lodgers’ notice | Nobody has met the one in the top room. They have. It was a nice evening. They all cried a little.
 small_ribbon Mabel’s other hedge | It has a ribbon on it: “I like it. H.” Somebody has tied and untied it until it is soft.
+small_feather Mabel’s other hedge | “Feathers, H. I saw them. You great pudding. M.”
 small_door By the inn step | A door as high as my ankle, with a letterbox. All of the post is for next door.
 small_shoe The long grass | I have found Fitch’s other shoe. It would rather face the other way.
 `;

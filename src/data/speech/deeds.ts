@@ -138,7 +138,7 @@ hi[done:stones] You sold star rock and did not come to US? That’s fine! 0.0 of
 >c What about the robber?
 - Lovely man. Thursdays. He says “hands up”, I put them up, we have a nice sit. There isn’t any money. I think he comes for the chair.
 @@brisk
-hi[cold] HALT! Oh. It’s you. Carry on. I was not saying it in a nice way.
+hi[cold] HALT! Oh. It’s you. Carry on. I didn’t say it NICELY!
 hi[done:tatter] You apprehended a SCARECROW! Did it come quietly? Did it have PAPERS? I have so many questions, and all of them are on a form!
 hi[done:cell] The gate has been told to stop being shut! By you! I had to salute it! I did not know which end!
 ? What if something really did come? [mood:2]
@@ -146,7 +146,7 @@ hi[done:cell] The gate has been told to stop being shut! By you! I had to salute
 >c What’s the second sentence?
 - (quiet) “Please.”
 >h What if it’s barley?
-- It is always barley. I have searched every sack since the spring. I know some of the farmers’ handwriting. I still open them.
+- It’s ALWAYS barley! I’ve searched every sack since the spring! I know the farmers by their KNOTS! Still open ’em!
 @@dobbs
 hi[cold] Oh. You said that thing, before. I thought about it all the way round. Twice.
 hi[done:mill] The vane moved! It did! I saw it, and I said “hello”, and then I came over all shy.
@@ -402,9 +402,9 @@ hi[cold] They’ve leaned away from you. The candles. All of them. I’d not tak
 hi[done:mill] That’s wind up there. New. I held out a bottle. It got in by itself, and it turned round twice, like a cat. I’ve two hundred and one.
 hi[done:soup] Somebody has remembered something. Every flame in here stood up straight. Then one of them bowed.
 @@reed
-hi[cold] I have opened a file. It has your name on it. It is a fresh file, with nice corners. Do not make me crease it.
-hi[done:clouds] There was singing after nine. I had to attend, in order to disapprove. I attended for three hours.
-hi[done:blade] A bladed article, forty years unclaimed, and now claimed. That closes my oldest docket. I framed it. I miss it.
+hi[cold] I’ve opened a file on you. It’s a nice fresh one. Don’t make me put anything in it.
+hi[done:clouds] There was singing after nine, down at the Edge. I had to go and disapprove of it. Took me three hours and a lot of herring.
+hi[done:blade] Forty years I’ve... well, the hut’s had that sword down as “lost property, pointy”. Crossed it off this morning. Felt a bit flat, after.
 @@muddle
 hi[cold] Sorry! Oh, it’s you. I’m not sorry, then. Sorry.
 hi[done:cell] They’ve opened the south road, and I’ve been asked to direct people down it. Me! I’ve drawn an arrow. I’m fairly sure about the arrow.

@@ -16,7 +16,7 @@ again I’ve told you that one from the horse’s mouth.
 - * He leans on the fork. He looks at the floor for a while.
 - That’s very good. I wish he’d been here for that.
 >c Really, though. Where?
-- (quiet) Uphill. The Still Night. I’d left the half-door off. He went out past me, no hurry, and he got to the top of the lane, and he looked back. #night_horse
+- Uphill. The Still Night. I’d left the half-door off. He went out past me, no hurry, and he got to the top of the lane, and he looked back. #night_horse
 - Every horse I ever knew runs AWAY from a thing. He was going to see what it was.
 >b Horses don’t give notice.
 - That’s what I told him.
@@ -45,7 +45,7 @@ again You’re kneading that one flat.
 - She went up. (I say she.) Two in the morning, whoof, door through the roof. I was only out the back, looking at the stars.
 - I went back in, and I thought: I ought to be crying. And I thought: oh, I’ve done this before. I’ve lost all of it before. It’s only bricks.
 >k That’s a strange thing to be good at.
-- (quiet) Isn’t it just?
+- Isn’t it just?
 >c What had you lost before?
 - (scared) Did I say before? I’m up at three, my love, I say all sorts. Mind that tray.
 ? Who taught you to bake?
@@ -87,7 +87,7 @@ again It only goes round so many times, and then you’ve got to reel it in.
 ? What are all the kites for?
 - Birthdays! Sundays! Impressing girls! That one’s a herring, it’s for a wedding. I don’t ask.
 >c And those, at the back?
-- (quiet) Those aren’t for sale. Don’t touch the ribbons, if you wouldn’t mind.
+- Those aren’t for sale. Don’t touch the ribbons, if you wouldn’t mind.
 ? Whose names are on the ribbons? [heard:ivo.what_are_all_the_kites_for] #kites_ivo
 - (sad) Forty-one people. When somebody dies here, we sew them in, and put the name on, and wait for a good wind, and let go. That’s it. That’s the whole of what we do.
 - And then there wasn’t a wind. So I said, bring them to me. It’s dry. I said, it’ll only be a week or so.
@@ -104,7 +104,7 @@ again It only goes round so many times, and then you’ve got to reel it in.
 - Wait. Here. It’s good red silk, it was a sail once. It’s been folded up in there wanting to go somewhere. You go somewhere.
 ? Another ribbon. The name has worn off. [has:kite_ribbon,flag:edie]
 ! take:kite_ribbon coins:60
-- (quiet) Then I’ll keep it by. Somebody’s going to need one, one day. No, let me pay you for it. It’s worth something. That’s the whole point of it.
+- Then I’ll keep it by. Somebody’s going to need one, one day. No, let me pay you for it. It’s worth something. That’s the whole point of it.
 ? Who taught you to make kites?
 - My mum did the frames, my dad did the tails, and I did the falling off roofs. They’re both upstairs. They’re on the same string. They’d have a fit if they weren’t.
 ? Is Granny Thimble a friend?
@@ -165,7 +165,7 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 - (cross) It’s a PEAR!
 ? What have you got against Jory?
 - That scarecrow! It used to stand there and wave! I told him, a scarecrow’s meant to put things OFF! It was WELCOMING them!
-- (quiet) He’s not been eating. I put a bit of soup on the wall. I shouted, so he’d know it wasn’t being nice.
+- (cross) He’s not been eating! So I put soup on the wall! And I SHOUTED, so he’d know it wasn’t me being NICE!
 ? Do people really walk on your grass?
 - One in spring. Came straight down. Feet first, right in the lawn, up to the KNEES. I’d a whole speech ready. I got as far as “get” and they said “sorry, where am I?”
 - (sad) I didn’t know what to say. I live here. I’ve always lived here. I said “Tuesday”.

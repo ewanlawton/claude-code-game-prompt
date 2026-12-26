@@ -58,14 +58,14 @@ again Told you. It hasn’t grown back.
 - (cross) Out. ...No, come back. Which end?
 ? Do you know about Hedley’s swan? #small_swan
 - (cross) What swan?
-- (quiet) I saw it. I went up there with a sandwich. Feathers. It had FEATHERS. Then I went again on the Friday and he’d cut it square.
+- I saw it. I went up there with a sandwich. Feathers. It had FEATHERS. Then I went again on the Friday and he’d cut it square.
 >c Why would he do that?
 - He says it “got away from him”. A man who can do feathers doesn’t let a thing get away from him. I’ve not worked out if I’m touched or furious.
 >k He did it for you.
 - Then he’s a fool. ...Prunes lovely, though.
 ? Something’s wrong between you and Odda. #page_mabel
 - She counts them. Every one. Four thousand. And I look at that doorframe and I think: it’s DONE, Odda.
-- (quiet) One of them already did it. 311. Saved a cat. We could all stop looking up and do the garden. I can’t tell her that. It’s her whole door.
+- (cross) Number 311 saved a CAT. That’s it. World saved. Nobody said how big. We could all stop looking up and do the garden. ...I can’t tell her that. It’s her whole door.
 >k She’d want to know.
 - She’d be kind about it. That’s worse.
 >b Just tell her.
@@ -99,7 +99,7 @@ again That is in the book. Page four. It is also on pages five to ninety.
 - * He writes something down. He underlines it. It appears to be you.
 ? Two of the stones hum? #ways_hum
 - The ninth and the thirty-first. At dusk. I put it in the report, and in the morning the page was blank. Same page, and no page torn out.
-- (quiet) So now I do not write it down. I hum back. It seems only polite.
+- So now I do not write it down. I hum back. It seems only polite.
 >c What does it hum?
 - Four tunes, one after another. Then a gap, the same length as a tune. I have caught myself leaving room for it.
 ? What day is it?
@@ -129,7 +129,7 @@ again I’m not hiding from it, love. I’ve just walked all the way round it, a
 - They’re older than the walls. This one’s my favourite. “Two by two in the light we came, and the light was good, and it knew our name...”
 - “...and then they shut the door.” They all end like that. All thirty-one of them. You get so you can feel it coming.
 >c You stopped before the last note.
-- (quiet) Did I? ...You’ve good ears. I always do. I keep hoping that if I leave it a moment, somebody will write a different one.
+- Did I? ...You’ve good ears. I always do. I keep hoping that if I leave it a moment, somebody will write a different one.
 >k It’s beautiful.
 - It is, isn’t it? It’s a dreadful thing to be so pretty.
 >b It’s a bit bleak.
@@ -212,7 +212,7 @@ again Heard it, answered it, sold it. NEXT!
 - He comes by every morning and they look at each other. Neither of them’s ever blinked.
 ? You know Fitch steals from you. #small_fitch
 - (cross) That thieving little scrap of a... keep your voice down.
-- (quiet) I leave the soft pears at the front corner. He’s proud, isn’t he? He won’t take a handout. But he’ll take a pear. So I turn my back and I count to ten.
+- (cross) Because he won’t take a HANDOUT, will he? He’s PROUD! He’ll only take a PEAR! So I put the soft ones at the front, and turn my back, and I count to ten. SLOWLY! He’s got little legs!
 >k You’re a good woman, Hettie.
 - (cross) I’ll have you up for slander!
 >c Does Reed know?
@@ -242,7 +242,7 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 >h I’ll take the sleeve.
 - (laugh) Eighty! It’s attached to a tax problem!
 >c What’s that blue one at the back?
-- (quiet) Drownlands blue. My last bolt. Been my last bolt for ten years.
+- Drownlands blue. My last bolt. Been my last bolt for ten years.
 ? Your last bolt, for ten years? [heard:osric.whats_the_best_cloth_you_have] #lands_blue
 - (scared) I sell a yard. I sell two yards. I cut a whole sail once. I put it back on the shelf and it’s the same size.
 - Nothing’s come up that road since the wind stopped. It ought to be gone. I don’t measure it any more. I say thank you to it, and I cut.
@@ -278,7 +278,7 @@ again Same as before, only it’s starting to smell.
 - Look at it from my side of the slab. Whatever sort of a morning you’ve had, somebody here’s had a worse one.
 ? Do you talk to them? #small_skate
 - Fish? No! That’d be... no.
-- (quiet) The skate. Just the skate. She’s got one of those faces. I tell her about my day, and she looks as if she thinks I did my best.
+- (happy) The skate. Just the skate. She’s got one of those faces. I tell her about my day, and she looks as if she thinks I did my best.
 >c What does she say?
 - (cross) She’s a SKATE. ...She doesn’t have to say anything. That’s what’s so good about it.
 >h Does she know what’s in the pie?
@@ -326,7 +326,7 @@ again Ooh. Twice. Now you’re only fishing.
 - You sit still and look at a tray, and people think you’re furniture. Lady Vale paid me with a button last week. She said it was the change that was wrong. I said yes.
 ? Is the hum in the stones all the same?
 - Four of them. Four notes. If you line them up there’s a... your ear goes to where the next one ought to be. And you wait. It’s really quite...
-- (quiet) Rude, I was going to say.
+- Rude, I was going to say.
 
 @nock likes=blunt hates=cheeky
 hi Breathe in. Hold it. ...What do you need?
@@ -347,10 +347,10 @@ again You’ve. Heard it.
 >h What if I miss?
 - Then it’s a very. Expensive stick. Go and fetch it.
 >c Why do you stop halfway?
-- (quiet) I hold my breath to shoot. Twenty years of it. Now I do it when I. Buy fish.
+- I hold my breath to shoot. Twenty years of it. Now I do it when I. Buy fish.
 ? Is there anything you’re afraid of? #small_nock
-- No.
-- (quiet) Up. Ladders. Balconies. The archery range is on the wall and I pay a boy. To stand up there and say he’s me.
+- No. Who’s been. Talking?
+- (cross) So I pay a boy. To stand up on the range. And say he’s me. That’s called. Delegation.
 >k That’s nothing to be ashamed of.
 - My mother was wall guard. My grandmother was wall guard. I’ve been on that wall. Once. On my hands and knees.
 >b Then don’t go up.
@@ -384,7 +384,7 @@ again You’ve had that one, and it’s gone out.
 - (cross) In THIS town?
 ? How many motes are left? #ways_motes
 - Plenty.
-- (quiet) Two hundred bottles. I had six thousand. A mote is a mouthful of real wind, and nobody’s made a new one since. The little ones I sell you are thinned.
+- Two hundred bottles. I had six thousand. A mote is a mouthful of real wind, and nobody’s made a new one since. The little ones I sell you are thinned.
 >k I’ll use less.
 - (happy) Nobody has ever said that to me. No, use them. Somebody ought to let them out. But thank you. The candles thank you.
 >c What happens when they’re gone?
@@ -402,39 +402,39 @@ again You’ve had that one, and it’s gone out.
 - She sells charms and doesn’t believe in them. I sell candles and wish I didn’t. We have a drink on Fridays and don’t talk shop.
 
 @reed likes=blunt hates=cheeky
-hi State your business. In triplicate. I am joking. In duplicate.
-hi Everything in order? It would be a first.
-hi[died] I have to ask. Was it foul play, or were you just playing foully? ...I have been saving that.
-hi[lvl:thieving:10] Somebody has been in Quill’s pocket. They were very neat. You would not know anything about neat.
-hi[night] All quiet. I do not trust quiet. Quiet is just noise that has seen me coming.
-bye Move along. Sensibly.
-bye Mind the law. It is everywhere. It is mostly me.
-again I have that in my notebook. You asked it, I answered it, you signed it.
-again Asking the same question twice is not a crime. I have checked.
+hi Right. What’s missing, who had it, and can it wait till I’ve sat down?
+hi You again. I’m not saying anything. I’m just saying “you again”.
+hi[died] Heard you died. I’ve had to put you down as “allegedly”.
+hi[lvl:thieving:10] Somebody’s been in Quill’s pocket. Lovely neat job. I’m not looking at you. I’m looking near you.
+hi[night] Fourteen years of nights. My feet have got their own opinions.
+bye Go on, then. Before I notice something.
+bye Mind how you go. That’s an order, technically.
+again You asked me that. Allegedly.
+again Same answer. My knees went up and down for that, you know.
 ? How is the crime rate?
-- One bun. Daily. On the bell. We are closing in.
+- One bun a day. On the bell. It’s always the one bun. I’m starting to take it personally.
 >b You know it’s Fitch.
-- Knowing is not evidence. Hettie wants him flogged. I have hidden behind that stall four times, and each time she sneezes, very loudly, just before he gets there.
+- Course I know it’s Fitch. I’ve hid behind that stall four times. And every time, just before he gets there, Hettie sneezes like a horse.
 >h It could be an inside bun.
-- (cross) That is exactly the sort of remark they will read out at your trial.
+- (cross) No. No, I’m not having jokes. I’ve got WET SOCKS.
 >k It must be a thankless job.
-- (quiet) I had a thank-you card once. It was meant for the other Constable Reed. There is no other Constable Reed.
+- I got a thank-you card once. Turned out it was for the butcher. I’ve still got it up.
 ? What are you writing? #small_reed
-- A charge sheet.
+- Charge sheet.
 - * He covers it with his arm. You can see the words “O lamp, O patient lamp”.
 >c Is that a poem?
-- It is a STATEMENT. From a lamp-post. A witness.
+- (cross) It’s a WITNESS STATEMENT. From a lamp-post. They’ve got rights.
 >k It’s good.
-- (quiet) ...You think so? The second verse is weak. It is hard to find a rhyme for “loitering”.
+- (scared) Is it? You’re not just... no, go on, which bit? The second verse is weak. You try finding a rhyme for “loitering”.
 >h “Reconnoitring.”
 - * He writes that down very fast.
 - You never saw me do that.
 ? What do you think of Constable Muddle?
-- She could not find a wall if she leaned on it. I share a hut with her. Every night she comes in with her helmet full and puts it under the bed, and I am not to ask.
+- Couldn’t find a wall if she leaned on it. I share a hut with her. She comes in every night with her helmet full of something, and shoves it under the bed, and says “don’t ask”. So I don’t. I’m off duty.
 ? Have you always been a constable?
-- I was a gravedigger’s boy. In a town that sends people up on kites. There was one customer. I had a lot of time to read. #kites_reed
+- Gravedigger’s boy, me. In a town that sends its dead up on KITES. Nobody told me. I got there with my own shovel and everything. #kites_reed
 ? How do the Fallen get on here?
-- You have three in town with papers, and a few with no papers who are very good at changing the subject. I have not asked. I am tired, not cruel. #living_reed
+- There’s three of you with papers. There’s a few more without, who go very quiet when I sit down next to them. I’ve not asked. I’m tired. I’m not cruel. #living_reed
 
 @muddle likes=kind hates=blunt
 hi Oh! Sorry. Is this your street? I was just using it.
@@ -449,7 +449,7 @@ again Did I not say? I’m sorry. I did say. I’m sorry I said it badly.
 again I wrote it on my hand last time. It says “no”. That might be about something else.
 ? What have you found lately? #small_muddle
 - A glove. A left one. A key to nothing. Half a letter that says “Dear Tilda, about the bucket”.
-- (quiet) And a door handle, down behind the vane. It’s warm. It’s always warm. I keep it in my helmet. It’s nice, on a cold morning.
+- And a door handle, down behind the vane. It turns. Only a bit, and only by itself, and then it lets go. I’ve got it in my helmet. I wear the helmet very carefully.
 >c Whose letter was it?
 - I don’t know any Tilda. Do you? I’ve been carrying it about, in case I hear somebody say it. #gerald_letter
 >h Did you find a Tuesday?
@@ -481,7 +481,7 @@ again No time to say it twice, I barely had time to say it once!
 ? What’s the hinge for? #small_hinge
 - The door. The new door. For the, um. For the door.
 >c What door?
-- (quiet) There isn’t one yet. It’s a blue one. It’s got nobody else’s boots behind it. I’m starting with the hinge because I can carry a hinge.
+- There isn’t one yet. It’s a blue one. It’s got nobody else’s boots behind it. I’m starting with the hinge because I can carry a hinge.
 >b You haven’t got a door.
 - I’ve got a HINGE! That’s a fifth of a door! Nobody else in my house has got a fifth of a door!
 >h You’re un-hinged.
@@ -522,7 +522,8 @@ again I’d answer. ...But I already did, so I’ve got that in hand.
 - (cross) In what? ...I know one thing. It’s which side of a river to be on.
 ? Where were you on the Still Night? #night_garrick
 - Tuesday. ...I was at the wheel. Night run. Six barrels and a goat. #still_garrick
-- (quiet) I closed my eyes. Just the one long blink. ...And when I opened them we were in a field, and it was so quiet. I’ve told people I saw it go. I didn’t. I slept through it.
+- I saw it go. ...Great roar. ...Well. A gurgle.
+- ...It might have been a gurgle. I had my eyes shut. Just the one long blink. ...And then we were in a field.
 >k You couldn’t have stopped it.
 - No. ...But I’d have been the only one who saw. That’s a thing to have missed.
 >h How was the goat?
@@ -555,14 +556,14 @@ again I’ve told you, and I’ve told the sheets, and none of you listen.
 - (scared) ...I put them out the same morning. That one’s got moss on. It’s a WEEK. I’m not discussing it.
 ? You must learn a lot from people’s pockets. #small_pockets
 - I turn out every one. Somebody’s got to. Hollis: lily petals. Dobbs: birdseed. Almira: a tiny umbrella. TINY.
-- (quiet) Perpetua Vale has one good dress. It comes to me Thursday nights and goes back Friday mornings. She thinks I think there are seven.
+- (cross) And I’m saying NOTHING about Perpetua Vale’s seven good dresses. Which are one dress. Which comes Thursday nights and goes back Friday mornings. Not a WORD.
 >c What’s in Ilse’s?
 - Earplugs. Wax ones. For years. None since you did whatever you did. I noticed. I didn’t say.
 >k You keep a lot of secrets.
 - Who’d I tell? The pegs?
 >b You shouldn’t look.
 - You try washing a love letter! It gets on EVERYTHING!
-? Whose smalls are those on the line?
+? Whose drawers are those on the line?
 - Garrick’s. He won’t claim them. Every day he walks past, and looks at the sky, and whistles. INDOORS he’d be arrested.
 ? Do you know Maudie at the Weather House?
 - Lovely woman. Every noon for fifty years, one little gust, straight down the drying green. I never knew it was HER. I found out when it stopped. I took her a pillowcase.
@@ -586,7 +587,7 @@ again I gave you the wrong answer last time. I’ll give you the other wrong one
 >b That makes no sense.
 - (sad) Neither did it then. But there were more of us there who’d say so.
 >c What’s your earliest memory?
-- (quiet) Falling off that oak. Or somebody small falling PAST it. In the dark. With a light on. I’ve never been sure which of us said “ow”.
+- Falling off that oak. Or somebody small falling PAST it. In the dark. With a light on. I’ve never been sure which of us said “ow”.
 ? Do you get it wrong on purpose? [mood:2] #small_barnaby
 - * He looks left. He looks right. For a moment his face is very clear, and rather younger.
 - (sly) Course I do. When you get it right, folk say “mm”. When you get it wrong, they sit down next to you and explain.
@@ -600,7 +601,7 @@ again I gave you the wrong answer last time. I’ll give you the other wrong one
 - (cross) There’s only ever been the one pie!
 ? What do you remember about the hooded visitor? #hood_barnaby
 - I was a lad of thirty. It asked me the way to the smith. I pointed the wrong way, for a joke.
-- (quiet) It said, “You always do that.” And went the right way.
+- It said, “You always do that.” And went the right way.
 ? Is Hollis your friend?
 - Never met him! Every day, on that bench. He’s wonderful company. He’s wrong about everything, and he tells me I am.
 
@@ -678,7 +679,7 @@ again Repeat the question, by all means. That is how one gets an average.
 ? What have you worked out so far? #fall_ferrow
 - One: you fall from very high. Two: you arrive as if from a stool. Three: something takes the rest of it, and I want to know where it PUTS it.
 >c Where do you think it goes?
-- (quiet) The mill stopped. The river stopped. The sea past the edge has gone flat. I think it is being saved up.
+- The mill stopped. The river stopped. The sea past the edge has gone flat. I think it is being saved up.
 >b Maybe we’re just tough.
 - I have dropped a tough thing. I dropped a cobbler’s anvil. It was not tough afterwards.
 >h Maybe we bounce.

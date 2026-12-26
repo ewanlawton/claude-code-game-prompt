@@ -18,7 +18,7 @@ again Same again, is it? That’s a harbour for you.
 >k That’s faithful of you.
 - It’s only the job. My mother chalked it, and hers. You’ll not have it said that a Brannagh lost the sea.
 >b You’re marking nothing.
-- (quiet) Aye. Two foot four of nothing, this morning. It was two foot one last week. You explain that. I daren’t.
+- (laugh) Two foot four of NOTHING, this morning! It was two foot one last week! It’s coming IN, whatever it is! You explain that! I daren’t!
 ? What do you think the prophecy means? #page_harbour
 - “One who falls shall save the world.” In old harbour, “the fall” is when the tide goes out. It’s not about folk. It’s about HER. She went out. She’ll come in.
 >b And the ones who fall from the sky?
@@ -27,7 +27,7 @@ again Same again, is it? That’s a harbour for you.
 - (laugh) I told Lumen. He asked if he could hold my elbow.
 ? Who’s Gerald? #gerald_brannagh
 - Gerald Tarry. Netman. Nan’s husband. He went down the steps that night when he heard her going out. Said “she’s only turned her back, I’ll fetch her”.
-- (quiet) Everybody on this dock’ll tell you he’s about somewhere. You’ll tell her the same. That’s not a request.
+- Everybody on this dock’ll tell you he’s about somewhere. You’ll tell her the same. That’s not a request.
 >k I will.
 - (sad) Good. ...I shout at him still. “Not you, Gerald.” She likes to hear it across the water. Across the. You know.
 >b But he’s dead.
@@ -54,7 +54,7 @@ again Round and round! That’s how you get a noose!
 >h Are they violent?
 - (laugh) One of them is! Took me and Dov and a donkey, and the donkey’s still in a mood.
 >c Who tied them?
-- (quiet) I did. In my sleep. I woke up on the Still Night with rope burns, and there they were. I don’t KNOW those knots. They’re gorgeous. They haven’t got an end. #night_knots
+- (laugh) I did. In my sleep. I woke up on the Still Night with rope burns, and there they were. I don’t KNOW those knots. They’re gorgeous. They haven’t got an end. #night_knots
 >b Cut them.
 - * She puts herself between you and the back room, which is right across the shop.
 ? Did you make a ladder for the Heath station? #gerald_ladder
@@ -110,7 +110,7 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 ? What’s the lump in the corner? #night_lump
 - That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I’ve had him in the big furnace since Tuesday week. He wasn’t even warm.
 >c And now?
-- (quiet) Now he’s out of the furnace, and he’s warm. He’s always warm. I don’t like it. I put a blanket on him. I don’t know why I put a blanket on him.
+- (scared) NOW he’s out of the furnace, and he’s WARM! He’s ALWAYS warm! I put a blanket on him! I don’t KNOW why I put a blanket on him!
 >h Maybe he’s an egg.
 - (scared) Don’t. DON’T. I’ve got to sleep upstairs from that!
 >b It’s just iron.
@@ -177,13 +177,13 @@ again No. Still no.
 >c But he isn’t here.
 - No.
 >k You pour it every night.
-- (quiet) It’d look odd, empty. When she comes to walk him home. So it’s poured, and then it’s drunk, and I wash it. That’s all. That’s just bar work. #gerald_tansy
+- (cross) Cups get poured. Cups get washed. Nan comes in at eleven to walk him home, and there’s been a drink out of it. That’s bar work. #gerald_tansy
 >b You drink it yourself.
 - * She looks at you for as long as it takes to dry one glass.
 - I don’t even like stout.
 ? What’s the trouble with Orla?
 - Talks. Never stops. Fills a room up with it.
-- (quiet) She stops, though. Round about four in the morning. I’ve walked past. She sits on that deck and counts to eleven. So I sent a pie. She thinks it was Magda.
+- Stops about four in the morning, mind. Sits out on that deck, counting to eleven. ...Somebody sent her a pie. She thinks it was Magda. Leave it at that.
 ? Do you think the river’s coming back?
 - I think people need somewhere to sit while they think so.
 ? What’s your rule here?
@@ -220,7 +220,12 @@ again That’s a question with a handle on both sides. Somebody else has got the
 ? Who is it addressed to? [heard:dov.whats_in_the_box] #gerald_crate
 - “Warehouse Two, Southbank. Keep upright. Not before the river returns.” There’s a One. There’s a Three. I’ve lived here all my life. There’s never been a Two.
 >c Is there a gap between One and Three?
-- (quiet) There’s a wall. It’s a good wall. It’s warm on that side. I put the box down there, most nights. It seems to settle.
+- There’s a wall. It’s a good wall. It’s bitter cold on that side, even in the sun. I put the box down there, most nights, and it stops pulling.
+? I told the wall about the box. [know:gerald_fourteen]
+- What did it say?
++ It knocked. Fourteen times. Give or take.
+- * He looks at the crate. He takes his cap off to it.
+- (happy) Fourteen stone. That’s what it WEIGHS. ...They know it’s here. That’s nice, isn’t it? Being expected.
 ? What do you hear about the rats?
 - They’ve got a system. I respect it. They steal a crate, they sign for it. I’ve got the chits. The foreman does a lovely signature. It’s an R.
 ? What do you make of Minnow?
@@ -258,7 +263,7 @@ again Round we go. That’s how you make a net.
 - * She does a whole row before she answers.
 - He’ll have lost it. He loses everything. Pass me that twine.
 ? Is it hard, waiting? [mood:2] #gerald_nan
-- (quiet) Tansy pours his cup. Brannagh shouts his name. Morrow wraps his fish. They think I don’t know, love.
+- Tansy pours his cup. Brannagh shouts his name. Morrow wraps his fish. They think I don’t know, love.
 - They’ve gone to such a lot of trouble. How could I tell them? It’d break their hearts.
 >k I won’t say a word.
 - (happy) There’s a good soul. Now, hold this end.
@@ -292,7 +297,7 @@ again I’ve double-fried that answer!
 >k You could write and ask her.
 - (sad) I did. It came back. “Not known here.” It was just the once I didn’t read a thing first. I think it’ll have been about my feet. She was always on about my feet.
 >c What do you think it was?
-- (quiet) I’ve got a different one every night. It’s never been the feet.
+- I’ve got a different one every night. It’s never been the feet.
 ? Do you get a turn at the range?
 - They queue up! With their FISH! “Just be a minute, Osbert!” I’ve got it down for four in the morning. I stand here in the dark and I do ONE chip. Properly.
 ? What do you make of Ned?
@@ -323,13 +328,13 @@ again Pirates only tell once. Then it’s a secret again.
 >c Is it a whistle?
 - (scared) Finders keepers! It was right down at the bottom of the harbour steps, where the water stopped! It was just sat there on the stone! All dry! #gerald_whistle
 >h Give us a tune, then.
-- (quiet) I did it once. Two notes. And Nan came out of her house. She came RUNNING. She had potato on her hands.
+- (scared) I did it once. Two notes. And Nan came out of her house. She came RUNNING. She had potato on her hands.
 - She looked at me and she said “that’s a nice whistle, love”. And went back in. I don’t blow it now.
 >b You should give it to Nan.
 - I KNOW. I go up to her door with it every Sunday. I can’t do the bit where I say it.
 ? What’ll you do when you find the sea?
 - Be on it.
-- (quiet) Mum says it was right there when I was little. She says I paddled in it. I don’t remember it at all. How d’you lose something THAT big?
+- Mum says it was right there when I was little. She says I paddled in it. I don’t remember it at all. How d’you lose something THAT big?
 ? Who’s the scariest pirate?
 - Brannagh. She’s not even a pirate. She once told a boat to sit down, and it did.
 ? D’you know anything about the rats?

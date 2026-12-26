@@ -20,7 +20,7 @@ again I did say. You were still a bit upside down.
 >c Then why start at two?
 - ...It’s luckier. Everyone knows that. Did I say I like your hair?
 >b There’s a door missing.
-- (quiet) I came on shift, and there was a hole where a door had been, and a cold sort of a feeling. I put a curtain up. I’ve not mentioned it. You’re the first that’s looked.
+- (scared) I came on shift, and there was a hole where a door had been, and a cold sort of a feeling. I put a curtain up. It’s got ducks on. I’ve not mentioned it. You’re the first that’s looked.
 ? Does everybody land here? #fall_miss
 - (happy) Near enough! You’d never believe the aim! Fourteen a year, and most of them bang in the straw!
 - Now and then one goes wide. Roofs. Cabbages. There was a henhouse. So the council sends the closed cart, and brings them back here to start off PROPERLY.
@@ -50,7 +50,7 @@ again Lovely question. Lovely the first time, too.
 ? Why are you looking at my hands?
 - (scared) Was I? They’re very... there are two of them. Good. We like there to be two.
 >k You seem worried.
-- (quiet) I have met more than four hundred of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
+- I have met more than four hundred of you. I have been charming to every one. Do you know how tiring it is, being charming to someone, in case?
 >b What are you afraid of?
 - The same thing as you, dear. Being wrong about you. #cradle_maud
 ? What happens if I am not worthy?
@@ -70,7 +70,7 @@ again I’ve got that down. In beige.
 >h What size am I?
 - (laugh) You’re a medium with ideas!
 >k That must be a big job.
-- (quiet) I give them their name, and they say “thanks”, and they try it out. Out loud. A couple of times. I always listen for that bit.
+- I give them their name, and they say “thanks”, and they try it out. Out loud. A couple of times. I always listen for that bit.
 ? Have you got anything that isn’t beige?
 - I had a red scarf. A lad asked for it. Quiet lad. It was a cold night. He never signed it back in.
 ? What do people have in their pockets when they land? #fall_pockets
@@ -125,7 +125,7 @@ again Same recipe, my friend.
 ? How long have you been a cook here?
 - I came for the week. One week. The other cook had a cold.
 >c How long ago was that?
-- (quiet) He’s still got it. I’ve stopped asking. I send him soup. The bowl comes back clean, and washed, and I’ve never once seen who brings it. #cradle_cook
+- He’s still got it. I’ve stopped asking. I send him soup. The bowl comes back clean, and washed, and I’ve never once seen who brings it. #cradle_cook
 >h Must be some cold.
 - (laugh) I’ve been very strict with him about blankets!
 ? What do people remember when they eat?
@@ -135,48 +135,48 @@ again Same recipe, my friend.
 - For a crowd. I lay sixty places in there. There’s never sixty. I like the look of it.
 
 @brock likes=blunt hates=kind
-hi Stand up. You were slouching. I could hear it from here.
-hi You are still alive. Do that again tomorrow.
-bye Shield up. Chin down. Mouth shut.
-bye Go. Do not look back. It is bad for the neck.
-again I said it once. That is one more time than the rat will.
-again Repeat it back to me. Good. Now go.
+hi Up. Shoulders. Chin. And BREATHE.
+hi Still alive. Good. Do it again tomorrow.
+bye Shield up, and one, and two, and off.
+bye Go. Don’t look back. It’s bad for the neck.
+again I said it once. That’s one more time than the rat will.
+again Say it back to me. ...Good. Now go.
 ? Why are all the rats called “no”?
-- So that nobody gets fond of them.
+- So nobody gets fond of ’em.
 >c Did you ever name one? #cradle_rat
 - No.
-- (quiet) Gregory. He used to wait by the gate. He could stand on two legs. I do not want to talk about Gregory.
+- (sad) Gregory. He’d wait by the gate for me. He could do it on two legs, you know. A whole waltz. ...I don’t want to talk about Gregory.
 >h Hello, No.
 - * Every rat in the room looks up.
 >k You’re softer than you look.
-- (cross) I am EXACTLY as soft as I look. That is a leather shirt.
+- (cross) I’m EXACTLY as soft as I look. This is a leather shirt.
 ? How do I not die?
-- Move. Eat. Do not stand on the red. That is all fighting is. The rest is shouting.
+- Step, hit, step. Step, hit, step. Get off the red. It’s all in the feet. It’s ALWAYS in the feet.
 ? Were you a soldier?
-- I was a dancer.
+- Dancer.
 >b You’re joking.
 - * He moves his left foot four inches. It is the most graceful thing you have seen since you landed.
 - Nobody laughs at a man called Trainer.
 
 @tibb likes=blunt hates=cheeky
-hi Your number. ...Thank you. I knew it. I like to hear people say it correctly.
-hi Nothing of yours has moved. I would know.
-bye Good day. Sign the... no. You signed.
-bye Do not lose your key. There is no key. Do not lose it.
-again I have that question on file. I shall fetch you the answer. It is the one you had before.
-again Duplicate.
+hi Next! ...Oh, it is just you. You are still next. NEXT!
+hi Stamped. Stamped. Not stamped. Sorry, I do it out loud.
+bye Stamped!
+bye Keep hold of your key. There is no key. Keep hold of it.
+again Duplicate! Hand out. Stamped!
+again Duplicate!
 ? How can every bank have my things?
-- It is one room.
->c There are banks everywhere.
-- There are DOORS everywhere. It is one room. I should not go looking for the walls. A colleague did. He sends us a card at midwinter. #cradle_room
+- One room! Lots of doors! I would not go looking for the walls. A chap here did. He sends us a card at midwinter. #cradle_room
+>c Where from?
+- (happy) The room!
 >h Can I sleep in it?
-- That is on page one of what not to ask, in red.
+- Page one of what not to ask! In RED! I did the red myself!
 ? Have you got a brother? #living_tibbs2
-- I have a younger brother, who believes that he is the elder. He works in Fog. He would say he “sort of” works in Fog. We are not close. He is never close. He is always sort of over there.
+- Younger! He says older. He works in Fog. Ask him anything and he says “sort of”. We shared a bedroom for sixteen years, and I never once knew whether he was in it.
 ? Do you ever open the boxes?
-- Never. One box here came to us already addressed. “For whoever asks.” In seven years nobody has asked. I have been very careful to mention it to no one.
+- NEVER! ...There is one that says “For whoever asks”. Seven years. Nobody has asked. I have been terribly careful not to tell anyone.
 >c May I...
-- No. You would have had to ask before I told you.
+- No! You had to ask BEFORE I told you! Oh, I have been looking forward to that!
 
 @wren likes=kind hates=blunt
 hi Oh! Hello. I was only folding. I fold when I... I was only folding.
@@ -189,7 +189,7 @@ again Same, I’m afraid. I’m always the same.
 - (sad) They said, “The old walls have gone thin. Something to keep them safe.” I was twenty-six. I asked the trees so nicely. It took ten days, and I sang to them.
 - And I stood back, and I thought, it’s the best thing I’ll ever do. And then I saw that there wasn’t a door. I’d asked about the door. They’d said “later”.
 >k You didn’t know.
-- (quiet) I knew by the Thursday.
+- I knew by the Thursday.
 >b You built a cage.
 - * She nods. She has had it said to her before, by herself.
 - Yes.
@@ -228,7 +228,7 @@ again Asked that. Still boot.
 again No idea. Same as before.
 ? How’s the fishing?
 - Everything I pull up is something somebody dropped. Boot. Buckle. A badge with a number on it. 2,077.
-- (quiet) I put that one back. It felt like somebody’d want to come and get it. #one_badge
+- I put that one back. It felt like somebody’d want to come and get it. #one_badge
 ? Do you like your name?
 - They gave it me off a list. It’s got a crease in it, like it’s been somebody else’s. I don’t mind. It’s been worn in.
 >k It suits you.
@@ -264,7 +264,7 @@ again Mm. Same. Budge up.
 >h You’re somebody. You’re a cushion.
 - (laugh) A good one, though!
 >c Doesn’t it bother you?
-- (quiet) There’s thirty cottages. There’s eleven of us. They’re all made up, with the bed turned down. I sleep in a different one every week. There’s always a hair on the pillow. #cradle_beds
+- (scared) There’s thirty cottages. There’s eleven of us. They’re all made up, with the bed turned down. I sleep in a different one every week. There’s always a hair on the pillow. #cradle_beds
 ? What do you think is out there?
 - Mossop’s watched four hundred go through. He waves. Then he sits down, and he counts something on his fingers. I’ve asked him what. He says “postage”.
 

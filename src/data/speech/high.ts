@@ -14,7 +14,7 @@ again We have issued a statement. It was “still”.
 ? What do you do, now there is no weather?
 - We record its absence. Hourly. I have three clerks where I had two hundred, and between us we have written “still” eighty-seven thousand times.
 >k You kept everything going.
-- (quiet) If one stops writing it down, one is agreeing with it.
+- If one stops writing it down, one is agreeing with it.
 >c What did the two hundred do?
 - Clouds were thirty desks. Rainbows were one man, very moody. There was a girl who did only the smell just before a storm. I think of her most.
 >h You could forecast a surprise.
@@ -23,7 +23,7 @@ again We have issued a statement. It was “still”.
 - (cross) So is a birthday. One still turns up with a cake.
 ? What did you sign, the day before? #night_paper
 - (scared) Who has been... I sign a great many things.
-- (quiet) It came at closing time, in a stack. A thin sheet. I saw my own name, and a line, and I was thinking about my supper. I have looked for it since in every drawer.
+- (scared) It came at closing time, in a stack. A thin sheet. I saw my own name, and a line, and I was thinking about my supper. I have looked for it since in every drawer.
 >c Who brought it?
 - The usual boy. Only, when I thought about it later, we did not have a boy.
 >k It may not have been that.
@@ -98,7 +98,7 @@ again Once is a gust and twice is a draught, dear.
 >b It’s only air.
 - So’s everything anybody ever said to you, dear.
 ? Do you still send the noon gust? [heard:maudie.what_was_the_wind_like_to_work_with] #small_maudie
-- (quiet) On paper. I fill in the slip. “One, small, market, washing.” I stamp it. I put it in the tray.
+- (happy) On paper! I fill in the slip. “One, small, market, washing.” Stamp! In the tray! And I give it five minutes, dear, in case.
 - And at one o’clock I take it out of the tray and I put it in the drawer. I know there’s nobody. You needn’t say.
 >k I won’t say.
 - * She pats your hand, stamps a small piece of paper, and gives it to you. It says: ONE, SMALL, FOR A FRIEND.
@@ -138,7 +138,7 @@ again I answered. It did not make much of an impression. I am used to it.
 - To lunch. He took his hat. He said, “Back in ten minutes, Cuthbert, do not touch my pen.” It was the spring.
 - I have not touched his pen.
 >c Did he say where he was having lunch?
-- (quiet) He said a friend had sent for him. He seemed pleased. He did not, as a rule, have friends. I was a little hurt.
+- He said a friend had sent for him. He seemed pleased. He did not, as a rule, have friends. I was a little hurt.
 >k I hope he’s all right.
 - Thank you. I put out two cups. One does not like to be caught having assumed.
 >b He’s not coming back.
@@ -189,7 +189,7 @@ again I do not renew answers.
 - You may. It ends at the Drownlands. A cousin of mine drew it. In the margin he put “it does not”. He was a truthful man and it cost him the job. #lands_atlas
 ? Is Hollis really nine hundred coins overdue?
 - “A Practical Guide to Drains”. Ninety years at one coin a year. He says it was his grandfather’s. I believe he has read it more than any person has read anything.
-- (quiet) I tore the end out of that one too. He finished it himself. In the margins. It is better.
+- (happy) I tore the end out of that one too. He finished it himself. In the margins. It is better.
 ? Do you like anybody, Ottilie?
 - I like the people who are sad when it is closing time.
 
@@ -215,7 +215,7 @@ again I told you, and it was thrilling, and I’ll happily be thrilled again, bu
 ? Did you drink the tea? [heard:basil.what_is_all_this] #small_tea
 - (scared) What tea?
 >h Was it nice?
-- (quiet) It was PERFECT. It was exactly how I take it. Two sugars and a bit of a slice. NOBODY knows about the slice. I’ve felt watched ever since. Nicely.
+- (happy) It was PERFECT! Exactly how I take it! Two sugars and a bit of a SLICE! NOBODY knows about the slice! I’ve felt watched ever since! Ever so nicely!
 >c A cup fell and it was still warm?
 - And level! Not a drop in the saucer! I had a very bad morning, and I said out loud “I’d kill for a cup of tea”, and there was a sort of whistle, and...
 ? What’s in the empty case? #fall_case
@@ -247,7 +247,7 @@ again Do I look like an echo? ECHO? Ha!
 - (scared) Their... yes. Well. There’s... Greaves. And... Pauline.
 >b You haven’t got any daughters.
 - * She polishes a breastplate that is already a mirror. The cart, at the back, rolls forward a foot on its own.
-- (quiet) “Dent and Nobody” looked wrong on the sign. It’s a slope. The floor’s on a slope. The cart does it by itself. Every night. I’ve got quite fond of it.
+- (laugh) HA! Nine years, and nobody’s ever ASKED! It’s the floor! The floor SLOPES! I told Basil about Pauline’s WEDDING! He bought her a SPOON!
 >h They must take after you.
 - (laugh) They DO! Flat out and no brakes!
 ? How do I choose armour?
@@ -315,7 +315,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 >c How did you get out?
 - Ladder! Somebody’s ladder! I’ll not go up another. I came down it with my boots in my teeth and a whole street clapping.
 >k You must miss the sea.
-- (quiet) I can still feel it in my knees. ...DRINK! Who’s for a drink!
+- (scared) I can still feel it in my knees. ...DRINK! Who’s for a drink!
 ? Who was aboard that night? [heard:orla.how_does_a_ship_end_up_in_a_street] #gerald_passengers
 - (quiet) Crew of nine. Same nine I had in the morning.
 >c And the passengers?
@@ -328,7 +328,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 - She pours a quiet pint, I pour a loud one! She says I’m all sail! I say she’s all anchor! I’d burn this ship for her. Don’t you DARE say so.
 ? Tell me a true one.
 - True? Saw a tide in the Drownlands walk up a beach, stop at a man’s front door, and wait. He came out. He put his shoes in a neat row. He said “all right, then”. #lands_tide
-- (quiet) That gets you a pie and some funny looks.
+- That gets you a pie and some funny looks.
 ? What do you think of the Fallen? #words_overboard
 - Overboards, we call you! Man overboard, only the wrong way up! Every sailor knows what you do then. You don’t ask who. You throw a rope.
 
@@ -338,7 +338,7 @@ hi HAVE A PIE! I’m not shouting! This is my INSIDE voice!
 hi[died] DEAD? WERE YOU HUNGRY? THERE YOU ARE, THEN!
 hi[lvl:cooking:20] YOU cook! I can tell! You looked at my crust and you DIDN’T SAY ANYTHING!
 hi[has:skypie] You’ve got a PIE in your BAG! It isn’t one of MINE! I’m not hurt! I’M NOT HURT!
-hi[night] (quiet) Pies. (I have to do it quietly after dark. Brisk came round.)
+hi[night] Pies. (I have to do it quietly after dark. Brisk came round.)
 bye TAKE A PIE!
 bye MIND HOW YOU GO! PIES!
 again I TOLD you! The whole STREET heard!
@@ -350,9 +350,9 @@ again What? WHAT? Oh, that! Same as before! PIE!
 >h Is it Hollis?
 - (laugh) ONLY ON FRIDAYS!
 >b You don’t know, do you?
-- (quiet) ...No. I do the lid. Somebody else does the inside. It comes up from the market in a bucket with a cloth on, and I put a lid on it. I’m a LID WOMAN.
+- (scared) ...No. I do the lid. Somebody else does the inside. It comes up from the market in a bucket with a cloth on, and I put a lid on it. I’m a LID WOMAN.
 ? Who fills them? [heard:magda.whats_in_them] #small_pie
-- (quiet) Hettie Barrow. She told me once what it was. I put my fingers in my ears and sang. If I know, I’ll say it. I can’t keep my voice down. You see the trouble.
+- Hettie Barrow. She told me once what it was. I put my fingers in my ears and sang. If I know, I’ll say it. I can’t keep my voice down. You see the trouble.
 >k Your secret’s safe with me.
 - (shout) THANK YOU FOR KEEPING MY SECRET!
 - * Three people in the square look round.
@@ -378,7 +378,7 @@ again You’ve had that, and it’s wilted.
 >c Go on.
 - (happy) Ambrose Tick sent himself a birthday card, and it came the day BEFORE he posted it. Oswin Tape cried in the hat shop. And Lady Vale curtsied to a coat stand.
 >k That’s a bit unkind.
-- (quiet) It is, isn’t it? It’s only that if I stop, people buy a daffodil and go. ...Nobody stays for the daffodil.
+- (sad) It is, isn’t it? It’s only that if I stop, people buy a daffodil and go. ...Nobody stays for the daffodil.
 >b Any gossip about you?
 - (scared) About me? No. What have you heard? They never have any on them. That’s what’s so dreadful.
 ? Who buys flowers for the graves? #page_fenwick
@@ -407,7 +407,7 @@ again Yes! Same! To three places!
 >k You’re doing really well.
 - (happy) Am I? She sends a card saying “very well, CONSIDERING”. I’ve got a drawer of them. I keep them face down.
 >c Have you ever beaten her?
-- (quiet) Seven times. I’ve got a list. I never sent it. She’d be so nice about it. She’d go home and count everything in her house.
+- (happy) SEVEN TIMES! There’s a list! It’s got a border! ...No, I haven’t shown her. She’d say “well done”, and go home, and count every spoon in the house.
 >h I’d say you’re the better half.
 - (scared) That’s point five! That’s exactly point FIVE!
 ? Tell me about the robber.
@@ -419,42 +419,43 @@ again Yes! Same! To three places!
 - They were in the queue! Dobbs held the door for him!
 ? Why is it “smaller”?
 - Mother’s sign. She only had so many letters.
-- (quiet) I think she ran out of letters, and Abacus thinks she meant it, and neither of us has ever asked the other which.
+- I think she ran out of letters, and Abacus thinks she meant it, and neither of us has ever asked the other which.
 ? Is anything odd in your vault?
 - There’s a chest at the back that’s ours and hers. You put a thing in on this side and it comes out on that side. It’s only a cupboard with no back. But the cupboard’s half a mile long.
 
 @brisk likes=blunt hates=cheeky
-hi Halt! State your... oh. Pass, friend. Boots.
-hi Who goes... I know who goes. I do it for my own benefit.
-hi[died] Dead, and returned to duty the same day. I have had men take a week off for a splinter.
-hi[lvl:guard:15] Good stance. If anything ever does attack this gate, I should like you standing about here. About HERE.
-hi[kills:mossback] (happy) The green one on the Downs. That was YOU? You have liberated my picnic spot. I do not weep on duty. I am off duty at six.
-hi[night] Quiet. Stop. Listen. ...No. Barley.
-bye Pass!
-bye Wipe your BOOTS!
-again The answer to that has not changed. I have been guarding it.
-again Repeat question, repeat answer, carry on!
+hi HALT! Who goes... oh. You. PASS! Boots!
+hi HALT! No? No. As you were!
+hi[died] DEAD, were you? And back on your feet the same day! SPLENDID! Had a man take a week off for a splinter!
+hi[lvl:guard:15] Look at that STANCE! If they ever come, stand THERE! No. THERE!
+hi[kills:mossback] (happy) The green one! On the Downs! That was YOU? That’s my PICNIC spot!
+hi[night] HALT! ...Barley. HALT! ...Barley.
+bye PASS!
+bye BOOTS! Wipe ’em!
+again ASKED! ANSWERED! CARRY ON!
+again Answer unchanged! Been guarding it all day!
 ? What are you guarding against?
-- Everything.
+- EVERYTHING!
 >b What has actually come?
-- Barley. A cow. My mother. A gentleman selling brushes.
+- Barley! A cow! My mother! Gentleman with some brushes!
 >c What do you expect to come?
-- (quiet) Two hundred years ago somebody built a wall this thick. You do not build a wall this thick for barley. They knew the name of something, and they did not write it down.
+- No idea! Look at it, though! Two hundred years old! You don’t build a wall THAT thick for a cow! Somebody was frightened of something, and they never wrote down WHAT!
 >h The brush man might be back.
-- (cross) I bought NINE.
+- (cross) I bought NINE! For a MOUSTACHE!
 ? Was the gate shut on the Still Night? #night_gate
-- (scared) Certainly. Barred. I barred it myself.
+- (loud) SHUT! Barred! Barred it MYSELF! Next question!
 >b Tell me the truth.
-- (quiet) It was open. At dawn. The bar was leaning on the wall, tidily. It takes four men to lift. And it was opened from in here.
+- * He looks left. He looks right. He bends down. For the first time since you met him, he does not shout.
+- Open. At dawn. Bar leaning on the wall, tidy as an umbrella. Four men’s work. And it was done from in HERE.
 >c Did something get in?
-- I have thought about it for a long time. I do not think a thing got IN.
+- (scared) I don’t think anything got IN. ...CARRY ON!
 ? What did your mother say when you stopped her?
-- She said “It is me, Brian.” I said “That is what they would say.” She had a pass. I had asked for it in writing. She had MADE one. With a little drawing of me on it.
-- (happy) I still have it. It is an excellent likeness.
+- She said “It’s me, Brian!” I said “That’s what they’d SAY!” Asked for her pass! She’d MADE one! With a little drawing of me on it!
+- (happy) Still got it! Excellent likeness!
 ? What do you think of Warden Ilse?
-- Best officer I have known. Sleeps now, I hear. Good. I do the four o’clock round past her window, and there used to be a light.
+- Best officer in the city! Sleeps now! Good! I do the four o’clock round past her window, and there used to be a light!
 ? What about the Fallen?
-- You came over my wall. All of you. Two hundred years of wall. I do not take it personally. I have made the wall slightly taller.
+- You lot came OVER my WALL! Two hundred years of wall! OVER it! I’ve had it made slightly taller!
 
 @dobbs likes=cheeky hates=blunt
 hi Oh, hello. Is it you? It’s often you. I like that.
@@ -476,7 +477,7 @@ again Did I say? I think I said. I was looking at a bird.
 ? Did the vane ever move? #ways_twitch
 - (scared) No! It’s bronze. It’s as big as a house. It’d need...
 >c You saw something.
-- (quiet) Friday. Second time round. It gave a sort of a twitch. Like a dog’s ear. It went from south to just a bit NOT south. And then it went back, quick, like it’d been caught.
+- Friday. Second time round. It gave a sort of a twitch. Like a dog’s ear. It went from south to just a bit NOT south. And then it went back, quick, like it’d been caught.
 >k I believe you.
 - (happy) DO you? I told Muddle, and she believed me as well. That’s two. That’s nearly a thing that happened.
 ? Why does it point south?
@@ -500,7 +501,7 @@ again You’ve been over that bit. It’s starting to show.
 ? What happened to the swan? #small_swan2
 - Got away from me. Had to square it off.
 >c Fenwick says it was beautiful.
-- (quiet) It was. I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers nine years.
+- It was. I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers nine years.
 >k That was a kind thing.
 - It was only a hedge. She’d have come up here, and looked, and said “lovely”. I couldn’t have stood it.
 >b You should have kept it.
@@ -529,7 +530,7 @@ again Again? How energetic.
 - One takes the air. One is seen. One goes home. It has been done every day since my grandmother, and nobody has died of it.
 >k Would you like some company?
 - * She stops. She looks at the empty place beside her on the path, as if it had just been put there.
-- (quiet) One would not know what to say. ...You could walk slightly behind, and I could get used to it.
+- One would not know what to say. ...You could walk slightly behind, and I could get used to it.
 >c Who is supposed to see you?
 - People. ...They look, you know. They stop talking and look. I had always supposed it was admiration.
 >h I saw you! Do I get a prize?
@@ -572,7 +573,7 @@ again I measured that answer. It has not grown.
 ? Where is the extra street?
 - Between the bank and the bakery, or between the well and the wall. I have walked every inch. But some evenings my feet have done forty more steps than I have.
 >c What was it like?
-- (quiet) I only remember lamps. Both sides. All lit, and very steady. I thought: how nice, no draught. And then I was at my own front door.
+- (scared) I only remember lamps. Both sides. All lit, and very steady. I thought: how nice, no draught. And then I was at my own front door.
 ? What did you measure about me?
 - Four and a half.
 >c Four and a half what?

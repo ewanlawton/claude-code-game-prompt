@@ -12,7 +12,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, watchWork} from './watch'; import {choices, greet, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, watchWork} from './watch'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -253,6 +253,7 @@ export class Game {
   private odd(id: string) {
     const s = SECRET[id], h = this.s.heard, k = 'odd:' + id, w = s.swap, dark = this.hour() >= 20.5 || this.hour() < 5; if (w && this.s.flags[k]) return this.openLines(w.after);
     if (w && (!w.take || this.carries(w.take))) { this.s.flags[k] = true; if (w.take) this.take(w.take, 1); this.openLines(w.say, () => { learn(this, w.lore); this.s.coins += w.coins || 0; this.emit('sound', {s: 'rare'}); this.emit('parcel', {title: 'His wages', items: w.items || {}, coins: w.coins || 0}); for (const [i, n] of Object.entries(w.items || {})) this.give(i, n); }); return; }
+    if (s.late && !this.s.flags[k] && h[k] && holds(this, s.late.when)) { this.s.flags[k] = true; learn(this, s.late.lore); this.emit('sound', {s: 'quest'}); return this.openLines(s.late.say); }
     const say = dark && s.night ? s.night : h[k] && s.again ? s.again : s.say; h[k] = (h[k] || 0) + 1; learn(this, s.lore); this.openLines(say);
   }
   inspect(o: Obj) { const d = o.def; if (d.id.startsWith('odd_')) return this.odd(d.id.slice(4)); if (d.id === 'book') { const b = BOOK[o.id.slice(5)]; const t = `“${b.title}”. ${b.by}.`; this.say(t, 'look'); this.emit('look', {text: t, name: KINDS[b.kind]}); return; } if (SIGNS[o.id]) return this.openLines(SIGNS[o.id]); this.say(d.look || d.name, 'look'); this.emit('look', {text: d.id === 'watergate' ? this.gateText() : d.look, name: d.id === 'liar_p' ? 'Look closely...' : d.name}); this.sig(`inspect:${d.kind}:${d.id}`); }
