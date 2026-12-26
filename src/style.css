@@ -131,6 +131,7 @@ label.sl{display:flex;align-items:center;gap:9px;margin:1px 4px 5px}label.sl spa
 #make .inks button{position:relative;height:25px}#make .inks button:after{content:"";position:absolute;inset:-4px -2px}
 #make .picks.tall button{height:150px}
 #make .picks.tall i{background-size:auto 100%}
+#make .picks.duo b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 21px Grenze,serif;color:#5a1f10;text-shadow:0 1px 0 #fff8}#make .picks.duo i{bottom:24px}
 /* more waits below: the last line fades instead of being cut */
 .body.more{-webkit-mask:linear-gradient(#000 calc(100% - 26px),#0003);mask:linear-gradient(#000 calc(100% - 26px),#0003)}
 #track{pointer-events:auto;text-align:left}
