@@ -16,6 +16,13 @@ Made from the full audit.
 - **Sound:** every creature has a voice, floors have footsteps, fires crackle as you pass. Twenty tunes, with a page that collects them. There is no wind on land any more, because there is no wind.
 - **Charms** each do something of their own, such as stinging back or keeping a spell from costing motes.
 - **Look twice.** Everything has something new to notice the second and third time.
+- **People passing by** say something about your cape, your pet, your cooking or what you did. Once each.
+- **Pockets:** everybody worth robbing has one odd thing in theirs. Six people can be asked about it.
+- **Signs** change after you change things.
+- **Spells** each have their own shape in the air, their own landing and their own sound.
+- **You see what you are making:** hot on the anvil, in the pan, in your hand. The pan is no longer upside down.
+- **Hedges, rugs and the telescope** made again. Loot sits on top of the barley, not under it.
+- **Battery:** put the phone down and the game draws half as often until you touch it.
 - **Low graphics** keeps a soft shadow under people and animals.
 
 ## stage1-g

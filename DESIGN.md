@@ -95,6 +95,8 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **No wind noise on land.** The wind has stopped, so the only air you hear is over the cloud sea and at the gate. Birds, fires, clocks and animals fill the quiet.
 - **Tunes are collected by going places**, and any you have can be pinned.
 - **Rooms:** `LAID` in `city.ts` places furniture by hand for every home and shop. Books hang on furniture, so never take away a piece that `BOOKS` names.
+- **Showing off needs somebody to see it.** Passers-by remark on what you wear and did (`remarks.ts`): each line once ever, never two close together, over their heads so that nobody has to stop.
+- **What she holds never goes see-through.** The world thins out between the camera and the player; hers must use the `BODY` surface, not `MAT`.
 - **Every look has a second look.** The first is dry and short, the next notices something.
 - **Stint's price is real:** sixty coins for a list of names, ninety to buy it back, and three people treat you differently either way. It is not a quest.
 - **Two High Town lawns** hold the Wind Garden and the First Dent. The museum says the first of the Fallen landed there. Oswin and others say it was a cow. Nobody will ever be told which.
