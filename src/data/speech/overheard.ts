@@ -1,6 +1,67 @@
 /** What people say to each other as you walk past. Each talk starts with \`~\`, then who speaks and what they say.
  *  \`~ done:mill #page_x\` is only said when that is true, and can fill in a journal page. Two people, near each other, under 90 letters a line. */
 export const TEXT = `
+~ night
+garrick: One more, and then I’ll go.
+barnaby: Go where?
+garrick: ...One more, and then I’ll THINK.
+~ night
+kip: Shh. We’re not here.
+pell: We’re the FURNITURE!
+kip: Furniture doesn’t SHOUT, Pell.
+~ night
+nettie: Eleven I sold.
+hettie: Eleven what?
+nettie: I don’t know. They were on the counter.
+~ night
+osric: I asked the haddock for its name.
+morrow: You did NOT.
+osric: She wouldn’t give it.
+morrow: No. She’s private.
+~ night
+lettie: You’ve something on your collar, Hollis.
+grudge: It’s the collar.
+~ night
+aldo: Tide’s late.
+grudge: Ten years late.
+aldo: They do say it’s worth waiting for.
+~ night
+isolde: Pick a stone, dear. Any stone.
+barnaby: That’s my tooth.
+isolde: ...So it is.
+~ night
+ferrow: When you fall ASLEEP, which way do you fall?
+osric: Sideways, usually. Why are you writing that down?
+~ night
+magda: You’ve not touched your pie.
+fenwick: I was looking at it.
+magda: ...That’s the nicest thing you’ve ever said.
+~ night
+perpetua: Is that clock right?
+oswin: It is nine inches high, my lady.
+perpetua: That wasn’t the question.
+oswin: No, my lady. It’s the answer, though.
+~ night
+ambrose: Eleven minutes.
+orla: Until what?
+ambrose: Oh, not UNTIL.
+~ night
+dov: I lifted a crate today.
+nan: Was there anything in it?
+dov: I didn’t like to ask.
+~ night
+twyla: I can tie a knot that’s never been undone.
+ned: Where is it?
+twyla: ...I’m wearing it.
+~ night
+brannagh: Bed, Minnow.
+minnow: Pirates don’t HAVE beds.
+brannagh: Then lie down in your ship.
+~ night
+tansy: Same again?
+brannagh: What did I have?
+tansy: Nothing. You sat there and glared at it.
+brannagh: Same again.
 ~
 reed: Hands out of your pockets, Fitch.
 fitch: They’re cold!

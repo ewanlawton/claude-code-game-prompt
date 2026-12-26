@@ -21,7 +21,7 @@ import {PAL} from '../data/finds';
 import {ITEMS} from '../data/items';
 import type {Game, Target} from '../sim/game';
 import type {Building, Obj, Pt} from '../sim/world';
-import {PETS} from '../data/pets';
+import {PETS} from '../data/pets'; import {EVENING} from '../data/evening';
 type Pick = {target: Target | {k: 'pal'} | {k: 'pet'; id: number}; name: string; x: number; y: number; d: number; ent?: any};
 interface Fx { m: T.Object3D; t: number; life: number; f: (k: number, o: T.Object3D) => void }
 export class Scene {
@@ -213,7 +213,7 @@ export class Scene {
   letGo() { this.pair = this.g.dlg && this.pair ? {...this.pair, turn: this.yaw, yaw: this.yaw} : null; }
   private mid = [0, 0]; private drop = 0; private wantDrop = 0;
   private potter(a: Actor, n: {p: {id: string}; chase?: number}, dt: number) {
-    const eats = this.g.supped === 2 && seatOf(this.g, n.p.id), h: [string[], number] = eats && eats.x === Math.round(a.root.position.x) && eats.z === Math.round(a.root.position.z) ? [['sip', 'sip', 'cheer', 'gaze', 'sip', 'shrug'], 1.6] : HABITS[n.p.id]; { const l = PERSON[n.p.id].look as any; if (a.bones) a.hold(eats ? 'cup' : l.hold || '', eats ? '' : l.off || ''); } if (!h || n.chase || this.g.dlg?.lines.some(l => l.who === n.p.id)) { a.busy = ''; a.pause = 2; return 'idle'; } if ((a.pause -= dt) > 0) return a.busy || 'idle';
+    const o = a.root.position, eve = this.g.abed() && EVENING[n.p.id], eats = eve && Math.round(o.x) === eve[0] && Math.round(o.z) === eve[1] ? {x: eve[0], z: eve[1]} : this.g.supped === 2 && seatOf(this.g, n.p.id), h: [string[], number] = eats && eats.x === Math.round(a.root.position.x) && eats.z === Math.round(a.root.position.z) ? [['sip', 'sip', 'cheer', 'gaze', 'sip', 'shrug'], 1.6] : HABITS[n.p.id]; { const l = PERSON[n.p.id].look as any; if (a.bones) a.hold(eats ? 'cup' : l.hold || '', eats ? '' : l.off || ''); } if (!h || n.chase || this.g.dlg?.lines.some(l => l.who === n.p.id)) { a.busy = ''; a.pause = 2; return 'idle'; } if ((a.pause -= dt) > 0) return a.busy || 'idle';
     if (a.busy) { a.busy = ''; a.pause = h[1] * (.5 + Math.random()); return 'idle'; } a.busy = h[0][a.habit++ % h[0].length]; if (a.tool.split('|')[1]) { if (CLIP[a.busy + 'R']) a.busy += 'R'; else if (a.busy === 'yawn') a.busy = 'peer'; } const c = CLIP[a.busy]; a.pause = c.once ? c.len + (a.busy === 'jab' || a.busy === 'cross' ? .05 : .2) : c.len * (2 + (Math.random() * 3 | 0)); return a.busy;
   }
   private flags(now: number) { const g = this.g; for (const n of g.npcs) { const o = !this.studio && !g.dlg && g.offerFrom(n.p.id), want = !!o && g.ready(o); let m = this.marksUp.get(n.p.id); if (want && !m) { const q = new Geo(); q.glow.loft([[.17, .035, .035], [.5, .085, .085], [.56, .07, .07], [.6, 0, 0]], ['#ffb01c', '#ffc93a', '#ffe88a'], 8).ico(.065, '#ffc93a', 0, .06, 0, 1); const d = new Geo(); d.as('plain').loft([[.13, .06, .06], [.5, .115, .115], [.6, .09, .09], [.64, 0, 0]], '#5a2c06', 8); m = mesh(q, false); this.marksUp.set(n.p.id, m); this.s.add(m); } if (!m) continue; const a = this.npcs.get(n.p.id); m.visible = want && !!a?.root.visible; if (m.visible) { const p = a!.root.position; m.position.set(p.x, p.y + a!.hgt + .16 + Math.sin(now / 300 + p.x) * .05, p.z); m.rotation.y = now / 600; m.scale.setScalar(1.25); } } }
