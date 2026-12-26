@@ -30,7 +30,7 @@ export const CRIES: Record<string, string[]> = {
   morrow: ['Not that one. She’s staff.', 'Eyes clear! Consciences clear!', 'He was alive when I started talking!'],
   isolde: ['You’ve a lucky face. Wasted on you.', 'That one hums if you owe somebody.', 'Look, don’t lick.', 'I heard what you paid Corvin.', 'It’s not a flaw. It’s a window.'],
   nock: ['Feet.', 'Who’s got my. Good string?', 'Not at. The baker.'],
-  sable: ['You said that yesterday.', 'Two hundred. One hundred and ninety-nine.', 'Oh, GO out, then.', 'He didn’t mean it, wick.', 'Who’s there? ...Suit yourself.'],
+  sable: ['You said that yesterday.', 'Two hundred and one. ...Two hundred and one.', 'Oh, GO out, then.', 'He didn’t mean it, wick.', 'Who’s there? ...Suit yourself.'],
   reed: ['Move along. Take your time.', 'Loitering. ...Exploiting. ...Goitering.', 'That is an offence. Probably.'],
   muddle: ['Oh! THERE you are! ...What are you?', 'My helmet’s rattling again.', 'I had a list of things I’d lost.'],
   ada: ['Late, late, late, not late, late.', 'Sixty-one steps. SIXTY-ONE.', 'Dad! Wrong DOOR!'],

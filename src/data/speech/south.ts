@@ -96,6 +96,12 @@ again Same as before. Only browner.
 - He fries. I smoke. We don’t discuss it. It’s like two priests. *cough* His chips are very good. If you tell him I said so I’ll cure you.
 ? Doesn’t the smoke bother people?
 - There’s no wind, see. It goes straight up. Dead straight. You could hang a coat on it. And then it gets to a certain height and stops, like there’s a lid. *cough* I don’t look at it much. #ways_lid
+? How did you start?
+- By accident! Shed caught fire. My herring was in it. Everybody’s shouting, buckets, my wife’s got the cat, and I’m stood there going... *sniff*... hang on.
+>c What did your wife say?
+- She said “Ned, the SHED.” And I said “Taste this.” And she did. And we both sat down on the path and watched it burn.
+>h Best shed you ever had.
+- (laugh) I’ve built four since! None of them had the flavour!
 
 @maggs likes=cheeky hates=kind
 hi HOT! Not you. That. And that. And you, if you lean there.
@@ -108,7 +114,7 @@ bye Go on, you’re letting the hot out!
 again Asked it! Poured it! It’s SET!
 again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE!
 ? What’s the lump in the corner? #night_lump
-- That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I’ve had him in the big furnace since Tuesday week. He wasn’t even warm.
+- That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I had him in the big furnace a fortnight. He wasn’t even warm.
 >c And now?
 - (scared) NOW he’s out of the furnace, and he’s WARM! He’s ALWAYS warm! I put a blanket on him! I don’t KNOW why I put a blanket on him!
 >h Maybe he’s an egg.
@@ -127,6 +133,12 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 - Everything hurts! That’s how you know it’s Tuesday!
 ? Do you believe in the prophecy?
 - Save the world? With what? A TUNIC? You want to save the world, you’ll want about six tons of it, and a crane.
+? What’s the best thing you ever made?
+- A HOOK. Don’t laugh. Biggest hook on the river. It held the ferry in a flood with forty-one people on it, singing.
+>c Where is it now?
+- Round the back! With my WASHING on it! It’s holding up three shirts and a sheet!
+>k It’s still holding.
+- (happy) That’s what I said! I said that to it! You should see it with a wet blanket!
 
 @willa likes=curious hates=blunt
 hi You’re a bit ochre today. Did you sleep?

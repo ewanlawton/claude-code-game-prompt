@@ -103,7 +103,9 @@ S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
 // ------------------------------------------------------------------ enemies
 export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** got loose: nobody fights it, you catch it. See happenings.ts */ loose?: string; /** built on this creature, in other colours and another size: see COUSINS in beasts.ts */ like?: string; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
-export interface Tell { shape: 'line'|'plus'|'ring'|'square'|'cross'|'checker'; every: number; beats: number; name: string; tip: string }
+export type Shape = 'line'|'plus'|'ring'|'square'|'cross'|'checker'|'wing'|'halo';
+/** a big move. `alt` is a second one of its own, done every other time; `more` follows straight on from it */
+export interface Tell { shape: Shape; every: number; beats: number; name: string; tip: string; alt?: {shape: Shape; more?: Shape; name: string; tip: string; then?: string} }
 export type Tier = 'always'|'common'|'uncommon'|'rare'|'very rare';
 /** Chance of each tier, rolled per drop line. */
 export const TIER: Record<Tier, number> = {always: 1, common: 1/3, uncommon: 1/12, rare: 1/60, 'very rare': 1/400};
@@ -129,8 +131,8 @@ M({id:'mossback',like:'stoneback',name:'Mossback',level:26,hp:80,style:'melee',w
 M({id:'longshade',like:'gloamling',name:'Long shadow',level:30,hp:74,style:'magic',weak:'ranged',max:12,acc:24,def:18,speed:5,range:6,aggro:4,respawn:46,look:'It is longer than whatever is making it. Nothing is making it. Weak to ranged.',coins:[26,80],drops:[['gloam',2,4,'common'],['ember_mote',12,30,'common'],['cloudsalt',1,2,'uncommon'],['duskweave_body',1,1,'rare'],['kite_staff',1,1,'rare'],['starglass',1,1,'very rare']]});
 
 const TELLS: Record<string, Tell> = {
-  galecrow: {shape: 'line', every: 3, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.'}, thornback: {shape: 'line', every: 3, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is even worse at corners.'},
-  mossback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.'}, longshade: {shape: 'plus', every: 3, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.'},
+  galecrow: {shape: 'line', every: 3, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.', alt: {shape: 'wing', name: 'throws both wings wide', tip: 'Step back. Sideways is all wing.'}}, thornback: {shape: 'line', every: 3, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is even worse at corners.', alt: {shape: 'line', more: 'line', name: 'paws the ground with both feet', tip: 'Step sideways. Then watch it turn round.', then: 'It is coming back! Step sideways again.'}},
+  mossback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.', alt: {shape: 'ring', more: 'halo', name: 'rears up, and the ground hums', tip: 'Step back. Then get ready to step in.', then: 'The shake is spreading! Step back in close.'}}, longshade: {shape: 'plus', every: 3, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.', alt: {shape: 'square', name: 'spreads out flat all round you', tip: 'Run right out of it: two steps, any way.'}},
   crowkite: {shape: 'line', every: 4, beats: 3, name: 'folds its wings to dive', tip: 'Step sideways out of its line.'}, gloamling: {shape: 'plus', every: 4, beats: 4, name: 'pours itself into your shadow', tip: 'Leave your shadow behind: two steps.'},
   bramblehog: {shape: 'line', every: 4, beats: 3, name: 'paws the ground', tip: 'Step sideways. It is not good at corners.'}, stoneback: {shape: 'ring', every: 3, beats: 4, name: 'rears up', tip: 'Step back before it comes down.'},
   tatter: {shape: 'square', every: 3, beats: 4, name: 'lifts his rake', tip: 'Get off the red squares.'}, doorkeeper: {shape: 'cross', every: 3, beats: 4, name: 'feels its keyhole glow', tip: 'Get off the red squares.'}};

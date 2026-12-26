@@ -26,7 +26,7 @@ export function topics(g: Game, p: Person): {fresh: Topic[]; old: Topic[]} { con
 /** the first thing they say when you walk up */
 export function greet(g: Game, p: Person): string[] {
   const s = g.s, t = TALK[p.id], use = (k: string) => { s.heard[k] = (s.heard[k] || 0) + 1; };
-  if (!s.talked[p.id] || !t) return s.talked[p.id] ? [smallTalk(g, p)] : p.hello;
+  if (!s.talked[p.id] || !t) { if (s.talked[p.id]) return [smallTalk(g, p)]; /* news travels faster than you do: a stranger has heard about your death, too */ const i = t ? t.hi.findIndex(h => h.when.length === 1 && h.when[0] === 'died') : -1; if (i < 0 || !holds(g, 'died', p.id)) return p.hello; use(key(g, p, i)); return [...p.hello, ...t.hi[i].say]; }
   for (const q of QUESTS) if (s.quests[q.id]?.done && p.after?.[q.id] && !s.heard[`after:${p.id}:${q.id}`]) { use(`after:${p.id}:${q.id}`); return p.after[q.id]; }
   if (holds(g, 'cold', p.id) && t.hi.some(h => h.when[0] === 'cold') && (s.talked[p.id] || 0) % 2 === 0) return t.hi.find(h => h.when[0] === 'cold')!.say;
   // what they notice. A thing is only remarked on once, except dying and long absences, which can happen again

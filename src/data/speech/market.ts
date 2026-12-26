@@ -526,7 +526,7 @@ again No time to say it twice, I barely had time to say it once!
 ? What would you do with an afternoon?
 - I’d sit on the bench by the pond and be bored. Garrick does it. He’s never bored, he’s wasted on it. I’d be so GOOD at it.
 ? Does anything here strike you as odd?
-- The houses move! No, listen, I’ve got every step in this town in my feet. Post office to the well, sixty-one. Last month: sixty-two. I told Oswin. He had to sit down. #ways_street
+- The houses move! No, listen, I’ve got every step in this town in my feet. Post office to the well, ninety-one. Last month: ninety-two. I told Oswin. He had to sit down. #ways_street
 
 @garrick likes=cheeky hates=blunt
 hi Afternoon. ...Or thereabouts.
@@ -691,6 +691,13 @@ again Ask me something heavier!
 - He says everything twice, so you only need to listen half the time. He’s soft as butter. He cried when we sold the ram. He cried when the ram came back.
 ? Does Col ever speak up? [met:col]
 - He whispers all day and then he snores like a plough. He gave me a barley grain last week and went red. I’ve got it in a tin. It’s got my chin.
+? Is there anything you won’t lift? [mood:1]
+- Yes. There’s a cradle in the hay loft. Weighs nothing. I could do it with a finger.
+- I walk round it. Dad made it for my sister’s first, and then it wasn’t wanted. Anyway! Feel this SACK!
+>k I could move it for you.
+- No. It’s not in the way. ...You’re all right, twig.
+>b It’s only wood.
+- So’s a door, and there’s days you don’t open one.
 
 @ferrow likes=curious hates=kind
 hi Quickly, before you forget: when you landed, which ear was coldest?

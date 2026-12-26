@@ -843,7 +843,7 @@ again I’ve answered that. What d’you want, a leaflet?
 ? What’s wrong with the drains?
 - What’s RIGHT with them? The river went out like a bath and nobody asked what the pipes thought. I’ve got a sinkhole. I’ve got an ELBOW joint, with feelings.
 >b Can it be mended?
-- (happy) ...Now there’s a question. Yes. With sixty foot of clay pipe, two lads and a dry week. We’ve had nothing BUT dry weeks. I’ve got no lads.
+- (happy) ...Now there’s a question. Yes. With ninety foot of clay pipe, two lads and a dry week. We’ve had nothing BUT dry weeks. I’ve got no lads.
 >k That sounds hard.
 - (cross) Don’t pat me. I’m a grown man with a plunger.
 >h Have you tried singing to it?
@@ -879,7 +879,7 @@ again I’ve answered that. What d’you want, a leaflet?
 - He sings. At my drains. He calls my gutter “a humble river”. I’ve been called some things, but I’ve never been called a parish.
 ? Barnaby says you two are friends. [met:barnaby]
 - We sit on the same bench. He gets everything backwards and I tell him so. It’s most of our lives now. If that’s a friend, it wants looking at by a plumber.
-? What did you think of the scrap? [done:cell]
+? What did you think of the scrap? [flag:toldIlse]
 - One saves it, one ends it, and nobody can tell which. I’ve had LODGERS like that. One of them did the drains. The other one WAS the drains.
 
 @fitch likes=kind hates=blunt

@@ -132,7 +132,7 @@ again Same recipe, my friend.
 - Now and then, something. I’d a girl take one mouthful of plum tart, and say “oh, it’s her birthday”. She couldn’t tell me whose.
 - (sad) I made it every day for a month after. She never got the next bit. #fall_tart
 ? What’s your favourite thing to cook?
-- For a crowd. I lay sixty places in there. There’s never sixty. I like the look of it.
+- For a crowd. I lay fifty places in there. There’s never fifty. I like the look of it.
 
 @brock likes=blunt hates=kind
 hi Up. Shoulders. Chin. And BREATHE.
@@ -223,6 +223,14 @@ again That’s a hard one. Can I hit something instead?
 - (happy) That’s what I think! I think you just keep hitting it, and one day it’s a tree!
 ? Do you remember anything from before?
 - A smell. Like hot dust. And somebody saying “mind your fingers”. I think I was allowed to help with something.
+? What will you do when you get out?
+- Knock on a door. Any door. And when they open it, I’ll say, “I’m here!” And they’ll say, “Oh, GOOD.”
+>h And if they don’t?
+- Then I’ll do next door! There’s a whole street!
+>k I’d open it.
+- (happy) Then you go first! You go first, and you get a house, and I’ll knock on it!
+>b They’ll charge you for the door.
+- (happy) That’s how you know it’s a good one.
 
 @new2 likes=blunt hates=cheeky
 hi Boot number four. I’ve got two pairs now.
@@ -256,6 +264,12 @@ again Sorry. It’s the same. Sorry.
 - Would you come? You could just stand at the side. You wouldn’t have to do any of it.
 >b It probably isn’t.
 - (happy) Oh, thank goodness.
+? What have you got in your sleeve?
+- Nothing. Sorry. A sock. It’s for him. In case it’s cold where the rats go.
+>c Did you knit that?
+- (happy) It’s got four legs! It was going to be a glove, and I got frightened of the thumb.
+>h He’ll look very smart.
+- He’s got a wedding on Friday. ...I don’t know whose. He didn’t say. He just looked like he had.
 
 @new4 likes=cheeky hates=blunt
 hi Shh. If anyone asks, I’m a cushion.
@@ -269,9 +283,17 @@ again Mm. Same. Budge up.
 >h You’re somebody. You’re a cushion.
 - (laugh) A good one, though!
 >c Doesn’t it bother you?
-- (scared) There’s thirty cottages. There’s eleven of us. They’re all made up, with the bed turned down. I sleep in a different one every week. There’s always a hair on the pillow. #cradle_beds
+- (scared) There’s thirty cottages. There’s seven of us. They’re all made up, with the bed turned down. I sleep in a different one every week. There’s always a hair on the pillow. #cradle_beds
 ? What do you think is out there?
 - Mossop’s watched four hundred go through. He waves. Then he sits down, and he counts something on his fingers. I’ve asked him what. He says “postage”.
+? Which is the best bed?
+- Number nineteen. It gets the sun till eleven. The pillow’s been broken in by an expert.
+>c And the worst?
+- Four. Somebody’s been up all night in four. You can feel it in the mattress. It’s got ideas.
+>h You should write a guide.
+- I started. “Chapter One: Lie Down.” I thought that covered it.
+>b Have you ever chopped a log?
+- I’ve leaned on one. It’s got a badge for that, or it ought to have.
 
 @new5 likes=curious hates=blunt
 hi I’ve found a corner! It’s the same corner! But I’ve found it from the OTHER SIDE!

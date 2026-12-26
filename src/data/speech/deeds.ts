@@ -109,11 +109,11 @@ hi[done:clouds] Heard about your supper! A whole herring boat’s worth, and Tan
 - (scared) You will NOT! ...What would she do, d’you think? With her face? What would it do?
 >k Send her a pie.
 - (happy) A pie. Ha. I’ll say it’s from the ship. She can’t be cross with a ship.
-? You’ve got nine tickets left over. [pocket:orla,heard:orla.how_many_got_on_captain]
+? You’ve got eleven tickets left over. [pocket:orla,heard:orla.how_many_got_on_captain]
 - (cross) You’ve had your hand in my COAT? I’ve thrown men off a pier for that! We haven’t even got a pier!
 - (quiet) They paid for both ways. That’s what gets me. You don’t buy a return if you’re not coming back.
 >c What names were on them?
-- Ink ran. It didn’t rain, and the ink ran. I’ve still got the tickets because, legally, I still owe nine people a boat home.
+- Ink ran. It didn’t rain, and the ink ran. I’ve still got the tickets because, legally, I still owe eleven people a boat home.
 >k Then you’d better keep her ready.
 - (happy) Every morning. I sweep the gangplank. Don’t tell Tansy. She’ll think that I’ve got soft.
 @@magda
@@ -163,7 +163,7 @@ hi[done:cell] The gate has been told to stop being shut! By you! I had to salute
 @@dobbs
 hi[cold] Oh. You said that thing, before. I thought about it all the way round. Twice.
 hi[done:mill] The vane moved! It did! I saw it, and I said “hello”, and then I came over all shy.
-hi[done:clouds] I had a bit of your pie on Tuesday. I was on duty, so I ate it at attention.
+hi[done:clouds] I had a bit of your pie at the supper. I was on duty, so I ate it at attention.
 ? Who is behind the wall on Fridays? [mood:2,heard:dobbs.what_do_you_do_on_fridays]
 - Nobody. That is what is nice. When I go round the other way, I see the backs of things.
 - (happy) There’s a cat back there who thinks I’m two people.
@@ -238,7 +238,7 @@ hi[cold] *cough* Shop’s full. *cough* It’s full of not you.
 hi[done:clouds] They served FRIED! At a FEAST! With my smokehouse RIGHT THERE! *cough* I had four. Don’t tell Sizzle.
 hi[done:tatter] You had straw all over you, after! You know what burns nice and slow? No, go on. Guess. *cough* I’m only asking.
 ? How are the fence worms? [mood:2]
-- (laugh) *cough* TERRIBLE this year! Had three more posts away Tuesday! Oak worms, those!
+- (laugh) *cough* TERRIBLE this year! Had three more posts away last night! Oak worms, those!
 >h I saw one carrying a saw.
 - (laugh) *cough* *cough* Don’t! Don’t, I’ll DIE! A little saw!
 >b Hollis knows it’s you.
@@ -618,7 +618,8 @@ hi[manner:cheeky:12] Here comes trouble. I’ve had to put the good spoons up. N
 >h She says that your pie’s dry.
 - (laugh) She does NOT! She has three slices and she wraps up a fourth! ...That isn’t it, though, is it? Never mind. Eat.
 @@bram
-hi[flag:cellHammer] You took a HAMMER to it. You could have had a key. ...Hm. That’s a four.
+hi[flag:cellHammer] You took Bertha to my hinges. ...Hm. Good hinges, those. She said so herself. Dorrit told me.
+hi[flag:cellKey] That key. Never seen metal lean before. I put it down pointing at the door, and I went and had my tea in the yard.
 hi[path:hands] Show me your hands. ...Hm. That’s a blister. That’s a burn. THAT’S a proper one. You can stop calling yourself new.
 hi[cold] Hm. ...That was the seventh one.
 hi[flag:bladeName,hold:nobody_blade] Edge is good. Name’s holding. ...I practised it first. On a spoon. Had to look up how you spell it.
@@ -706,6 +707,7 @@ hi[cold] What? NO. I heard you. I’m using the other ear.
 hi[flag:cellHammer] BERTHA’S back on her hook. She’s been telling the other hammers. They’re all being very NICE to her.
 hi[flag:holeOpen] I put a lamp by that hole. It was OUT this morning. So I filled it. It was out, and it was POLISHED.
 hi[flag:holeShut] It’s bricked. I did it by myself, by lamp. I’d run one brick short. There was one ON THE STEP, when I turned round.
+hi[flag:cellHammer,cold] BERTHA says hello.
 hi[done:blade] Hollow ORE, that sword. I dug it. He’s been looking at my ore on that wall for forty years, and he never SAID.
 hi[done:mill] I went up to your mill, for the RACKET. I had a lovely sleep. They had to move me off the sacks.
 @@wick
@@ -719,7 +721,7 @@ hi[done:cell] That gate goes to the water. (quiet) If you see a woman with a pen
 @@jory
 hi[cold] Mud’s that way. That way.
 hi[flag:newCrow] There’s a new lad on the post. I say goodnight, and he doesn’t say it back. He doesn’t say it back. It’s lovely.
-hi[flag:noCrow] Post’s empty still. I weed round it. A crow sat on it Tuesday, and it took its hat off. It hadn’t got a hat. It did the wing.
+hi[flag:noCrow] Post’s empty still. I weed round it. A crow sat on it yesterday, and it took its hat off. It hadn’t got a hat. It did the wing.
 hi[done:mill] Barley’s waving. It hasn’t waved since... I waved back. Felt daft. Did it again.
 hi[done:soup] Sorrel gave me a cup. I remembered his hat was my dad’s. I’d forgot that. I’d forgot that.
 @@nettie
@@ -752,6 +754,7 @@ hi[flag:toastMe] “To the cook.” Hm. I didn’t laugh. That was wind. ...Ther
 hi[done:clouds] Your supper blocked every drain from the bridge to the bakery. Herring bones. I was out till dawn. (cross) It was very good herring.
 hi[done:stones] That hum was in my pipes, you know. Every pipe. I’d just learned to sleep to it. Typical.
 @@fitch
+hi[flag:toldIlse] The paper says one of us does something BAD? Please don’t let it be the candle thing.
 hi[flag:soupTeach] Smooth good, spotty bad! I haven’t forgotten! I told it to a cow!
 hi[flag:soupSpotted] They were NOT freckles. Sorrel’s got me looking at stems until Thursday. I can see stems when I shut my eyes.
 hi[flag:soupAlone] (quiet) I’ve still got the bucket. Nothing’s happened to it. You can check.

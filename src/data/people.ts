@@ -24,7 +24,7 @@ export const PEOPLE: Person[] = [
  hello:['bram: Hm. Buying, selling, or standing in my light?'],
  star:['bram: You fall out of the sky and land on your feet, more or less. Metal doesn’t get that lucky.'],
  chat:['bram: Smelt at the furnace. Forge at the anvil. Don’t lick either.','bram: Maces hit hard and slow. Swords hit quick and often. Hands off the edge either way.','bram: I open at six. I have opened at six for forty years. In case.'],
- after:{blade:['bram: Suits you. I always wondered what I’d say. Turns out it is “mind the edge”.'],cell:['bram: The key you forged. Never seen metal lean before.']},mutter:['Forty years...','*clang*','Hm.']},
+ after:{blade:['bram: Suits you. I always wondered what I’d say. Turns out it is “mind the edge”.'],cell:['bram: So it’s open. ...Draughty, was it? I always thought it’d be draughty.']},mutter:['Forty years...','*clang*','Hm.']},
 {id:'pell',name:'Pell',role:'aged ten',map:'windreach',look:L('#c98d62','#8a4a22','spikes','#d8a13a','#4b5b72',{k:.7,build:'slim',fit:'jumper',arms:'long',low:'patched',shoes:'heavy',boot:'#7a3028',trim:'#a83a30',face:'round',snout:'button',lids:'wide',mouth:'grin',mark:'freckles',brows:'soft',eye:'#5f9a48'}),day:[[7,94,83],[11,86,80],[15,100,79],[19,90,75]],roam:4,
  hello:['pell: It’s YOU! The chosen one! I knew it! I said so to the last one as well!'],
  star:['pell: One of you is going to save the world. I tell all of you, so I’m definitely going to be right.'],
@@ -106,7 +106,7 @@ mutter:['Anything! Once!','Gone by dark, and so am I.','That one is not cursed. 
  star:['fitch: What if it’s me? What if I’m the one? I ate a candle yesterday.'],
  ask:[['Is that my coin?',['fitch: Ha! Yes. Sorry. It’s the one thing I’m good at. Hold a finger on somebody, choose Pickpocket, and be quick.','fitch: Villagers first. Get caught and you see stars for a bit. Shopkeepers are harder. The Watch hit back.','fitch: Stalls are different. Wait until nobody is facing you, then help yourself. If they see you, RUN.']]],
  chat:['fitch: I’ve been here a year, and I’m level two in most things. Level one in stairs.','fitch: I caught a fish! It got away. Then it came back to apologise.','fitch: Do you ever dream about a door? No? Me neither. Forget it. Bye.'],
- after:{soup:['fitch: Sorrel told you about the door? So it isn’t just me. I don’t like that it isn’t just me.'],cell:['fitch: The scrap says one of us does something BAD? Please don’t let it be the candle thing.']},mutter:['Ow.','Is this an axe?','I meant to do that.']},
+ after:{soup:['fitch: Sorrel told you about the door? So it isn’t just me. I don’t like that it isn’t just me.'],cell:['fitch: You went IN? What was in there? ...No. Don’t tell me. Was it big? Don’t tell me.']},mutter:['Ow.','Is this an axe?','I meant to do that.']},
 {id:'posy',name:'Posy Larch',role:'official welcomer',mark:'villager',map:'windreach',look:L('#a86f48','#8a3f4c','waves','#e0b040','#8a3f4c',{sex:'f',build:'average',fit:'wrap',arms:'bell',low:'split',shoes:'curled',boot:'#8a3f4c',trim:'#8a3f4c',hat:'garland',hatc:['#e86a8a','#fff'],face:'heart',mouth:'smile',lids:'wide',mark:'blush',hold:'sprig'}),day:[[6,95,81],[19,96,79]],roam:0,
  hello:['posy: Welcome to Stillwind! Mind the step. There is no step. People like to be warned.'],
  star:['posy: I have a basket and a sash. I welcome everybody. It is a volunteer position. Nobody else volunteered.'],
@@ -214,7 +214,7 @@ export const SIGNS: Record<string, string[]> = {
 };
 /** what you find when you stop at the same board again, in turn */
 export const SIGNS_MORE: Record<string, string[]> = {
-  board: ['note: FOR SWAP: one left boot for one right boot. Both notes are in the same writing.', 'note: “To whoever is moving the notices one inch to the left every night: I have measured. Constable Reed.”', 'note: LOST: my temper, Tuesday, near the smithy. If found, leave it where it is.', 'note: ROOM TO LET. Quiet. Under it: “It is NOT quiet.” Under that: “It would be if you left.”'],
+  board: ['note: FOR SWAP: one left boot for one right boot. Both notes are in the same writing.', 'note: “To whoever is moving the notices one inch to the left every night: I have measured. Constable Reed.”', 'note: LOST: my temper, last market day, near the smithy. If found, leave it where it is.', 'note: ROOM TO LET. Quiet. Under it: “It is NOT quiet.” Under that: “It would be if you left.”'],
   board2: ['note: BY ORDER: notices beginning “By order” must first be ordered. Nobody has signed it.', 'note: FOUND: one opinion, strongly held. The owner may collect it from the Weather House.', 'note: A small card, very neat: “Piano for sale. It knows one tune. So do the neighbours.”'],
   board3: ['note: ROPE. ROPE. ROPE. That is the whole notice. It has been tied on.', 'note: WANTED: crew. Must have own ship. Must have own sea.', 'note: A child has drawn a ship with nine guns and a cat. Underneath: “REWORD FOR INFERMATION”.'],
   vane: ['note: You look up until your neck hurts. It is still south. It is very sure of itself.', 'note: The chicken has been drawn by somebody who loves chickens. It is looking the other way.', 'note: Two hundred clerks paid for this. Their names go all the way round. One is spelt wrong, and knows it.'],

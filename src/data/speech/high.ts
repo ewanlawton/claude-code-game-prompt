@@ -70,6 +70,7 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 - (sad) It smelled of early. You know. Before anybody’s up. I hadn’t smelled early for years.
 >c Where did it go?
 - Down the stairs, and along the street, and into the grating by the vane. As if it knew the way...
+- I wrote on the notice that it got back in the jar. It seemed kinder. People were asking...
 ? You have a brother? [met:tibb] #living_tibbs
 - At the Cradle. Also Tibb. Mother was tired. I was first, so really he’s the copy. He says the same about me. He’s very sharp, my brother. He’d hate that he was missed...
 >h Which one is the good Tibb?
@@ -189,7 +190,7 @@ again I do not renew answers.
 ? May I see the atlas?
 - You may. It ends at the Drownlands. A cousin of mine drew it. In the margin he put “it does not”. He was a truthful man and it cost him the job. #lands_atlas
 ? Is Hollis really nine hundred coins overdue? [met:grudge]
-- “A Practical Guide to Drains”. Ninety years at one coin a year. He says it was his grandfather’s. I believe he has read it more than any person has read anything.
+- “A Practical Guide to Drains”. Ninety years, at ten coins a year. He says it was his grandfather’s. I believe he has read it more than any person has read anything.
 - (happy) I tore the end out of that one too. He finished it himself. In the margins. It is better.
 ? Do you like anybody, Ottilie?
 - I like the people who are sad when it is closing time.
@@ -530,7 +531,7 @@ again You’ve been over that bit. It’s starting to show.
 >b You should have kept it.
 - (cross) What for? So I could be right?
 ? What’s wrong with the fountain?
-- Hundred years it ran. That Monday it coughed, and it stopped, and there was a thing in the bowl. A shell. A big one. We’re sixty miles from a shell. #night_shell
+- Hundred years it ran. That Monday it coughed, and it stopped, and there was a thing in the bowl. A shell. A big one. We’re eighty miles from a shell. #night_shell
 >c Do you still have it?
 - On my window sill. If you put it to your ear, you don’t hear the sea. You hear somebody else, listening.
 ? Do you miss the rain?

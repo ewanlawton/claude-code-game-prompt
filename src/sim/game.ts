@@ -4,7 +4,7 @@ import {HAIRS, LEGS, SKINS, TOPS} from '../data/wardrobe';
 import {BUNDLE_BEATS, DAY_TICKS, DEATH_COIN_LOSS, STACK_MAX} from '../config';
 import {ITEMS, item, type Slot, type Style} from '../data/items';
 import {aFoe} from '../data/fallen';
-import {MARKS, MARKUP, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Tell} from '../data/things';
+import {MARKS, MARKUP, MOBS, OBJ, GENERAL_RATE, RECIPES, SELL_RATE, SHOPS, SPELLS, STUN, TIER, buyerOf, wants, type MobDef, type Recipe, type Shape} from '../data/things';
 import {PEOPLE, PERSON, SIGNS, SIGNS_MORE, SIGNS_SINCE, type Person} from '../data/people'; import {POCKET} from '../data/pockets';
 import {QUEST, QUESTS, type Goal, type Mark, type Quest, type Step, type Pick} from '../data/quests';
 import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SKILL_NAME, SKILLS, type Skill} from './xp';
@@ -17,7 +17,7 @@ import {BOOK, BOOK_AGAIN, KINDS} from '../data/books'; import {SECRET} from '../
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
-export interface Mob extends Mover { /** the beat you first hurt it */ met?: number; uid: number; def: MobDef; home: Pt; hp: number; on: boolean; cd: number; dead: number; stun: number; swings: number; /** arrows in it, by kind */ stuck?: Record<string, number>; tele?: {tiles: Pt[]; at: number; kind: string; /** a second move straight after */ more?: Tell['shape']}; /** bosses: how far into the fight */ stage?: number; when?: string; hidden: boolean; act: string }
+export interface Mob extends Mover { /** the beat you first hurt it */ met?: number; uid: number; def: MobDef; home: Pt; hp: number; on: boolean; cd: number; dead: number; stun: number; swings: number; /** arrows in it, by kind */ stuck?: Record<string, number>; tele?: {tip?: string; own?: {name: string; tip: string; then?: string}; tiles: Pt[]; at: number; kind: string; /** a second move straight after */ more?: Shape}; /** bosses: how far into the fight */ stage?: number; when?: string; hidden: boolean; act: string }
 export interface Npc extends Mover { p: Person; path: Pt[]; hold: number; leg: number; /** where they are heading */ goal?: number; wait?: number; /** stallholders: beats until they turn round, and whether their back is turned */ turn?: number; back?: boolean; /** on a round: which stop, and how long they stay */ stop?: number; rest?: number; /** the Watch: after you until this beat */ chase?: number; blows?: number }
 export interface Loot { uid: number; id: string; n: number; x: number; z: number; until: number }
 export type Target = {k: 'obj'; id: string} | {k: 'npc'; id: string} | {k: 'mob'; id: number} | {k: 'loot'; id: number} | {k: 'tile'; x: number; z: number};
@@ -126,7 +126,9 @@ export class Game {
   spill(id: string, n: number, x: number, z: number) { const l = item(id).stack && this.loot.find(l => l.id === id && l.x === x && l.z === z); if (l) { l.n += n; l.until = this.s.ticks + 300; } else this.loot.push({uid: this.uid++, id, n, x, z, until: this.s.ticks + 300}); }
   // shops
   /** shopkeepers who like you take a tenth off, and ones who cannot stand you put it back on */
-  price(shop: string, id: string) { const v = Math.ceil(item(id).value * (MARKUP[id] || 1)), k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; return m >= 2 ? Math.max(Math.min(1, v), Math.floor(v * .9)) : m <= -1 ? Math.ceil(v * 1.1) : v; }
+  price(shop: string, id: string) { const v = Math.ceil(item(id).value * (MARKUP[id] || 1)), k = Object.values(PERSON).find(p => p.shop === shop), m = k ? this.s.mood[k.id] || 0 : 0; const d = this.deal(shop) === id; return m >= 2 || d ? Math.max(Math.min(1, v), Math.floor(v * (d ? .85 : .9))) : m <= -1 ? Math.ceil(v * 1.1) : v; }
+  /** the one thing on each counter that is a little cheaper today */
+  deal(shop: string) { const l = this.stock(shop).filter(i => item(i).value >= 7), d = Math.floor((this.s.time - DAY_TICKS / 4) / DAY_TICKS); let h = 7; for (const c of shop) h = h * 31 + c.charCodeAt(0) & 0xffff; return l.length > 2 ? l[(((d * 7 + h) % l.length) + l.length) % l.length] : ''; }
   /** what a thing is, less what everybody else would see and more what you did to it */
   described(id: string) { const f = this.s.flags; if (id === 'nobody_blade') return item(id).desc + (f.bladeNobody ? ' “NOBODY” is cut in it, very small.' : f.bladeName ? ` “${this.s.name}” is cut in it, small and deep.` : f.bladeRoom ? ' There is a space on it, a hand’s width, for a name.' : ''); return item(id).desc; }
   sellPrice(id: string, shop = 'general') { return Math.max(item(id).value ? 1 : 0, Math.floor(item(id).value * (shop === 'general' ? GENERAL_RATE : SELL_RATE))); }
@@ -457,7 +459,7 @@ export class Game {
       if (b.dead) { if (s.ticks >= b.dead) { b.dead = 0; b.hp = d.hp; b.x = b.home[0]; b.z = b.home[1]; b.swings = 0; b.stage = 0; this.emit('spawn', {uid: b.uid}); } continue; }
       const dist = cheb(b.x, b.z, m.x, m.z), far = cheb(m.x, m.z, b.home[0], b.home[1]) > (d.boss ? 9 : 12);
       if (b.stun > 0) { b.stun--; b.act = 'stun'; continue; }
-      if (b.tele) { b.act = 'windup'; if (s.ticks >= b.tele.at) { const hit = b.tele.tiles.some(([x, z]) => x === m.x && z === m.z); b.act = 'slam'; this.emit('slam', {tiles: b.tele.tiles, hit}); this.emit('sound', {s: 'slam'}); const more = b.tele.more; b.tele = undefined; if (hit) this.hurt(Math.round((d.boss ? d.max * 2.2 + this.rnd() * 4 : d.max * 1.3 + this.rnd() * 2) * (this.wears('salt_charm') ? .67 : 1)), d.name); else { this.sig('dodge'); this.emit('dodge', {uid: b.uid}); } if (more) { this.windup(b, more); continue; } if (!hit) { b.stun = d.boss ? 6 : 4; this.say(`${d.name} is wide open! Hit it now!`, 'good'); } b.cd = d.speed; } continue; }
+      if (b.tele) { b.act = 'windup'; if (s.ticks >= b.tele.at) { const hit = b.tele.tiles.some(([x, z]) => x === m.x && z === m.z); b.act = 'slam'; this.emit('slam', {tiles: b.tele.tiles, hit}); this.emit('sound', {s: 'slam'}); const more = b.tele.more, own = b.tele.own; b.tele = undefined; if (hit) this.hurt(Math.round((d.boss ? d.max * 2.2 + this.rnd() * 4 : d.max * 1.3 + this.rnd() * 2) * (this.wears('salt_charm') ? .67 : 1)), d.name); else { this.sig('dodge'); this.emit('dodge', {uid: b.uid}); } if (more) { this.windup(b, more, undefined, own?.then ? {...own, tip: own.then} : undefined); continue; } if (!hit) { b.stun = d.boss ? 6 : 4; this.say(`${d.name} is wide open! Hit it now!`, 'good'); } b.cd = d.speed; } continue; }
       if (!b.on && d.aggro && !this.dlg && s.ticks > this.safe && dist <= d.aggro && this.fighting() < d.level * 2) b.on = true;
       if (b.on && (far || s.ticks < this.safe)) { b.on = false; b.hp = d.hp; b.swings = 0; b.stage = 0; }
       if (b.cd > 0) b.cd--;
@@ -467,7 +469,7 @@ export class Game {
         else if (!dist) this.stepMob(b, b.x + (this.rnd() < .5 ? 1 : -1), b.z + (this.rnd() < .5 ? 1 : -1));
         else if (b.cd <= 0) {
           b.cd = d.speed; b.swings++;
-          const turn = d.boss ? this.act2(b) : 0; if (d.tell && b.swings % (d.tell.every + (d.id === 'doorkeeper' && !turn ? 1 : 0)) === 0 && /* one big move at a time: two at once could leave nowhere to step */ !this.mobs.some(q => q !== b && q.tele)) { if (d.id === 'tatter' && turn) { /* frightened, he stops aiming at you and rakes the whole patch: once across, and once more where that left you */ this.windup(b, b.swings % 2 ? 'cross' : 'ring', 'plus'); continue; } const p = d.id === 'doorkeeper' ? turn : 0; this.windup(b, p === 1 ? 'checker' : p === 2 ? 'cross' : d.tell.shape, p === 2 ? 'checker' : undefined); continue; }
+          const turn = d.boss ? this.act2(b) : 0; if (d.tell && b.swings % (d.tell.every + (d.id === 'doorkeeper' && !turn ? 1 : 0)) === 0 && /* one big move at a time: two at once could leave nowhere to step */ !this.mobs.some(q => q !== b && q.tele)) { if (d.id === 'tatter' && turn) { /* frightened, he stops aiming at you and rakes the whole patch: once across, and once more where that left you */ this.windup(b, b.swings % 2 ? 'cross' : 'ring', 'plus'); continue; } const alt = d.tell.alt; if (alt && Math.floor(b.swings / d.tell.every) % 2 === 0) { this.windup(b, alt.shape, alt.more, alt); continue; } const p = d.id === 'doorkeeper' ? turn : 0; this.windup(b, p === 1 ? 'checker' : p === 2 ? 'cross' : d.tell.shape, p === 2 ? 'checker' : undefined); continue; }
           b.act = 'attack'; if (d.style !== 'melee') this.emit('shot', {kind: d.style === 'magic' ? 'dark' : 'quill', from: [b.x, b.z], to: [m.x, m.z], uid: -1});
           const got = this.rnd() < this.mobChance(d) ? 1 + Math.floor(this.rnd() * d.max) : 0, off = got > 0 && this.lucky('guard', 'block'); if (off) this.emit('knack', {name: knack('guard', this.lvl('guard'), 'block')!.name}); this.hurt(off ? 0 : got, d.name); if (got && !off && d.range === 1 && b.hp > 1 && this.wears('nettle_charm')) { const n = Math.min(b.hp - 1, 1 + Math.floor(this.lvl('binding') / 8)); b.hp -= n; this.emit('quirk', {uid: b.uid, text: 'Stung ' + n}); }
           if (s.retaliate && !m.intent && !this.making && s.ticks > this.safe) this.begin({target: {k: 'mob', id: b.uid}, verb: 'main'});
@@ -478,12 +480,14 @@ export class Game {
     }
   }
   /** a big move, given away beforehand: red squares, a sound, and time to get off them */
-  private windup(b: Mob, shape: Tell['shape'], more?: Tell['shape']) {
+  private windup(b: Mob, shape: Shape, more?: Shape, own?: {name: string; tip: string; then?: string}) {
     const d = b.def, m = this.me, s = this.s, tiles: Pt[] = [], put = (x: number, z: number) => { if (this.world.free(x, z) && !tiles.some(t => t[0] === x && t[1] === z) && (x !== b.x || z !== b.z)) tiles.push([x, z]); }, R = shape === 'square' || shape === 'plus' ? 1 : shape === 'checker' ? 3 : 4;
     if (shape === 'line') { const dx = m.x - b.x, dz = m.z - b.z, n = Math.max(1, Math.abs(dx), Math.abs(dz)); for (let i = 1; i <= n + 2; i++) put(Math.round(b.x + dx * i / n), Math.round(b.z + dz * i / n)); }
+    else if (shape === 'wing') { const dx = m.x - b.x, dz = m.z - b.z, side: Pt = Math.abs(dx) > Math.abs(dz) ? [0, 1] : [1, 0]; for (let i = -2; i <= 2; i++) put(m.x + side[0] * i, m.z + side[1] * i); }
+    else if (shape === 'halo') { for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (Math.max(Math.abs(x), Math.abs(z)) === 2) put(b.x + x, b.z + z); }
     else if (shape === 'ring') { for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) put(b.x + x, b.z + z); }
     else for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) if (shape === 'square' || (shape === 'checker' ? (x + z) % 2 === 0 : !x || !z)) put(m.x + x, m.z + z);
-    b.tele = {tiles, at: s.ticks + d.tell!.beats, kind: d.id, more}; b.face = Math.atan2(m.x - b.x, m.z - b.z); this.emit('windup', {uid: b.uid, tiles}); this.emit('sound', {s: 'windup'}); if (!s.flags['tell:' + d.id]) { this.say(`${d.name} ${d.tell!.name}! ${d.tell!.tip}`, 'warn'); s.flags['tell:' + d.id] = true; this.emit('tell', {name: d.name, tip: d.tell!.tip}); }
+    b.tele = {tiles, at: s.ticks + d.tell!.beats, kind: d.id, more, own, tip: own?.tip || d.tell!.tip}; b.face = Math.atan2(m.x - b.x, m.z - b.z); this.emit('windup', {uid: b.uid, tiles}); this.emit('sound', {s: 'windup'}); const T = own || d.tell!, k = 'tell:' + d.id + (own ? 2 : ''); if (!s.flags[k] && !own?.then?.startsWith(T.tip)) { this.say(`${d.name} ${T.name}! ${T.tip}`, 'warn'); s.flags[k] = true; this.emit('tell', {name: d.name, tip: T.tip}); }
   }
   /** a long fight changes as it goes: which act a boss is in, and what it says when the next one starts */
   private act2(b: Mob) { const f = b.hp / b.def.hp, n = b.def.id === 'doorkeeper' ? f > .66 ? 0 : f > .33 ? 1 : 2 : f > .5 ? 0 : 1; if (n > (b.stage || 0)) { b.stage = n; b.swings = b.def.tell!.every; if (b.def.id === 'tatter') b.cd = 2; this.emit('phase', {uid: b.uid, n, text: (b.def.id === 'doorkeeper' ? ['', 'YOU HAVE STOOD HERE BEFORE.', 'IT ALWAYS OPENS. IT ALWAYS OPENS.'] : ['', 'STILL... NOT... SCARED?'])[n]}); this.emit('sound', {s: 'windup'}); } return n; }
@@ -638,8 +642,7 @@ export class Game {
     for (let i = 0; i < 30; i++) { const a = this.rnd() * 6.283, r = 4 + this.rnd() * 5, x = Math.round(m.x + Math.sin(a) * r), z = Math.round(m.z + Math.cos(a) * r); if (!this.world.free(x, z) || this.world.buildingAt(x, z) || !this.world.path(m.x, m.z, (p, q) => p === x && q === z, [x, z])?.length) continue; this.starfall(x, z); break; }
   }
   starfall(x: number, z: number) { const s = this.s; this.nextStar = s.ticks + 1000 + Math.floor(this.rnd() * 900); this.loot.push({uid: this.uid++, id: 'spark', n: 1, x, z, until: s.ticks + 260}); this.emit('starfall', {x, z}); this.say('Something small falls out of the sky, not far from you.', 'rare'); const n = this.npcs.filter(n => cheb(n.x, n.z, x, z) < 9).sort((a, b) => cheb(a.x, a.z, x, z) - cheb(b.x, b.z, x, z))[0]; if (n) this.emit('bubble', {id: n.p.id, late: 2.2, text: ['That was a bird.', 'I saw nothing.', 'Nobody tell Corvin.', 'Do NOT pick it up.', 'They used to be bigger.', 'Quick, before somebody writes it down.'][Math.floor(this.rnd() * 6)]}); }
-  private told = new Set<string>();
-  private tickPaths() { if (this.s.map !== 'windreach' || this.s.ticks % 5) return; for (const p of PATHS) { const q = this.path(p.id), k = p.id + q.i; if (q.ready && !this.told.has(k)) { this.told.add(k); this.say(`${p.name}: “${q.goal!.text}” is done! Collect your reward in the Quests tab.`, 'good'); this.emit('pathready', {id: p.id}); } } }
+  private tickPaths() { if (this.s.map !== 'windreach' || this.s.ticks % 5) return; for (const p of PATHS) { const q = this.path(p.id), k = 'path:' + p.id + q.i; if (q.ready && !this.s.heard[k]) { this.s.heard[k] = this.s.ticks; this.say(`${p.name}: “${q.goal!.text}” is done! Collect your reward in the Quests tab.`, 'good'); this.emit('pathready', {id: p.id}); } } }
   /** Which quest the marker follows. */
   get tracked() { return this.s.track; } set tracked(v: string) { this.s.track = v || ''; }
   tracking() { /* you said that you would do a job for the Watch: that is what you are following, until it is paid or you pick a quest */ if (this.tracked === 'job') { if (this.s.bounty && this.s.map === 'windreach') return null; } const a = this.active(); return a.find(q => q.id === this.tracked) || a[0] || null; }

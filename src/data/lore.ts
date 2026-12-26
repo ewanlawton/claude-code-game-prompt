@@ -122,7 +122,7 @@ gerald_nan Nan | She knows. She has always known. “They’ve gone to such a lo
 gerald_whistle Minnow | She has his whistle. She found it on the bottom step, dry. She goes to Nan’s door with it every Sunday.
 gerald_tilda Wick | His sister Tilda kept the weather station. “Not stopped, Wick. BEEN stopped.” Nine days later she went up to the Cradle.
 gerald_ladder Twyla | She made Tilda a ladder of sixty rungs. The Watch brought back three. Cut, from above.
-gerald_letter Muddle | Muddle carries half a letter: “Dear Tilda, about the bucket.” She has asked everybody. Nobody answers to Tilda.
+gerald_letter Muddle | Muddle carries half a letter: “Dear Tilda, about the bucket.” She carries it about, in case she hears somebody say the name.
 gerald_lights Granny Thimble | There is a candle in the empty station. It says goodnight twice, the way Tilda did.
 gerald_rain Cuthbert | Rain went to lunch. He said a friend had sent for him. Cuthbert has not touched his pen.
 gerald_passengers Orla | Eleven hooded passengers. In the morning the cabins were empty, and bolted on the inside.
@@ -215,7 +215,7 @@ lands_road Juno | The south road is shut. She came in by it. She closed the gate
 lands_chair A letter for Bess | One of us landed in the Drownlands, and sat straight down in the empty chair. “Am I late?”
 = fifth Is there a fifth?
 lands_orrery Almira | The brass machine has an arm for each land. There are four lands. There are five arms. We are going to leave it there.
-lands_fifth Juno | “Did I say five? Sometimes I count the one I am standing on twice.”
+lands_fifth Juno | “Did I say five? I can’t count. Ask anybody.” Everybody says four.
 fifth_gap An honest history | The old stones stood in a ring, with a gap, as if one had got up and gone home. The gap is the size of a door.
 fifth_grate Behind the vane | The air goes into the grating and never comes out. At night there is a line of light at the bottom, like the light under a door.
 == Things I should not know
@@ -249,7 +249,7 @@ small_hinge Ada | The hinge is for a blue door she does not have yet. She is sta
 small_pockets Lettie | She knows everybody by their pockets. Ilse’s had wax earplugs in them, for years.
 small_barnaby Barnaby | He gets it wrong on purpose. When you are right, people say “mm”. When you are wrong, they sit down.
 small_col Col | Seven barley grains with faces. The seventh had half a face this morning.
-small_jar Tibb Fallow | He opened the last jar of fog. It went down the stairs, and into the grating by the vane, as if it knew the way.
+small_jar Tibb Fallow | He opened the last jar of fog. It went down the stairs, and into the grating by the vane, as if it knew the way. The notice says it got back in. He wrote the notice.
 small_maudie Maudie | She still files a gust every noon. At one o’clock she takes it out of the tray again.
 small_ottilie Ottilie | She tears out the endings. All of them are safe, and she has never read the one that matters.
 small_tea Basil | He wished for a cup of tea, and one fell. It was exactly how he takes it.

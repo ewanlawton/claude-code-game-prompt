@@ -52,8 +52,8 @@ interface Finger { x: number; y: number; sx: number; sy: number; at: number; mov
 const fingers = new Map<number, Finger>(); let pinch = 0, turnedBy = 0;
 canvas.addEventListener('pointerdown', e => {
   if (e.button === 2) { sound.start(); if (mode === 'play') { const p = hud.toStage(e.clientX, e.clientY); hud.closeMenu(); options(p.x, p.y); hud.armed = true; } return; }
-  sound.start(); if (mode !== 'play') return; const p = hud.toStage(e.clientX, e.clientY), f: Finger = {...p, sx: p.x, sy: p.y, at: performance.now(), moved: false, dead: false, hold: 0, on: view.picks(p.x, p.y)[0]}; fingers.set(e.pointerId, f); pinch = 0; try { canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
-  if (document.getElementById('menu')) { hud.closeMenu(); f.dead = true; return; } f.hold = window.setTimeout(() => { f.hold = window.setTimeout(() => { /* a second look: after a hiccup the finger may already be up */ if (!f.moved && !f.dead && fingers.get(e.pointerId) === f) { f.dead = true; options(p.x, p.y, f.on); } }, 20); }, 380);
+  sound.start(); if (mode !== 'play') return; const p = hud.toStage(e.clientX, e.clientY), f: Finger = {...p, sx: p.x, sy: p.y, at: e.timeStamp || performance.now(), moved: false, dead: false, hold: 0, on: view.picks(p.x, p.y)[0]}; fingers.set(e.pointerId, f); pinch = 0; try { canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
+  if (document.getElementById('menu')) { hud.closeMenu(); f.dead = true; return; } f.hold = window.setTimeout(() => { f.hold = window.setTimeout(() => { /* a second look: after a hiccup the finger may already be up */ if (!f.moved && !f.dead && fingers.get(e.pointerId) === f) { f.dead = true; options(p.x, p.y, f.on); } }, performance.now() - f.at > 470 ? 90 : 20); }, 380);
 });
 canvas.addEventListener('pointermove', e => {
   const f = fingers.get(e.pointerId); if (!f) return; const p = hud.toStage(e.clientX, e.clientY), dx = p.x - f.x, dy = p.y - f.y;
@@ -63,7 +63,7 @@ canvas.addEventListener('pointermove', e => {
   view.letGo(); view.homing = false; view.yaw -= dx * .0085; view.pitch = Math.max(view.snapping ? .02 : .3, Math.min(1.3, view.pitch + dy * .005)); turnedBy += Math.abs(dx); if (turnedBy > 60) { turnedBy = 0; game.sig('camera'); }
 });
 const zoom = (k: number) => { view.dist = Math.max(view.snapping ? 2.4 : 6.5, Math.min(view.snapping ? 14 : 22, view.dist * k)); };
-const lift = (e: PointerEvent) => { sound.start(); const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); pinch = 0; if (!f) return; clearTimeout(f.hold); if (f.moved || f.dead || e.type === 'pointercancel' || mode !== 'play') return; if (performance.now() - f.at > 400) return options(f.sx, f.sy, f.on); tap(f.sx, f.sy); };
+const lift = (e: PointerEvent) => { sound.start(); const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); pinch = 0; if (!f) return; clearTimeout(f.hold); if (f.moved || f.dead || e.type === 'pointercancel' || mode !== 'play') return; if ((e.timeStamp || performance.now()) - f.at > 400) return options(f.sx, f.sy, f.on); tap(f.sx, f.sy); };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('contextmenu', e => e.preventDefault()); canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'play') zoom(e.deltaY > 0 ? 1.08 : .93); }, {passive: false});
 for (const n of ['gesturestart', 'dblclick', 'touchmove']) document.addEventListener(n, e => { if (n !== 'touchmove' || !(e.target as HTMLElement).closest?.('.body,.card,input')) e.preventDefault(); }, {passive: false});
 // panels scroll by hand when the picture is turned round, because the phone's own scrolling goes the wrong way
