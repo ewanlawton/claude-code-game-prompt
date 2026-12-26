@@ -41,11 +41,26 @@
 - Skills keep our own 100-level curve.
 - Accounts are on the phone until there is a server. Each account has its own save, and so does playing without one.
 - The tutorial cannot be skipped. `skipStep` and `skipDlg` stay in the code for the test tools only.
-- Until the first lesson is done, `locked()` refuses every move and the boot shakes instead.
 - The films (`src/view/shows.ts`) use the real people in the real place. The heartbeat waits while one plays. The farewell words move on by themselves or with a tap.
 - Children cannot be pickpocketed.
 - Skill guide: entries from the game's own data first, then `src/data/ahead.ts`, clearly marked as not open yet. The level 100 reward is a small star that follows you.
 - Compare calls a weapon better by damage over time, and anything else by the sum of its numbers.
+
+## Choices made for `stage1-g`
+- **Name.** VICTRIX lives in `src/config.ts`. Storage keys still start with the old name, so that old saves open. The name is also used by other companies: check it properly before selling.
+- **Frames.** Carved slate and cast bronze, drawn in code (`src/view/carve.ts`) and passed to the style sheet.
+- **Faces.** One sculpted head bent into each face shape (`SHAPE` in `src/view/body.ts`), then painted. Eyes are deep set, the white never pure.
+- **Seeing you behind things.** Roofs melt as a whole. The far walls of a room stay up. Thin tall things (lamps, signs, bunting, the great vane) never melt: half a lamp looks worse than a whole one (`Geo.whole()`).
+- **Windows** are known by their colour (`PANE` in `geo.ts`) and swap between sky and lamplight by the hour.
+- **Sellers** stand at the open end of their stall. Their back is turned for a few beats at a time: that is the moment to steal.
+- **City people are made only when you are near them**, and unmade when you leave.
+- **Fights** show one big move at a time, with one line of advice under the enemy's bar.
+- **Shops.** `buys()` decides what suits a shop. The general shop pays a lower rate.
+- **Starter kit.** Arriving on the mainland empties the bag and what you wear, then hands over the kit. The bank is kept.
+- **A staff uses one kind of mote,** so one small number is all you need to see.
+- **Creature cousins** share a body and change size, colour and habits (`like` in `things.ts`).
+- **Old saves** (version 7) wake at the nearest free place if a building now stands where they slept.
+- **Rooms** are laid out by rule (`furnish`, `clutter` in `city.ts`). The big rooms are laid out by hand (`grand`). Tall furniture avoids the wall nearest the camera.
 
 ## Style rules (settled in evolve round 1)
 **The look in one line:** a hand-painted story world. Bold shapes, warm low sun, cool violet shade, ink round everything alive.

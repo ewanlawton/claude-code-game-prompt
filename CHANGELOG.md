@@ -1,5 +1,48 @@
 # Changelog
 
+## stage1-g
+Made from the owner's evolve brief and their written playtest of `stage1-f`.
+
+**The name**
+- The game is called VICTRIX, with its own cast-metal title. Nothing is written under it.
+
+**Making your character**
+- Boy or Girl, one height, six builds. Many more hair styles, faces, noses, eyes, brows, mouths, marks and pieces of clothing, on a big turning figure in the sky you fall through.
+- Every face in the game was rebuilt: cheekbones, brows, jaws and noses instead of a doll's face.
+- Every metal has its own armour and weapon shapes, and you can see all of it on you. Worn steel is darker than its picture and edged in brass, so you stand out from stone.
+- Each weapon has its own swing. Bodies flinch, block and fall. People stand and walk in their own way.
+
+**Moving**
+- Everybody runs. A tap one or two tiles away is a walk. There is no stamina.
+- Movement starts on the tap and runs in one smooth line.
+
+**The tutorial**
+- It says at the start that nine badges open the way to the mainland. Badges are never shown again after it.
+- Go the wrong way and a message points at the quest box, which flashes.
+- Pim stands where you can reach them. The cage rats are shot from outside the cage, and you are told why that is safe.
+- More to say, and more of it silly.
+- The mainland starts you with a set kit: axe, pick, rod, ash bow, wind staff, 50 motes, 5 bread, 3 twine and 50 coins. The bank is left alone.
+
+**The city**
+- Stillwind is about three times bigger: the Old Town, High Town, the West End, the harbour, the wall, farms and wild land outside. Sixty buildings with furnished rooms, people with jobs and habits, more shops and stalls, five new cousins of the creatures you know.
+- Shopkeepers stand beside their stalls, in full view. Windows are glass by day and glow at night.
+- Each district has its own sounds, and a bell strikes the hour.
+
+**Shops and quests**
+- A shop buys what suits it, at a fair price. The general shop buys anything, for less. Goods show their names, and your bag shows what each thing would sell for.
+- Take several quests at once and follow one. Each keeps its place. The list says who starts each one, and where.
+
+**The screen**
+- Carved slate and cast bronze frames, new medals, icons and buttons. Talk boxes and messages are see-through.
+- No magic orb. Motes stack to 9,999, and a small counter shows only while you hold a staff.
+- Free bag spaces are shown under the map. The quest box is smaller.
+- Lists scroll straight up and down and cannot slide sideways.
+- The map is inked on parchment, marks you with a big red arrow and has a key.
+
+**Mended**
+- The farewell film could freeze at the end of the tutorial.
+- Fight warnings covered the squares they warn about. The map opened on top of the bag. Trees and herbs grew inside houses. Two fishing spots could share a place.
+
 ## stage1-f
 Made from a written list of changes, five reference pictures for style and a recording.
 

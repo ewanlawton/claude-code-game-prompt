@@ -11,7 +11,7 @@ An original old-school RPG for a phone held sideways.
 
 ## Play it on a computer
 Same steps, but open the **Local** address. Click to walk and act, right-click for every option.
-B bag, G gear, K skills, Q quests, F fighting style, P spells, M map, O settings, R run, N face north, arrow keys or WASD turn the view, + and - zoom, Space continues a talk, number keys pick an answer, Esc closes.
+B bag, G gear, K skills, Q quests, F fighting style, P spells, M map, O settings, N face north, arrow keys or WASD turn the view, + and - zoom, Space continues a talk, number keys pick an answer, Esc closes.
 
 ## How it is put together
 `src/sim` is the rules, `src/data` is the content, `src/view` is the screen, `src/audio` is the sound. More in `CLAUDE.md` and `DESIGN.md`. What changed is in `CHANGELOG.md`, what is next is in `PROGRESS.md`.
