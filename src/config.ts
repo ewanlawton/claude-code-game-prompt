@@ -11,5 +11,7 @@ export const BAG_SLOTS = 28;
 export const STACK_MAX = 9999;
 /** One in-game day, in ticks (24 real minutes). */
 export const DAY_TICKS = 2400;
-export const DEATH_COIN_LOSS = 0.1;
-export const DEATH_COIN_CAP = 300;
+/** how much of your money is left in the bundle where you fell */
+export const DEATH_COIN_LOSS = 0.25;
+/** beats before the bundle is gone for good: 15 minutes */
+export const BUNDLE_BEATS = 1500;

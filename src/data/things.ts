@@ -186,7 +186,7 @@ export const SHOPS: Record<string, {name: string; art: string; sells: string; st
   bows:{name:'The Long Shot',art:'bow',sells:'Bows, arrows and hide',stock:['ash_bow','horn_bow','ruddle_arrow','greyvane_arrow','larkhide_head','larkhide_body','larkhide_legs','harrier_head','harrier_legs']},
   magic:{name:'Mote and Candle',art:'star',sells:'Staffs, motes and robes',stock:['mote','ember_mote','wind_staff','kite_staff','kiteweave_head','kiteweave_body','kiteweave_legs','duskweave_head','duskweave_legs']},
   veg:{name:'Barrow’s Barrow',art:'carrot',sells:'Things from the ground',stock:['barley','flour','honeybulb','duskberry','twine']},
-  cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','landing_boots','larkhide_head','kiteweave_head']},
+  cloth:{name:'Weft’s Cloth',art:'cloth',sells:'Cloth, capes and twine',stock:['cloth_bolt','twine','wool_cape','drown_cape','landing_boots','larkhide_head','kiteweave_head']},
   fish:{name:'Low Tide Fish',art:'fish',sells:'Raw fish, rods and bait',stock:['raw_minnow','raw_herring','herring','dough','feather','line_rod','kite_rod']},
   cart:{name:'Anything, Once',art:'bag',sells:'Different every day. Gone by dark',stock:['patch_cape','night_cape','poppy_cape','skypie','duskwine','honeycake','eel','cloudsalt','hum_quartz','starmoss','feather','windwort','hush_ore','greyvane_arrow','thunder_log','gale_rod']},
   armour:{name:'Dent and Daughters',art:'helm',sells:'Helmets, shields and heavy armour',stock:['ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_helm','greyvane_plate','greyvane_greaves','greyvane_shield','hush_helm','hush_shield']},

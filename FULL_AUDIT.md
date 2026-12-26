@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1098 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1111 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -9,21 +9,21 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Category | Things | Average, start | Average, now |
 |---|---|---|---|
-| Movement and controls | 19 | 6.9 | 6.9 |
-| The rhythm | 5 | 7.0 | 7.0 |
-| Skills and levels | 26 | 6.6 | 6.6 |
-| Combat | 44 | 7.2 | 7.1 |
-| Quests | 13 | 6.5 | 8.1 |
-| Items, drops and shops | 174 | 6.6 | 6.7 |
+| Movement and controls | 19 | 6.9 | 8.0 |
+| The rhythm | 5 | 7.0 | 7.6 |
+| Skills and levels | 26 | 6.6 | 8.1 |
+| Combat | 44 | 7.2 | 7.8 |
+| Quests | 13 | 6.5 | 8.4 |
+| Items, drops and shops | 176 | 6.6 | 7.2 |
 | Speech and characters | 97 | 5.1 | 8.0 |
 | Lore and secrets | 38 | 5.6 | 8.3 |
-| The world | 399 | 6.4 | 6.6 |
+| The world | 409 | 6.4 | 6.6 |
 | Graphics | 17 | 7.4 | 7.4 |
-| Characters and animation | 71 | 6.6 | 7.0 |
-| Interface | 30 | 7.0 | 7.0 |
+| Characters and animation | 72 | 6.6 | 7.0 |
+| Interface | 30 | 7.0 | 7.5 |
 | Sound and music | 59 | 6.8 | 6.8 |
-| Reasons to keep playing | 90 | 6.8 | 7.0 |
-| First ten minutes | 8 | 7.5 | 7.5 |
+| Reasons to keep playing | 90 | 6.8 | 7.3 |
+| First ten minutes | 8 | 7.5 | 8.6 |
 | Technical | 8 | 6.9 | 6.9 |
 
 ## What the standard has that we lack
@@ -61,15 +61,15 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ctl:tap | Tap response | 7.5 | 7.5 | You set off on the frame you tap when standing still. Changing direction mid-run waits for the next tile (up to 0.3 s). | Turn mid-stride with no visible corner, proved by frame pictures |
-| ctl:mark | Where you tapped | 7.5 | 7.5 | Gold tile outline, a flag and a word such as "Chop whitebeam". | Different marks for walk, use and refused, so a failed tap is obvious without reading |
-| ctl:refuse | A tap that cannot work | 6 | 6 | A line in the message corner, "You cannot get there from here.", far from your finger. | Say it at the finger, with a shake of the mark |
-| ctl:route | Finding the way | 8 | 8 | Straightened shortest path; 27 areas crossed by the robot without sticking once in 39 game-minutes. | Never step round a corner the eye would cut |
-| ctl:doors | Going into houses | 7.5 | 7.5 | Tapping a house walks through its door and the roof melts. | Tap the exact room you want while the roof is on |
-| ctl:run | Running | 7.5 | 7.5 | Always on, two tiles a beat, no tiredness (owner’s choice). | Lean into turns, settle on stopping |
-| ctl:walk | Walking one or two tiles | 7.5 | 7.5 | Close taps walk. | Same |
-| ctl:crowd | Tapping in a crowd | 6 | 6 | In the market a tap near a stall often picks the person beside it. Quest targets win ties. | Tapping a crowd offers the two or three nearest as buttons when it is truly unclear |
-| ctl:follow | Talking to somebody who is walking | 7 | 7 | They stop when you reach them. | They notice you coming and wait |
+| ctl:tap | Tap response | 7.5 | 8.5 | Every tap on ground, stall or person was taken at once; yellow tile and little-map flag appear | Hard to fault; see ctl:crowd |
+| ctl:mark | Where you tapped | 7.5 | 9 | Yellow tile, white outline on the thing tapped, flag on the little map (pa_dg_2, pa_ch1) | Stay visible under trees and roofs |
+| ctl:refuse | A tap that cannot work | 6 | 6.5 | No axe: she walks to the tree, stands there, and one small line says "You need an axe for that" bottom left (pa_ch0). It is invisible if messages were muted (see Broken 1) | Say it over her head, with a head-shake |
+| ctl:route | Finding the way | 8 | 7.5 | Long walks across the market and round house walls never stuck. But the Map's "Furnace" button walks you behind the smithy (pa_fu2, pa_fz) | Shortcuts must end where you can use the thing |
+| ctl:doors | Going into houses | 7.5 | 9 | Roofs melt, doors open by themselves, furnace reached through the smithy door in one tap | Nothing much |
+| ctl:run | Running | 7.5 | 8 | Always runs, no stamina to nurse. Pleasant on a phone, but one less decision | Give running some small choice or reward |
+| ctl:walk | Walking one or two tiles | 7.5 | 8.5 | One and two tile steps land exactly, even in a dodge | - |
+| ctl:crowd | Tapping in a crowd | 6 | 7 | "Which one? Cook hearth / Talk to Hollis Grudge" is excellent (pa_ck). But I vanished behind Nettie's stall crowd (pa_fu1), and tapping a stall when I meant the ground opened a shop (pa_gc) | Show your own outline through people and stalls |
+| ctl:follow | Talking to somebody who is walking | 7 | 9 | Tapped Constable Reed while he was walking; I caught him and he stopped to talk (pa_re) | - |
 | ctl:queue | Doing one thing then another | 7 | 7 | Hold, then "then". Nobody is told about it. | Teach it once, in passing |
 
 ### Camera and menu
@@ -77,14 +77,14 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| ctl:spin | Turning the view | 7.5 | 7.5 | One finger anywhere on the world. | A little weight at the end of a flick |
+| ctl:spin | Turning the view | 7.5 | 8.5 | Drag turns and tilts; compass snaps back to north | - |
 | ctl:pinch | Zooming | 7.5 | 7.5 | Two fingers, smooth. | Remember your favourite distance indoors and out |
-| ctl:compass | Compass | 7.5 | 7.5 | Tap to face north. | Fine once the vane joke is on it |
-| ctl:hold | Hold for options | 6.5 | 6.5 | 0.4 s, then a list. "Look at Bram" says only "Smith.". | A real examine line for every person and thing |
-| ctl:looks | Examining the scenery | 2 | 2 | Tapping a bed, clock, bookcase, barrel or statue does nothing at all. Over 100 kinds of thing are dumb. | Every object answers with a short dry line, often a clue |
-| ctl:left | Left-handed layout | 7.5 | 7.5 | Swaps the sides. | Same care for the talk box |
+| ctl:compass | Compass | 7.5 | 8.5 | Drag turns and tilts; compass snaps back to north | - |
+| ctl:hold | Hold for options | 6.5 | 9 | Garrick at a stall gives Talk, Pickpocket, Look at, Trade, Steal (needs level 3), Look over, Walk here (pa_zc). Better than the standard on a phone | Fix the odd highlight on item menus: "Look **at**" (pa_co1) |
+| ctl:looks | Examining the scenery | 2 | 9 | "Awake, technically." "Hisses when it is happy." | Same line shows twice at once, top card and message box (pa_k3) |
+| ctl:left | Left-handed layout | 7.5 | 8 | Everything flips properly (pa_lg1-5) | Settings text squashes to four lines with larger text (pa_lh1) |
 | ctl:portrait | Phone held upright | 7 | 7 | Turns the picture round. | Fine |
-| ctl:minitap | Tapping the little map | 7.5 | 7.5 | Walks you there. | Show the route for a moment |
+| ctl:minitap | Tapping the little map | 7.5 | 8 | It set me walking | - |
 | ctl:pc | Mouse and keys | 7 | 7 | Works, hover text shown. | Not the main game |
 
 
@@ -95,10 +95,10 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| beat:tick | The 0.6 s beat | 8 | 8 | All rules run on it. Blows, chops and steps land together. | Sound locked to it everywhere, so you feel it |
-| beat:glint | Glints while gathering | 7.5 | 7.5 | Tap when it flashes for extra; five in a row fills your swing. | A different small skill for each trade, not the same flash |
-| beat:relax | Half-watching | 7 | 7 | Chopping, mining, fishing and fighting carry on alone. | Longer jobs before you must touch the phone again |
-| beat:focus | Concentrating | 6 | 6 | Glints and dodges reward attention. Nothing else does. | One faster, fiddlier way in every skill |
+| beat:tick | The 0.6 s beat | 8 | 9 | Wind-ups, swings and gathering all count in the same beats; the dodge is a fair 3 to 4 beats | - |
+| beat:glint | Glints while gathering | 7.5 | 5.5 | The idea is great: "Perfect timing! You find a bit extra", +5% streak. But on ruddle, the first rock everyone mines, I could not see it. Four pictures inside the window show nothing (pa_gm1-4); one shows a few pale specks (pa_gl1) | A big, bright glint that reads on orange, plus a sound |
+| beat:relax | Half-watching | 7 | 8.5 | Mining hops rock to rock until the bag is full | Pears stop dead after three with no word (pa_or3). Hop to the next tree |
+| beat:focus | Concentrating | 6 | 8.5 | Dodge, then "wide open! Hit it now!", then a 13 (pa_bu1) | See the glint |
 | beat:queue | Eating and swapping between blows | 6.5 | 6.5 | Works, but nothing teaches it or shows it worked. | A tiny flash when you act on the beat |
 
 
@@ -109,43 +109,43 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| skill:might | Might | 7 | 7 | Sword and mace, three metals. Nothing new between 8 and 18. | Something worth having every two or three levels |
-| skill:guard | Guard | 6.5 | 6.5 | Grows only by choosing the Careful style. | A shield move you time |
-| skill:aim | Aim | 6.5 | 6.5 | Three bows in 25 levels. "Keep shooting" is the whole method. | Arrows that differ, and picking up spent ones |
-| skill:spellcraft | Spellcraft | 7 | 7 | Seven spells, each does something. | Spells useful outside fights |
-| skill:vigour | Vigour | 6.5 | 6.5 | Your health. Grows alone. | Marks at 10 and 20 that you feel |
-| skill:woodcutting | Woodcutting | 7 | 7 | Seven trees that look different, levels 1 to 24. | Birds’ nests, and logs with more uses than arrows |
-| skill:mining | Mining | 7 | 7 | Seven rocks. The Quarry is the best-looking training spot. | A richer, riskier seam |
-| skill:fishing | Fishing | 7.5 | 7.5 | Off a cliff, with a kite. Unique. | Weather and time of day matter |
-| skill:thieving | Thieving | 7 | 7 | Pockets, stalls, the Watch gives chase. | Things to find in pockets that tell stories |
-| skill:smithing | Smithing | 6 | 6 | Same nine shapes in three colours. The first bar takes one tap. | Work the heat: strike on the beat for a finer thing |
-| skill:cooking | Cooking | 6.5 | 6.5 | Burning, meals that help in a fight. | Recipes learned from people, not only levels |
-| skill:binding | Binding | 5.5 | 5.5 | Eight charms, one loom, no reason to visit it early. | Charms with powers you choose between |
+| skill:might | Might | 7 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
+| skill:guard | Guard | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
+| skill:aim | Aim | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
+| skill:spellcraft | Spellcraft | 7 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
+| skill:vigour | Vigour | 6.5 | 8.5 | Clear unlocks; perks such as "Follow-through: one blow in twenty lands twice" | Fix "Best hit of 5 before your weapon add to it" |
+| skill:woodcutting | Woodcutting | 7 | 8.5 | Six trees to level 20, an axe step about every ten levels, perks to 96 | - |
+| skill:mining | Mining | 7 | 8.5 | 1 to 4 in one bag of ore, rocks refill fast | Visible glint |
+| skill:fishing | Fishing | 7.5 | 8.5 | Name and red "level 20" over each spot in the clouds (pa_fi1); bait matters | A livelier bite |
+| skill:thieving | Thieving | 7 | 8 | Good ladder of pockets and stalls; being watched matters | Hold, then menu, for every single pocket. A second tap should repeat |
+| skill:smithing | Smithing | 6 | 8 | Tabs per metal, red for what you lack | The recipe never says how much XP it gives |
+| skill:cooking | Cooking | 6.5 | 8 | Hearth list with Fish and Other food tabs (pa_ck2) | - |
+| skill:binding | Binding | 5.5 | 7.5 | Long, useful list | Its guide shows seven charms twice (Broken 4) |
 
 ### How it feels to gain
 **Theirs:** Each skill has a ladder of unlocks, a lazy way and a fast way, and something another skill needs. Early levels take seconds, later ones take evenings, and each level is announced to the world.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| xp:drops | XP drops | 7.5 | 7.5 | Rise beside the little map with the skill icon. | Fine |
-| xp:bar | Skill bar while training | 7.5 | 7.5 | Shows level and progress. | Say how many more logs to go |
-| xp:levelup | Level-up | 7 | 7 | Medal, rays, joke, fireworks. The card covers your own character’s celebration (seen at Woodcutting 6). | Move the card off the hero so both are seen |
-| xp:early | Early levels | 7.5 | 7.5 | Level 2 on the second log. | Fine |
-| xp:late | Late levels | 5 | 5 | About 200 hours to 100, but nothing to unlock past 26 in this test. | Honest: needs the later regions. A reason to reach 30 now |
-| xp:feed | Skills feeding each other | 6.5 | 6.5 | Ore to bars to swords to fighting. Woodcutting and Binding hang loose. | Every skill needs two others |
-| xp:guide | Skill guide | 6 | 6 | Unlocks to 100, but only one row shows under the training notes. | Unlocks first |
+| xp:drops | XP drops | 7.5 | 7 | Icons and numbers float up, but three at once pile into an unreadable knot by the target panel (pa_il6, pa_f10) | Stack them in a column |
+| xp:bar | Skill bar while training | 7.5 | 9 | "Mining 3, 3 to go, +5%" exactly when wanted | - |
+| xp:levelup | Level-up | 7 | 7.5 | Rays, sparks and a dry joke. But in a fight the card sits on the target and my head for about two seconds (pa_f5, pa_f8, pa_f12). I read "Somebody, somewhere, updates a ledger" for Mining, Might, Aim and Vigour in one sitting | Move it aside in combat; a fresh line per skill |
+| xp:early | Early levels | 7.5 | 9 | A new level every few minutes in everything | - |
+| xp:late | Late levels | 5 | 7.5 | Read, not played. Level 20 needs 15,944 XP and new things in this land stop in the mid twenties | More to do at 20 to 25 |
+| xp:feed | Skills feeding each other | 6.5 | 9 | Ore to bar to pickaxe to better ore; whitebeam log for arrows; pears to tarts | - |
+| xp:guide | Skill guide | 6 | 8 | Shows perks to 96 and "The road to 100", honest that later lands are closed. Superb content | Two narrow columns, words over five lines, "Next" printed on top of the name (pa_sk, pa_dg0) |
 
 ### Making things (53 recipes)
 **Theirs:** Pick a thing, pick how many, watch it happen, hear it happen.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| rec:furnace | Smelting: 3 bars | 6.5 | 6.5 | Clear list; the bar appears in the bag, not on the tongs. | See the bar |
-| rec:swords | Forging swords and maces: 6 | 6.5 | 6.5 | Hammering looks right. All metals behave alike. | Finer work for good timing |
-| rec:armour | Forging armour: 12 | 6 | 6 | A long list of the same shapes. | Same |
-| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 6.5 | Useful and cheap. | Same |
+| rec:furnace | Smelting: 3 bars | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
+| rec:swords | Forging swords and maces: 6 | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
+| rec:armour | Forging armour: 12 | 6 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
+| rec:tools | Forging axes, pickaxes, arrows, rod: 10 | 6.5 | 8.5 | 21 ore to a sword, axe and pickaxe within minutes | Show XP; she stirs the furnace with a frying pan (pa_fu5) |
 | rec:fish | Cooking fish: 7 | 6.5 | 6.5 | All cooked fish are the same orange fish. | Each plate its own dish |
-| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 7 | Good meals help in fights. | Recipes that people give you |
+| rec:meals | Bread, dough, broth, cakes, pies, cordial, flour: 7 | 7 | 8.5 | Pear tart taught by Wilmot | - |
 | rec:charms | Binding charms: 8 | 5.5 | 5.5 | Numbers go up, nothing else changes. | A real choice between them |
 
 
@@ -156,27 +156,27 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| cmb:splat | Hits and misses | 7.5 | 7.5 | Red splat for damage, blue for a miss, gold for your best. | Fine |
-| cmb:hp | Health and danger | 7 | 7 | Orb and red edge. No warning at low health. | A heartbeat and a flashing orb below a quarter |
-| cmb:triangle | Swords, bows, magic | 7.5 | 7.5 | Right style hits more often. Jory teaches it. | Fine |
-| cmb:style | Fighting styles | 6.5 | 6.5 | Three styles, small numbers. | Each changes the swing you see |
+| cmb:splat | Hits and misses | 7.5 | 9 | Red hits, blue 0, orange big hits. Reads at a glance | - |
+| cmb:hp | Health and danger | 7 | 8.5 | Name, level, bar, "weak to magic", red outline | Panel covers a tall enemy |
+| cmb:triangle | Swords, bows, magic | 7.5 | 8.5 | Taught in one sentence; weakness always shown | - |
+| cmb:style | Fighting styles | 6.5 | 8 | Forceful, Even, Careful, each with its XP | The bottom row is cut off on opening the panel (pa_r10) |
 | cmb:food | Eating in a fight | 7 | 7 | Costs a beat. | Show the heal over your head |
-| cmb:tells | Red ground to dodge | 8 | 8 | Ten creatures give their big move away. Missing the dodge hurts. | More shapes with more character |
-| cmb:safespot | Shooting over fences | 7.5 | 7.5 | Taught by Brock. | Fine |
-| cmb:loot | Loot on the ground | 7 | 7 | Named, tappable, one by one. | Take all with one tap |
-| cmb:death | Losing | 7 | 7 | Wake at the Lantern Stone, a few coins poorer. Nobody mentions it. | People notice |
-| cmb:reason | A reason to fight each creature | 6 | 6 | Drops and Paths. Nobody in town asks you to. | Small bounties from the Watch |
-| cmb:multi | Being ganged up on | 6.5 | 6.5 | Works, unclear who is hitting you. | Mark who is after you |
+| cmb:tells | Red ground to dodge | 8 | 9 | Tatter: red grid, "Tap clear ground!", dodge, opening (pa_bt_1-4). Better taught than in the standard | Ordinary creatures lack that banner. The hog's red tiles hide under the hog and me, and the warning is a small line in the corner (pa_dg_1) |
+| cmb:safespot | Shooting over fences | 7.5 | 9 | The rat cage lesson: "That is not cheating. That is being the one who goes home." | - |
+| cmb:loot | Loot on the ground | 7 | 7 | Coins jump to you. But barley dropped in a barley field cannot be seen (pa_f7) | A name or glow on anything dropped |
+| cmb:death | Losing | 7 | 6.5 | Lost 6 of my 68 coins, kept everything, woke at full health with a feat (pa_de1). Friendly, but it is a free ride home | A small real cost, such as going back to fetch something |
+| cmb:reason | A reason to fight each creature | 6 | 9 | Hog dropped a Harrier cap on its first death; the Watch pays for gloamlings | - |
+| cmb:multi | Being ganged up on | 6.5 | 7 | Two hogs and two gloamlings came at once, but overlapping bodies made it hard to see who was hitting me | Mark every attacker |
 
 ### What weapons are good at
 **Theirs:** Weapons differ in speed and habit, and people have favourites.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| quirk:sword | Sword: Riposte | 7.5 | 7.5 | After a miss, your next blow lands. | Show the turn |
+| quirk:sword | Sword: Riposte | 7.5 | 9 | "Riposte" flashes and hits | - |
 | quirk:mace | Mace: Stagger | 7.5 | 7.5 | Can cost them a turn. | Fine |
-| quirk:bow | Bow: First arrow | 7 | 7 | Hits harder on the unhurt. | Reason to reposition |
-| quirk:staff | Staff: Weather | 7.5 | 7.5 | Each spell does something else. | Fine |
+| quirk:bow | Bow: First arrow | 7 | 8.5 | "First arrow", 6 damage | - |
+| quirk:staff | Staff: Weather | 7.5 | 9 | "Shoved" pushes them off; the best feeling weapon | - |
 | quirk:axe | Axe: Bite | 6.5 | 6.5 | Good against wood and straw. | Say so in the fight |
 | quirk:pick | Pickaxe: Crack | 6.5 | 6.5 | Good against stone. | Say so in the fight |
 | quirk:fists | Fists | 6.5 | 6.5 | You can punch a turtle. | People comment |
@@ -186,37 +186,37 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| spell:gust | Gust | 7 | 7 | Shoves. | Fine |
+| spell:gust | Gust | 7 | 8.5 | Cheap, knocks back, mote counter on screen | - |
 | spell:needle | Needlewind | 7 | 7 | Finds gaps. | Louder look |
 | spell:hail | Hailburst | 7.5 | 7.5 | Slows. | Fine |
 | spell:thunder | Thunderclap | 7.5 | 7.5 | Stuns. | Fine |
 | spell:home | Homeward | 7.5 | 7.5 | To the Lantern Stone. | Fine |
 | spell:mend | Mending Breeze | 7 | 7 | Heals 12. | Fine |
-| spell:fleet | Tailwind | 7 | 7 | Six quick blows. | See the wind on you |
+| spell:fleet | Tailwind | 7 | 8 | "The wind gets behind your elbow. Six quick blows." | Show the blows left |
 | spell:fetch | Come Here | - | 6 | New. “Whatever is lying about nearby blows into your bag.” | Not judged by fresh eyes yet |
-| spell:warm | Warm Hands | - | 6 | New. “Cooks one raw thing where you stand. It never burns.” | Not judged by fresh eyes yet |
-| spell:listen | Listening Wind | - | 6 | New. “Leans toward the nearest thing that nobody has told you about.” | Not judged by fresh eyes yet |
+| spell:warm | Warm Hands | - | 8 | Refuses clearly with nothing raw, costs nothing | - |
+| spell:listen | Listening Wind | - | 9 | "The wind leans north. Not far", pointing at something that had just fallen. Lovely | - |
 
 ### Creatures (16)
 **Theirs:** Each has a look, a noise, a habit and one thing you hope it drops.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mob:cagerat | Cage rat | 7.5 | 7.5 | "It has a better cell than you did." Good model. | A noise when named |
-| mob:paperbird | Paper bird | 8 | 8 | Folded, and flaps like it. | Unfold when beaten, with writing on it |
-| mob:nibbler | Nibbler | 8 | 8 | Great teeth. Silent. | Mutters, steals a crumb |
+| mob:cagerat | Cage rat | 7.5 | 8.5 | Good first targets | - |
+| mob:paperbird | Paper bird | 8 | 8.5 | Good first targets | - |
+| mob:nibbler | Nibbler | 8 | 8.5 | Charming, drops pay | - |
 | mob:chaffling | Chaffling | 7.5 | 7.5 | Good face. | Says half-remembered words, a clue to the straw |
-| mob:crowkite | Crowkite | 7.5 | 7.5 | Half kite, half crow. Dives. | Fine |
-| mob:gloamling | Gloamling | 7 | 7 | Good shape, reads as any ghost. | Whispers in your own words |
+| mob:crowkite | Crowkite | 7.5 | 7 | Lovely kite bird, but in the orchard it hung over me for a minute, hiding me and the tree (pa_or2, pa_or5) | Keep idle ones off the player's tile |
+| mob:gloamling | Gloamling | 7 | 8.5 | Clear weakness, good shape in the woods | - |
 | mob:dripling | Dripling | 8 | 8 | Sulks with a toy boat on its head. | Says something about the river |
-| mob:bramblehog | Bramble hog | 7.5 | 7.5 | A hedge with tusks. | Fine |
+| mob:bramblehog | Bramble hog | 7.5 | 9 | "Step sideways. It is not good at corners." | Visible tiles |
 | mob:stoneback | Stoneback | 8 | 8 | A walking hill. | Fine |
 | mob:wharfrat | Wharf rat | 7.5 | 7.5 | Woolly hat. | It talks. It has a job |
 | mob:galecrow | Gale crow | 7 | 7 | Same bird, new crest. | Own habit |
 | mob:thornback | Thornback hog | 6.5 | 6.5 | Same hog, purple. | Own habit |
 | mob:mossback | Mossback | 7.5 | 7.5 | A forest on its back. | Birds in the trees |
 | mob:longshade | Long shadow | 7 | 7 | Crown, cold. | A line that worries you |
-| mob:tatter | Old Tatter (boss) | 8 | 8 | Sad and frightening. "Night-night." | Talks during the fight |
+| mob:tatter | Old Tatter (boss) | 8 | 9 | Changes his cry to "STILL... NOT... SCARED?", then "He folds up gently, like washing." | His head is hidden behind his own health panel and the tip (pa_bt_1) |
 | mob:doorkeeper | The Doorkeeper (boss) | 8 | 8 | A lock with legs, three acts. | Uses what the soup and the blade taught you |
 
 
@@ -230,8 +230,8 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | quest:cradle | The Cradle (tutorial) | 7.5 | 8 | Hobb's book of clothes and "4,112" set the joke at once | Fewer lines that only teach |
 | quest:mill | The Mill That Stopped | 7 | 7 | "Look over three different kinds of tree", buy axe, chop, return. Ending choice (brake or clatter) is the best part | Put the "somebody stopped it" find in the middle |
 | quest:stones | Ringing Stones | 7.5 | 7 | The same errand in rock. Dorrit carries it | One thing goes wrong because of me |
-| quest:blade | A Blade for Nobody | 8.5 | 9 | Order book, forty years early: "Name of {name}. Tell them: this time, do not go through the door." | Best turn in the game; open quicker |
-| quest:clouds | Fishing the Clouds | 6 | 9 | The table fills, the candles are lit, Odda calls for the words, three toasts, and the crowd stays and talks (sb_46 to sb_53) | A real smile; let Nan's cup be seen |
+| quest:blade | A Blade for Nobody | 8.5 | 8.5 | Heat, three hammer blows, quench before it cools. I dawdled and got "gone sulky. Heat it again." | No sign of time left (pa_k2). Let the blade or a bar fade from white to red |
+| quest:clouds | Fishing the Clouds | 6 | 8.5 | The body is catch 3, buy dough, catch 4, cook 6. The feast is wonderful: the table fills, neighbours walk over with forks, Hollis smiles, you choose the toast (pa_fe2-4, pa_fg1) | A twist in the middle |
 | quest:soup | Bitter Soup | 7.5 | 8.5 | "There was a door. And we locked it behind us." / "...It was knocking, dear." Then who drinks the last cup | Hold |
 | quest:tatter | Something in the Grain | 7.5 | 8.5 | "Night-night," says the straw. But Jory explains it flat: "It must have soaked something up. All those people, lying there, trying to remember" | Cut the explanation |
 | quest:cell | The Empty Cell | 8 | 9 | "The last hinge says, quite clearly, 'sorry'." / reading Ilse only the good half: "You fold paper very neatly." | "(quiet)" is in the middle of the best line of that ending |
@@ -241,11 +241,11 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| qst:choice | Choices | 2 | 8 | Six good choices; people mention them later | One that costs me something |
-| qst:after | What changes afterwards | 4 | 8.5 | Greetings change all over town after each quest | Fix the marks and changed facts |
-| qst:log | Quest list and notes | 7.5 | 8 | Tracker says one plain thing at a time (sb_42) | Hold |
-| qst:reward | Rewards | 7 | 7 | Wax seal covers the start of the title: "shing the Clouds" (sb_80) | Move the seal or the title |
-| qst:arrow | Arrows and hints | 7 | 8 | Star, arrow and chevrons led straight to the table | Hold |
+| qst:choice | Choices | 2 | 9 | Toast, scarecrow post: small, personal | - |
+| qst:after | What changes afterwards | 4 | 9 | The feast table stays laid (pa_cr3); Wilmot grumbles about "that racket", then admits he likes the mill | - |
+| qst:log | Quest list and notes | 7.5 | 8.5 | Portrait, "Teaches Woodcutting", one bold next step (pa_x5) | Side jobs are missing |
+| qst:reward | Rewards | 7 | 8.5 | XP, coins, pies, hat; clear card | Wax seal covers the title: "[seal]shing the Clouds" (pa_fg3) |
+| qst:arrow | Arrows and hints | 7 | 8.5 | Trail, edge arrow and star never lost me | Watch and pear jobs get neither |
 
 
 ## Items, drops and shops
@@ -257,14 +257,14 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 |---|---|---|---|---|---|
 | item:ruddle_ore | Ruddle ore | 7 | 8.5 | "Tap it. Nothing. It eats the sound." | Hold |
 | item:ruddle_bar | Ruddle bar | 6 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_sword | Ruddle sword | 6.5 | 6.5 | 30 items share 10 lines: "Quick and honest." three times | A third line each for hushmetal at least: it eats sound, so say so |
+| item:ruddle_sword | Ruddle sword | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
 | item:ruddle_mace | Ruddle mace | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
 | item:ruddle_helm | Ruddle helm | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
 | item:ruddle_plate | Ruddle plate | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
 | item:ruddle_greaves | Ruddle greaves | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
 | item:ruddle_shield | Ruddle shield | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_axe | Ruddle axe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
-| item:ruddle_pick | Ruddle pickaxe | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
+| item:ruddle_axe | Ruddle axe | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
+| item:ruddle_pick | Ruddle pickaxe | 6.5 | 8.5 | Forged myself, visible in hand | Ore tools and worn tools look alike as brown sticks at bag size |
 | item:ruddle_arrow | Ruddle arrow | 6.5 | 6.5 | Shares its one line with two others | A line of its own |
 | item:greyvane_ore | Greyvane ore | 7 | 8.5 | "Tap it. Nothing. It eats the sound." | Hold |
 | item:greyvane_bar | Greyvane bar | 7 | 6.5 | Shares its one line with two others | A line of its own |
@@ -321,6 +321,8 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | item:patch_cape | Patchwork cape | 7 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
 | item:night_cape | Nightblue cape | 7 | 7 | “The lining is the exact colour of the sky you fell from.” Worn or held. 240 coins | Somebody in town has an opinion about it |
 | item:poppy_cape | Poppy cape | 7 | 7 | “People will see you coming. That is the point.” Worn or held. 200 coins | Somebody in town has an opinion about it |
+| item:drown_cape | Drownlands cape | - | 8 | New. On Osric’s stall at 2,400 coins, with a talk about it | Something you can see happen when it is worn near water |
+| item:bundle | Your bundle | - | 8 | New. Seen on the ground with its name, a clock in the quest box and an arrow | Play a real walk back to one under pressure |
 | item:miner_lamp | Lampcap | 8 | 8 | “Dorrit’s spare. The candle is real, so do not nod.” Worn or held, a quest wants it. 120 coins | Somebody in town has an opinion about it |
 | item:forager_hood | Sorrel’s hood | 6 | 6 | “Smells of soup, and of somewhere else.” Reads as a helmet; Worn or held, a quest wants it. 120 coins | Its own picture |
 | item:tatter_hat | Old Tatter’s hat | 8 | 9 | "Two sticks holding hands." / "A window with no house." / "It was food. It has moved on." | Hold |
@@ -400,8 +402,8 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | item:sky_staff | Skyroot staff | - | 6 | New. “Let go, and it falls up. Hold on to it.” | Not judged by fresh eyes yet |
 | item:gloam_arrow | Gloam arrow | - | 6 | New. “Very quiet. It goes round armour rather than through it.” | Not judged by fresh eyes yet |
 | item:hook_arrow | Hook arrow | - | 6 | New. “Twine on one end, regret on the other. Whatever it hits comes on slower.” | Not judged by fresh eyes yet |
-| item:stillpear | Stillpear | - | 6 | New. “A pear that never fell. It is a little proud of it. Heals 3.” | Not judged by fresh eyes yet |
-| item:peartart | Pear tart | - | 6 | New. “Six slices, perfectly straight. Heals 11.” | Not judged by fresh eyes yet |
+| item:stillpear | Stillpear | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
+| item:peartart | Pear tart | - | 9 | Twelve pears, 60 coins, two tarts and a recipe | - |
 
 ### Shops (20)
 **Theirs:** A shop has a person, a speciality and a reason to walk there. Stock runs out and prices move.
@@ -411,11 +413,11 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | shop:general | Hask’s Honest Goods | 7.5 | 7.5 | 10 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:tools | Tooke’s Tools | 6.5 | 6.5 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:smith | Tuck’s Smithy | 7 | 7 | 11 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:food | Crumb’s Stall | 6.5 | 6.5 | 7 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:food | Crumb’s Stall | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 | shop:clothes | Stitch and Sons (no Sons) | 6.5 | 6.5 | 11 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:bows | The Long Shot | 6.5 | 6.5 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:magic | Mote and Candle | 7 | 7 | 9 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:veg | Barrow’s Barrow | 6.5 | 6.5 | 5 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:veg | Barrow’s Barrow | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 | shop:cloth | Weft’s Cloth | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:fish | Low Tide Fish | 6.5 | 6.5 | 7 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:cart | Anything, Once | 7.5 | 7.5 | 16 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
@@ -427,20 +429,20 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | shop:smoke | Brine’s Smokery | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:foundry | Cinder Yard | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
 | shop:bakery | The Second Oven | 6.5 | 6.5 | 5 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
-| shop:gems | The Bright Tray | 6.5 | 6.5 | 6 things for sale. Names are cut in half by the price tag at phone size. | Whole names, and one thing only this shop sells |
+| shop:gems | The Bright Tray | 6.5 | 9 | Portrait, buy 1/5/25, prices go red, sell badges in your own bag (pa_z1) | - |
 
 ### Bank, bag and money
 **Theirs:** One tap puts things away. You arrange your bank like a drawer you love.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| itm:bag | Bag of 28 | 7.5 | 7.5 | Tidy, drop, free-space count. | Drag to arrange |
-| itm:bank | Bank | 6.5 | 6.5 | Works. No pages, no search. | Sort by kind; put everything away with one tap |
-| itm:prices | Prices | 6.5 | 6.5 | Fair. Shops pay 55%, the general store 40%. | Reasons to save up at every stage |
-| itm:rare | Rare drops | 7 | 7 | Rays, a fanfare, a card. | Something you would tell a friend about |
-| itm:compare | Better or worse arrows on gear | 7 | 7 | Arrows are clear at a glance. | Fine |
-| itm:death | What you lose | 7 | 7 | A few coins. | Fine |
-| itm:sinks | Things to spend on | 5.5 | 5.5 | After the best metal, nothing. | Small luxuries: a drink for a friend, a bench with your name on it |
+| itm:bag | Bag of 28 | 7.5 | 9 | One tap to wield, Tidy, bulk Drop | - |
+| itm:bank | Bank | 6.5 | 8 | 1, 5, 10, All, "Put it all in". Very quick (pa_ba) | No search, tabs or chosen amount. "Put it all in" gives no way to keep your tools |
+| itm:prices | Prices | 6.5 | 8 | Shops say who will buy a thing: "Tooke's Tools would buy it" | - |
+| itm:rare | Rare drops | 7 | 8.5 | Purple "Rare find" card with the item turning (pa_dg0) | It covered the panel I was reading |
+| itm:compare | Better or worse arrows on gear | 7 | 9.5 | Two items side by side, every number with +1 or =, "Turns you to shooting", Wield button (pa_co4). Beats the standard | - |
+| itm:death | What you lose | 7 | 6 | See cmb:death | - |
+| itm:sinks | Things to spend on | 5.5 | 6.5 | By the feast I had 450 to 1,000 coins and nothing I ached for | One dear, desirable thing on show early |
 
 
 ## Speech and characters
@@ -639,7 +641,7 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | area:High Town | High Town | 8 | 8 | The vane and the Weather House. | Fine |
 | area:Southbank | Southbank | 6.5 | 6.5 | Lots of doors, few reasons. | Every house tells you who lives there |
 | area:The Barley Fields | The Barley Fields | 7.5 | 7.5 | Golden, busy. | Fine |
-| area:The Far Orchard | The Far Orchard | 5 | 5 | It is a second barley field. Hardly an orchard. | Real rows of fruit trees and somebody to scold you |
+| area:The Far Orchard | The Far Orchard | 5 | 8.5 | Neat rows, scarecrow, leaning tree, "OI! ...Oh, go ON, then." | Canopy hides you and the creatures |
 | area:The Walled Patch | The Walled Patch | 7.5 | 7.5 | Old Tatter’s arena. | Fine |
 | area:The Sinkhole | The Sinkhole | 7.5 | 7.5 | Shafts of light, sulking driplings, a painting. | Lost things that belonged to people you know |
 
@@ -927,6 +929,16 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | decor:stationmast | Weather station mast | 0 | 8 | Leaning mast with a stopped wind cup | A fresh look |
 | decor:stationbed | The keeper’s bed | 0 | 8.5 | “There is a dent in the pillow. A fresh one.” | A fresh look |
 | decor:stationdesk | The keeper’s desk | 0 | 8 | Desk with a log and a candle | A fresh look |
+| decor:tavtable | Tavern table | - | 8 | New. Seen in its room | A fresh eye |
+| decor:settle | Settle | - | 8 | New. Seen in its room | A fresh eye |
+| decor:bellows | Bellows | - | 8 | New. Seen in its room | A fresh eye |
+| decor:coalheap | Coal heap | - | 8 | New. Seen in its room | A fresh eye |
+| decor:quench | Quenching trough | - | 8 | New. Seen in its room | A fresh eye |
+| decor:manger | Manger | - | 8 | New. Seen in its room | A fresh eye |
+| decor:cardtable | Card table | - | 8 | New. Seen in its room | A fresh eye |
+| decor:footlocker | Footlocker | - | 8 | New. Seen in its room | A fresh eye |
+| decor:cargo | Cargo | - | 8 | New. Seen in its room | A fresh eye |
+| decor:bladewall | Wall of blades | - | 8 | New. Seen in its room | A fresh eye |
 
 ### Things you can use (80)
 **Theirs:** Same.
@@ -981,7 +993,7 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | obj:seam | Sealed seam | 6.5 | 6.5 | “A wall of rock, bricked up from the outside. The hum is loudest here.” | A second line when you look again |
 | obj:orderbook | Order book | 5.5 | 5.5 | “Bram’s order book. Forty years of nails, and one sword.” | Its own shape: four books and two tally walls share models |
 | obj:cauldron | Sorrel’s cauldron | 6.5 | 6.5 | “Bubbling in a language you almost speak.” | A second line when you look again |
-| obj:feast | Feast table | 6.5 | 7 | vane states "It has pointed south for ten years" as plain fact | "The sign says ten years. The sign has been corrected." |
+| obj:feast | Feast table | 6.5 | 9 | As above | - |
 | obj:noticeboard | Noticeboard | 6.5 | 6.5 | “Mostly lost kites.” | A second line when you look again |
 | obj:tally | Tally wall | 5.5 | 5.5 | “Thousands of little scratches, in fives.” | Its own shape: four books and two tally walls share models |
 | obj:celldoor | The old cell door | 7.5 | 7.5 | “A cell door, bolted to the guardhouse floor and used as a rug-holder. It is locked.” | A second line when you look again |
@@ -1013,7 +1025,7 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | obj:ladder_up | Ladder | 6.5 | 6.5 | “Daylight, at the top.” | A second line when you look again |
 | obj:range | Kitchen range | 6.5 | 6.5 | “Big enough to cook a cow, or to lose one.” | A second line when you look again |
 | obj:dummy | Straw dummy | 6.5 | 6.5 | “It has seen things. Mostly sticks.” | A second line when you look again |
-| obj:pear_tree | Pear tree | - | 6 | New. “Ripe since the wind stopped. Nothing here has ever dropped. You have to go and ask.” | Not judged by fresh eyes yet |
+| obj:pear_tree | Pear tree | - | 7.5 | Fruit visible on the branches; three each | Silent stop |
 | obj:oldpost | The empty post | - | 6 | New. “A field post with nobody on it. The ground round it has been kept weeded.” | Not judged by fresh eyes yet |
 | obj:book | Something to read | - | 7 | vane states "It has pointed south for ten years" as plain fact | "The sign says ten years. The sign has been corrected." |
 | obj:odd_grate | Iron grating | - | 8.5 | Text only; short, sharp, none explains itself | Hold |
@@ -1156,6 +1168,7 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | clip:talkScared | Talking, scared | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
 | clip:listenFold | Listening, arms folded | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
 | clip:listenChin | Listening, hand on chin | 1 | 7 | New: there was one talking movement for every mood. Seen while talking to people in town. | A reviewer to look at it |
+| clip:seat | Sitting at a table | - | 8 | New. People at the inn tables sit on the benches at night, seen on screen | More that people do while seated |
 
 
 ## Interface
@@ -1167,34 +1180,34 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 |---|---|---|---|---|---|
 | ui:title | Title | 8 | 8 | Strong name, painted island. | Fine |
 | ui:login | Log in and account | 7 | 7 | Works on this phone only, and says so. | A server one day |
-| ui:maker | Arrivals book | 7 | 7 | Parchment, clear. | Preview turns to show what you change |
-| ui:quest | Quest box | 5 | 5 | In town a stray "!" has a line to itself. "Catch 6 fish: 6/6" is finished before you begin. | Two clean lines about one thing |
-| ui:tabs | Tab buttons | 7.5 | 7.5 | Big, clear, red dot for news. The dots never seem to go out. | Dots only when it matters |
+| ui:maker | Arrivals book | 7 | 8.5 | Quick, funny, shows on the body | - |
+| ui:quest | Quest box | 5 | 8 | Tidy, shows Watch progress | See ui:quests on "what first" |
+| ui:tabs | Tab buttons | 7.5 | 9 | Eight big buttons, red dots, unlocked one by one | - |
 | ui:bag | Bag | 7.5 | 7.5 | See-through, tidy, big enough. | Drag to arrange |
-| ui:gear | Worn things | 7.5 | 7.5 | Your own figure in the middle. | Fine |
-| ui:skills | Skills | 7.5 | 7.5 | Twelve medals with rings. | Fine |
-| ui:style | Fighting styles | 7 | 7 | Clear. | Fine |
-| ui:spells | Spells | 7 | 7 | Clear. | Fine |
-| ui:quests | Quests | 7.5 | 7.5 | Faces, "Start here". | A place for lore beside it |
-| ui:finds | Book of Finds | 7.5 | 7.5 | Good. | Fine |
+| ui:gear | Worn things | 7.5 | 9 | Body, slots, numbers on one screen | - |
+| ui:skills | Skills | 7.5 | 8.5 | Twelve at a glance, tap for the guide | - |
+| ui:style | Fighting styles | 7 | 7 | Bottom row half cut (pa_r10) | Fit it without scrolling |
+| ui:spells | Spells | 7 | 6.5 | Ten pictures with only a mote count; no names. One tap casts and spends at once. The description box is cut mid-line (pa_sp1) | Name under each; first tap reads, second casts |
+| ui:quests | Quests | 7.5 | 8 | Quests, Paths, Finds, Journal together | Side jobs missing |
+| ui:finds | Book of Finds | 7.5 | 9 | 134 things, silhouettes, "In order of how sorry you will be" | - |
 | ui:shop | Shop | 6 | 6 | The keeper’s face is lovely. Names are tiny and cut by price tags; eight things show at once. | Bigger names, more on show |
 | ui:bank | Bank | 6.5 | 6.5 | Two grids. | Sort, put all |
-| ui:make | Making | 6.5 | 6.5 | Clear. Red says what you lack. Four rows at a time. | What you can make comes first |
-| ui:map | Drawn map | 6 | 6 | Charming drawn map. The pop-up card covered it and the key under it is cut off. | Whole, nothing on top |
-| ui:mini | Little map | 7.5 | 7.5 | Bronze ring, arrow. | Fine |
+| ui:make | Making | 6.5 | 8.5 | You see yourself working beside the list | XP per item |
+| ui:map | Drawn map | 6 | 6.5 | Tap a shop to walk there is a brilliant idea. But the list is hidden below the fold and is 36 unsorted rows: "Hearth, Hearth, Bank chest, Furnace, Anvil" (pa_map2); the "Near me / Whole land" tabs scroll away | Pictures on the map itself, nearest first |
+| ui:mini | Little map | 7.5 | 9 | Icons for shops, trail, heading | - |
 | ui:orbs | Health and motes | 7.5 | 7.5 | Clear. | Low-health warning |
-| ui:log | Messages | 6.5 | 6.5 | Parchment, plain. | Fine |
-| ui:toast | Cards that pop up | 4 | 4 | One card sat on top of the bank, shop, map, settings, compare and skill screens in turn. With the bag open it was squashed one word wide. | Waits its turn, never covers what you are using |
-| ui:float | Words over heads | 6.5 | 6.5 | "Flat as you like!" was sliced off by the quest box. | Kept inside the open part of the screen |
-| ui:names | Names over heads | 7 | 7 | Fewer now. | Fine |
-| ui:settings | Settings | 6.5 | 6.5 | All there. Half needs scrolling. | Two tidy pages |
+| ui:log | Messages | 6.5 | 4 | See Broken 1 | Fix |
+| ui:toast | Cards that pop up | 4 | 7 | Pretty, but they cover fights, panels and names | One quiet place for all of them |
+| ui:float | Words over heads | 6.5 | 6 | Names and speech print over each other: "Constable Mu...Oh, you are up." (pa_za, pa_sc, pa_net2) | Push labels apart; hide a name while its owner speaks |
+| ui:names | Names over heads | 7 | 6 | Names and speech print over each other: "Constable Mu...Oh, you are up." (pa_za, pa_sc, pa_net2) | Push labels apart; hide a name while its owner speaks |
+| ui:settings | Settings | 6.5 | 8.5 | Everything needed; larger text barely larger | - |
 | ui:font | Lettering | 8 | 8 | Chunky headings, clear body. | Fine |
-| ui:size | Button size | 7.5 | 7.5 | 44 points or more. | Fine |
-| ui:icons | Button pictures | 7.5 | 7.5 | Our own. | Fine |
+| ui:size | Button size | 7.5 | 9 | Buttons about 38 to 50 px; no mis-taps | - |
+| ui:icons | Button pictures | 7.5 | 8.5 | Clear, except the look-alike tools | - |
 | ui:hold | Hold menu | 7.5 | 7.5 | Clear. | Fine |
-| ui:area | Place names | 8 | 8 | Handsome. | Fine |
-| ui:defeat | Defeat screen | 7.5 | 7.5 | Has a joke. | Fine |
-| ui:done | Quest finished screen | 8 | 8 | Wax seal, parchment, "Lovely". | Fine |
+| ui:area | Place names | 8 | 7.5 | Handsome, but prints over open panels and over fights (pa_h1, pa_f1) | Wait its turn |
+| ui:defeat | Defeat screen | 7.5 | 6 | I never saw a defeat screen in my pictures: just the town, a feat card and one line | A short, clear moment |
+| ui:done | Quest finished screen | 8 | 7.5 | Seal over title | - |
 
 
 ## Sound and music
@@ -1278,10 +1291,10 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| goal:short | Something for the next five minutes | 7.5 | 7.5 | Paths and quests. | Fine |
-| goal:mid | Something for this evening | 6.5 | 6.5 | Greyvane gear, seven quests. | Bounties, tunes, lore pages |
-| goal:long | Something for this month | 5.5 | 5.5 | Level 100 list, but no content past 26. | Needs later regions; collections meanwhile |
-| goal:book | Book of Finds | 7.5 | 7.5 | Over 110 things. | Fine |
+| goal:short | Something for the next five minutes | 7.5 | 9 | Paths: "Cook 5 fish 3/5" | - |
+| goal:mid | Something for this evening | 6.5 | 8.5 | Next tool, next tree, Watch jobs | - |
+| goal:long | Something for this month | 5.5 | 8 | "The Water Gate wants Fighting Level 25 and 3 other skills at 25", and a star at 100. A great wall to push on | Land behind it is closed, so the climb ends |
+| goal:book | Book of Finds | 7.5 | 9 | Finds, 234 journal notes, feats, friends | - |
 | goal:show | Showing off | 5 | 5 | Pets and capes. No one to see them. | Townsfolk react |
 
 ### Path goals (22)
@@ -1294,11 +1307,11 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | path:hands2 | Path of Hands: Smelt 4 ruddle bars | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
 | path:hands3 | Path of Hands: Forge a ruddle axe | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
 | path:hands4 | Path of Hands: Reach Mining 8 | 6 | 6 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line2 | Path of the Line: Put something in the bank | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 6 | Counts by itself, pays coins. | A person who cares that you did it |
-| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 6 | Counts by itself, pays coins. | A person who cares that you did it |
+| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
+| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
+| path:line2 | Path of the Line: Put something in the bank | 6.5 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
+| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
+| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 8 | Good drip | Rewards are 25 to 120 coins; put one odd item in each path |
 | path:blade0 | Path of the Blade: Defeat 5 nibblers | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
 | path:blade1 | Path of the Blade: Defeat 5 chafflings | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
 | path:blade2 | Path of the Blade: Find what the river left behind | 6.5 | 6.5 | Counts by itself, pays coins. | A person who cares that you did it |
@@ -1350,7 +1363,7 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 | feat:book | Completely Normal Interest | 7 | 7 | Put 60 things in this book. | Fine |
 | feat:book2 | It Is Not Hoarding | 7 | 7 | Put 110 things in this book. | Fine |
 | feat:pal | Not Alone | 7 | 7 | Be followed home by something. | Fine |
-| feat:watch | Deputised | - | 6 | New. “Do 10 jobs for the Watch. Ask Warden Ilse or Sergeant Brisk.” | Not judged by fresh eyes yet |
+| feat:watch | Deputised | - | 9 | Ilse's job: 9 gloamlings, 183 coins, a hint to bring a bow, and "Could I have a different job?" | Say where on the map |
 | feat:round | A drink for everybody | 0 | 8 | One of the small goals; a round bought in an inn earns it | A picture of its own |
 | feat:bench | A place to sit | 0 | 8 | Earned by paying for the bench | A picture of its own |
 | feat:pat | Patting the animals | 0 | 8 | Earned by patting one | Hold |
@@ -1407,14 +1420,14 @@ Everything in the playable test run, one line each: **1098 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| first:fall | The fall | 8.5 | 8.5 | "There is also a ground." | Fine |
+| first:fall | The fall | 8.5 | 9 | Moving within a minute, badge within three | - |
 | first:maker | Making yourself | 7.5 | 7.5 | Fast, or as long as you like. | Fine |
-| first:minute | Fun in the first minute | 7 | 7 | Funny, but eight talk boxes come before your first step. | Move sooner |
-| first:text | Too much text | 6 | 6 | 64 talk boxes in 28 steps, 8 of them before your first step. | Cut a third, make the rest earn it |
-| first:lost | Getting lost | 8.5 | 8.5 | Never. | Fine |
-| first:farewell | The farewell | 8.5 | 8.5 | Nine badges circle you, everyone waves. | Fine |
-| first:arrive | Arriving in Stillwind | 7 | 7 | Big market, nobody expecting you except Posy. | A small scene that makes you want to stay |
-| first:next | Knowing what next | 7 | 7 | "Bram Tuck needs help". | Three people with three different hooks in sight |
+| first:minute | Fun in the first minute | 7 | 9 | Moving within a minute, badge within three | - |
+| first:text | Too much text | 6 | 8.5 | Short lines | A few tutorial panels are covered by a talk box the moment they open |
+| first:lost | Getting lost | 8.5 | 9.5 | Never lost once in 28 steps. Better than the standard | - |
+| first:farewell | The farewell | 8.5 | 9.5 | Nine badges light up one by one, then the market from a beam of light (pa_au, pa_r2) | - |
+| first:arrive | Arriving in Stillwind | 7 | 9.5 | Nine badges light up one by one, then the market from a beam of light (pa_au, pa_r2) | - |
+| first:next | Knowing what next | 7 | 6 | Freed, I got three different "firsts": the box says Catch 6 fish, and "Bram Tuck needs help"; the quest list says "Start here" on the Mill; Posy says to look at Paths (pa_r7, pa_r8) | One voice, one first step |
 
 
 ## Technical

@@ -69,6 +69,7 @@ I('strider_boots','Strider boots','boots','#4f6b3a #e0c070',140,'Your feet argue
 I('wool_cape','Wool cape','cape','#a4532f #e8a93a',22,'Dramatic in a breeze. There is no breeze.',{eq:{slot:'cape',vm:1,vr:1,vg:1}});
 I('patch_cape','Patchwork cape','cape','#3f8f86 #e2694a',160,'Seven people’s old coats. They all want them back.',{eq:{slot:'cape',vm:2,vr:2,vg:2}});
 I('night_cape','Nightblue cape','cape','#2f3f8f #ffe08a',240,'The lining is the exact colour of the sky you fell from.',{eq:{slot:'cape',vm:1,vr:2,vg:4}});
+I('drown_cape','Drownlands cape','cape','#1f5f8f #bfeaf2',2400,'Cut from a bolt that never gets shorter. Always slightly damp.',{eq:{slot:'cape',vm:4,vr:4,vg:5}});
 I('poppy_cape','Poppy cape','cape','#d8342e #fff0d0',200,'People will see you coming. That is the point.',{eq:{slot:'cape',vm:3,vr:2,vg:1}});
 I('miner_lamp','Lampcap','helm','#c79a45 #fff0b0',120,'Dorrit’s spare. The candle is real, so do not nod.',{eq:{slot:'head',vm:4,vr:3,vg:3}});
 I('forager_hood','Sorrel’s hood','cap','#6d9a3c #e9d4f5',120,'Smells of soup, and of somewhere else.',{eq:{slot:'head',vm:3,vr:4,vg:5}});
@@ -143,6 +144,7 @@ I('duskwine','Duskberry cordial','pot','#6a4a9a #d7a9e8',60,'Heals 16. Nobody ev
 // ---- curios
 I('star_fragment','“Genuine” star fragment','ore','#c9b04a #fff0a0',1,'Painted gravel. The paint is still wet.',st);
 I('starglass','Fallen glimmer','star','#ffe9a0 #ffffff',1500,'A real one. Corvin must never find out.');
+I('bundle','Your bundle','sack','#8a5a34 #d9b04e',1,'What you were carrying when you fell. Nobody has been through it. Probably.',{key:true});
 I('spark','Cooling spark','star','#ffc36a #fff3c8',60,'It fell a long way to be in your pocket. Tap it to cup it in your hands.');
 I('straw_heart','Straw heart','star','#dcae4c #a4532f',600,'Warm, and beating very slowly.');
 I('kite_ribbon','Lost kite ribbon','twine','#e2694a #ffe0a3',45,'Somebody’s name is written on it, smudged.');

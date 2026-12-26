@@ -250,6 +250,16 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - It’s excellent cloth. You mustn’t confuse the two.
 >c Does it do anything else?
 - Damp. It’s always a bit damp. And if you put your ear on it... don’t put your ear on it.
+? Who is the blue cape for?
+- (quiet) Nobody. I cut it from the last bolt, and then the bolt was... still a bolt. I priced it so that nobody would ever ask.
+>k It’s beautiful. I’ll save up.
+- (happy) Two thousand four hundred! You’ll be old! You’ll be old and MAGNIFICENT!
+>b Two thousand four hundred? For damp?
+- Dry is two hundred. Anybody can be dry.
+>c Would it get shorter, if I wore it?
+- (scared) I’ve had it on the hook six winters. The hem was up here, once.
+? Somebody bought the blue one. [has:drown_cape]
+- (happy) Turn round. Again. Oh, I could WEEP. Don’t stand near a puddle. I don’t know why I said that. Just don’t.
 ? Perrin says he buys from the mountains.
 - (laugh) The mountains! He comes at six in the morning in a false beard! He HAS a beard! He puts it on over the beard!
 - (sad) I only want him to say it once. In the market. In daylight. “This is Osric’s linen.” I’d weep. I’d give him the buttons.
