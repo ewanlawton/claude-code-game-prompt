@@ -18,7 +18,7 @@ At the start of every session and every round, re-read `evolve-the-game-prompt.m
 - Every test build sent out needs a new `BUILD` in `src/config.ts`. A new build opens as a first launch, with "Continue old save".
 - Saves must survive updates: raise `SAVE_VERSION` and add a step to `MIGRATE` in `src/sim/state.ts`.
 - Speech: under 142 letters, always skippable. Hint at the mystery, never explain it fully.
-- The tutorial has no Skip buttons, and nobody moves before the running lesson.
+- The tutorial has no Skip buttons. Everyone runs, and one or two tiles away is a walk. There is no stamina and no lesson about it.
 - No quests beyond the seven without asking. Do not start Stage 2 without a go-ahead.
 - The look: modern, bright, stylised 3D (soft light, glow, leafy trees, people with real proportions, painted faces and layered clothes, dark blue slate panels in bronze frames, gold headings, parchment for reading) with old-school play. The owner called the earlier brown, blocky look outdated and boring. Never copy any game's art, icons, names, map or text.
 - Keep it light: `Land.thin` in `ground.ts` thins far grass, shadows redraw every other frame. Aim under about 600,000 triangles in town at the normal zoom, counting shadows.

@@ -49,6 +49,28 @@ What matters most to the owner: choosing your character, models, animation, grap
 | 28 | Quest log | 7 | | Reads well | Handwritten touches |
 | 29 | Speed | 7 | | Measured only on a computer | Checked on the owner's iPhone |
 
+## The owner's playtest list (after `stage1-f`)
+| What was asked | State |
+|---|---|
+| Called VICTRIX, a designed name, nothing written under it | done, seen |
+| Everybody runs. One or two tiles away is a walk. No stamina | done, tested |
+| Pim easy to reach | done, seen |
+| One height. Boy and Girl | done, seen |
+| Straying in the tutorial points you back to the quest box | done, seen |
+| Told at the start to collect every badge. Badges never shown after the tutorial | done, tested |
+| More talk, more humour | done in the tutorial and the new city |
+| No magic orb. Motes stack to 9,999. A small counter only while a staff is held | done, tested |
+| Faces like people in an RPG, not dolls | done, seen |
+| Shoot the rats from outside the cage | done, tested |
+| The mainland starts you with a set kit and some coins | done, tested |
+| Quest box a little smaller. Free spaces shown under the map | done, seen |
+| Several quests at once, follow one | done, tested |
+| Given-things and talk boxes see-through | done, seen |
+| Shops buy what suits them. One shop buys anything for less | done, seen |
+| Running smooth, at once | done, measured on a computer only |
+| No sideways swipes. Scrolling solid | done, needs a real finger |
+| The city three times bigger, more creatures and fields | done, seen |
+
 ## Missing from the brief, added by me
 - A way to see what every creature can drop, filled in as you find it (part of the collection log).
 - Shadows and shapes that still work on low graphics, because Auto can switch to it.
@@ -83,6 +105,8 @@ What matters most to the owner: choosing your character, models, animation, grap
 - [ ] Hair looks carved: bigger locks, smoother crown, a soft shine, fainter grain.
 - [ ] Stiff standing: weight on one hip, a slight smile, bent knees in a fight, enemies half a step back.
 - [ ] Small: colour dots and row tabs small for thumbs, third row of tops only a sliver.
+
+**After round 3.** Frames 8, skill medals 7, item icons 7, bag 4 (fixed since), gear 7, map 7, shop 8, bank 6, talk 8, special moments 7, title 8, maker 7, faces 6 (rebuilt since), hair 7, clothes 7, armour 7. "Big, obvious improvement."
 
 ## Needs the owner's decision
 (ideas for new quests and story go here, not into the game)

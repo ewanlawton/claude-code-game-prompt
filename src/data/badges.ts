@@ -1,7 +1,7 @@
 /** One badge from every tutor in the Cradle. `c`: ground, rim and picture colours. */
 export interface Badge { id: string; name: string; did: string; c: [string, string]; art: string }
 export const BADGES: Badge[] = [
-  {id: 'hobb', name: 'Boot badge', did: 'Learned to run', c: ['#3f6f9a', '#e0b65a'], art: 'boot'},
+  {id: 'hobb', name: 'Boot badge', did: 'Found your legs', c: ['#3f6f9a', '#e0b65a'], art: 'boot'},
   {id: 'pim', name: 'Button badge', did: 'Got dressed', c: ['#7a5a9a', '#e0b65a'], art: 'tunic'},
   {id: 'ash', name: 'Leaf badge', did: 'Chopped and fished', c: ['#4a8a4a', '#e0b65a'], art: 'leaf'},
   {id: 'marl', name: 'Skillet badge', did: 'Cooked a sprat', c: ['#c0622f', '#e0b65a'], art: 'pan'},
