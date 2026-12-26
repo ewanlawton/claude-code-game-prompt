@@ -554,7 +554,7 @@ export class Game {
   stepOf(q: Quest): Step { const st = q.steps[this.s.quests[q.id].s]; if (st.alts) for (const f in st.alts) if (this.s.flags[f]) { let m = this.forks.get(st); if (!m) this.forks.set(st, m = {}); return m[f] ||= {...st, ...st.alts[f], alts: undefined}; } return st; }
   /** steps as they are after a choice you made, kept so that the same step is always the same object */
   private forks = new Map<Step, Record<string, Step>>(); /** the quest waiting for you to decide something: it does not move on until you have */ private asking = '';
-  startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } if (q.tutorial) this.applyFlags(true); this.checkSteps(); }
+  startQuest(id: string) { const q = QUEST[id]; if (this.s.quests[id]) return; this.s.quests[id] = {s: 0, c: {}, t: this.s.ticks}; if (this.tracked === 'job') this.tracked = id; if (q.give) for (const i in q.give) this.give(i, q.give[i]); if (!q.tutorial) { this.say(`Quest started: ${q.name}`, 'good'); this.emit('queststart', {id}); } if (q.tutorial) this.applyFlags(true); this.checkSteps(); }
   goalKey = (g: Goal) => 'ev' in g ? g.ev : 'talk' in g ? 'talk:' + g.talk : '';
   progress(q: Quest, g: Goal): [number, number] {
     const c = this.s.quests[q.id].c;
@@ -636,7 +636,7 @@ export class Game {
   private tickPaths() { if (this.s.map !== 'windreach' || this.s.ticks % 5) return; for (const p of PATHS) { const q = this.path(p.id), k = p.id + q.i; if (q.ready && !this.told.has(k)) { this.told.add(k); this.say(`${p.name}: “${q.goal!.text}” is done! Collect your reward in the Quests tab.`, 'good'); this.emit('pathready', {id: p.id}); } } }
   /** Which quest the marker follows. */
   get tracked() { return this.s.track; } set tracked(v: string) { this.s.track = v || ''; }
-  tracking() { const a = this.active(); return a.find(q => q.id === this.tracked) || a[0] || null; }
+  tracking() { /* you said that you would do a job for the Watch: that is what you are following, until it is paid or you pick a quest */ if (this.tracked === 'job') { if (this.s.bounty && this.s.map === 'windreach') return null; } const a = this.active(); return a.find(q => q.id === this.tracked) || a[0] || null; }
   /** Where the current step wants you to go, as a tile. */
   markFor(mark?: Mark): Pt | null {
     if (!mark) return null; const m = this.me, near = <T extends {x: number; z: number}>(a: T[]) => a.sort((p, q) => cheb(p.x, p.z, m.x, m.z) - cheb(q.x, q.z, m.x, m.z))[0];
@@ -652,7 +652,14 @@ export class Game {
       if (own && deep < 3) { const s = this.source(own, deep + 1), at = this.world.objs.find(o => o.def.station === own.station); if (s) return s; if (this.canMake(own) && at) return {id: i, n, at: {obj: at.def.id}}; } const shop = this.npcs.find(p => p.p.shop && p.p.shop !== 'cart' && SHOPS[p.p.shop].stock.includes(i)); return shop ? {id: i, n, at: {npc: shop.p.id}} : null; } return null;
   }
   /** where the arrow points: to whatever is missing first, then to the place the step is about */
-  aim(): Mark | undefined { const q = this.tracking(); if (q?.tutorial && this.lesson() === 21 && this.penned()) return {x: 105, z: 22}; /* out of the cage first */ if (q && this.stepOf(q).goals.some(x => 'gear' in x && !this.goalMet(q, x) && x.gear.some(i => this.count(i)))) return undefined; /* you have it: just put it on */ return q ? this.missing()?.at || this.stepOf(q).at : undefined; }
+  aim(): Mark | undefined { const q = this.tracking(); if (q?.tutorial && this.lesson() === 21 && this.penned()) return {x: 105, z: 22}; /* out of the cage first */ if (q && this.stepOf(q).goals.some(x => 'gear' in x && !this.goalMet(q, x) && x.gear.some(i => this.count(i)))) return undefined; /* you have it: just put it on */ return q ? this.missing()?.at || !q.tutorial && this.nextFor(q) || this.stepOf(q).at : undefined; }
+  /** the thing to go to for what is still not done in this step: the kind you have not looked at, the tree you are able to cut, or somewhere to practise */
+  private nextFor(q: Quest): Mark | null {
+    const st = this.stepOf(q), left = st.goals.filter(x => !this.goalMet(q, x)), objs = this.world.objs, m = this.me, near = (f: (o: Obj) => boolean) => objs.filter(o => o.out <= this.s.ticks && f(o)).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0];
+    for (const x of left) if ('ev' in x && x.distinct) { const [ev, kind] = x.ev.split(':'), had = (this.s.quests[q.id].c[x.ev] as string[]) || [], o = near(o => o.def.kind === kind && !had.includes(`${ev}:${kind}:${o.def.id}`)); if (o) return {obj: '@' + o.id}; }
+    /* something to gather that you are able to gather, and still short of */ for (const x of left) if ('have' in x) for (const i in x.have) { if (this.count(i) >= x.have[i]) continue; const o = near(o => o.def.item === i && !!o.def.skill && this.lvl(o.def.skill) >= (o.def.level || 1)); if (o) return {obj: o.def.id}; }
+    /* not good enough yet: practise on the best thing that you can manage */ const l = left.find(x => 'level' in x) as any; if (l && ['woodcutting', 'mining', 'fishing'].includes(l.level) && (left.length === 1 || 'obj' in (st.at || {}))) { let best: Obj | undefined; for (const o of objs) if (o.def.skill === l.level && (o.def.level || 1) <= this.lvl(l.level) && o.out <= this.s.ticks && (!best || o.def.level! > best.def.level!)) best = o; if (best) return {obj: best.def.id}; } return null;
+  }
   /** whether the quest you are following wants this looked over, so that a plain tap does that */
   wantsLook(o: Obj) { const q = this.tracking(), ev = `inspect:${o.def.kind}:${o.def.id}`; return !!q && this.stepOf(q).goals.some(g => 'ev' in g && g.ev.startsWith('inspect:') && !this.goalMet(q, g) && (g.ev === ev || g.ev.endsWith('*') && ev.startsWith(g.ev.slice(0, -1))) && !(g.distinct && ((this.s.quests[q.id].c[g.ev] as string[]) || []).includes(ev))); }
   /** the ladder to take first, when a place is in another part of the map */

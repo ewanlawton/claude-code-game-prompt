@@ -22,7 +22,7 @@ const PIECE: Record<string, Record<string, string>> = {
   axe: {ruddle: 'For trees. Mostly.', greyvane: 'It finds the grain by itself. You are really just there to hold it.', hush: 'The tree does not hear it coming. Neither does the squirrel.'},
   pick: {ruddle: 'Pointed at both ends, for indecisive miners.', greyvane: 'Dorrit says it listens. She says you should, too.', hush: 'Swing it, and the only sound is the rock changing its mind.'},
   arrow: {ruddle: 'Pointy end first. Three in five come back.', greyvane: 'Flies straight. Straighter than you do. Three in five come back.', hush: 'Nobody hears it leave. Three in five come back, just as quietly.'}};
-const METALS: [string,string,string,number,number][] = [['ruddle','Ruddle','#d98244 #f3ab6d',1,1],['greyvane','Greyvane','#8fa3ad #cfdde2',8,2],['hush','Hushmetal','#474f9a #b4beff',18,3]];
+const METALS: [string,string,string,number,number][] = [['ruddle','Ruddle','#d98244 #f3ab6d',1,1],['greyvane','Greyvane','#8fa3ad #cfdde2',8,2],['hush','Hushmetal','#3d4488 #e4e4fa',18,3]];
 for (const [m, M, c, lvl, t] of METALS) {
   const v = [0, 1, 3.2, 9][t], might = lvl > 1 ? {might: lvl} : {}, guard = lvl > 1 ? {guard: lvl} : {};
   I(m+'_ore', M+' ore', 'ore', c, 6*v|0, {ruddle:'Rusty red and soft. A good first ore.',greyvane:'Always points the way the wind is going.',hush:'Tap it. Nothing. It eats the sound.'}[m]);
