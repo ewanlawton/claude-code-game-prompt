@@ -6,7 +6,7 @@ export interface Equip { slot: Slot; acc?: number; pow?: number; style?: Style; 
 export interface Item { id: string; name: string; shape: string; c: string[]; value: number; desc: string; stack?: boolean; food?: number; eq?: Equip; need?: Partial<Record<Skill,number>>; tool?: {kind:'axe'|'pick'|'rod'; tier: number}; key?: boolean; poison?: number; /** staffs: the kind of mote it burns */ fuel?: string; /** what a good meal does besides healing: energy at once, or a lift for a number of beats */ perk?: Perk }
 export interface Perk { text: string; acc?: number; pow?: number; arm?: number; /** glints turn up twice as often */ luck?: boolean; ticks?: number }
 export const ITEMS: Record<string, Item> = {};
-const I = (id: string, name: string, shape: string, c: string, value: number, desc: string, x: Partial<Item> = {}) => { ITEMS[id] = {id, name, shape, c: c.split(' '), value, desc, ...x}; };
+export const I = (id: string, name: string, shape: string, c: string, value: number, desc: string, x: Partial<Item> = {}) => { ITEMS[id] = {id, name, shape, c: c.split(' '), value, desc, ...x}; };
 const st = {stack: true};
 
 // ---- metals, weapons, armour (three Windreach tiers)

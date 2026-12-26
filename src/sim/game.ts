@@ -12,7 +12,7 @@ import {BADGE_IDS} from '../data/badges';
 import {PATHS} from '../data/paths';
 import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
+import {BOOK, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -53,7 +53,7 @@ export class Game {
   enter(map: 'cradle'|'windreach', at?: Pt) {
     const s = this.s; s.map = map; this.world = new World(map); const p = at && this.world.free(at[0], at[1]) ? at : this.world.plan.start;
     Object.assign(this.me, {x: p[0], z: p[1], trail: [], path: [], intent: null, queue: [], act: 'idle', fight: null}); s.x = p[0]; s.z = p[1];
-    this.mobs = this.world.plan.mobs.map(m => ({uid: this.uid++, def: MOBS[m.id], home: [m.x, m.z], x: m.x, z: m.z, trail: [], face: this.rnd() * 6, hp: MOBS[m.id].hp, on: false, cd: 0, dead: 0, stun: 0, swings: 0, when: m.when, hidden: !!m.when, act: 'idle'}));
+    this.hap = null; this.mobs = this.world.plan.mobs.map(m => ({uid: this.uid++, def: MOBS[m.id], home: [m.x, m.z], x: m.x, z: m.z, trail: [], face: this.rnd() * 6, hp: MOBS[m.id].hp, on: false, cd: 0, dead: 0, stun: 0, swings: 0, when: m.when, hidden: !!m.when, act: 'idle'}));
     this.npcs = PEOPLE.filter(q => q.map === map).map(q => { const leg = this.legOf(q), d = q.day[leg]; return {p: q, x: d[1], z: d[2], trail: [], face: 0, path: [], hold: 0, leg}; }).map(n => { const [x, z] = this.spotOf(n.p, n.leg); n.x = x; n.z = z; return n; });
     this.loot = []; this.applyFlags(true); this.emit('map', {map});
   }
@@ -191,7 +191,7 @@ export class Game {
     if (s.ticks % 16 === 0 && s.hp < this.maxHp()) s.hp = Math.min(this.maxHp(), s.hp + 1 + this.stats().heal);
     if (wasAt !== m.x + ',' + m.z || s.ticks % 5 === 0) this.sigNear(); if (s.map === 'cradle' && this.lesson() === 21 && !this.penned()) { this.sig('outside'); this.applyFlags(); }
     if (m.flow && s.ticks > m.flowAt + 90) this.slack();
-    this.tickMobs(); tickSupper(this); this.tickNpcs(); if (this.supped < 2) tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky();
+    this.tickMobs(); tickSupper(this); this.tickNpcs(); if (this.supped < 2) tickChat(this); this.tickWorld(); this.tickQuests(); this.tickPaths(); this.tickBook(); this.tickSky(); tickHappen(this);
     if (s.map === 'cradle' && s.quests.cradle?.done && s.quests.cradle.t < s.ticks && !this.dlg && !this.staged) this.depart();
   }
   /** the leaving kit: everything the Cradle lent you goes back, and you start the mainland with the bare necessities */
@@ -371,6 +371,7 @@ export class Game {
   private fightStep(id: number) {
     const m = this.me, s = this.s, b = this.mobs.find(b => b.uid === id); if (!b || b.dead || b.hidden) { m.fight = null; return this.done(); }
     if (this.me.intent!.verb === 'look') { this.done(); this.facing(b.x, b.z); this.emit('look', {name: `${b.def.name}, level ${b.def.level}`, text: b.def.look}); return this.say(b.def.look, 'look'); }
+    if (b.def.loose) { if (this.reach((x, z) => cheb(x, z, b.x, b.z) <= 1, [b.x, b.z])) { this.facing(b.x, b.z); const again = m.intent; grab(this, b); if (!this.mobs.includes(b)) this.done(); else m.intent = again; } return; }
     m.fight = id; const w = this.weapon(); let style = w.style!, range = w.range!;
     if (style === 'ranged' && !s.gear.quiver) { this.say('You have no arrows in your quiver.', 'warn'); m.fight = null; return this.done(); }
     const sp = this.spell(), fuel = this.fuel(); if (style === 'magic' && this.count(fuel) < sp.cost) { if (!m.dry) { m.dry = true; this.say(fuel !== 'mote' && this.count('mote') ? `This staff burns ${item(fuel).name.toLowerCase()}s, not air motes. You hit things with it instead.` : `You are out of ${item(fuel).name.toLowerCase()}s, so you hit things with the staff.`, 'warn'); } style = 'melee'; range = 1; } else m.dry = false;
@@ -423,6 +424,7 @@ export class Game {
     for (const b of this.mobs) {
       b.trail = []; b.act = 'idle'; const d = b.def;
       if (b.when) { const [q, st] = b.when.split(':'), h = !(s.quests[q] && !s.quests[q].done && s.quests[q].s === +st); if (h !== b.hidden) { b.hidden = h; b.hp = d.hp; b.dead = 0; b.on = !h; b.x = b.home[0]; b.z = b.home[1]; } if (h) continue; }
+      if (d.loose) continue;
       if (b.dead) { if (s.ticks >= b.dead) { b.dead = 0; b.hp = d.hp; b.x = b.home[0]; b.z = b.home[1]; b.swings = 0; b.stage = 0; this.emit('spawn', {uid: b.uid}); } continue; }
       const dist = cheb(b.x, b.z, m.x, m.z), far = cheb(m.x, m.z, b.home[0], b.home[1]) > (d.boss ? 9 : 12);
       if (b.stun > 0) { b.stun--; b.act = 'stun'; continue; }
@@ -465,7 +467,7 @@ export class Game {
       n.trail = []; const taken = (x: number, z: number) => this.npcs.some(o => o !== n && o.x === x && o.z === z) || (this.me.x === x && this.me.z === z), leg = this.legOf(n.p), [tx, tz] = this.spotOf(n.p, leg), key = tx * 1000 + tz;
       const seat = this.supped ? seatOf(this, n.p.id) : null; if (seat && !n.path.length && (n.x !== seat.x || n.z !== seat.z)) n.goal = -1;
       if (n.hold <= 0 && !seat && taken(n.x, n.z)) { const d = DIRS.find(([a, b]) => this.world.canStep(n.x, n.z, a, b) && !taken(n.x + a, n.z + b) && this.world.buildingAt(n.x + a, n.z + b) === this.world.buildingAt(n.x, n.z)); if (d && !n.path.length) { n.face = Math.atan2(d[0], d[1]); n.trail = [[n.x, n.z], [n.x + d[0], n.z + d[1]]]; n.x += d[0]; n.z += d[1]; continue; } }
-      if (n.chase) { if (this.hunt(n)) continue; }
+      if (n.chase) { if (this.hunt(n)) continue; } if (approach(this, n)) continue;
       if (seat && n.x === seat.x && n.z === seat.z) { n.path = []; n.goal = key; if (n.hold > 0) n.hold--; else n.face = seat.face; continue; }
       if (n.hold > 0) { n.hold--; continue; }
       if (n.p.stall && !n.path.length) { n.turn = (n.turn ?? 8) - 1; if (n.turn <= 0) { n.back = !n.back; n.turn = n.back ? 8 + Math.floor(this.rnd() * 5) : 10 + Math.floor(this.rnd() * 8); } if (n.x === tx && n.z === tz) n.face = n.back ? Math.PI : -.45; /* beside the stall, half towards it */ }
@@ -501,6 +503,7 @@ export class Game {
       const miss = st.goals.find(h => h !== g && !this.goalMet(q, h)); if (miss) { this.say(this.goalText(q, miss), 'warn'); break; }
       const lack = st.take && Object.entries(st.take).find(([i, n]) => this.count(i) < n); if (lack) { this.say(`${p.name} needs ${lack[1]} × ${item(lack[0]).name}.`, 'warn'); break; }
       this.s.quests[q.id].c['talk:' + p.id] = 1; this.checkSteps(); return; }
+    if (called(this, p)) return;
     const say = greet(this, p), tutor = this.lesson() < 99 && BADGE_IDS.includes(p.id); this.s.talked[p.id] = (this.s.talked[p.id] || 0) + 1; this.s.met[p.id] = this.s.ticks; this.openLines(tutor ? [...say, `${p.id}: But you want the mainland, so: ${this.stepOf(QUEST.cradle).log}`] : say, undefined, choices(this, p));
   }
   private lastLine?: Dialogue['lines'][0];
@@ -509,7 +512,7 @@ export class Game {
     const q = this.offerFrom(p.id), c: Choice[] = [];
     if (q) c.push({label: this.ready(q) ? '★ Can I help you?' : 'Is something wrong?', as: 'star', go: () => this.ready(q) ? this.openLines(q.offer, undefined, [{label: q.accept, as: 'star', go: () => this.startQuest(q.id)}, {label: 'Not just now.', as: 'bye', go: () => {}}]) : this.openLines([`${p.id}: Not yet. Not until I know what sort of person you are.`, 'note: ' + q.needText!], undefined, choices(this, p))});
     if (p.shop) c.push({label: 'Show me what you sell.', as: 'shop', go: () => this.emit('open', {panel: 'shop', id: p.shop})});
-    c.push(...watchWork(this, p), ...orchardWork(this, p));
+    c.push(...watchWork(this, p), ...orchardWork(this, p), ...lostFor(this, p));
     for (const [q2, a] of p.ask || []) if (!this.s.heard['ask:' + q2]) c.push({label: q2, as: 'new', go: () => { this.s.heard['ask:' + q2] = 1; this.openLines(a, undefined, choices(this, p)); }});
     if (p.star && !this.s.heard['star:' + p.id]) c.push({label: 'What do you make of us lot?', as: 'new', go: () => { this.s.heard['star:' + p.id] = 1; this.openLines(p.star!, undefined, choices(this, p)); }});
     return c;
@@ -583,6 +586,12 @@ export class Game {
   }
   /** every so often, something small falls out of the sky */
   private nextStar = 0;
+  /** whatever is going on near you just now, and when the next thing is due. The robot player turns them off */
+  hap: Happening | null = null; nextHap = 0; calm = false; newId() { return this.uid++; } happen(id = '') { return happen(this, id); } learn(l: string[]) { learn(this, l); }
+  /** a quest step is waiting on this person */
+  wanted(id: string) { return this.active().some(q => this.stepOf(q).goals.some(x => 'talk' in x && x.talk === id)); }
+  /** which way something is, in words */
+  wayTo(p: Pt) { const dx = p[0] - this.me.x, dz = p[1] - this.me.z, d = Math.hypot(dx, dz), way = [Math.abs(dz) > Math.abs(dx) * .4 ? dz < 0 ? 'north' : 'south' : '', Math.abs(dx) > Math.abs(dz) * .4 ? dx < 0 ? 'west' : 'east' : ''].filter(Boolean).join('-'); return d < 4 ? 'right where we’re standing' : `about ${Math.round(d / 5) * 5} paces ${way}`; }
   private tickSky() {
     const s = this.s, m = this.me; if (s.map !== 'windreach') return; if (!this.nextStar) this.nextStar = s.ticks + 350 + Math.floor(this.rnd() * 500); if (s.ticks < this.nextStar || this.dlg || m.fight !== null || this.world.under(m.x, m.z) || this.world.buildingAt(m.x, m.z)) return;
     for (let i = 0; i < 30; i++) { const a = this.rnd() * 6.283, r = 4 + this.rnd() * 5, x = Math.round(m.x + Math.sin(a) * r), z = Math.round(m.z + Math.cos(a) * r); if (!this.world.free(x, z) || this.world.buildingAt(x, z) || !this.world.path(m.x, m.z, (p, q) => p === x && q === z, [x, z])?.length) continue; this.starfall(x, z); break; }

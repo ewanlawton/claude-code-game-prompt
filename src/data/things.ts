@@ -101,7 +101,7 @@ S('range','Kitchen range','range','Cook','Big enough to cook a cow, or to lose o
 S('dummy','Straw dummy','dummy','Look','It has seen things. Mostly sticks.');
 
 // ------------------------------------------------------------------ enemies
-export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** built on this creature, in other colours and another size: see COUSINS in beasts.ts */ like?: string; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
+export interface MobDef { id: string; name: string; level: number; hp: number; style: Style; weak: Style; max: number; acc: number; def: number; speed: number; range: number; aggro?: number; respawn: number; look: string; coins: [number, number]; drops: [string, number, number, Tier][]; boss?: boolean; xp?: number; /** got loose: nobody fights it, you catch it. See happenings.ts */ loose?: string; /** built on this creature, in other colours and another size: see COUSINS in beasts.ts */ like?: string; /** the big move it gives away beforehand: the shape on the ground, after how many ordinary blows, and how many beats of warning */ tell?: Tell }
 export interface Tell { shape: 'line'|'plus'|'ring'|'square'|'cross'|'checker'; every: number; beats: number; name: string; tip: string }
 export type Tier = 'always'|'common'|'uncommon'|'rare'|'very rare';
 /** Chance of each tier, rolled per drop line. */

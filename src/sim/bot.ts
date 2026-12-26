@@ -8,7 +8,7 @@ import type {Game, Target} from './game';
 type Run = Generator<void, any, void>;
 export class Bot {
   log: string[] = []; note = (t: string) => this.log.push(t);
-  constructor(public g: Game) {}
+  constructor(public g: Game) { g.calm = true; }
   *wait(n = 1): Run { for (let i = 0; i < n; i++) yield; }
   *clear(): Run { let n = 0; while (this.g.dlg && n++ < 80) { const d = this.g.dlg; yield; if (this.g.dlg !== d) continue; if (d.i >= d.lines.length - 1 && d.choices?.length) this.g.choose(d.choices.length - 1); else this.g.next(); } }
   /** keep doing something until the condition is met */

@@ -258,6 +258,7 @@ small_lodger The Lodgers’ notice | Nobody has met the one in the top room. The
 small_ribbon Mabel’s other hedge | It has a ribbon on it: “I like it. H.” Somebody has tied and untied it until it is soft.
 small_feather Mabel’s other hedge | “Feathers, H. I saw them. You great pudding. M.”
 small_door By the inn step | A door as high as my ankle, with a letterbox. All of the post is for next door.
+small_lantern A lantern, late | I followed it for a while. When it stopped there was nobody. The glass was cold. Ilse says let it go home. Nobody has said where that is.
 small_shoe The long grass | I have found Fitch’s other shoe. It would rather face the other way.
 `;
 export interface Note { id: string; page: string; who: string; text: string }
