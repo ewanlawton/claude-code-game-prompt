@@ -684,6 +684,12 @@ again I measured that answer. It has not grown.
 >c Four and a half what?
 - * He opens his mouth. He looks at the tape. He turns it over and looks at the back.
 - I have been meaning to look into that.
+? I followed your string. [know:ways_peg]
+- (scared) Good! And how far is it, from the one peg to the other?
+>c There’s only one peg.
+- There are TWO! I carried them up there! I had one in each hand! ...I had one in each hand, and I came down with one in my pocket.
+>h About four and a half.
+- (cross) Do not say that number to me out of doors.
 ? Do you work with Doctor Ferrow? [met:ferrow]
 - I bring him a number and he goes white. Then he brings me one and I go white. It is the only friendship I have ever had where both parties get something out of it.
 ? Is it true you cried in a hat shop? [met:osric]

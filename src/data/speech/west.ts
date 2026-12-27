@@ -24,6 +24,13 @@ again I’ve told you that one from the horse’s mouth.
 - He was called Admiral. He’d a cold nose. He used to stand on my foot when he’d something to say. I’ve still got the foot.
 >k I hope he writes.
 - He can’t write. He’s a horse.
+? I found his hoofprints. [know:night_prints]
+- Up on the Downs? Aye. I know the spot. I take a carrot up, first of the month.
+- (quiet) It’s always gone. It’ll be rabbits.
+>k It might not be rabbits.
+- (happy) No. It might not, might it.
+>h Rabbits with very big feet.
+- And a cold nose. They’d want to mind whose foot they stood on.
 ? What about the sheep?
 - Juno’s got them counting. I heard them at it. They get to eleven, and then they all look at the same bit of hedge. #ways_sheep
 ? Who’s your neighbour?

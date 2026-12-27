@@ -16,7 +16,7 @@ const heather = (x: number, z: number) => { const s = (a: number, b: number, v: 
 /** where you stand: grass and barley lean out of your way */
 export const WHO = {value: new T.Vector3()};
 /** round places where grass must not grow: a blanket somebody sells from, the star of winds, the first dent */
-const BARE = [[97.6, 93, 1.2], [145, 64, 2.7], [167, 65, 1.8]];
+const BARE = [[98, 16, 1.15], [97.6, 93, 1.2], [145, 64, 2.7], [167, 65, 1.8]];
 export class Land {
   /** corner (i, j) of the grid sits between tiles i-1 and i, and j-1 and j */
   level = new Float32Array(0); X: Float32Array; Y: Float32Array; Z: Float32Array; W: number; group = new T.Group();

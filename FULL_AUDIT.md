@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1211 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1216 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -17,7 +17,7 @@ Everything in the playable test run, one line each: **1211 things**. The brief i
 | Items, drops and shops | 182 | 6.6 | 8.4 |
 | Speech and characters | 98 | 5.1 | 8.9 |
 | Lore and secrets | 38 | 5.6 | 8.8 |
-| The world | 495 | 6.4 | 8.7 |
+| The world | 500 | 6.4 | 8.7 |
 | Graphics | 17 | 7.4 | 8.6 |
 | Characters and animation | 73 | 6.6 | 8.7 |
 | Interface | 30 | 7.0 | 8.7 |
@@ -1131,6 +1131,11 @@ Everything in the playable test run, one line each: **1211 things**. The brief i
 | obj:odd_ring | The bench in Wilmot's ring of trees | - | 8.5 | Seen in the game: a ring of trees round a bench; he only ever says "Nettles" | a fresh reviewer has not seen it |
 | obj:odd_boots | A pair of landing boots behind the flour | - | 8.5 | Seen in the game: landing boots tucked behind the flour sacks in the bakery | a fresh reviewer has not seen it |
 | obj:odd_sleeve | One sleeve under a sheet | - | 8.5 | Seen in the game, in the tailor's shop | a fresh reviewer has not seen it |
+| obj:odd_hoofs | Hoofprints on top of the Downs | - | 8.5 | Seen in the game: five prints on the bare top of the hill; the last one goes up | a fresh reviewer has not seen it |
+| obj:odd_peg | Peg with a string | - | 8.5 | Seen in the game: a peg and its string running off across the chalk kite | a fresh reviewer has not seen it |
+| obj:odd_bandage | Tree with a bandage | - | 8.5 | Seen in the game: a pale tree by the pond in the woods, with a white bow round the trunk | a fresh reviewer has not seen it |
+| obj:odd_toadstools | Row of toadstools | - | 8.5 | Seen in the game: six colours in a row among the leaves, each with a label | a fresh reviewer has not seen it |
+| obj:odd_ear | Very small fence | - | 8.5 | Seen in the game: one ear of barley in a white fence at the edge of the field | a fresh reviewer has not seen it |
 | obj:odd_fitchshoe | A shoe | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_fieldman | Scarecrow | - | 8.5 | p7a_o2: straw hat, blue coat with a hole through the chest; odd in the right way | face is blank smudge |
 | obj:namebench | The bench with your name on it | 0 | 9 | p7a_o2: brass plate and red bow | nothing much |

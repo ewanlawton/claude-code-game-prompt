@@ -9,6 +9,8 @@
 - Recipes are easier to read: level on the picture, name and XP on one line, what is missing in red. Tap one you cannot make and it shakes its head. "All" counts what you can really make.
 - A search box in the bank. Tapping a dropped thing's name picks it up. A quest says what it pays before you start. The quest box gives its tip again when you reach the place.
 - Warehouses have loading doors, the stables have stable doors. Skirts fold at the knee when somebody sits. Caves are cut out of real rock.
+- Five more things to find where there was nothing to find: two on the Downs, two in the Whisper Woods, one in the barley. Hob, Oswin, Gunnel, Sorrel and Col will each talk about theirs once you have seen it.
+- Guard and Vigour have rewards that do something new. The West End has a new tune.
 - When you talk in a crowd the picture finds a side where nobody hides the speaker.
 
 ## stage1-h (audit rounds 1 to 6 so far)

@@ -236,6 +236,12 @@ again Mm. I told you, dear, and I’m eighty. Or four hundred. Either way I have
 ? Lumen keeps touching my elbow. [met:lumen] #ways_elbow
 - They all want to. A Fallen elbow is lucky. I’ve charged him a coin a go for years. I’ve bought a wheelbarrow.
 - (cross) He asked for a lock of my hair once. I gave him some goat.
+? Who planted the toadstools? [know:small_toadstools]
+- They plant themselves, dear. I only introduce them.
+>h Lumen’s trying to get back.
+- (cross) He can try. There’s a root in the way. I put it there.
+>k You put yourself in the row.
+- Well. One likes to be asked.
 ? How old are you really?
 - I came down when the oak on the green was as high as my knee. Barnaby’s grandfather planted it. Or fell off it.
 >c You haven’t aged like other people.
@@ -717,6 +723,12 @@ again You asked. I answered. It’s hanging up there with the others.
 - (laugh) They know. They’ve been very good about it.
 >k Does it matter?
 - ...No. Now you say it. I don’t think it does. (happy) Go on, tell Susan what you just told me.
+? There’s a tree with a bandage on. [know:small_bandage]
+- (scared) What tree? I don’t know any trees. ...(quiet) Is it holding?
+>k It’s healing nicely.
+- (happy) Is it? Is it really? I only leaned the axe on it. I never even swung. It just went IN.
+>h It asked after you.
+- * She gets a clean roll of bandage out from under the spades. She thinks. She gets out two.
 ? What are you looking for?
 - A tool with no name. Every trade’s got one: a bent bit of something that does one job, and nobody ever called it anything.
 - I’ve got a drawer of them. That one’s for getting a ring off a cold finger. That one I don’t know. It’s always wet. It came out of the river bed.

@@ -674,6 +674,9 @@ again (quiet) Same as I said, but quieter.
 - (quiet) Look at it. A whole day. Then buy Bess a ribbon, and then I’d have had it for a whole day AND got the ribbon.
 ? Does Bess know you like her? [heard:col.whats_in_your_pocket]
 - (scared) SHH. Not you, barley. Well. Yes. You as well.
+? I met the one with the fence. [know:small_ear]
+- (scared) Did you tread between? Did it say anything? No, don’t tell me. It’s private.
+- (quiet) The hogs came through that corner. Flattened the lot. In the morning there was one stood up. I thought, somebody ought to say well done.
 ? Are you frightened of me?
 - (quiet) You come down so hard, and you get up so soft. Barley’s like that. I think you’d get on.
 

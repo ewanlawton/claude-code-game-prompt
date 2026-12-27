@@ -112,6 +112,8 @@ night_drain A guide to drains | A leak is when water gets out. If a whole river 
 night_password The Wall Watch’s list | One password has been burned out. “If they know this one, open the gate, and do not look at their faces.”
 night_draught Twyla’s drawings | Her two unknown knots are the same knot, from two sides. She put a finger in. There was a draught.
 night_drip Maggs’s list | She talked to the lump about her mum. There was a drip. It ran up the wall.
+night_prints Up on the Downs | His hoofprints go up at a walk. He turned round once, to look at the town. Then there is one more print, and no more after it.
+night_carrot Up on the Downs | I told the hill that Hob has left the half-door off. When I looked down, somebody had finished a carrot.
 night_postscript A letter “from the horse” | “Do not let anybody else come up to look. Not until it has finished getting ready.”
 night_warm The foundry | The lump is as warm as a dog. The blanket always slips off on the same side.
 night_seat Under the hill | I sat in the chair that faces where the water went. The legs were wet. Something had bitten the cushion.
@@ -194,6 +196,7 @@ ways_twitch Dobbs | The vane twitched, on a Friday, like a dog’s ear. Then it 
 ways_street Ada | It was ninety-one steps from the post office to the well. Now it is ninety-two.
 ways_street2 Oswin | The city is one street bigger than all its streets. He has been down the extra one. He only remembers lamps, very steady.
 ways_midnight Ambrose | Stand by the Lantern Stone at midnight. If a clock strikes, count. There is no clock there.
+ways_peg Oswin’s string | It starts at Peg One. You follow it all the way round, and it brings you back to Peg Two. There is only one peg.
 ways_sheep Hob Plod | The sheep count to eleven. Then they all look at the same bit of hedge.
 ways_tree Wilmot | One pear tree leans toward the Cradle, however he stakes it. It has pulled the stake out.
 ways_lid Ned | His smoke goes up dead straight, and then it stops, as if there were a lid.
@@ -270,6 +273,10 @@ small_eggs Granny Thimble’s egg book | Margaret has never laid an egg. When sh
 small_lodger The Lodgers’ notice | Nobody has met the one in the top room. They have. It was a nice evening. They all cried a little.
 small_ribbon Mabel’s other hedge | It has a ribbon on it: “I like it. H.” Somebody has tied and untied it until it is soft.
 small_feather Mabel’s other hedge | “Feathers, H. I saw them. You great pudding. M.”
+small_bandage Deep in the woods | Gunnel cut a tree once, about as deep as a fingernail. She put a bandage on it, and she goes back to change it.
+small_toadstools Whisper Woods | Sorrel has planted six of us in a row, with labels. Lumen came up too close to her, so she moved him.
+small_ear The barley | One ear of barley has a fence all to itself. “Not this one. C.”
+small_acorn The barley | The one with the fence has a face like Col, and a hat. I said goodnight to it. It seemed to expect it.
 small_door By the inn step | A door as high as my ankle, with a letterbox. All of the post is for next door.
 small_lantern A lantern, late | I followed it for a while. When it stopped there was nobody. The glass was cold. Ilse says let it go home. Nobody has said where that is.
 small_shoe The long grass | I have found Fitch’s other shoe. It would rather face the other way.
