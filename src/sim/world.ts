@@ -19,7 +19,7 @@ export class World {
     p.objs.forEach((o, n) => {
       const def = OBJ[o.def]; if (!def) throw Error('No such object ' + o.def);
       const ob: Obj = {id: o.id || o.def + '_' + n, def, x: o.x, z: o.z, rot: o.rot || 0, out: 0, left: def.lasts || 1, glint: 0, alts: o.alts, to: o.to, need: o.need, v: (n * 7919) % 97 / 97};
-      if (ob.alts) { const near = (x: number, z: number) => this.objs.some(q => q.alts && Math.max(Math.abs(q.x - x), Math.abs(q.z - z)) < 2), a = near(ob.x, ob.z) && ob.alts.find(q => !near(q[0], q[1])); if (a) [ob.x, ob.z] = a; } /* no two shoals in one spot */
+      if (ob.alts) { const near = (x: number, z: number) => this.objs.some(q => q.alts && Math.max(Math.abs(q.x - x), Math.abs(q.z - z)) < 2), room = (q: number[]) => Math.min(...this.objs.map(p => p.alts ? Math.max(Math.abs(p.x - q[0]), Math.abs(p.z - q[1])) : 99)), a = near(ob.x, ob.z) && (ob.alts.find(q => !near(q[0], q[1])) || ob.alts.reduce((m, q) => room(q) > room(m) ? q : m)); if (a) [ob.x, ob.z] = a; } /* no two shoals in one spot: if the bank is full, the one with most room */
       this.objs.push(ob); this.byId.set(ob.id, ob); if (def.solid && !def.gate) this.setSolid(ob, 1);
     });
     // anything a player could never reach is taken off the map

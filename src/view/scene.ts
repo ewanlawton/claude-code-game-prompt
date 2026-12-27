@@ -365,7 +365,7 @@ const LOOKS = [[0, 0], [2.2, 0], [-2.2, 0], [0, -2], [0, 2], [2, 3.2], [-2, 3.2]
 /** a soft outline of you when a tree or wall is in the way */
 /** your outline through walls and trees. It is drawn after the world and before people, so it never shows on top of somebody's face */
 const crowd = (o: T.Object3D) => o.traverse(m => { if ((m as T.Mesh).isMesh && !m.renderOrder) m.renderOrder = 2; });
-const GHOST = new T.MeshBasicMaterial({color: '#e8dcb0', opacity: .26, blending: T.CustomBlending, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, depthFunc: T.GreaterDepth, depthWrite: false, polygonOffset: true, polygonOffsetUnits: -26000, polygonOffsetFactor: 0});
+const GHOST = new T.MeshBasicMaterial({color: '#a49a78', blending: T.CustomBlending, /* the brighter of the two, so hair, skin and clothes lying over each other never add up to white */ blendEquation: T.MaxEquation, blendEquationAlpha: T.AddEquation, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, depthFunc: T.GreaterDepth, depthWrite: false, polygonOffset: true, polygonOffsetUnits: -26000, polygonOffsetFactor: 0});
 /** one soft, lumpy puff of smoke, painted once */
 let PUFF: T.Texture | null = null; const puff = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d')!; for (let i = 0; i < 15; i++) { const a = i * 2.4, r = i ? 12 + i * 1.7 : 0, X = 64 + Math.cos(a) * r, Y = 64 + Math.sin(a) * r, R = 30 - i * .7, g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, '#ffffff66'); g.addColorStop(.55, '#ffffff33'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } return new T.CanvasTexture(c); };
 const BIT = new T.BoxGeometry(.1, .1, .1), SPARK = new T.IcosahedronGeometry(1, 0);

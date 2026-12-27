@@ -117,7 +117,7 @@ function oldTown(k: Local) {
   scatter(10, 44, 3, 30, 16, [STONE], 1, (x, z) => deco('boulder', x, z, R() * 6, .8 + R() * .5, true));
   k.mobs.push({id: 'stoneback', x: 48, z: 9}, {id: 'stoneback', x: 51, z: 6});
   // whisper woods
-  put('sign', 35, 36, {id: 'sign_woods'}); put('swaybough', 15, 12); put('swaybough', 18, 10); put('swaybough', 13, 15);
+  put('sign', 31, 36, {id: 'sign_woods'}); put('swaybough', 15, 12); put('swaybough', 18, 10); put('swaybough', 13, 15);
   const wood = (d: string, n: number, x: number, z: number, a: number, b: number) => scatter(n, x, z, a, b, [GRASS], 1, (p, q) => put(d, p, q, {rot: R() * 6}));
   wood('whitebeam', 16, 25, 24, 14, 13); wood('galeash', 11, 20, 14, 20, 15); wood('hornbeam', 7, 8, 14, 14, 14); wood('copperleaf', 5, 24, 5, 14, 9); wood('thunderoak', 4, 6, 20, 12, 11); wood('skyroot', 2, 20, 4, 10, 6);
   scatter(16, 6, 6, 36, 28, [GRASS], 1, (x, z) => deco(R() < .5 ? 'bush' : 'boulder', x, z, R() * 6, .7 + R() * .5, true));

@@ -16,7 +16,9 @@ function blade(g: Geo, rows: number[][], th: number, face: string, edge: string,
 const wrap = (g: Geo, y0: number, y1: number, r: number, c: string, n = 5) => { g.as('cloth').loft([[y0, r, r], [y1, r * .92, r * .92]], c, 7); for (let i = 0; i < n; i++) g.loft([[y0 + (i + .2) / n * (y1 - y0), r * 1.02, r * 1.02], [y0 + (i + .5) / n * (y1 - y0), r * 1.2, r * 1.2], [y0 + (i + .8) / n * (y1 - y0), r * 1.0, r * 1.0]], shade(c, i % 2 ? 1.25 : 1.05), 7); return g; };
 
 /** what an item looks like in the hand: +y is away from the hand */
-export function held(id: string): Geo | null {
+/** a bow's string: how far it reaches up and down, where it rests, and its colour. In the hand it is drawn apart, so that it can bend */
+export const cord = (id: string): [number, number, string] => { const k = id.startsWith('horn') ? 2 : id.startsWith('sway') ? 1 : id.startsWith('copper') ? 3 : id.startsWith('thunder') ? 4 : 0; return [[.6, .66, .6, .68, .7][k], [-.12, -.12, -.1, 0, -.03][k], ITEMS[id].c[1] || '#efe0b8']; };
+export function held(id: string, bare = false): Geo | null {
   if (PROPS[id]) return PROPS[id]();
   const it = ITEMS[id]; if (!it) return null; const [a, b = a] = it.c, g = G(), t = tierOf(id), dk = shade(a, .68);
   switch (it.shape) {
@@ -61,7 +63,7 @@ export function held(id: string): Geo | null {
       if (k === 3) { g.tube([[0, -.7, .02, .012], [0, -.64, -.13, .022], [0, -.44, -.03, .028], [0, -.2, .1, .032], [0, 0, .06, .036], [0, .2, .1, .032], [0, .44, -.03, .028], [0, .64, -.13, .022], [0, .7, .02, .012]], [shade(a, 1.2), a, a, shade(a, 1.2)], 8).as('metal'); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const y = s * (.2 + i * .1), z = .13 - i * i * .014, c = i % 2 ? '#ffb070' : '#e07a3c', q = [[0, y - .05, z - .03], [.05, y, z + .02], [0, y + .07 * s + .02, z + .09], [-.05, y, z + .02]]; g.tri(q[0], q[1], q[2], c).tri(q[0], q[2], q[3], shade(c, .85)).tri(q[2], q[1], q[0], c).tri(q[3], q[2], q[0], shade(c, .8)); } }
       // thunder oak: split by lightning, and the split still glows
       if (k === 4) { const P: [number, number][] = [[-.74, -.02], [-.6, -.16], [-.42, .02], [-.26, .02], [-.12, .13], [0, .07], [.12, .13], [.26, .02], [.42, .02], [.6, -.16], [.74, -.02]]; g.tube(P.map(([y, z], i) => [0, y, z, i % 10 ? .034 : .008]), [a, shade(a, .8), a], 6); g.glow.tube(P.slice(1, -1).map(([y, z], i) => [(i % 2 ? .034 : -.034), y, z + .02, .014]), b, 4); g.as('metal'); for (const y of [-.34, .34]) g.loft([[y - .03, .046, .046, 0, .02], [y + .03, .046, .046, 0, .02]], '#c8ced8', 8); }
-      const e = k === 1 ? .66 : k === 3 ? .68 : k === 4 ? .7 : .6, z = k === 2 ? -.1 : k === 3 ? 0 : k === 4 ? -.03 : -.12; g.as('cloth').loft([[-.075, .036, .036, 0, k === 1 ? .055 : .072], [.075, .036, .036, 0, k === 1 ? .055 : .072]], k === 1 ? '#6a4326' : GRIP, 8).box(.007, e * 2, .007, b, 0, 0, z); return g; }
+      g.as('cloth').loft([[-.075, .036, .036, 0, k === 1 ? .055 : .072], [.075, .036, .036, 0, k === 1 ? .055 : .072]], k === 1 ? '#6a4326' : GRIP, 8); if (!bare) { const [e, z] = cord(id); g.box(.007, e * 2, .007, b, 0, 0, z); } return g; }
     case 'staff':
       // skyroot: the roots at the top reach for the sky, and a pane of it floats between them
       if (id === 'sky_staff') { g.as('wood').tube([[0, -.75, 0, .02], [.02, -.3, .01, .027], [-.016, .15, 0, .028], [.01, .58, 0, .036]], a, 8); wrap(g, -.08, .16, .032, '#e8dcc0', 5); for (let i = 0; i < 5; i++) { const t = i * 1.257, r = .13 + i % 2 * .04; g.as('wood').tube([[0, .54, 0, .024], [Math.sin(t) * r, .72, Math.cos(t) * r, .02], [Math.sin(t + .5) * r * 1.15, .92 + i % 2 * .06, Math.cos(t + .5) * r * 1.15, .014], [Math.sin(t + 1) * r * .7, 1.1 + i % 3 * .05, Math.cos(t + 1) * r * .7, .003]], shade(a, .9 + i % 2 * .25), 5); g.glow.ico(.014, b, Math.sin(t + 1) * r * .7, 1.12 + i % 3 * .05, Math.cos(t + 1) * r * .7, 0); } g.glow.loft([[.74, 0, 0], [.87, .062, .062], [1.02, 0, 0]], [shade(b, .8), b, '#ffffff'], 5); return g; }

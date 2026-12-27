@@ -1,6 +1,6 @@
 /** Clothes, hats, armour and things you hold. The same shapes are worn, dropped on the ground and shown as icons. */
 import {Geo, shade} from './geo';
-export {hatGeo, held} from './forge';
+export {cord, hatGeo, held} from './forge';
 export const G = () => new Geo();
 /** clothes and limbs: rounder and smoother than scenery */
 const P = () => new Geo().soft(.2);
