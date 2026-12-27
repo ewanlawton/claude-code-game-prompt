@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1202 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1203 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -10,16 +10,16 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Category | Things | Average, start | Average, now |
 |---|---|---|---|
 | Movement and controls | 19 | 6.9 | 8.6 |
-| The rhythm | 5 | 7.0 | 8.7 |
+| The rhythm | 5 | 7.0 | 8.8 |
 | Skills and levels | 26 | 6.6 | 8.6 |
-| Combat | 44 | 7.2 | 8.7 |
-| Quests | 13 | 6.5 | 8.5 |
-| Items, drops and shops | 182 | 6.6 | 8.4 |
-| Speech and characters | 98 | 5.1 | 8.8 |
-| Lore and secrets | 38 | 5.6 | 8.6 |
+| Combat | 44 | 7.2 | 8.8 |
+| Quests | 13 | 6.5 | 9.0 |
+| Items, drops and shops | 182 | 6.6 | 8.5 |
+| Speech and characters | 98 | 5.1 | 8.9 |
+| Lore and secrets | 38 | 5.6 | 8.8 |
 | The world | 492 | 6.4 | 8.7 |
 | Graphics | 17 | 7.4 | 8.6 |
-| Characters and animation | 72 | 6.6 | 8.7 |
+| Characters and animation | 73 | 6.6 | 8.7 |
 | Interface | 30 | 7.0 | 8.8 |
 | Sound and music | 59 | 6.8 | 8.0 |
 | Reasons to keep playing | 91 | 6.8 | 8.6 |
@@ -97,8 +97,8 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 |---|---|---|---|---|---|
 | beat:tick | The 0.6 s beat | 8 | 9 | Swings, chops and warning dots share one count | nothing named |
 | beat:glint | Glints while gathering | 7.5 | 9 | Caught one: extra log, first swing light, +5% XP (p6_x3) | A louder cue for people not looking |
-| beat:relax | Half-watching | 7 | 8.5 | Trees move on to the next by themselves; Make 5 and All | Bag fills in minutes with no nudge to a bank |
-| beat:focus | Concentrating | 6 | 8 | Dial pays half as much XP again, dodges give free hits | The dial is hidden behind the recipe window (weakest 2) |
+| beat:relax | Half-watching | 7 | 8.5 | “One good rock at a time, and a place to sit.” / “Gust costs one mote. Gust all afternoon.” And the townsfolk talk over your head while you work. | Short overheard scenes near the best rock and the best fishing spot, so that waiting is worth it. |
+| beat:focus | Concentrating | 6 | 8.5 | The same page gives the busy way: “Tailwind, then your hardest spell, six times, quickly.” Written with wit and true. | Only on the Skills page. Let the person who teaches the skill say it. |
 | beat:queue | Eating and swapping between blows | 6.5 | 9 | "then" chains jobs | nothing named |
 
 
@@ -110,17 +110,17 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | skill:might | Might | 7 | 9 | Level 2 said "Best hit 4"; the change is felt | nothing named |
-| skill:guard | Guard | 6.5 | 8.5 | Level-up says how often creatures now miss you (read), Careful style on the Style page (seen) | A visible block moment |
+| skill:guard | Guard | 6.5 | 8.5 | “Return to sender: A hit that you stop goes home to whoever sent it, and does 3.” A knack you can feel. | Five of the six are still “one hit in N does nothing”. |
 | skill:aim | Aim | 6.5 | 9 | First arrow hit for 23 at the gale crow; arrows come back | nothing named |
 | skill:spellcraft | Spellcraft | 7 | 9 | Level 9: "Your eyebrows are warm"; 10 spells, 6 of them not for fighting | nothing named |
-| skill:vigour | Vigour | 6.5 | 8 | Grows alone; two health a level; "Not today" at 13 (read) | It steals the XP panel after every fight |
+| skill:vigour | Vigour | 6.5 | 8 | “Not today: A blow that should finish you leaves you on 1 health.”; “Whose is that pie?” | It grows by itself, so it has no choice in it. |
 | skill:woodcutting | Woodcutting | 7 | 9 | Level 3 opened the ruddle axe, shown on the banner | nothing named |
-| skill:mining | Mining | 7 | 8.5 | Two ores in the tutorial, then a guide with three-rock advice | nothing named |
-| skill:fishing | Fishing | 7.5 | 8.5 | Two sprats; the badge over the water shows the fish | nothing named |
+| skill:mining | Mining | 7 | 8.5 | “Tap, don’t hit: One rock in four has another in it.” Teaches and jokes. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| skill:fishing | Fishing | 7.5 | 8.5 | “Somebody else’s kite: Now and then you reel in a ribbon with a name on it.” A knack that touches the story. | More like that one. |
 | skill:thieving | Thieving | 7 | 9 | Garrick's pocket held "a river chart, folded so that it makes a very good pillow". Caught, stunned, chased, cuffed, fined 60 | nothing named |
-| skill:smithing | Smithing | 6 | 8.5 | Five swords, two dial hits: 59 XP rather than 36 on the last | Show the dial from the start |
-| skill:cooking | Cooking | 6.5 | 8.5 | Recipe cards show healing and XP; Warm Hands never burns | As smithing |
-| skill:binding | Binding | 5.5 | 8.5 | Made a Kitestone ward; clothes, bows and charms on three tabs | As smithing |
+| skill:smithing | Smithing | 6 | 8.5 | “While it’s hot: One piece in three is done before you’ve noticed.” / “Bram would nod”. | Let Bram really nod. |
+| skill:cooking | Cooking | 6.5 | 8.5 | “Cannot burn water: You never burn anything again.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| skill:binding | Binding | 5.5 | 8.5 | “It wanted to be a charm: One piece in five turns out to be your best work, by itself.” | Nobody in town is known for Binding. Isolde or Perrin could be. |
 
 ### How it feels to gain
 **Theirs:** Each skill has a ladder of unlocks, a lazy way and a fast way, and something another skill needs. Early levels take seconds, later ones take evenings, and each level is announced to the world.
@@ -174,12 +174,12 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | quirk:sword | Sword: Riposte | 7.5 | 9 | Riposte showed over nibblers and hogs | nothing named |
-| quirk:mace | Mace: Stagger | 7.5 | 8.5 | 15 and 16 on a stoneback; the stagger itself did not show | nothing named |
+| quirk:mace | Mace: Stagger | 7.5 | 8.5 | “Half your heaviest hits ring its bell, and it loses its turn finding out which way is up.” Rule and joke in one line. | A word in the fight itself when it happens: “Staggered” is there; make it bigger. |
 | quirk:bow | Bow: First arrow | 7 | 9 | First arrow 14 and 23 | nothing named |
 | quirk:staff | Staff: Weather | 7.5 | 9 | "Chilled" from Hailburst | nothing named |
-| quirk:axe | Axe: Bite | 6.5 | 8 | Read only | nothing named |
-| quirk:pick | Pickaxe: Crack | 6.5 | 8 | Read only | nothing named |
-| quirk:fists | Fists | 6.5 | 8 | Read only | nothing named |
+| quirk:axe | Axe: Bite | 6.5 | 9 | “Hits wood and straw nearly half as hard again. It has a history with both.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| quirk:pick | Pickaxe: Crack | 6.5 | 9 | “Hits stone nearly half as hard again. The stone knows why.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| quirk:fists | Fists | 6.5 | 8.5 | “Nothing up your sleeve: Fast, free, and always with you.” Best name of the seven. | A reason to choose them, once. |
 
 ### Spells
 **Theirs:** A small book of clear pictures. Teleports change how you use the map.
@@ -228,11 +228,11 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | quest:cradle | The Cradle (tutorial) | 7.5 | 9 | Pim handing out names: "Boots, tools, tunic. Sign here. You can't remember your name? Draw a duck." | Fewer people explaining at once in the yard |
-| quest:mill | The Mill That Stopped | 7 | 8.5 | "I was stood right under it, telling it to buck up, and it WENT!" then "It wasn't the damp. Would you have a look?" | One surprise in the middle; the turn is told, not met |
-| quest:stones | Ringing Stones | 7.5 | 8.5 | The seam choice (open or shut) changes the quarry sign and many greetings | Dorrit's reaction should differ more in her own talk |
-| quest:blade | A Blade for Nobody | 8.5 | 8.5 | Bram, later: "I always wondered what I'd say. Turns out it is 'mind the edge'." | A cost to the player; it is mostly fetch and hammer |
+| quest:mill | The Mill That Stopped | 7 | 9.5 | You tie the new arm on and something tugs it. “Tug back. Twice.” “...Tug.” Then Tamsin: “It always does one more. When I was little I thought that was Granny. Granny was in the kitchen.” The files now let Gunnel lend you the axe. | Chop a whitebeam, a gale ash, then four swayboughs, then back: two trips to the same wood could be one. |
+| quest:stones | Ringing Stones | 7.5 | 8.5 | “It’s STOPPED. I asked you to find out what it WAS! I never asked you to STOP it!” “I trod on one.” And the carving: “They are not falling down. They are being pulled UP.” The best clue in the game. | Before that: listen at 3 rocks, 5 ore, buy a pick, 3 kitestones, hand them in, then a three-stop trail. Cut one ore fetch and let Dorrit lend her pick. |
+| quest:blade | A Blade for Nobody | 8.5 | 9.5 | “It isn’t the hand. The customer is me.” “...Hm. You’re late.” The blade wants something warm from you first; then: “Forty years I’ve been telling people who it’s for. Turns out I was right.” | The order book said “Tunic green” to someone standing there in a white shirt and khaki dungarees. Take the colour you can see. |
 | quest:clouds | Fishing the Clouds | 6 | 9 | "I have caught one minnow, and I have grown fond of him. Lend a hand?" and the supper itself | Hollis's smile is promised; let the player be told to look |
-| quest:soup | Bitter Soup | 7.5 | 8.5 | Sorrel's soup and the corridor secret under it | A middle step that is not gathering |
+| quest:soup | Bitter Soup | 7.5 | 9 | “What was on the other side?” “...It was knocking, dear.” And Fitch with his bucket: “I had to be SURE.” then “He’ll spill it. No. He won’t, will he. Not that one.” Teaching him gently is a real choice. | Bellmint, then nettles, before anything happens. Let Fitch turn up at the first patch. |
 | quest:tatter | Something in the Grain | 7.5 | 9.5 | "I thought, it's only straw. I thought, it's only straw." and "Do I put another one up?" | Played, it might be a 10 |
 | quest:cell | The Empty Cell | 8 | 9.5 | "The knocking was still coming. From the DOOR." Scrap ends "They will look the sa-". Hammer route has its own lines all the way | Bram's and Fitch's lines after it (weakest 2 and 3) |
 
@@ -242,10 +242,10 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | qst:choice | Choices | 2 | 9 | "Read her the top half, and stop." The paper fold makes it physical | Everybody must respect both choices |
-| qst:after | What changes afterwards | 4 | 7.5 | Posy: "It says WELCOME on the back too! I checked!" but Bram and Fitch speak for the wrong branch | Fix the branch-blind lines |
+| qst:after | What changes afterwards | 4 | 9.5 | Tug the arm twice and Tamsin says later: “I tried it! TWICE! And then I ran and hid behind the flour before it could do the other one!” Shut the hollow and Dorrit finds the one missing brick “ON THE STEP, when I turned round”. Signs and noticeboards change too. | One choice that costs you something you can feel. |
 | qst:log | Quest list and notes | 7.5 | 9 | Short, clear, one job each; changes with the hammer ("Hit the hinges...") | "Look inside the door" could tease |
-| qst:reward | Rewards | 7 | 7.5 | Wax-sealed card, button says "Lovely"; but the finale card is titled "Test run complete" and its button is cut off | A finale title in the game's own voice; a line from the person helped |
-| qst:arrow | Arrows and hints | 7 | 8 | Hints say where ("just up from the lamp") | Seen working only in part |
+| qst:reward | Rewards | 7 | 8.5 | Each quest gives its own thing: a swaybough bow from the offcuts, Dorrit’s lampcap, the blade itself, Sorrel’s hood, Tatter’s hat. All said aloud by the giver. | Coins are nearly the same each time (120 to 140), so they say nothing. |
+| qst:arrow | Arrows and hints | 7 | 8.5 | Box top left says what and where (“deep in the woods, past the black pond”), an arrow on the small map and paces to go; the first person to see is named too (“Tamsin Vane needs somebody’s help. About 35 paces north-east”). | At “Mend the windmill arm” the mark floats by the mill door, not on the arm you must tap. |
 
 
 ## Items, drops and shops
@@ -255,161 +255,161 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| item:ruddle_ore | Ruddle ore | 7 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_bar | Ruddle bar | 6 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_sword | Ruddle sword | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_mace | Ruddle mace | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_helm | Ruddle helm | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_plate | Ruddle plate | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_greaves | Ruddle greaves | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_shield | Ruddle shield | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_axe | Ruddle axe | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_pick | Ruddle pickaxe | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:ruddle_arrow | Ruddle arrow | 6.5 | 8.5 | Mined, smelted, forged, wore or saw on the shelf; each has its own line | nothing named |
-| item:greyvane_ore | Greyvane ore | 7 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_bar | Greyvane bar | 7 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_sword | Greyvane sword | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_mace | Greyvane mace | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_helm | Greyvane helm | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_plate | Greyvane plate | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_greaves | Greyvane greaves | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_shield | Greyvane shield | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_axe | Greyvane axe | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_pick | Greyvane pickaxe | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:greyvane_arrow | Greyvane arrow | 6.5 | 8.5 | Forged swords, wore the set, it all shows on you | nothing named |
-| item:hush_ore | Hushmetal ore | 7 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_bar | Hushmetal bar | 6 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_sword | Hushmetal sword | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_mace | Hushmetal mace | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_helm | Hushmetal helm | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_plate | Hushmetal plate | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_greaves | Hushmetal greaves | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_shield | Hushmetal shield | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_axe | Hushmetal axe | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_pick | Hushmetal pickaxe | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:hush_arrow | Hushmetal arrow | 6.5 | 8.5 | Read. "You put it down. You are fairly sure you put it down." | nothing named |
-| item:worn_axe | Worn axe | 7 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:worn_pick | Worn pickaxe | 7 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:line_rod | Line rod | 7 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:kite_rod | Kite rod | 7 | 8.5 | Read; Kitestone staff used | nothing named |
-| item:gale_rod | Gale rod | 7 | 8.5 | Read; Kitestone staff used | nothing named |
-| item:council_blade | Cradle blade | 8 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:nobody_blade | Nobody’s Blade | 8.5 | 8.5 | Read; Kitestone staff used | nothing named |
-| item:ash_bow | Ash bow | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:sway_bow | Swaybough bow | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:horn_bow | Hornbeam bow | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:wind_staff | Windfall staff | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:kite_staff | Kitestone staff | 7 | 8.5 | Read; Kitestone staff used | nothing named |
-| item:mote | Air mote | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:ember_mote | Ember mote | 7 | 8.5 | Used, or won from the mill quest | nothing named |
-| item:larkhide_head | Larkhide cap | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:larkhide_body | Larkhide jerkin | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:larkhide_legs | Larkhide trousers | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:harrier_head | Harrier cap | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:harrier_body | Harrier jerkin | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:harrier_legs | Harrier trousers | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:kiteweave_head | Kiteweave hat | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:kiteweave_body | Kiteweave robe | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:kiteweave_legs | Kiteweave skirts | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:duskweave_head | Duskweave hat | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:duskweave_body | Duskweave robe | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:duskweave_legs | Duskweave skirts | 6.5 | 8 | Seen in shops and compared. Level 1 set jumps to level 12 with nothing between | A middle step |
-| item:newcomer_tunic | Newcomer’s tunic | 7 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:landing_boots | Landing boots | 7 | 8.5 | Used; "One line rod, optimistic" | nothing named |
-| item:strider_boots | Strider boots | 7 | 8.5 | Read; Kitestone staff used | nothing named |
-| item:wool_cape | Wool cape | 7 | 8.5 | Funny lines, real prices up to 2,400 | nothing named |
-| item:patch_cape | Patchwork cape | 7 | 8.5 | Funny lines, real prices up to 2,400 | nothing named |
-| item:night_cape | Nightblue cape | 7 | 8.5 | Funny lines, real prices up to 2,400 | nothing named |
-| item:poppy_cape | Poppy cape | 7 | 8.5 | Funny lines, real prices up to 2,400 | nothing named |
-| item:drown_cape | Drownlands cape | - | 8.5 | Funny lines, real prices up to 2,400 | nothing named |
-| item:bundle | Your bundle | - | 7.5 | item1, 2 | bundle and flour are the same sack with a different patch; broth is a puddle in a wooden plate |
-| item:miner_lamp | Lampcap | 8 | 8.5 | Read; headgear with a story | nothing named |
-| item:forager_hood | Sorrel’s hood | 6 | 8.5 | Read; headgear with a story | nothing named |
-| item:tatter_hat | Old Tatter’s hat | 8 | 8.5 | Read; headgear with a story | nothing named |
-| item:twig_charm | Twig charm | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:nettle_charm | Nettle charm | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:kitestone_charm | Kitestone ward | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:honey_charm | Honeybulb charm | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:hum_charm | Hum charm | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:salt_charm | Cloudsalt ward | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:lily_charm | Sorrow charm | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:sky_charm | Skyglass ward | 7 | 8.5 | Each has its own power in plain words | nothing named |
-| item:beam_log | Whitebeam log | 7 | 8.5 | Quest makes the first three characters | nothing named |
-| item:gale_log | Gale ash log | 7 | 8.5 | Quest makes the first three characters | nothing named |
-| item:sway_log | Swaybough log | 7 | 8.5 | Quest makes the first three characters | nothing named |
-| item:horn_log | Hornbeam log | 5 | 8.5 | Quest makes the first three characters | nothing named |
-| item:copper_log | Copperleaf log | 5 | 8.5 | Quest makes the first three characters | nothing named |
-| item:thunder_log | Thunder oak log | 5 | 8.5 | Quest makes the first three characters | nothing named |
-| item:sky_log | Skyroot log | 5 | 8.5 | Quest makes the first three characters | nothing named |
-| item:kitestone | Kitestone | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:hum_quartz | Hum quartz | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:cloudsalt | Cloudsalt | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:skyglass | Skyglass | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:bellmint | Bellmint | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:nettle | Stoutnettle | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:honeybulb | Honeybulb | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:dreamparsley | Dream parsley | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:liarparsley | Liar’s parsley | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:duskberry | Duskberry | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:windwort | Windwort | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:sorrowlily | Sorrow lily | 6 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:starmoss | Starmoss | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:twine | Vine twine | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:barley | Barley | 6 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:flour | Barley flour | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:cloth_bolt | Bolt of cloth | 5 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:dough | Dough bait | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:feather | Crowkite feather | 7 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:straw | Enchanted straw | 4 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:hide | Hog bristle | 5 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:gloam | Gloam dust | 4 | 8 | Nearly all feed something | Lines beat uses for starmoss and dream parsley |
-| item:raw_sprat | Raw cistern sprat | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:sprat | Cistern sprat | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_minnow | Raw wisp minnow | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:minnow | Wisp minnow | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_herring | Raw drift herring | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:herring | Drift herring | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_skate | Raw cloud skate | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:skate | Cloud skate | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_eel | Raw lantern eel | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:eel | Lantern eel | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_pike | Raw gale pike | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:pike | Gale pike | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:raw_moonfin | Raw moonfin | 7 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:moonfin | Moonfin | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:burnt | Burnt offering | 6 | 6.5 | Worth nothing, does nothing but count for a feat | Somebody who wants it: a hen, Harold |
-| item:bread | Flatbread | 6 | 8.5 | Icons differ well; best three give powers | nothing named |
-| item:broth | Nettle broth | 6 | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:honeycake | Honey cake | 6 | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:skypie | Sky pie | 6 | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:duskwine | Duskberry cordial | 6 | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:star_fragment | “Genuine” star fragment | 7 | 7.5 | A one-coin joke | A second joke when you try to sell it back |
-| item:starglass | Fallen glimmer | 5 | 8 | Read. A star falls now and then; the log told me so twice | nothing named |
-| item:spark | Cooling spark | 5 | 8 | Read. A star falls now and then; the log told me so twice | nothing named |
-| item:straw_heart | Straw heart | 5 | 8 | Read. A star falls now and then; the log told me so twice | nothing named |
-| item:kite_ribbon | Lost kite ribbon | 5 | 8 | Read. A star falls now and then; the log told me so twice | nothing named |
-| item:hum_note | Hum rubbing | 7 | 7 | item2: the same scroll twice with purple or red lines | the rubbing should show the carved ring; the tally should show strokes |
-| item:star_blank | Unfinished sword | 7 | 7 | item2: one blade in blue, orange, red; the player must tell "hot" from "shaped" | make the first a rough bar and the third a finished edge |
-| item:hot_blank | Glowing sword | 7 | 7 | item2: one blade in blue, orange, red; the player must tell "hot" from "shaped" | make the first a rough bar and the third a finished edge |
-| item:drawn_blank | Shaped sword | 7 | 7 | item2: one blade in blue, orange, red; the player must tell "hot" from "shaped" | make the first a rough bar and the third a finished edge |
-| item:memory_soup | Memory soup | 6 | 7.5 | item2: a swirl and two bent grey prongs that I could not name | say what sticks out, or steam shaped as a face |
-| item:tally_page | Odda’s first page | 7 | 7 | item2: the same scroll twice with purple or red lines | the rubbing should show the carved ring; the tally should show strokes |
+| item:ruddle_ore | Ruddle ore | 7 | 8.5 | “Rusty red and soft. It comes off on everything, and then on everybody.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:ruddle_bar | Ruddle bar | 6 | 8.5 | “There is a thumbprint in one corner, from when it was soft.” | Whose? One word would make it a story. |
+| item:ruddle_sword | Ruddle sword | 6.5 | 8 | “Goes the colour of a sunset if you forget to oil it.” | Its power (Riposte) is not in the words. |
+| item:ruddle_mace | Ruddle mace | 6.5 | 8 | “Slow, but it makes its point.” A pun you have heard. | A fresher line. |
+| item:ruddle_helm | Ruddle helm | 6.5 | 8.5 | “Keeps your thoughts in. Smells of somebody else’s.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:ruddle_plate | Ruddle plate | 6.5 | 8 | “Heavy, and worth it. You may not be able to sit.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:ruddle_greaves | Ruddle greaves | 6.5 | 8.5 | “They clank when you think about sneaking.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:ruddle_shield | Ruddle shield | 6.5 | 9 | “Hilda says it is for hitting with. Brock says it is for hiding behind. It has dents from both.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:ruddle_axe | Ruddle axe | 6.5 | 9 | “Gunnel has a name for this one. He will not tell you, in case you use it up.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:ruddle_pick | Ruddle pickaxe | 6.5 | 8.5 | “Pointed at both ends, for indecisive miners.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:ruddle_arrow | Ruddle arrow | 6.5 | 8 | “Red, so that you can find them again. Three in five come back.” | Useful and clear, not yet a joke. |
+| item:greyvane_ore | Greyvane ore | 7 | 8.5 | “Always points the way the wind is going.” With no wind, that is a clue. | It says “going”; the bar says “faces south”. Make the ore as exact. |
+| item:greyvane_bar | Greyvane bar | 7 | 9 | “Put it down and it turns to face the wind. It faces south.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:greyvane_sword | Greyvane sword | 6.5 | 8.5 | “It wants to be pointing at something. Give it something.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:greyvane_mace | Greyvane mace | 6.5 | 8.5 | “All the weight is at the clever end.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:greyvane_helm | Greyvane helm | 6.5 | 8 | “a slot to see through and a dent to be proud of.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:greyvane_plate | Greyvane plate | 6.5 | 8.5 | “Polished until it shows you what you look like. Sorry.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:greyvane_greaves | Greyvane greaves | 6.5 | 9 | “Stand still in them and they turn, a little, to face where the wind was.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:greyvane_shield | Greyvane shield | 6.5 | 9 | “Somebody has scratched “THIS WAY OUT” on the back.” Funny, and it belongs to this story. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:greyvane_axe | Greyvane axe | 6.5 | 8.5 | “You are really just there to hold it.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:greyvane_pick | Greyvane pickaxe | 6.5 | 8.5 | “Dorrit says it listens. She says you should, too.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:greyvane_arrow | Greyvane arrow | 6.5 | 9 | “It keeps its nose to the west wind, which is not there.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_ore | Hushmetal ore | 7 | 8.5 | “Tap it. Nothing. It eats the sound.” | Fine; loses only to the bar. |
+| item:hush_bar | Hushmetal bar | 6 | 9 | “You put it down. You are fairly sure you put it down.” Perfect. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_sword | Hushmetal sword | 6.5 | 9 | “It does not ring. People look down, and are surprised.” Dark and dry. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_mace | Hushmetal mace | 6.5 | 9 | “The loudest thing about it is the other person.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_helm | Hushmetal helm | 6.5 | 9 | “Inside it you can hear yourself blink.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_plate | Hushmetal plate | 6.5 | 9 | “You could fall down a flight of stairs in this and wake nobody.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_greaves | Hushmetal greaves | 6.5 | 9 | “You will keep checking that you are walking.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_shield | Hushmetal shield | 6.5 | 9 | “Things hit it, and you have to look to find out.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_axe | Hushmetal axe | 6.5 | 8.5 | “The tree does not hear it coming. Neither does the squirrel.” | The squirrel is one joke too many. |
+| item:hush_pick | Hushmetal pickaxe | 6.5 | 9 | “the only sound is the rock changing its mind.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hush_arrow | Hushmetal arrow | 6.5 | 9 | “You only know that you have shot it because it is gone.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:worn_axe | Worn axe | 7 | 8.5 | “Older than you. Then again, you cannot be sure.” Uses the lost memory. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:worn_pick | Worn pickaxe | 7 | 9 | “The handle has a groove in it for a thumb. It is not your thumb. It nearly is.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:line_rod | Line rod | 7 | 9 | “Wick says that a bad fisherman blames this one, and a good one says sorry to it.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:kite_rod | Kite rod | 7 | 8.5 | “The kite carries the hook out to the clouds.” Explains the game’s best idea. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:gale_rod | Gale rod | 7 | 8.5 | “for the kind of fish that has other plans for you.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:council_blade | Cradle blade | 8 | 8.5 | “Council property. They will not want it back.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:nobody_blade | Nobody’s Blade | 8.5 | 9.5 | “Forty years late. It fits your hand exactly.” After that quest the words land hard. | Let the text carry the name you had cut. |
+| item:ash_bow | Ash bow | 7 | 9 | “It creaks just before you let go, like Nock clearing her throat.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:sway_bow | Swaybough bow | 7 | 9 | “The tree bowed to somebody for eighty years. You will do, for now.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:horn_bow | Hornbeam bow | 7 | 9 | “Pulls like a door with somebody on the other side.” In this story that is a chill. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:wind_staff | Windfall staff | 7 | 9 | “A branch that fell on a wizard. He took it as a sign.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:kite_staff | Kitestone staff | 7 | 8.5 | “It hums if you hold it wrong. It always hums.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:mote | Air mote | 7 | 8.5 | “A pinch of bottled breeze.” In a land with no wind, that is a sad thing to burn. | Someone should say so when you buy fifty. |
+| item:ember_mote | Ember mote | 7 | 7.5 | “Dust thinks they all came off one fire.” | Nobody in the game is called Dust. Say Sable, or Maggs. |
+| item:larkhide_head | Larkhide cap | 6.5 | 8.5 | “Soft as an ear. It used to have two of its own.” Grim and good. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:larkhide_body | Larkhide jerkin | 6.5 | 8 | “Check before you go out.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:larkhide_legs | Larkhide trousers | 6.5 | 8 | “They give at the knee, and at nothing else.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:harrier_head | Harrier cap | 6.5 | 8 | “cut so that you can see them first.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:harrier_body | Harrier jerkin | 6.5 | 8.5 | “Stitched for people who prefer to be elsewhere.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:harrier_legs | Harrier trousers | 6.5 | 9 | “Eight pockets. You will find the eighth one next week.” | Put something in the eighth pocket. |
+| item:kiteweave_head | Kiteweave hat | 6.5 | 8.5 | “The point was a kite’s nose. It still tries to go up.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:kiteweave_body | Kiteweave robe | 6.5 | 8.5 | “Made of old kites. Flaps when excited.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:kiteweave_legs | Kiteweave skirts | 6.5 | 9 | “Somebody unpicked it, and then sewed it back.” A whole story in ten words. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:duskweave_head | Duskweave hat | 6.5 | 8.5 | “a little darker inside than it ought to be.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:duskweave_body | Duskweave robe | 6.5 | 9 | “It has a pocket that is deeper than the robe.” | Put something in the pocket. |
+| item:duskweave_legs | Duskweave skirts | 6.5 | 9 | “They finish slightly after you do.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:newcomer_tunic | Newcomer’s tunic | 7 | 8.5 | “Cut just as you drew it in the arrivals book.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:landing_boots | Landing boots | 7 | 8.5 | “Thick soles, for people who arrive from above.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:strider_boots | Strider boots | 7 | 9 | “Somebody walked a very long way in these, and then walked back without them.” | They are still only armour. Let them do something to your walking. |
+| item:wool_cape | Wool cape | 7 | 9 | “Dramatic in a breeze. There is no breeze.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:patch_cape | Patchwork cape | 7 | 9 | “Seven people’s old coats. They all want them back.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:night_cape | Nightblue cape | 7 | 9 | “the exact colour of the sky you fell from.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:poppy_cape | Poppy cape | 7 | 8.5 | “People will see you coming. That is the point.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:drown_cape | Drownlands cape | - | 9 | “Cut from a bolt that never gets shorter. Always slightly damp.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:bundle | Your bundle | - | 8.5 | “Nobody has been through it. Probably.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:miner_lamp | Lampcap | 8 | 8.5 | “The candle is real, so do not nod.” | Should help in the dark, and say so. |
+| item:forager_hood | Sorrel’s hood | 6 | 9 | “Smells of soup, and of somewhere else.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:tatter_hat | Old Tatter’s hat | 8 | 9 | “Still has some straw in it. The straw twitches.” Perrin comments when you wear it. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:twig_charm | Twig charm | 7 | 9 | “Two sticks holding hands. Your first blow in any fight always lands.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:nettle_charm | Nettle charm | 7 | 9 | “Hold it by the string. By the STRING.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:kitestone_charm | Kitestone ward | 7 | 8.5 | “Pulls gently upwards. One spell in four costs no motes.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:honey_charm | Honeybulb charm | 7 | 8.5 | “Slowly attracts bees. Mends you as you go.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:hum_charm | Hum charm | 7 | 9 | “It knows your name but will not say it.” Fits the lost name. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:salt_charm | Cloudsalt ward | 7 | 9 | “Lick it, and you remember a sea you have never been to.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:lily_charm | Sorrow charm | 7 | 9 | “It cries at night so you do not have to.” and a power that suits it. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:sky_charm | Skyglass ward | 7 | 8.5 | “Look through it and the stars are closer.” | “A little more often” is vague for the best charm. |
+| item:beam_log | Whitebeam log | 7 | 9 | “The rolling pins, the ladders, the stocks and the stage are all made of this. So was the turnip cart.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:gale_log | Gale ash log | 7 | 8.5 | “Snaps if you insult it.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:sway_log | Swaybough log | 7 | 8.5 | “Bends like it is bowing to you.” Ties to the mill quest. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:horn_log | Hornbeam log | 5 | 8.5 | “Blunts axes for fun. Makes a bow that will not be told.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:copper_log | Copperleaf log | 5 | 8.5 | “Warm to the touch, even at midnight.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:thunder_log | Thunder oak log | 5 | 8.5 | “Struck by lightning so often it stopped noticing.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:sky_log | Skyroot log | 5 | 8.5 | “Its roots grow up.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:kitestone | Kitestone | 7 | 9 | “Put it down gently. It takes a moment to make up its mind.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hum_quartz | Hum quartz | 7 | 8.5 | “Hold it to your ear. Somebody is muttering.” It is a clue. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:cloudsalt | Cloudsalt | 7 | 8.5 | “Clouds, once they settle down.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:skyglass | Skyglass | 7 | 8.5 | “A window with no house.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:bellmint | Bellmint | 7 | 8 | “Rings very faintly when picked.” | It should, in sound. |
+| item:nettle | Stoutnettle | 7 | 9 | “Sorrel picks them bare-handed. The nettles let her.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:honeybulb | Honeybulb | 7 | 8.5 | “Two bees will follow you home and wait outside.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:dreamparsley | Dream parsley | 7 | 9 | “Smooth stems. Smells of a house you do not know.” Helps the quest and hurts a bit. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:liarparsley | Liar’s parsley | 7 | 9 | “It is lying about being parsley.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:duskberry | Duskberry | 7 | 8.5 | “Only ripe when nobody is watching.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:windwort | Windwort | 7 | 8.5 | “Grows sideways out of spite.” | The hog bristle now ends on “out of spite” too. Change one. |
+| item:sorrowlily | Sorrow lily | 6 | 8.5 | “It droops because it knows.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:starmoss | Starmoss | 7 | 8.5 | “Glows where something once landed.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:twine | Vine twine | 7 | 8.5 | “Holds charms together. And trousers.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:barley | Barley | 6 | 9 | “Whiskery. Jory counts it. He says it counts him back.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:flour | Barley flour | 7 | 6.5 | “The mill has not run for years, and still Tamsin sneezes white.” Untrue the moment you grind this very bag, because you mended the mill. It also says “years” where Posy says “last Monday”. | “It gets everywhere. Tamsin found some in a boiled egg.” |
+| item:cloth_bolt | Bolt of cloth | 5 | 9 | “Osric calls this colour “Embarrassed Plum”. It wants to be a sleeve.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:dough | Dough bait | 7 | 8 | “Fish adore it. So does Pell.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:feather | Crowkite feather | 7 | 8 | “Half feather, half paper.” Short and right. | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:straw | Enchanted straw | 4 | 8.5 | “Still trying to walk off. Stuff it in your boots and let it.” It does do that. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:hide | Hog bristle | 5 | 8.5 | “The hog is growing more, out of spite.” | “out of spite” is also how the windwort grows. |
+| item:gloam | Gloam dust | 4 | 8.5 | “What is left when a shadow gives up.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_sprat | Raw cistern sprat | 7 | 8.5 | “Small, grey and resigned.” In the game it is a Pond sprat; only the scoring list says cistern. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:sprat | Cistern sprat | 6 | 8.5 | “Small, brown and still resigned.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_minnow | Raw wisp minnow | 7 | 8 | “Mostly fog, with a face.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| item:minnow | Wisp minnow | 6 | 8.5 | “Now mostly toast, with a face.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_herring | Raw drift herring | 7 | 9 | “One goes, and they all go. Morrow says herring commit.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:herring | Drift herring | 6 | 8.5 | “Inside, it still tastes of being up high.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_skate | Raw cloud skate | 6 | 9 | “It looks up at you with both eyes, from the same side.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:skate | Cloud skate | 6 | 9 | “The only dinner you could post under a door.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:raw_eel | Raw lantern eel | 7 | 9 | “Lights up when it is embarrassed.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:eel | Lantern eel | 6 | 8.5 | “It has stopped glowing. You will, a bit.” Then you do notice glints. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_pike | Raw gale pike | 7 | 9 | “It has half a kite in it, and it would like the other half.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:pike | Gale pike | 6 | 8.5 | “It is your turn to bite.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:raw_moonfin | Raw moonfin | 7 | 8.5 | “Only seen when the moon looks away.” Same shape as duskberry. | Different joke for one of the two. |
+| item:moonfin | Moonfin | 6 | 9 | “It feels like getting away with something.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:burnt | Burnt offering | 6 | 9 | “It was food. It has moved on. There are hens who are not proud.” And hens do take it. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:bread | Flatbread | 6 | 8.5 | “Flat on purpose.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:broth | Nettle broth | 6 | 8.5 | “It looks at you as if it were YOUR medicine. It is.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:honeycake | Honey cake | 6 | 8.5 | “Heals 13, and most sulks.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:skypie | Sky pie | 6 | 8.5 | “Fish, flour and altitude.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:duskwine | Duskberry cordial | 6 | 8.5 | “Nobody ever drinks just one.” Calls itself a cordial for the phone. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:star_fragment | “Genuine” star fragment | 7 | 9 | “Painted gravel. The paint is still wet.” with Corvin’s “Don’t touch, they’re drying.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:starglass | Fallen glimmer | 5 | 9 | “A real one. Corvin must never find out.” | Something to do with it but sell it. |
+| item:spark | Cooling spark | 5 | 9 | “It fell a long way to be in your pocket. Tap it to cup it in your hands.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:straw_heart | Straw heart | 5 | 9 | “Warm, and beating very slowly.” With a hidden use in the field. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:kite_ribbon | Lost kite ribbon | 5 | 9 | “Somebody’s name is written on it, smudged.” Ivo knows whose. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hum_note | Hum rubbing | 7 | 9 | “Small people in a row, all going the same way. Turn it round. No. It was right the first time.” The clue is now on the card. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:star_blank | Unfinished sword | 7 | 8.5 | “Bram has dusted it every day for forty years.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:hot_blank | Glowing sword | 7 | 8.5 | “White hot! Bram says a sword is only soft once. The anvil, quick!” In play the “You are given something” card lies on top of the “Cooling” bar. | Keep the card off the bar. |
+| item:drawn_blank | Shaped sword | 7 | 8.5 | “The right shape, and cross about it. Into the trough, before it changes its mind!” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:memory_soup | Memory soup | 6 | 9 | “Do not drink it. You have little enough to remember.” And at the end you are given the choice to. | If you did drink it, change the words on the empty cup. |
+| item:tally_page | Odda’s first page | 7 | 9 | “Line one has a number, but no tick and no name.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
 | item:hum_core | Tuned quartz | 6 | 9 | item2: quest things look important at any size | nothing pressing |
 | item:cell_key | Humming key | 7 | 9 | item2: quest things look important at any size | nothing pressing |
-| item:page_scrap | Scrap of a page | 6 | 8.5 | item2: "and for brushes, and for regrets"; the torn page looks torn | nothing pressing |
-| item:copper_bow | Copperleaf bow | - | 8 | Read | nothing named |
-| item:thunder_bow | Thunder bow | - | 8 | Read | nothing named |
-| item:sky_staff | Skyroot staff | - | 8 | Read | nothing named |
-| item:gloam_arrow | Gloam arrow | - | 8 | Read | nothing named |
-| item:hook_arrow | Hook arrow | - | 8 | Read | nothing named |
-| item:stillpear | Stillpear | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:peartart | Pear tart | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:carrot | Pointing carrot | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:whelks | Jar of whelks | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:hardtack | Ship’s biscuit | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:daypie | Pie of the day | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:smokecheese | Smoked cheese | - | 8.5 | Read; one-shop foods with jokes | nothing named |
-| item:starbun | Dropped bun | - | 8.5 | Read; one-shop foods with jokes | nothing named |
+| item:page_scrap | Scrap of a page | 6 | 9 | “They will look the sa—” and then it is torn. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:copper_bow | Copperleaf bow | - | 8.5 | “It says that is the arrow’s fault.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:thunder_bow | Thunder bow | - | 8.5 | “You hear it a moment after you see it.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:sky_staff | Skyroot staff | - | 9 | “Let go, and it falls up. Hold on to it.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:gloam_arrow | Gloam arrow | - | 8.5 | “It goes round armour rather than through it.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:hook_arrow | Hook arrow | - | 9 | “Half arrow, half lead for a dog.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:stillpear | Stillpear | - | 9 | “A pear that never fell. It is a little proud of it.” The stopped wind in a pear. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:peartart | Pear tart | - | 9 | “Six slices, perfectly straight.” That is Wilmot in a tart. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:carrot | Pointing carrot | - | 9 | “It is always pointing at somebody. Hettie says it is never wrong.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:whelks | Jar of whelks | - | 9 | “One of them is a button. Morrow will not say which.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:hardtack | Ship’s biscuit | - | 9 | “Baked for a voyage. It is still waiting, and so is the ship.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:daypie | Pie of the day | - | 8.5 | “Magda shouts a different day each time you ask.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| item:smokecheese | Smoked cheese | - | 9 | “Only one of them learned anything.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| item:starbun | Dropped bun | - | 9 | “Una drops every one from the top step, for luck.” | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
 
 ### Shops (20)
 **Theirs:** A shop has a person, a speciality and a reason to walk there. Stock runs out and prices move.
@@ -443,12 +443,12 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | itm:bag | Bag of 28 | 7.5 | 9 | 28 spaces, Tidy, Drop, spaces left always shown | Add Compare to the hold menu |
-| itm:bank | Bank | 6.5 | 8.5 | Store bag and Store worn, five shelves, 1/5/10/All | No search; 15 slots on screen |
-| itm:prices | Prices | 6.5 | 8.5 | Fair rates; making to sell never pays from shop goods (read) | nothing named |
-| itm:rare | Rare drops | 7 | 8 | Straw heart, starglass, small followers (read). I saw none drop | Let me see what I am hoping for on the creature's page |
+| itm:bank | Bank | 6.5 | 8.5 | Two sisters, one room behind every door, and “Don’t tell her which chest you prefer.” The story of the bank and the way it works are the same thing. | A line when you first take something out of the other sister’s branch. |
+| itm:prices | Prices | 6.5 | 8 | Prices on the tile, one “today” bargain, and Juno: “Going cheap. It rattles, and I’m tired.” | Quests pay 120 to 140 coins each and a bench is 750: say early what money is for. |
+| itm:rare | Rare drops | 7 | 8 | Straw heart, glimmer, ribbon and nine followers at about 1 in 220 to 1,100, each with a story. | Tell the player once that something rare exists on that creature. |
 | itm:compare | Better or worse arrows on gear | 7 | 9.5 | Every number side by side with green and red (p6_b2) | Reach it from shops too |
 | itm:death | What you lose | 7 | 9 | Bundle fetched: "Somebody has refolded it" | nothing named |
-| itm:sinks | Things to spend on | 5.5 | 8 | Fines, motes, capes, a bench with your name | 6,000 coins found little to want |
+| itm:sinks | Things to spend on | 5.5 | 8 | A round for the inn, a bench with your name, Juno’s one-offs, an 2,400 coin cape that is always damp. | One big silly thing to save for that everyone can see. |
 
 
 ## Speech and characters
@@ -459,20 +459,20 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | npc:odda | Odda Fenn, innkeeper | 7 | 9.5 | "I think you're 4,112. I think you're the one who laid my table. Now sit down, you're letting the still in." | Nothing but one more visit |
-| npc:bram | Bram Tuck, smith | 7 | 8.5 | "The key you forged. Never seen metal lean before." after no key; but "I've told folk I wasn't bothered. I was so frightened I forgot to ask for a deposit." | Loses a point for "The key you forged" after the hammer |
+| npc:bram | Bram Tuck, smith | 7 | 9.5 | “...Hm. You’re late.” / “Forty years I’ve been telling people who it’s for. Turns out I was right.” / “The helm would stop a pigeon. The mace would start one. Good.” | One plain, dull answer among the good ones, so that we believe the rest. |
 | npc:pell | Pell, aged ten | 6.5 | 9.5 | "I've told four hundred and six! The one with the ladder, the one who cried..." | More of the letters, later |
 | npc:sorrel | Mother Sorrel, forager | 7.5 | 9 | "I've done a lot of weeding. Come and look, it's frightening." | Second-visit greeting less herb-joke |
-| npc:juno | Juno Farthing, traveller with things to sell | 7 | 8.5 | "I had a price ready for that pillow, and now I can't remember it." | Journal quotes a line she no longer says |
+| npc:juno | Juno Farthing, traveller with things to sell | 7 | 9 | “And every one of them asked me the same question. You’ve not asked it yet.” A real hook, and she keeps it back. “Lovely people. Terrible floors.” | Let her say one thing that is not a sales line or a riddle: just tired, or just hungry. |
 | npc:corvin | Corvin Hask, shopkeeper | 7 | 9 | "What coins? Those are... that's the float! That is the shop's FLOAT!" | Trim one of three panics |
 | npc:ilse | Warden Ilse, guard captain | 7 | 9.5 | "One. Two. Three. All right." / "You fold paper very neatly." | More after you hide the bad half |
 | npc:tamsin | Tamsin Vane, miller | 5.5 | 9 | "Straight in, feet first, sat down in the hopper, and asked me what a mill was. I was in my nightie." | nothing named |
-| npc:dorrit | Dorrit Slate, quarrywoman | 7.5 | 8.5 | "NOT YOU. THE BIG ONE." Greets the person she just lent Bertha to with "WHAT? Oh. Hello." | A greeting that knows what you did this morning |
+| npc:dorrit | Dorrit Slate, quarrywoman | 7.5 | 9 | “You can’t go telling people a hill talked your ear off.” / “YOU SHOULD HAVE MET MY HUSBAND.” / end of the stones: “I asked you to find out what it WAS! I never asked you to STOP it!” And later: “There was one ON THE STEP, when I turned round.” | Capitals wear out over a long talk. Let a whole answer go by quietly, once. |
 | npc:wick | Wick Marrow, cloud fisher | 7.5 | 9.5 | "Not stopped, Wick. Been stopped." and "They can hear you being impatient." | nothing named |
 | npc:jory | Jory Stook, farmer | 7 | 9.5 | "First week he was a scarecrow. Second week I said goodnight, for a joke. Third week I waited for the answer." | nothing named |
 | npc:nettie | Nettie Crumb, food seller | 5.5 | 9 | "She just stood there and said 'well, that's gone, then.' Like she'd practised." | See it land in play |
 | npc:perrin | Perrin Stitch, tailor | 5.5 | 9 | "Is that Old Tatter's hat? Take it off. Put it back on. Hm. Annoyingly, yes." | nothing named |
-| npc:gunnel | Gunnel Tooke, toolseller | 5.5 | 8.5 | "He gave me a pick once and said 'hm'. So that's what it's called." | Beyond the naming joke sooner |
-| npc:quill | Abacus Quill, banker | 5.5 | 8.5 | "The second time, one is making sure one was there the first time." | Pocket line calls her "his face" |
+| npc:gunnel | Gunnel Tooke, toolseller | 5.5 | 9 | “Lean closer. Closer. ...She likes you. She doesn’t do that.” / “Hello, Susan.” / “Nobody says hello. Have five coins off a spade. In principle.” | One plain, dull answer among the good ones, so that we believe the rest. |
+| npc:quill | Abacus Quill, banker | 5.5 | 9 | “We have counted them. Twice. We enjoyed it.” The one voice that says “we”, and it always sounds like a bank. | The number jokes are nearly all “twice”. One wrong sum, just once, would land harder. |
 | npc:lumen | Brother Lumen, star-worshipper | 7 | 9 | "Then that one will need it more than anybody." | nothing named |
 | npc:grudge | Hollis Grudge, sick of all this | 7.5 | 9.5 | "He got the cat down. Then the branch went... it was somebody's CAT. That'll do me." | His scrap topic must fit the hidden scrap |
 | npc:fitch | Fitch, Starfallen no. 4,098 | 7.5 | 9 | "You looked at the ground, when you said that. I do that when I've broken something." | "The scrap says one of us does something BAD?" breaks this very scene |
@@ -481,68 +481,68 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | npc:mabel | Mabel Fenn, gardener | 5.5 | 9 | "Beak. Neck. That's the wing. That's the other wing. That's a mistake." | nothing named |
 | npc:tobin | Tobin Rusk, bridge inspector | 5.5 | 9 | "Monday." and all the letters headed First Reminder | nothing named |
 | npc:winna | Winna Sedge, keeps the chapel | 5.5 | 9 | "All thirty-one of them. You get so you can feel it coming." | nothing named |
-| npc:kip | Kip, aged eight | 5.5 | 8.5 | "Nothing. A ladder. A sad puddle." | His voice and Minnow's drift close when scared |
+| npc:kip | Kip, aged eight | 5.5 | 8.5 | “Pell has never fallen off ANYTHING.” He rubs out his own mark on the height post. A real eight-year-old. | He, Pell and Minnow all shout and all play at you. Give Kip the unanswerable questions. |
 | npc:hettie | Hettie Barrow, vegetable seller | 5.5 | 9 | "It's five months old and it hasn't gone off. It hasn't DARED." | nothing named |
-| npc:osric | Osric Weft, cloth merchant | 5.5 | 8.5 | "I cut from the last bolt, and then the bolt was... still a bolt." | The sad half and the salesman half do not quite meet |
-| npc:morrow | Morrow Pike, fishmonger | 5.5 | 8.5 | "So you wrap it. You don't say anything. You wrap it nicely." | nothing named |
+| npc:osric | Osric Weft, cloth merchant | 5.5 | 8.5 | “Now you have felt it, you have to buy it. That’s the law. My law.” / “I’ll take the sleeve.” “Eighty! It’s attached to a tax problem!” | He is all patter. The blue cape he will not sell is the way in: let him go quiet for it sooner. |
+| npc:morrow | Morrow Pike, fishmonger | 5.5 | 9 | “You fall like a herring. That’s a compliment. Herring commit.” / the skate: “It’s like eating a letter.” | One plain, dull answer among the good ones, so that we believe the rest. |
 | npc:isolde | Isolde Bright, charm seller | 5.5 | 9 | "I once sold a charm against falling. The customer was very disappointed, briefly." | nothing named |
-| npc:nock | Tamar Nock, bowyer | 5.5 | 8.5 | "I hold my breath to shoot. Twenty years of it. Now I do it when I. Buy fish." | The full stops tire after six lines; ease off when moved |
+| npc:nock | Tamar Nock, bowyer | 5.5 | 8.5 | Asked how to shoot: “You’re trying to hit it. Don’t. Look at it until. There’s nothing else. Then let it be hit.” Say it is nonsense and “Behind her the arrow has already arrived. — Yes.” Here the broken sentence means something. | Keep the break for when she would be aiming. In the shop and shouting it is only punctuation (“Who’s got my. Good string?”). |
 | npc:sable | Sable Wickham, candle witch | 5.5 | 9.5 | "It got in by itself, and it turned round twice, like a cat. I've two hundred and one." | Her street cry still counts 200, 199 afterwards |
-| npc:reed | Constable Reed, of the Watch | 5.5 | 8.5 | "I'm tired. I'm not cruel." | One of six people who write you down |
+| npc:reed | Constable Reed, of the Watch | 5.5 | 9 | “You see somebody rob a stall, you shout. If it’s you, shout louder. Saves me walking.” And the gravedigger’s boy with the kites behind it. | Keep “Keeps ME guessing” out of more than one place. |
 | npc:muddle | Constable Muddle, of the Watch | 5.5 | 9 | "Then it isn't lost. It's only late. I can DO late!" | Journal says she "asked everybody"; she says she is waiting to hear the name |
 | npc:ada | Ada Penn, has errands | 5.5 | 9.5 | "There isn't one yet. It's a blue one. It's got nobody else's boots behind it." | nothing named |
 | npc:garrick | Garrick Moss, between jobs | 5.5 | 9 | "Woke up. ...Something on my face. ...A draught. ...I thought, well, hello." | nothing named |
-| npc:lettie | Lettie Crane, washes everything | 5.5 | 8.5 | "Like a grave with a lid on. Go on. What is it?" | The gossip-who-denies-it joke is her whole first visit |
+| npc:lettie | Lettie Crane, washes everything | 5.5 | 9 | “Do you know how long a sheet takes to dry with no WIND?” and the sheet with moss on it. The stopped wind told by the one person it ruins. | A small thing: she is also the town gossip; let her get one fact wrong. |
 | npc:barnaby | Old Barnaby, remembers it differently | 5.5 | 9.5 | "It said, 'You always do that.' And went the right way." | nothing named |
-| npc:col | Col Harrow, field hand | 5.5 | 8.5 | "Seven grains. They've got faces. Look. That one's Jory." | nothing named |
-| npc:bess | Bess Tiller, field hand | 5.5 | 7.5 | "A BARREL. With a man in it!" | One note (lifting). Give her a thing she cannot lift |
+| npc:col | Col Harrow, field hand | 5.5 | 9 | “Can barley really hear?” “It’s got ears.” “...That’s terrible.” “His shoulders shake for some time without a sound.” Then the grains with faces: “That one’s Jory.” | One plain, dull answer among the good ones, so that we believe the rest. |
+| npc:bess | Bess Tiller, field hand | 5.5 | 9 | “I can carry two sacks. Three, if somebody is watching.” Then the cradle up in the hay loft. The turn is earned. | Let somebody else in the fields know about the loft, once. |
 | npc:ferrow | Doctor Ferrow, studies the falling | 5.5 | 9 | "Something takes the rest of it, and I want to know where it PUTS it." | nothing named |
 | npc:almira | Almira Stand, Keeper of the Weather | 6.5 | 9 | "It would be so embarrassing, if it came back and nobody had a pencil." | nothing named |
-| npc:fallow | Tibb Fallow, Clerk of Fog | 4.5 | 8.5 | "I had been keeping it shut, so as not to lose any more of nothing." | The fog jar has two endings (weakest 6) |
+| npc:fallow | Tibb Fallow, Clerk of Fog | 4.5 | 9 | “We decided what people didn’t need to see... Somebody crying by the river, for as long as it took...” Fog as a kindness: a lovely turn on a joke job. | The trailing “...” ends nearly every speech. Halve it. |
 | npc:maudie | Maudie Gust, Clerk of Gusts | 7 | 9 | "I was married for six. I know which one I'd know on the stairs." | nothing named |
 | npc:cuthbert | Cuthbert Moll, Clerk of Drizzle | 5.5 | 9.5 | Lists eleven words; "You COUNTED. The twelfth is 'bletherspit'." | nothing named |
-| npc:ottilie | Ottilie Spine, librarian | 5.5 | 8.5 | "One stops at 'and the murderer was'." | The nine hundred coins do not add up |
+| npc:ottilie | Ottilie Spine, librarian | 5.5 | 9 | “Shh. Oh, you were not talking. That one was free. Keep it for later.” and “a very precise moth”. | “Hollis owes me nine hundred coins. I admire that, really.” is the real her: give one more like it. |
 | npc:basil | Basil Knapp, keeper of fallen things | 5.5 | 9 | "I did three and it did three, and then I did four and it stopped, and I have felt dreadful ever since." | nothing named |
-| npc:hilda | Dame Hilda Dent, armourer | 5.5 | 8.5 | "Nobody ever CAME! I had a speech ready! I had a cough drop!" | nothing named |
+| npc:hilda | Dame Hilda Dent, armourer | 5.5 | 9 | “I have seen bigger things in a sock! Well done! AGAIN!” and then the roll of names that stops: “And… Pauline.” | The exclamation marks are earned here, so take them from Magda and Brisk instead. |
 | npc:ambrose | Ambrose Tick, clockmaker | 5.5 | 9 | "I heard them NOT tick. It is a very large sound." | nothing named |
-| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8.5 | "She's a tavern NOW. She was a ship. Mind the anchor, that's where we keep the coats." | Nine tickets for eleven passengers |
-| npc:magda | Magda Suet, pie seller | 5.5 | 8.5 | "I'm a LID WOMAN." | nothing named |
-| npc:fenwick | Fenwick Bloom, flower seller | 5.5 | 8.5 | "Say something untrue and a petal drops... I was sweeping till four." | nothing named |
+| npc:orla | Captain Orla Becalm, keeps the Becalmed Ship | 7 | 8.5 | “Mind the anchor, that’s where we keep the coats.” / “Then she might float. Don’t get my hopes up. Up they go.” | Close to Brannagh and Aldo: three people making the no-water joke. Give Orla fewer of those and more crew. |
+| npc:magda | Magda Suet, pie seller | 5.5 | 8.5 | “LOVE!” / “CRUST! LOOK, a BIRD!” and then: “If I know, I’ll say it. I can’t keep my voice down. You see the trouble.” The shouting has a reason. | Her first line is a stock pie seller’s. Open with the trouble she has keeping quiet. |
+| npc:fenwick | Fenwick Bloom, flower seller | 5.5 | 8.5 | “One for your enemy? I do both. The enemy one has a wasp.” and he puts leftovers on grave number one. | “That’s X, that is” is shared with Dov, Ned, Maggs and Hettie. Take it off him. |
 | npc:decimal | Decimal Quill, banker, the smaller branch | 5.5 | 9 | "Oh, that's people's SAVINGS.' And he sat down." | nothing named |
-| npc:brisk | Sergeant Brisk, of the Wall Watch | 5.5 | 8.5 | "Technically you have not arrived. I will allow it." | nothing named |
-| npc:dobbs | Constable Dobbs, of the Watch | 5.5 | 8.5 | "There's a cat back there who thinks I'm two people." | nothing named |
-| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 8.5 | "The paths are new, and I'm very attached to them." | nothing named |
+| npc:brisk | Sergeant Brisk, of the Wall Watch | 5.5 | 8.5 | “You did not come in by a gate. Technically you have not arrived. I will allow it.” Also “It’s me, Brian!” | Shouts like Hilda in the first line. The quiet rule-following half is better; lead with it. |
+| npc:dobbs | Constable Dobbs, of the Watch | 5.5 | 9 | “I’m guarding the vane. It hasn’t tried anything.” / “No. But it’s got a hat.” Gentle and unlike the other Watch. | None needed beyond a line about the night shift. |
+| npc:hedley | Hedley Moss-Bramwell, gardener | 5.5 | 8.5 | “Got away from me. Had to square it off.” “You don’t make mistakes.” “I made one once. I’m stood under it.” Dry, short, and sad about a hedge. | “Fenwick talks to tulips” is the only time he is funny about anyone else. One more. |
 | npc:perpetua | Lady Perpetua Vale, takes the air | 5.5 | 9 | "They stop talking and look. I had always supposed it was admiration." | nothing named |
 | npc:oswin | Oswin Tape, measures things | 5.5 | 9 | "There were eight doors, and washing out. Somebody said 'evening'." | nothing named |
 | npc:brannagh | Salt Brannagh, harbourmaster | 5.5 | 9 | "She's only turned her back, I'll fetch her." | nothing named |
 | npc:twyla | Twyla Knot, rope seller | 5.5 | 9 | "She said it was for 'getting up to somewhere people don't want you'." | nothing named |
-| npc:ned | Ned Brine, smokes fish | 5.5 | 8 | "Smoked my own hat on Tuesday. Sold it by noon." | One secret (the fence) and one cough. Needs a third thing |
-| npc:maggs | Cinder Maggs, runs the foundry | 5.5 | 8 | "I put a blanket on him! I don't KNOW why I put a blanket on him!" | Let us see the lump do something |
+| npc:ned | Ned Brine, smokes fish | 5.5 | 8.5 | “That was my dad’s hat. I didn’t like to say. He’d finished it by then.” A silly joke that turns round and hurts. | Lines before that are one joke (he smokes things). |
+| npc:maggs | Cinder Maggs, runs the foundry | 5.5 | 9 | The lump that fell through her roof: “NOW he’s out of the furnace, and he’s WARM! I put a blanket on him! I don’t KNOW why I put a blanket on him!” | Fewer capitals before that line, so that it stands alone. |
 | npc:willa | Willa Madder, dyer | 5.5 | 9 | "I open it at Still Supper, count to three, and shut it." | nothing named |
 | npc:tansy | Big Tansy, keeps the Dry Dock | 5.5 | 9.5 | "He's off his stout, he leaves a drop.' So now I don't leave a drop." | nothing named |
-| npc:dov | Dov Hawser, docker | 5.5 | 8.5 | "If I open it, it's things. If I don't, it's a box." | nothing named |
+| npc:dov | Dov Hawser, docker | 5.5 | 9 | “The box and I have an understanding.” / “There was never a Two.” Deadpan, and you believe him. | One plain, dull answer among the good ones, so that we believe the rest. |
 | npc:nan | Nan Tarry, mends nets | 7 | 10 | "You never fill it. You only make it so nothing falls through." | Earned |
-| npc:sizzle | Osbert Sizzle, fries things | 5.5 | 8.5 | "It'll have been 'love, Mum'. That's what they put." | nothing named |
+| npc:sizzle | Osbert Sizzle, fries things | 5.5 | 8.5 | “Why are you whispering?” “Hot oil. Any loud noise and it jumps. You learn that once.” “What happened?” “I sneezed. — You both look up at the ceiling. It is a very interesting colour.” The files now give him a quiet hello; the build I played still had him shouting it. | The old chat lines (“I’ll fry anything. I fried a letter once.”) are not whispered yet. |
 | npc:minnow | Minnow, aged nine, dock pirate | 5.5 | 9 | "She came RUNNING. She had potato on her hands." | nothing named |
 | npc:plod | Hob Plod, stablehand | 5.5 | 9 | "That's very good. I wish he'd been here for that." | nothing named |
 | npc:una | Una Crust, baker | 5.5 | 9.5 | "It was only ever a lend... It's warm. I've looked after it." | nothing named |
 | npc:stint | Crispin Stint, collects | - | 9.5 | You: "Is there a due on questions?" Stint: "Yes. You are at two." | nothing named |
 | npc:ivo | Ivo Loft, kite maker | 5.5 | 9.5 | "Birthdays! Sundays! ...Those aren't for sale. Don't touch the ribbons, if you wouldn't mind." | nothing named |
 | npc:thimble | Granny Thimble, owns the chickens | 5.5 | 9 | "WHO'S BRUSHING HER?" | nothing named |
-| npc:wilmot | Wilmot Harrowgate, farmer | 5.5 | 8.5 | "I SHOUTED, so he'd know it wasn't me being NICE!" | nothing named |
-| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 8.5 | "I put the flower in that bucket. Then somebody used the bucket." | nothing named |
+| npc:wilmot | Wilmot Harrowgate, farmer | 5.5 | 8.5 | “Get orf my... oh. You’re ON the path. Well. Carry on. I had a whole speech.” / “Oh. They’re all STRAIGHT.” His pear job repeated for ever in the build I played; the files now have “How many pears was it?” | He shouts at everything alike. Something he is gentle with, besides the wonky tree. |
+| cnpc:hobb | Guard Hobb, looks after the straw | 7.5 | 9 | “It’s a WELCOME CENTRE. With bars, for the... for the ivy.” / “It’s a welcoming spear. You should’ve seen it before the ribbon.” / cell one: “There isn’t one. They go two, three, four.” | One moment where he nearly tells you, and does not. |
 | cnpc:maud | Councillor Maud, of the council | 5.5 | 9 | "(scared) Was I? They're very... there are two of them. Good. We like there to be two." | nothing named |
 | cnpc:pim | Quartermaster Pim, hands out trousers | 7 | 9 | "They try it out. Out loud. A couple of times. I always listen for that bit." | nothing named |
-| cnpc:ash | Trainer Ash, trees and fish | 5 | 8.5 | "I came to see the walls. That was a long time ago. I am still seeing them." | nothing named |
-| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 8.5 | "Send it back when you're done, I'll put a new edge on." | nothing named |
+| cnpc:ash | Trainer Ash, trees and fish | 5 | 9 | “They were asked to be a wall. Nobody asked if they wanted to. When I put my hand on them they are holding their breath.” / “Do you trust the council?” “I trust that pine.” | Let one of those walls come back after you leave. |
+| cnpc:gritta | Trainer Gritta, mining and smithing | 5 | 8.5 | “Not ONE’s come back for a sharpen. Either they’re the best swords ever made or... pass me that bucket.” The files now give her one loud voice from the first line (“Oh, there was soup everywhere!”); in the build I played the hello was somebody drier. | “You would be amazed how many saviours of the world can’t find the hot end” is still the old, dry Gritta. |
 | cnpc:marl | Trainer Marl, cooking | 5 | 9 | "The bowl comes back clean, and washed, and I've never once seen who brings it." | nothing named |
 | cnpc:brock | Trainer Brock, fighting | 7.5 | 9 | "He moves his left foot four inches. It is the most graceful thing you have seen since you landed." | nothing named |
-| cnpc:tibb | Clerk Tibb, vault clerk | 4 | 8.5 | "You had to ask BEFORE I told you! Oh, I have been looking forward to that!" | nothing named |
+| cnpc:tibb | Clerk Tibb, vault clerk | 4 | 9 | “He works in Fog. We shared a bedroom for sixteen years, and I never once knew whether he was in it.” And the journal: “There are two Tibbs. Their mother was tired.” | He explains nothing in capitals a little too often. |
 | cnpc:wren | Mage Wren, grew the walls, folds the birds | 7 | 9 | "I asked the trees so nicely. It took ten days, and I sang to them." | nothing named |
-| cnpc:new1 | Dob, newcomer | 5 | 8 | "I think you just keep hitting it, and one day it's a tree!" | Two topics each is thin next to the town |
-| cnpc:new2 | Una, newcomer | 5 | 8.5 | "It's got a crease in it, like it's been somebody else's." | - |
-| cnpc:new3 | Osk, newcomer | 5 | 8 | "You could just stand at the side." | A third topic |
-| cnpc:new4 | Tansel, newcomer | 6.5 | 7.5 | "You're somebody. You're a cushion." | "There's eleven of us" muddies the eleven in Stillwind |
+| cnpc:new1 | Dob, newcomer | 5 | 8.5 | “They said my chopping had “character”. The guard I hit said something else.” “Was it “timber”?” “It was AFTER!” Then the smell of hot dust and “mind your fingers”. | “for an hour” is said by about eight people. |
+| cnpc:new2 | Una, newcomer | 5 | 8.5 | “It’s got a crease in it, like it’s been somebody else’s. I don’t mind. It’s been worn in.” About her own name. Superb. | Only two things to ask her. She deserves a third. |
+| cnpc:new3 | Osk, newcomer | 5 | 9 | “I say “Little No” and ALL of them look, but he looks the NICEST.” and “What if it’s me? I’d have to do it in front of people.” | Let the rat turn up once more after you leave. |
+| cnpc:new4 | Tansel, newcomer | 6.5 | 8.5 | “You’re a cushion.” “A good one, though!” And: “Mossop’s watched four hundred go through. He waves. Then he sits down, and he counts something on his fingers. He says “postage”.” | Let him turn up in town once, by accident. |
 | cnpc:new5 | Birdie, newcomer | 5 | 9 | "I said 'hello', and she said 'not yet'." | - |
 | cnpc:new6 | Old Mossop, never left | 7 | 9.5 | "Go before you're ready. If you wait until you're ready, there's a chair." | - |
 
@@ -556,11 +556,11 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | say:notice | Noticing you | 3 | 9 | Hat, death, wealth and quests all noticed; often the *second* visit, so the same-day news can come late | Let fresh news beat a first hello |
 | say:gossip | Gossip | 4 | 9 | People know what you told others (Fitch reads your face) | nothing named |
 | say:each | People talking to each other | 1 | 9 | Name hidden I could still place Nock, Garrick, Basil, Isolde, Bram, Magda, Stint, Quill | Kip and Minnow; Almira and Cuthbert; Quill and Tobin sit close |
-| say:mob | Creatures making themselves heard | 3 | 8.5 | Hinges that say "sorry" (P) | nothing named |
-| say:face | Portrait while talking | 6 | 8 | Moods sit on the lines and the portrait | nothing named |
+| say:mob | Creatures making themselves heard | 3 | 8.5 | When you lose: “A mouse. With an umbrella hat. We shall say it was dark.” Tatter: “Night-night,” says the straw. The files now give them words in the fight too: “Oi! On my BREAK?” / “Clocking... off...” (not in the build I played, so judged by reading). | Check that they do not all speak at once in the barley. |
+| say:face | Portrait while talking | 6 | 8.5 | Big, framed, lit, with name and trade beside it, and the mood of a line changes the face. It is easy to know who is speaking. | The change of mood is small at this size. Push it further for (scared) and (sad). |
 | say:box | Talk box | 6 | 9 | Clear box, name, job, big portrait, replies marked by colour | Two-line limit is well kept |
-| say:turn | Turning to face you, gestures | 6 | 8 | They face you | nothing named |
-| say:leave | Leaving | 7.5 | 8.5 | Own goodbyes | nothing named |
+| say:turn | Turning to face you, gestures | 6 | 8 | Both turn and the view comes in close (seen with Quill, Hilda, Dov). Stage directions do a lot: “His shoulders shake for some time without a sound.” | You stand there with a drawn sword pointed at them every time, and in a crowd another body can hide the speaker (Mabel stood behind Lettie). Put the sword away and step the camera round. |
+| say:leave | Leaving | 7.5 | 8.5 | “Goodbye” is always last, always there, and each person calls something after you. | If you have a quest running, let Goodbye be “I’m off to the woods, then”. |
 | say:near | Remarks as you pass | 5 | 9 | Dry Dock at night: "Bed, Minnow." "Pirates don't HAVE beds." | nothing named |
 
 
@@ -609,12 +609,12 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | lore:prophecy | The prophecy | 5 | 9.5 | "They will look the sa-" | nothing named |
 | lore:fallen | How people feel about the Fallen | 5 | 9 | 4,112; four hundred walked out; eleven hid in town | One clue blurred by Tansel's eleven |
 | lore:books | Real books and letters | 3 | 9.5 | Nettie's flatbread: "4. Shout about it all day... 5. Look suprised when she thanks you." | nothing named |
-| lore:journal | Somewhere to keep what you learn | 1 | 7.5 | Good short notes, but it quotes things nobody says any more | Match the spoken lines |
+| lore:journal | Somewhere to keep what you learn | 1 | 9 | 245 notes under eight headings, each with who said it, so liars sit side by side with honest ones: “There are two Tibbs. Their mother was tired.” | Empty at first, with one line of help. Put one note in it on the first day so people see what it is for. |
 | lore:region | The other three regions | 4 | 9 | Wick: "He let down a mile of line off the cliff. It came back wet." Juno: a chair by every door in the Drownlands that nobody sits in. "Not yet." | nothing named |
 | lore:secret | Secrets nobody points to | 4 | 9 | Grating behind the vane: "It breathes in. All night. Never out." | nothing named |
-| lore:daily | Daily life: food, feast days, burial, games, swearing | 4 | 8.5 | Fog jar, hat thieves, falling sparks | Fog jar ends two ways |
-| lore:proof | Things in the world that prove the stories | 5 | 8.5 | The same shut door is told by hymn, skipping rhyme, scratches, diary and scrap | Number slips weaken it |
-| lore:examine | Examine lines on things | 4 | 8.5 | "A perfectly good chair. Nobody sits in it." / "The horse left. The cart has not been told." / "Two pillows. One dent." As writing, 9.5 | Four creatures give the wrong weakness on the third look (weakest 1) |
+| lore:daily | Daily life: food, feast days, burial, games, swearing | 4 | 9 | Candles for each landing, pay “by the river”, Monday that will not end, broken never cut, burial of number 311. | A swear word of their own. I did not meet one that stuck. |
+| lore:proof | Things in the world that prove the stories | 5 | 9 | The tide chalk with no tide, the smudge on the INSIDE of the empty case, “Going up to the Cradle to ask” and no Day 10. | Nothing to mend in the words. For a 10, what it says should also happen once in the game. |
+| lore:examine | Examine lines on things | 4 | 9.5 | “You count the chairs. You count the people. You decide not to.” / “It leans on the wind. There is no wind. Nobody has liked to tell it.” / the wagon “says “Pike and Daughter”. The daughter is on a kite.” | A few in a row all end on the same quiet twist. Let one in five simply describe. |
 
 
 ## The world
@@ -1384,7 +1384,7 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 |---|---|---|---|---|---|
 | goal:short | Something for the next five minutes | 7.5 | 9 | Always a box with a next thing | nothing named |
 | goal:mid | Something for this evening | 6.5 | 9 | Always a box with a next thing | nothing named |
-| goal:long | Something for this month | 5.5 | 8.5 | Guides to 100, but most of it is not here yet | nothing named |
+| goal:long | Something for this month | 5.5 | 7.5 | “The road to 100” for each skill, 20 feats for the cat who “knows the ending”, four Paths for a hen, 245 journal notes. | Much of the road is “in lands that are not open yet”. One long goal that starts and ends in Stillwind. |
 | goal:book | Book of Finds | 7.5 | 9.5 | 141 finds, 245 notes, tunes, feats, followers | nothing named |
 | goal:show | Showing off | 5 | 9 | Gear on you, a Picture button, a bench | nothing named |
 
@@ -1394,74 +1394,74 @@ Everything in the playable test run, one line each: **1202 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | path:hands0 | Path of Hands: Chop 10 logs | 6.5 | 9 | Done and claimed: "Harold's never done ten. Harold's an axe." | nothing named |
-| path:hands1 | Path of Hands: Mine 8 ruddle ore | 6.5 | 8.5 | Read; part way through ore | nothing named |
-| path:hands2 | Path of Hands: Smelt 4 ruddle bars | 6.5 | 8.5 | Read; part way through ore | nothing named |
-| path:hands3 | Path of Hands: Forge a ruddle axe | 6.5 | 8.5 | Read; part way through ore | nothing named |
-| path:hands4 | Path of Hands: Reach Mining 8 | 6 | 8.5 | Read; part way through ore | nothing named |
-| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 8.5 | Read | nothing named |
-| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 8.5 | Read | nothing named |
-| path:line2 | Path of the Line: Put something in the bank | 6.5 | 8.5 | Read | nothing named |
-| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 8.5 | Read | nothing named |
-| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 8.5 | Read | nothing named |
-| path:blade0 | Path of the Blade: Defeat 5 nibblers | 6.5 | 8.5 | Read; one nibbler, one chaffling, one dripling counted | nothing named |
-| path:blade1 | Path of the Blade: Defeat 5 chafflings | 6.5 | 8.5 | Read; one nibbler, one chaffling, one dripling counted | nothing named |
-| path:blade2 | Path of the Blade: Find what the river left behind | 6.5 | 8.5 | Read; one nibbler, one chaffling, one dripling counted | nothing named |
-| path:blade3 | Path of the Blade: Defeat 6 driplings | 6.5 | 8.5 | Read; one nibbler, one chaffling, one dripling counted | nothing named |
-| path:blade4 | Path of the Blade: Reach Fighting Level 10 | 6 | 8.5 | Read; one nibbler, one chaffling, one dripling counted | nothing named |
-| path:nose0 | Path of the Nose: Talk to 10 people | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose1 | Path of the Nose: Finish a quest | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose2 | Path of the Nose: Look at the old painting | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose3 | Path of the Nose: Bind a charm | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose4 | Path of the Nose: Finish four quests | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose5 | Path of the Nose: Pick 20 pockets | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
-| path:nose6 | Path of the Nose: Rob three kinds of stall | 6.5 | 8.5 | Read; Fitch's thank-yous are the funniest | nothing named |
+| path:hands1 | Path of Hands: Mine 8 ruddle ore | 6.5 | 8.5 | “That pick of yours is called Doreen. She says that you’re getting on.” | The task is a count. Fine for a first path. |
+| path:hands2 | Path of Hands: Smelt 4 ruddle bars | 6.5 | 9 | “Bram said “Hm”. About you. I’ve waited nine years for a “Hm”.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:hands3 | Path of Hands: Forge a ruddle axe | 6.5 | 9 | “I’ve turned Harold to face the wall. He doesn’t need to see this.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:hands4 | Path of Hands: Reach Mining 8 | 6 | 8.5 | “There was dust on the box.” | Reach-a-level is a dull thing to ask: “show me a greyvane nugget” is the same goal with a scene. |
+| path:line0 | Path of the Line: Catch 6 fish | 6.5 | 8.5 | “They talk to each other, and they count.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:line1 | Path of the Line: Cook 5 fish | 6.5 | 8.5 | “You ate them? Good. It’s ruder not to.” | He should know if you sold them. |
+| path:line2 | Path of the Line: Put something in the bank | 6.5 | 8.5 | Now “Put a fish in the bank”, and Wick: “Never bank a fish. I did, once. They still open that drawer with a stick.” The task has become the joke. | Let Abacus Quill say something when you do it. |
+| path:line3 | Path of the Line: Reach Fishing 5 | 6 | 9 | “My sister had the wrist. She let the line think it was its own idea.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:line4 | Path of the Line: Reach Cooking 8 | 6 | 9 | “That smelt like our kitchen. I stood outside till you’d finished.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:blade0 | Path of the Blade: Defeat 5 nibblers | 6.5 | 8.5 | “I have seen bigger things in a sock! AGAIN!” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:blade1 | Path of the Blade: Defeat 5 chafflings | 6.5 | 8.5 | “Most people have a little lie-down!” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:blade2 | Path of the Blade: Find what the river left behind | 6.5 | 9 | “You went down that hole alone? Without telling anybody? That is STUPID! I am very proud! Do not do it again!” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:blade3 | Path of the Blade: Defeat 6 driplings | 6.5 | 8.5 | “That is not a saying! It was just an observation!” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:blade4 | Path of the Blade: Reach Fighting Level 10 | 6 | 9 | “I had a speech for this. It was about posture.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:nose0 | Path of the Nose: Talk to 10 people | 6.5 | 8.5 | “Ten people? On purpose? I talked to one, and he arrested me.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:nose1 | Path of the Nose: Finish a quest | 6.5 | 8.5 | “I’ve got four things on the go, and I’ve lost two of them.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:nose2 | Path of the Nose: Look at the old painting | 6.5 | 9 | “I said sorry to it. I don’t know what for.” Sends you to the mural and makes you uneasy. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:nose3 | Path of the Nose: Bind a charm | 6.5 | 8.5 | “I bound my sleeve. It’s a very lucky sleeve now.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| path:nose4 | Path of the Nose: Finish four quests | 6.5 | 9.5 | ““Not like that one”, they say. I’m that one. I’m ever so pleased for you.” The best line in any path. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:nose5 | Path of the Nose: Pick 20 pockets | 6.5 | 9 | “There was a button in there. I put it in specially.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| path:nose6 | Path of the Nose: Rob three kinds of stall | 6.5 | 9 | “Then I saw her do it.” Fits Hettie’s own talk. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
 
 ### Feats (33)
 **Theirs:** A page of silly achievements.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| feat:logs | Mostly Splinters | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:ore | Rock Bottom | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:fish | The One That Did Not | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:cook | Chef of Sorts | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:burn | A Bit Well Done | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:forge | Ringing in the Ears | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:charm | Fit to Be Tied | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:glint | Eye for a Glint | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:swing | In the Swing | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:dodge | Not There Any More | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:nib | Pest Control | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:chaff | The Last Straw | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:drip | Mopping Up | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:crow | No Strings | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:gloam | Lights Out | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:hog | Hedge Trimming | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:stone | Heavy Going | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:pocket | Light Fingers | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:stall | Nothing to See Here | 7 | 7 | Says "all five kinds of stall". There are nine | Correct the words or the count |
-| feat:coins | Heavy Trousers | 7 | 8 | Earned by js coins | nothing named |
-| feat:talk | Local Celebrity | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:quests | Seven Good Deeds | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:ten | A Bit of Everything | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:one | One Thing Well | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
+| feat:logs | Mostly Splinters | 7 | 8.5 | “The forest has started saying your name. It is not a compliment.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:ore | Rock Bottom | 7 | 8.5 | “You have moved a small hill into other people’s hats.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:fish | The One That Did Not | 7 | 9 | “The One That Did Not” is a great name. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:cook | Chef of Sorts | 7 | 8 | “Cook 50 things that are still food.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| feat:burn | A Bit Well Done | 7 | 9 | “You are not allowed to call it “crispy” any more.” Rewards failing. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:forge | Ringing in the Ears | 7 | 8.5 | “It is lunchtime. It is in your head.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:charm | Fit to Be Tied | 7 | 8 | “You could tie up a horse, or a loose end.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| feat:glint | Eye for a Glint | 7 | 8 | “You did not blink.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| feat:swing | In the Swing | 7 | 8.5 | “For a moment the tree was helping.” A feat of skill, not of counting. | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:dodge | Not There Any More | 7 | 9 | “Fifteen things have hit the place where you were.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:nib | Pest Control | 7 | 8 | “Somewhere, a cheese sleeps soundly.” but a plain count of 50. | A twist, like Mopping Up has. |
+| feat:chaff | The Last Straw | 7 | 8 | “You itch in places that have no name.” Plain count of 30. | A twist. |
+| feat:drip | Mopping Up | 7 | 8.5 | “Ten, and not a drop on you. The mop would like to shake your hand.” Mended in the files. The build I played still praised you for a wrong number (seen for Mopping Up: “Twenty-five driplings”). | Check that the mended words are in the next build. |
+| feat:crow | No Strings | 7 | 8.5 | “Fifteen, and you never let go of the string.” Mended in the files. The build I played still praised you for a wrong number (seen for Mopping Up: “Twenty-five driplings”). | Check that the mended words are in the next build. |
+| feat:gloam | Lights Out | 7 | 8.5 | “Ten, in the dark, on purpose. Your own shadow has been very well behaved since.” Mended in the files. The build I played still praised you for a wrong number (seen for Mopping Up: “Twenty-five driplings”). | Check that the mended words are in the next build. |
+| feat:hog | Hedge Trimming | 7 | 8.5 | “Three ways to trim one hedge.” Mended in the files. The build I played still praised you for a wrong number (seen for Mopping Up: “Twenty-five driplings”). | Check that the mended words are in the next build. |
+| feat:stone | Heavy Going | 7 | 8.5 | “It took all day. It takes them all day to notice.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:pocket | Light Fingers | 7 | 8.5 | “You know what this town carries, and why it is mostly string.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:stall | Nothing to See Here | 7 | 8.5 | “the makings of a very odd dinner.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:coins | Heavy Trousers | 7 | 8.5 | “You walk like a church bell.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:talk | Local Celebrity | 7 | 9 | “Nearly all of them told you about the turnip.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:quests | Seven Good Deeds | 7 | 8.5 | “One of them is Bram, though he would deny it.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:ten | A Bit of Everything | 7 | 8.5 | “you would be doing it badly by tonight.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:one | One Thing Well | 7 | 8 | “You pretend that you have not noticed.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
 | feat:die | Practice for Later | 7 | 9 | Earned: "It went dark, and then it went chapel" | nothing named |
-| feat:eat | Growing Star | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:spark | Finders Keepers | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:cart | Never Seen Before or Since | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:dress | Dressed for It | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:night | Cannot Sleep Either | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:book | Completely Normal Interest | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:book2 | It Is Not Hoarding | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:pal | Not Alone | 7 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:watch | Deputised | - | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:round | A drink for everybody | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:bench | A place to sit | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:pat | Patting the animals | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:pat2 | Patting all of them | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:picture | Good Side | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:caught | Catching what got loose | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
-| feat:returned | Returning what was lost | 0 | 8.5 | Read, a few seen with bars. Good names | Small kill counts are the plain ones |
+| feat:eat | Growing Star | 7 | 8 | “Your trousers have asked for a word.” | Good, but the shape of the joke is familiar: tie it to one person or place here. |
+| feat:spark | Finders Keepers | 7 | 9 | “would like them back, and does not know that you exist.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:cart | Never Seen Before or Since | 7 | 9 | “It fell apart, or it sang, or it followed you home.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:dress | Dressed for It | 7 | 8.5 | “you cannot scratch your nose.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:night | Cannot Sleep Either | 7 | 9 | “Nothing happened. It happened very quietly, all round you.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:book | Completely Normal Interest | 7 | 8.5 | “It is only odd if you name them.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:book2 | It Is Not Hoarding | 7 | 9 | “A hundred and ten things. You have named them.” Pays off the last one. | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:pal | Not Alone | 7 | 9 | “You did not pick it. It would like that made clear.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:watch | Deputised | - | 8.5 | “a page of your own, with a border.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:round | A drink for everybody | 0 | 8.5 | In the game “On Me”: “It has a verse about your feet.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:bench | A place to sit | 0 | 9 | In the game “Sat Here”: “A pigeon has already read it.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:pat | Patting the animals | 0 | 9 | “Popular With Hens”: “There is a queue, and some of it is geese.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:pat2 | Patting all of them | 0 | 9 | “Known to All Sheep”: “If the sheep had a mayor, you would be stood next to it.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
+| feat:picture | Good Side | 0 | 8.5 | “The painter is very small and lives in your bag.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:caught | Catching what got loose | 0 | 8.5 | “Quick Hands”: “Two of them were grateful, and one was cheese.” | One exact detail from this land (who, where, when) would make it the best of its row. |
+| feat:returned | Returning what was lost | 0 | 9 | “Lost Property”: “Somebody has their teeth in because of you.” | Nothing to mend. A 10 would be one of these followed up later by somebody in town. |
 
 ### Followers (9)
 **Theirs:** Rare, useless, adored.

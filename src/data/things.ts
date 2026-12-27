@@ -233,3 +233,5 @@ export const wants = (shop: string, id: string) => !ITEMS[id].key && (shop === '
 /** who would rather have this than the general store: for the line that turns you away */
 export const buyerOf = (id: string) => Object.keys(SHOPS).find(k => k !== 'general' && k !== 'cart' && wants(k, id)) || 'general';
 export const recipesAt = (s: string) => RECIPES.filter(r => r.station === s);
+/** what a tap on something does, in words: “Chop whitebeam”, “Forge at the anvil” */
+export const doing = (d: ObjDef) => d.kind === 'look' || d.verb === 'Look' ? 'Look at ' + d.name.toLowerCase() : /^(cook|furnace|anvil|loom|mill)$/.test(d.station || '') ? `${d.verb} at the ${d.name.toLowerCase()}` : `${d.verb || 'Use'} ${d.name.toLowerCase()}`;

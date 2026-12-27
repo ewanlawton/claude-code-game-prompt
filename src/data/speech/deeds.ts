@@ -617,6 +617,21 @@ hi[manner:cheeky:12] Here comes trouble. I’ve had to put the good spoons up. N
 - Then it is. (quiet) You’ve a good face for keeping things, and a bad one for hiding them. I’ll wait. I’m good at waiting for people.
 >h She says that your pie’s dry.
 - (laugh) She does NOT! She has three slices and she wraps up a fourth! ...That isn’t it, though, is it? Never mind. Eat.
+hi[flag:doorDot] Look. By the hinge. That’s you, and that’s your dot. Don’t tell 3,906. He sang and he didn’t get one.
+hi[flag:doorDeep] I’ve been over your mark with the good knife. It was getting rubbed. You go past it every day, with your elbows.
+hi[flag:doorRing] A lad came in and asked why one of them has a ring round it. I said, that one’s coming back for supper.
+hi[flag:doorFinger] I dusted the door this morning, and I went round you. I’ve never gone round anybody.
+hi[flag:doorName] (happy) Evening, {name}. ...There. I’ve been practising that. It’s got no digits in it at all.
+? You cut my name into your door. [flag:doorName] #one_name
+- I did. Gran would have had my hide. “They’re not to be named, Odda. You name a thing, and then you miss it.”
+- * She licks her thumb, and rubs at a letter that is already clean.
+- Well. I’d started missing you at the dot. So it seemed a waste.
+>k Thank you, Odda.
+- (quiet) You’re welcome, 4,112. ...Oh, listen to me. {name}. You’re welcome, {name}.
+>c What about the other four thousand?
+- (sad) I know. I looked at them all night after I’d done it. I’ve asked Bram for a finer knife. I’ll need the names. Do you know anybody’s?
+>h You’ve spelled it wrong.
+- (scared) I have NOT! ...(laugh) Oh, you terror. I had it written on my wrist!
 @@bram
 hi[flag:cellHammer] You took Bertha to my hinges. ...Hm. Good hinges, those. She said so herself. Dorrit told me.
 hi[flag:cellKey] That key. Never seen metal lean before. I put it down pointing at the door, and I went and had my tea in the yard.

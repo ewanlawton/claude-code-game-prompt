@@ -29,7 +29,7 @@ export const PALS: Pal[] = [
   {id: 'dusk', name: 'Dusk', beast: 'gloamling', coat: 0, size: .42, from: 'kill:gloamling', odds: 220, how: 'A shadow that has lost its shadow.', look: ['It hums when it thinks you are asleep.', 'It stands in your shadow to feel tall.', 'It is afraid of the dark. You have not said anything.']},
   {id: 'thistle', name: 'Thistle', beast: 'bramblehog', coat: 0, size: .32, from: 'gather:woodcutting', odds: 1100, how: 'Asleep in the roots of something you were chopping.', look: ['It would like a cuddle. You would not.', 'A flower has come up behind its ear. It has not noticed.', 'It snores like a small saw.']},
   {id: 'pebble', name: 'Pebble', beast: 'stoneback', coat: 0, size: .28, from: 'gather:mining', odds: 1100, how: 'You are sure it was just a rock.', look: ['It is running as fast as it can.', 'It has been sulking since the last rock you hit.', 'There is a very small tree on it, and in the tree, a very small nest.']},
-  {id: 'henrietta', name: 'Henrietta', beast: 'hen', coat: 1, size: 1, from: 'paths', how: 'Finish all four Paths. She likes people who finish things.', look: ['She has inspected your work. It will do.', 'She is following you. She would like it known that it is the other way round.', 'She lays exactly one egg a day, somewhere awkward.']},
+  {id: 'henrietta', name: 'Henrietta', beast: 'hen', coat: 1, size: 1, from: 'paths', how: 'Finish all four short Paths. She likes people who finish things.', look: ['She has inspected your work. It will do.', 'She is following you. She would like it known that it is the other way round.', 'She lays exactly one egg a day, somewhere awkward.']},
   {id: 'bishop', name: 'Bishop', beast: 'cat', coat: 1, size: .95, from: 'feats', how: 'Earn 20 feats. He has been keeping count too.', look: ['He knows the ending. He is not telling.', 'He sat on your map. That is where you are going now.', 'He looks at the sky exactly when you do.']},
 ];
 export const PAL = Object.fromEntries(PALS.map(p => [p.id, p]));
@@ -60,7 +60,7 @@ export const FEATS: Feat[] = [
   {id: 'glint', name: 'Eye for a Glint', how: 'Catch 25 glints.', at: T(/^glint$/, 25)},
   {id: 'swing', name: 'In the Swing', how: 'Fill your swing: five glints without letting one go.', at: yes(g => g.s.flags.swing5)},
   {id: 'dodge', name: 'Not There Any More', how: 'Step out of the way of 15 big blows.', at: T(/^dodge$/, 15)},
-  {id: 'nib', name: 'Pest Control', how: 'Defeat 50 nibblers.', at: K('nibbler', 50)}, {id: 'chaff', name: 'The Last Straw', how: 'Defeat 30 chafflings.', at: K('chaffling', 30)}, {id: 'drip', name: 'Mopping Up', how: 'Defeat 10 driplings without one of them touching you.', at: T(/^clean:dripling$/, 10)}, {id: 'crow', name: 'No Strings', how: 'Bring down 15 crowkites with arrows.', at: T(/^with:crowkite:ranged$/, 15)}, {id: 'gloam', name: 'Lights Out', how: 'Defeat 10 gloamlings after dark, when they are at home.', at: T(/^dark:gloamling$/, 10)}, {id: 'hog', name: 'Hedge Trimming', how: 'Beat a bramble hog three ways: by hand, by bow and by spell.', at: g => [['melee', 'ranged', 'magic'].filter(w => g.s.tally['with:bramblehog:' + w]).length, 3]}, {id: 'stone', name: 'Heavy Going', how: 'Defeat 15 stonebacks.', at: K('stoneback', 15)},
+  {id: 'nib', name: 'Pest Control', how: 'Defeat 20 nibblers after dark, while they are eating.', at: T(/^dark:nibbler$/, 20)}, {id: 'chaff', name: 'The Last Straw', how: 'Defeat 20 chafflings with magic. Stand well back.', at: T(/^with:chaffling:magic$/, 20)}, {id: 'drip', name: 'Mopping Up', how: 'Defeat 10 driplings without one of them touching you.', at: T(/^clean:dripling$/, 10)}, {id: 'crow', name: 'No Strings', how: 'Bring down 15 crowkites with arrows.', at: T(/^with:crowkite:ranged$/, 15)}, {id: 'gloam', name: 'Lights Out', how: 'Defeat 10 gloamlings after dark, when they are at home.', at: T(/^dark:gloamling$/, 10)}, {id: 'hog', name: 'Hedge Trimming', how: 'Beat a bramble hog three ways: by hand, by bow and by spell.', at: g => [['melee', 'ranged', 'magic'].filter(w => g.s.tally['with:bramblehog:' + w]).length, 3]}, {id: 'stone', name: 'Heavy Going', how: 'Defeat 15 stonebacks.', at: K('stoneback', 15)},
   {id: 'watch', name: 'Deputised', how: 'Do 10 jobs for the Watch. Ask Warden Ilse or Sergeant Brisk.', at: T(/^bounty$/, 10)},
   {id: 'pocket', name: 'Light Fingers', how: 'Pick 50 pockets.', at: T(/^rob:/, 50)}, {id: 'stall', name: 'Nothing to See Here', how: 'Steal from five different kinds of stall.', at: g => [Object.keys(g.s.tally).filter(k => /^lift:/.test(k)).length, 5]},
   {id: 'coins', name: 'Heavy Trousers', how: 'Carry 5,000 coins at once.', at: g => [Math.min(5000, g.s.coins), 5000]}, {id: 'talk', name: 'Local Celebrity', how: 'Talk to 30 people in Stillwind.', at: g => [Math.min(30, Object.keys(g.s.talked).filter(k => g.npcs.some(n => n.p.id === k)).length), 30]},
@@ -87,8 +87,8 @@ export const WON: Record<string, string> = {
   glint: 'Blink and you would have missed them. You did not blink.',
   swing: 'Five in a row. For a moment the tree was helping.',
   dodge: 'Fifteen things have hit the place where you were.',
-  nib: 'Fifty nibblers. Somewhere, a cheese sleeps soundly.',
-  chaff: 'Thirty chafflings. You itch in places that have no name.',
+  nib: 'Twenty, in the dark, with their mouths full. Somewhere, a cheese sleeps soundly.',
+  chaff: 'They went up like a hayrick, one at a time, and every one of them looked surprised.',
   drip: 'Ten, and not a drop on you. The mop would like to shake your hand.',
   crow: 'Fifteen, and you never let go of the string.',
   gloam: 'Ten, in the dark, on purpose. Your own shadow has been very well behaved since.',

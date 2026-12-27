@@ -43,6 +43,7 @@ one_badge Una, in the Cradle | She fished up badge 2,077 and put it back. Odda�
 one_drawer Under a drawer | “You looked here last time.” I make my sevens that way too.
 one_roster Ilse’s roster | She numbers the cells from two to twelve. Where the first should be, the pencil has gone through the paper.
 one_pie The first Fenn’s diary | Four men from the council were there when Number One landed, with a blanket, before anybody could have told them.
+one_name Odda | She cut a name into the door. Gran always said that they were not to be named: you name a thing, and then you miss it.
 == The prophecy
 = page What does it mean?
 page_maud Maud | “...and one who falls shall save the world.” Is that all of it? “There is some admin at the end.”

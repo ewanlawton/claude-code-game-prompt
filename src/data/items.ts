@@ -54,7 +54,7 @@ I('sky_staff','Skyroot staff','staff','#4f7f86 #bff4ff',1100,'Let go, and it fal
 I('wind_staff','Windfall staff','staff','#8a5a32 #9fe0e8',44,'A branch that fell on a wizard. He took it as a sign.',{eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:4,pow:2},fuel:'mote'});
 I('kite_staff','Kitestone staff','staff','#6d4426 #ffb84a',300,'It hums if you hold it wrong. It always hums.',{need:{spellcraft:10},eq:{slot:'weapon',style:'magic',speed:5,range:6,acc:10,pow:7},fuel:'ember_mote'});
 I('mote','Air mote','mote','#9fe0e8 #ffffff',3,'A pinch of bottled breeze. The Windfall staff burns these.',st);
-I('ember_mote','Ember mote','mote','#ff9a3a #ffe9a0',5,'Warm. Dust thinks they all came off one fire. The Kitestone staff burns these.',st);
+I('ember_mote','Ember mote','mote','#ff9a3a #ffe9a0',5,'Warm. Maggs thinks they all came off one fire. The Kitestone staff burns these.',st);
 const soft = (p: string, P: string, c: string, lvl: number, sk: Skill, v: number, a: number[], shapes: string[], names: string[], d: string[]) => (['head','body','legs'] as Slot[]).forEach((slot, i) => {
   const k = [1,2.2,1.6][i], q = (n: number) => Math.round(n * k);
   I(p+'_'+slot, P+' '+names[i], shapes[i], c, v*k|0, d[i], {need: lvl > 1 ? {[sk]: lvl} : {}, eq:{slot, vm:q(a[0]), vr:q(a[1]), vg:q(a[2]), acc:lvl > 1 ? 2 : 1}});
@@ -114,7 +114,7 @@ herb('starmoss','Starmoss','herb','#4a5a8a #ffe9a0',40,'Glows where something on
 I('twine','Vine twine','twine','#8fae4a #d8e39a',2,'Holds charms together. And trousers.',st);
 // ---- farm and kitchen
 I('barley','Barley','grain','#e0b450 #f6dc8a',2,'Whiskery. Jory counts it. He says it counts him back.',st);
-I('flour','Barley flour','sack','#e8dcc0 #ffffff',5,'It gets everywhere. The mill has not run for years, and still Tamsin sneezes white.',st);
+I('flour','Barley flour','sack','#e8dcc0 #ffffff',5,'It gets everywhere. Tamsin found some in a boiled egg.',st);
 I('cloth_bolt','Bolt of cloth','sack','#a43b5a #f0c8a0',26,'Osric calls this colour “Embarrassed Plum”. It wants to be a sleeve.');
 I('dough','Dough bait','bulb','#e6cfa0 #fff0d0',2,'Fish adore it. So does Pell.',st);
 I('feather','Crowkite feather','feather','#3f4a5a #8fa3ad',4,'Half feather, half paper.',st);

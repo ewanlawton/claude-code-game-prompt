@@ -33,7 +33,7 @@ export const CRIES: Record<string, string[]> = {
   sable: ['You said that yesterday.', 'Two hundred and one. ...Two hundred and one.', 'Oh, GO out, then.', 'He didn’t mean it, wick.', 'Who’s there? ...Suit yourself.'],
   reed: ['Move along. Take your time.', 'Loitering. ...Exploiting. ...Goitering.', 'That is an offence. Probably.'],
   muddle: ['Oh! THERE you are! ...What are you?', 'My helmet’s rattling again.', 'I had a list of things I’d lost.'],
-  ada: ['Late, late, late, not late, late.', 'Sixty-one steps. SIXTY-ONE.', 'Dad! Wrong DOOR!'],
+  ada: ['Late, late, late, not late, late.', 'Ninety-two. It was ninety-ONE.', 'Dad! Wrong DOOR!'],
   garrick: ['Just resting my hands.', 'I’ll get up at the next bell.', 'Somebody’s been SITTING here.'],
   lettie: ['Whose are THESE? As if I don’t know.', 'I shan’t say a word. Except to Nettie.', 'Not a breath. Not a BREATH.'],
   barnaby: ['It was a Wednesday. It was all Wednesday.', 'That’s never a door.', 'I was taller than that tree.'],
