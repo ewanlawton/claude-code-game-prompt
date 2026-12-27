@@ -62,7 +62,7 @@ again Told you. It hasn’t grown back.
 >c Why would he do that?
 - He says it “got away from him”. A man who can do feathers doesn’t let a thing get away from him. I’ve not worked out if I’m touched or furious.
 >k He did it for you.
-- Then he’s a fool. ...Prunes lovely, though.
+- Hm? Pass me those. No, the little ones.
 ? Something’s wrong between you and Odda. [met:odda]
 - Wrong? Nothing’s wrong. She’s got her door and I’ve got my hedge.
 >b You don’t look at the inn when you go past it.
@@ -104,7 +104,7 @@ again That is in the book. Page four. It is also on pages five to ninety.
 >b There’s nothing under it.
 - There is a great deal under it. There is a DROP under it. That is precisely when you want a bridge.
 >h Do you ever let it have a day off?
-- * He writes something down. He underlines it. It appears to be you.
+- I do not follow.
 ? Two of the stones hum? [heard:tobin.what_does_a_bridge_inspector_inspect] #ways_hum
 - The ninth and the thirty-first. At dusk. I put it in the report, and in the morning the page was blank. Same page, and no page torn out.
 - So now I do not write it down. I hum back. I am told that I am flat.
@@ -139,7 +139,7 @@ again I’m not hiding from it, love. I’ve just walked all the way round it, a
 >c You stopped before the last note.
 - Did I? ...You’ve good ears. I always do. I keep hoping that if I leave it a moment, somebody will write a different one.
 >k It’s beautiful.
-- It is, isn’t it? It’s a dreadful thing to be so pretty.
+- Thank you. It’s rather high for me, if I’m honest.
 >b It’s a bit bleak.
 - (laugh) We had a visitor from the coast who asked for “something for a wedding”. We gave her the tune, and told her not to learn the words.
 ? Somebody’s scratched a word off this altar.
@@ -217,7 +217,7 @@ again Heard it, answered it, sold it. NEXT!
 >b It’s a turnip.
 - It’s five months old and it hasn’t gone off. It hasn’t DARED.
 >c Does Hollis know?
-- He comes by every morning and they look at each other. Neither of them’s ever blinked.
+- Ask him.
 ? You know Fitch steals from you. [met:fitch] #small_fitch
 - (cross) That thieving little scrap of a... keep your voice down.
 - (cross) Because he won’t take a HANDOUT, will he? He’s PROUD! He’ll only take a PEAR! So I put the soft ones at the front, and turn my back, and I count to ten. SLOWLY! He’s got little legs!
@@ -255,7 +255,7 @@ again Same thread, friend. It doesn’t get longer when you pull it.
 - (scared) I sell a yard. I sell two yards. I cut a whole sail once. I put it back on the shelf and it’s the same size.
 - Nothing’s come up that road since the wind stopped. It ought to be gone. I don’t measure it any more. I say thank you to it, and I cut.
 >b That’s impossible.
-- It’s excellent cloth. You mustn’t confuse the two.
+- Is it? ...Is it? Don’t tell the cloth.
 >c Does it do anything else?
 - Damp. It’s always a bit damp. And if you put your ear on it... don’t put your ear on it.
 ? Who is the blue cape for? [heard:osric.whats_the_best_cloth_you_have]

@@ -96,7 +96,7 @@ again Hm. Same as last time.
 >k Somebody will come.
 - They’ll need to like being hot, and tired, and right about something nobody notices. It’s a short list.
 >b So close it.
-- (cross) People need nails.
+- (cross) No.
 >c What makes a good smith?
 - Listening. Metal tells you when. It’s one ping. I’ve been waiting on one lad all his life to hear one ping.
 ? What are the nine Hms? [met:hilda]
@@ -204,7 +204,7 @@ again Mm. I told you, dear, and I’m eighty. Or four hundred. Either way I have
 >c What were you cross about?
 - That’s what I ask the parsley, dear. Every spring. I think somebody had pushed in front of me.
 >k That sounds lonely.
-- It’s like being the only one who’s read the book. You can’t even recommend it.
+- Sometimes. Mind that pot, it’s wet.
 >b You could have dreamed it.
 - I could. But you don’t get frostbite on a toe from a dream. Want to see? No? Wise.
 >h Did you leave something on the stove?
@@ -287,7 +287,7 @@ again Same question, same coin. Well. You didn’t pay last time either.
 - (cross) The good pillow. Odda’s got ONE goose pillow, and she gives it to whoever fell out of the sky last.
 - And you never even noticed! You’d been lying in HAY! You’d have been happy with a BRICK! I sell bricks!
 >h That’s it? A pillow?
-- Thirty coins, I’ve offered her. And a gravy boat. She laughed at the gravy boat.
+- What do you mean, that’s it? You’ve never had it.
 >k You can have it tonight.
 - Don’t you be nice to me. I had a price ready for that pillow, and now I can’t remember it.
 >b Buy your own.
@@ -347,7 +347,7 @@ again That one’s out of stock. I could do you a similar question in blue.
 - I was in sales. Before that I was in trouble. It’s a short walk.
 - My father had an honest shop. Buttons. He knew everybody’s name, and he died owing the button man.
 >c So you decided to cheat.
-- I decided to have a hat. People forgive a man a lot in a good hat.
+- Yes. ...I’d like to say there was more to it.
 >k He sounds like a good man.
 - (quiet) He’d have hated the drying ones. I turn his picture round when I do the drying ones.
 ? What does the town need that you haven’t got?
@@ -570,7 +570,7 @@ again Same as before, only the barley’s worse.
 >k Tell me about the middle.
 - (happy) ...It’s gold when the sun’s low. Whole field goes quiet and gold. I stand there like a lemon. Nobody’s ever asked.
 >h Have you tried cheering it up?
-- (cross) I’ve tried. It can tell I’m putting it on.
+- (cross) No.
 >c Who does the chewing?
 - Nibblers. They’ve got a system. I found a little pile sorted by size. By SIZE.
 ? Tell me about the scarecrow. [on:tatter]
@@ -628,7 +628,7 @@ again You’re asking the same thing round and round. That’s hunger. Here.
 >k She sounds like you.
 - (sad) Do I? ...I do, don’t I. I’ve got her elbows, too.
 >c Where are the other six?
-- All over. One’s in the Drownlands, selling dry socks. She says it’s a gold mine.
+- Oh, all over, my love. I’d have to sit down and think. ...Seven, is it? Six.
 ? What do you give Fitch? [met:fitch] #small_fitch
 - He pinches a bun, every day, on the bell. I put the nice one on the left. He thinks he’s a master criminal.
 >h Hettie does the same.
@@ -677,7 +677,7 @@ again Repetition is for wallpaper.
 >k They’d be lucky to have you.
 - You are being kind, and you are wearing sacking. I find I cannot bear either one. Thank you.
 >c Did they write back?
-- They sent the other sleeve. It was better than mine. I have never told that to a living person.
+- In a manner of speaking. It is in the corner, under the good sheet. One does not lift the sheet.
 ? What would you dress Hollis in? [met:grudge]
 - (happy) Plum! Deep plum, with a proper collar! He has the shoulders of an archbishop and he keeps them in a SACK!
 ? What would you dress Posy in? [met:posy]
@@ -706,7 +706,7 @@ again You asked. I answered. It’s hanging up there with the others.
 >b It’s a hammer.
 - And you’re a drop in a tunic. We’re all something.
 >c Why Susan?
-- My sister’s name. She went to High Town and married a clerk. The hammer writes more often.
+- Dunno. She looked like one.
 ? You’ve never cut down a tree, have you? [lvl:woodcutting:10] #small_axe
 - (scared) Was it Tamsin? It was Tamsin.
 >c You hold it upside down.
@@ -756,7 +756,7 @@ again We refer you to our earlier answer, of which we keep two copies.
 >b You opened it.
 - (scared) A crack. ONE. It was dark in there. It was a much bigger dark than the box. And something in it was counting. We closed it.
 >h It’s probably a bee.
-- For forty years? Then it is owed a great deal of interest.
+- It is not a bee.
 ? What was it counting? [heard:quill.tell_me_about_the_humming_box] #hood_counting
 - Backwards.
 - (scared) We did not stay for the number. We have regretted it since. We have also been very, very glad.
@@ -804,7 +804,7 @@ again The holy question returns. I had only just put it away.
 >k You could tell me, if you were.
 - (quiet) Could I? ...No. No, no. Mighty tower! Good day to your elbow!
 >b Towers fall down.
-- This one has a great deal of straw round the bottom.
+- Do they? ...Oh.
 ? Do you sleep well, Brother? [heard:lumen.are_you_ever_unsure,mood:1]
 - (quiet) Until about four. Then I lie there and I think, what if they are only people, and it hurt?
 >k It didn’t hurt.
@@ -845,7 +845,7 @@ again I’ve answered that. What d’you want, a leaflet?
 >b Can it be mended?
 - (happy) ...Now there’s a question. Yes. With ninety foot of clay pipe, two lads and a dry week. We’ve had nothing BUT dry weeks. I’ve got no lads.
 >k That sounds hard.
-- (cross) Don’t pat me. I’m a grown man with a plunger.
+- (cross) It’s drains.
 >h Have you tried singing to it?
 - Lumen sang to it. It backed up.
 ? What happened to your chimney?
@@ -908,7 +908,7 @@ again I’ve only got the one answer for that and you’ve seen it.
 >k I’m sure they won’t mind.
 - I lit another one. And then another. I’ve done dozens now, to be safe. Winna’s so pleased. She thinks I’m religious.
 >h How was it?
-- (laugh) Honestly? Six out of ten. Bit waxy.
+- Waxy.
 ? What’s the dream about the door? #knock_dream
 - (scared) No. What dream? I don’t dream. I just lie there with my eyes open and there’s a door.
 >k I get it too, a bit.
@@ -960,7 +960,7 @@ again Same answer, same smile! I do not run out of either!
 - * She goes pink from the sash up.
 - You are the first person to... I am going to write down the time. No. I will just remember it. Thank you.
 >b So you made it up.
-- (sad) Every job was made up by somebody. Ask Tobin. ...Most of them get paid, I suppose. Mind the step.
+- (sad) ...A bit.
 >h Do I get a welcome gift?
 - (happy) You get a CHOICE of welcome gifts! There is the bun, or there is being told where the bun was!
 ? Did you really sew that sash? [heard:posy.what_does_an_official_welcomer_do] #small_posy

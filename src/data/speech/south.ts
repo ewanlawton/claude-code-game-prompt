@@ -16,7 +16,7 @@ again Same again, is it? That’s a harbour for you.
 >c But there’s no water.
 - There’s no water NOW. If I stop, and she comes back at noon, who’s going to tell her where she got to?
 >k That’s faithful of you.
-- It’s only the job. My mother chalked it, and hers. You’ll not have it said that a Brannagh lost the sea.
+- It’s on the rota. There’s only me on the rota.
 >b You’re marking nothing.
 - (laugh) Two foot four of NOTHING, this morning! It was two foot one last week! It’s coming IN, whatever it is! You explain that! I daren’t!
 ? What do you think the prophecy means? #page_harbour
@@ -61,7 +61,7 @@ again Round and round! That’s how you get a noose!
 - (quiet) For Tilda Marrow. Sixty rungs. She said it was for “getting up to somewhere people don’t want you”. She was laughing. She had a pencil behind each ear.
 - I check my knots, you know. I check every one. I checked those twice. It’ll have held. It was good rope. It’ll have held.
 >k I’m sure it held.
-- Then where IS she?
+- You weren’t there. ...Sorry. Hold this.
 >c Did anybody see it afterwards?
 - One of the Watch brought me the bottom three rungs. She’d found them up by the wall. Cut, not snapped. Cut clean. From above.
 ? Who mends a net best on this dock?
@@ -99,26 +99,26 @@ again Same as before. Only browner.
 ? How did you start?
 - By accident! Shed caught fire. My herring was in it. Everybody’s shouting, buckets, my wife’s got the cat, and I’m stood there going... *sniff*... hang on.
 >c What did your wife say?
-- She said “Ned, the SHED.” And I said “Taste this.” And she did. And we both sat down on the path and watched it burn.
+- “Ned, the shed.”
 >h Best shed you ever had.
 - (laugh) I’ve built four since! None of them had the flavour!
 
 @maggs likes=cheeky hates=kind
-hi HOT! Not you. That. And that. And you, if you lean there.
+hi Hot. Not you. That. And that. And you, if you lean there.
 hi Still got your eyebrows? Showing off, are you?
-hi[died] Dead! What of? Was it something I made? Was it GOOD?
+hi[died] Dead? What of? One of mine? ...Clean edge?
 hi[lvl:smithing:20] I can hear Bram’s hammer in your wrist. And you’ve got my temper in your elbow. That’s a smith, that is.
-hi[tier:greyvane] That greyvane went through MY fire. I know it. It’s got a swirl on the left like a pig’s ear.
+hi[tier:greyvane] That greyvane went through my fire. I know it. Swirl on the left. Like a pig’s ear.
 bye Don’t touch the... too late.
-bye Go on, you’re letting the hot out!
-again Asked it! Poured it! It’s SET!
-again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE!
+bye Door. You’re letting the hot out.
+again Asked. Poured. Set.
+again Twice? No. That’s on fire. That’s meant to be. THAT isn’t.
 ? What’s the lump in the corner? #night_lump
 - That’s HIM. Came down on the Still Night, straight through my roof, straight through my anvil. I had him in the big furnace a fortnight. He wasn’t even warm.
 >c And now?
 - (scared) NOW he’s out of the furnace, and he’s WARM! He’s ALWAYS warm! I put a blanket on him! I don’t KNOW why I put a blanket on him!
 >h Maybe he’s an egg.
-- (scared) Don’t. DON’T. I’ve got to sleep upstairs from that!
+- (scared) Don’t. I sleep upstairs from that.
 >b It’s just iron.
 - That’s right. That’s what I say. I say it to him every night.
 ? How long have you had it? #still_maggs
@@ -128,17 +128,17 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 ? What happened to your eyebrows?
 - Which ones?
 >h The most recent.
-- (laugh) Tuesday! I looked in to see if it was lit!
+- (laugh) Tuesday. Looked in to see if it was lit. It was lit.
 >k Doesn’t it hurt?
-- Everything hurts! That’s how you know it’s Tuesday!
+- Everything hurts. That’s how you know it’s Tuesday.
 ? Do you believe in the prophecy?
-- Save the world? With what? A TUNIC? You want to save the world, you’ll want about six tons of it, and a crane.
+- Save the world? In a tunic? No. You’d want a crane.
 ? What’s the best thing you ever made?
-- A HOOK. Don’t laugh. Biggest hook on the river. It held the ferry in a flood with forty-one people on it, singing.
+- A hook. Don’t laugh. Biggest hook on the river. Held the ferry in a flood. Forty-one people on it. Singing.
 >c Where is it now?
-- Round the back! With my WASHING on it! It’s holding up three shirts and a sheet!
+- Round the back. It’s got my washing on. Three shirts and a sheet.
 >k It’s still holding.
-- (happy) That’s what I said! I said that to it! You should see it with a wet blanket!
+- (happy) That’s what I said. I said that to it. You should see it with a wet blanket.
 
 @willa likes=curious hates=blunt
 hi You’re a bit ochre today. Did you sleep?
@@ -163,7 +163,7 @@ again Same shade as last time you asked.
 - * She lifts the lid. For three seconds your hair moves.
 - (sad) That’s enough. That’s one of them gone. I wanted you to have it.
 >b Use it on something.
-- On WHAT? What’s good enough? That’s the whole trouble with it.
+- (cross) On WHAT?
 ? What colour is everybody?
 - Hollis is brown, but the good brown, like a table. Lumen’s yellow all the way through. Almira’s that dark blue that’s been washed too often.
 >c And Ambrose Tick?
@@ -247,7 +247,7 @@ again That’s a question with a handle on both sides. Somebody else has got the
 >k Cold. And then somebody gives you soup.
 - (happy) That’s lifting, that is. That’s somebody else’s turn with you.
 >b I don’t remember.
-- No. You wouldn’t. The box doesn’t either.
+- No. Me neither, half the time. What day is it?
 
 @nan likes=kind hates=blunt
 hi There you are. Take that end. Finger through there. Now, you were telling me something.
@@ -270,7 +270,7 @@ again Round we go. That’s how you make a net.
 - Loud boots. Whistles. He’s got a whistle, he does two notes on it when he’s at the bottom of the steps, so I can put the potatoes on.
 - He says “I’m only going to look at the water.” I say “it’ll still be there tomorrow”. (laugh) That’s the only time I ever won.
 >k He sounds lovely.
-- He’s a dreadful man. He cuts his toenails in the kitchen. I’d give my arm.
+- He cuts his toenails in the kitchen.
 >c When did you last hear the whistle?
 - * She does a whole row before she answers.
 - He’ll have lost it. He loses everything. Pass me that twine.
@@ -343,7 +343,7 @@ again Pirates only tell once. Then it’s a secret again.
 >h Room for one more?
 - (happy) What can you DO? Can you do a hornpipe? Can you do a scar? You can be ballast.
 >k You’re very brave.
-- (cross) I’m not BRAVE, I’m FEARSOME.
+- (cross) I’m not. I’m the captain.
 ? What’s that round your neck?
 - Treasure.
 >c Is it a whistle?

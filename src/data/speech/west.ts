@@ -23,7 +23,7 @@ again I’ve told you that one from the horse’s mouth.
 ? Do you miss him?
 - He was called Admiral. He’d a cold nose. He used to stand on my foot when he’d something to say. I’ve still got the foot.
 >k I hope he writes.
-- (happy) He’ll be busy. It’s the quarter end.
+- He can’t write. He’s a horse.
 ? What about the sheep?
 - Juno’s got them counting. I heard them at it. They get to eleven, and then they all look at the same bit of hedge. #ways_sheep
 ? Who’s your neighbour?
@@ -54,10 +54,18 @@ again You’re kneading that one flat.
 - (scared) NINE? I must have... it’s a big family. They’re all bakers. It’s all aunts and yeast.
 >k It’s all right if there wasn’t one.
 - (cross) There’s ALWAYS been an auntie Pru! She had a moustache!
-- ...(quiet) I landed, love. Same as you. I woke up in the straw, and the only thing I knew in the world was how much salt. #living_una
-- They’d a list of names. “Una,” they said, “that’s free again.” I never found out what happened to the one who’d had it. Don’t tell Nettie.
+- (quiet) ...Pass us that tray, love. No, not that one. Leave what’s behind the flour.
+>c What’s behind the flour?
+- (scared) More flour.
+? I’ve seen what’s behind the flour. [know:living_una]
+- * She looks at your boots. You look at her shoes. A loaf sighs, and neither of you laughs.
+- (quiet) They pinched, chick. That’s all I’ll say about it. They pinched.
+>k Mine pinch too.
+- (happy) Then you want newspaper in them. Not today’s. I haven’t read it.
 >b You’re one of us.
-- (scared) Keep your voice DOWN. ...How? Is it the hands?
+- (scared) I’m a baker. ...Shut that door, love. There’s a draught.
+>c Who else knows?
+- Pru.
 ? Does Nettie know? [heard:una.who_taught_you_to_bake]
 - No! She asks after my aunties every single day. She remembers all their names. I have to write them on the flour bin.
 >k I think she might know.
@@ -69,7 +77,7 @@ again You’re kneading that one flat.
 - (laugh) Oh, bless her! With salt?
 >b She’s got your name.
 - It was only ever a lend. You tell her it’s a good one. It’s warm. I’ve looked after it.
-? You could write to the other Una. [heard:una.theres_a_new_girl_in_the_cradle_called_una,heard:una.who_taught_you_to_bake,!flag:unaPost]
+? You could write to the other Una. [heard:una.theres_a_new_girl_in_the_cradle_called_una,know:living_una,!flag:unaPost]
 - (scared) Write WHAT? “Dear Una, I’ve got your name, love, Una”? She’d think that she’d done it herself.
 >k She might like to know somebody got out.
 ! flag:unaPost
@@ -114,7 +122,7 @@ again It only goes round so many times, and then you’ve got to reel it in.
 - (sad) Forty-one people. When somebody dies here, we sew them in, and put the name on, and wait for a good wind, and let go. That’s it. That’s the whole of what we do.
 - And then there wasn’t a wind. So I said, bring them to me. It’s dry. I said, it’ll only be a week or so.
 >k They’re lucky to have you.
-- I dust them. I tell them what the weather’s doing. (quiet) It doesn’t take long.
+- It’s only dusting.
 >c Do you know all of them?
 - Winna’s Tom’s by the window, he liked a view. That’s the little Harrow boy, he’s on a red one. Top corner’s Brannagh’s mother. She’s waiting to go out over the water.
 >b You can’t keep them for ever.
@@ -159,7 +167,7 @@ again I’m old. I haven’t got the time to say it twice. You’re using it up.
 - One candle. Upstairs. I’ve got good eyes for far off. There was that girl up there, Tilda. Lovely manners. She used to wave a lamp at me, goodnight, twice.
 - (quiet) It’s twice now, too. Every night. I’ve never been up. My knees. ...It’s not my knees.
 >b You’re scared it isn’t her.
-- I’m scared it IS, and she never came down for a cup of tea.
+- Have you eaten?
 ? How long has the wind been gone? #still_thimble
 - Since the spring. This one. I’d just had the washing out. ...Don’t look at me like that. I know when my own SPRING was.
 ? Has one of us ever landed on you?
@@ -196,8 +204,15 @@ again I’m not saying it twice. I’m only on my second-best voice as it is.
 >b Thirty-seven. I counted.
 - (cross) Thirty-six. And a mistake.
 >k That sounds peaceful.
-- It’s quiet. I never said peaceful.
-? What’s round the back, Wilmot? [heard:wilmot.what_do_you_do_of_an_evening,mood:1] #small_wilmot
-- * He looks at your feet, to see how you stand on grass.
-- I had a wife who liked them in a circle. ...I’ve kept one. It’s only a small circle.
+- (cross) Well, it isn’t.
+? What’s round the back, Wilmot? [heard:wilmot.what_do_you_do_of_an_evening]
+- Nettles.
+>c Only nettles?
+- (cross) And a wasp. STICK TO THE PATH!
+>k I’ll keep off it.
+- (quiet) ...You needn’t keep OFF it. You needn’t tell me about it, neither.
+? It’s a good circle. [know:small_wilmot]
+- (scared) What circle?
+- * He goes and straightens a tree that is already straight. It takes him some time.
+- (quiet) She’d have liked your boots. Now HOP it.
 `;

@@ -20,7 +20,7 @@ again We have issued a statement. It was “still”.
 >h You could forecast a surprise.
 - (laugh) I put “surprise” on Tuesday. The town was in a state for a week. It was the happiest I have seen them.
 >b That’s pointless.
-- (cross) So is a birthday. One still turns up with a cake.
+- (cross) Sit up.
 ? What did you sign, the day before? [heard:almira.how_long_ago_was_it] #night_paper
 - (scared) Who has been... I sign a great many things.
 - (scared) It came at closing time, in a stack. A thin sheet. I saw my own name, and a line, and I was thinking about my supper. I have looked for it since in every drawer.
@@ -67,7 +67,7 @@ again Mm. It was clearer when I said it before. Which I didn’t enjoy.
 >b It was you.
 - (scared) ...I only wanted to see it. It came out and went once round my head and under the door. It didn’t even look back.
 >k I’d have wanted to see it too.
-- (sad) It smelled of early. You know. Before anybody’s up. I hadn’t smelled early for years.
+- (sad) Would you? ...Yes. Well. There isn’t any more.
 >c Where did it go?
 - Down the stairs, and along the street, and into the grating by the vane. As if it knew the way...
 - I wrote on the notice that it got back in the jar. It seemed kinder. People were asking...
@@ -98,7 +98,7 @@ again Once is a gust and twice is a draught.
 >h Was the kipper for you?
 - (laugh) It was addressed to Hedley!
 >b It’s only air.
-- So’s everything anybody ever said to you.
+- (cross) It’s filed, is what it is.
 ? Do you still send the noon gust? [heard:maudie.what_was_the_wind_like_to_work_with] #small_maudie
 - (happy) On paper! I fill in the slip. “One, small, market, washing.” Stamp! In the tray! And I give it five minutes, in case.
 - And at one o’clock I take it out of the tray and I put it in the drawer. I know there’s nobody. You needn’t say.
@@ -133,7 +133,7 @@ again I answered. It did not make much of an impression. I am used to it.
 >c That’s one short.
 - (happy) You COUNTED. The twelfth is “bletherspit”. It is when the air is wet but will not admit it. I made it up. It is my only achievement.
 >h You’ve really soaked it all up.
-- I do not follow.
+- I have it written down, if that would help.
 >b I wish I hadn’t asked.
 - Yes. That is what my wedding was like.
 ? Where did Rain go? [heard:cuthbert.what_are_the_twelve_words_for_damp] #gerald_rain
@@ -174,7 +174,7 @@ again I do not renew answers.
 >h Who was the murderer?
 - (sly) That is two people a week, for nineteen years, who have come back to ask me. How many come back to a book they have finished?
 >k That must drive people mad.
-- Yes. It is the only thing in this town that everybody still has to look forward to.
+- I expect so. Is that jam?
 ? You tore them out. [heard:ottilie.does_every_book_here_really_stop_early] #small_ottilie
 - I did not. It was moths. It was a very precise moth.
 - ...(quiet) My father read to me every night. He was ill. We had one chapter left. I said, let us keep it for tomorrow. I have never read it.
@@ -213,7 +213,7 @@ again I told you, and it was thrilling, and I should like to lie down before I a
 >h Ninety-one spoons is a lot of soup.
 - (laugh) That is what I told the Council, I said where is the BOWL, because somebody up there is having a terrible time without their spoons.
 >b It’s a room of rubbish.
-- (sad) It is a room of everything that anybody ever sent us, and I do think that you might have said “ooh”.
+- (sad) Oh. ...Well, the door is just there, it sticks a bit, you have to lift it.
 ? Did you drink the tea? [heard:basil.what_is_all_this] #small_tea
 - (scared) Drink an exhibit, me, what a thing to say, I never would, is it on my chin?
 >h Was it nice?
@@ -288,7 +288,7 @@ again The answer was correct twice, that day.
 >c Why would you do that?
 - If sixty clocks agreed, nobody would need to ask me the time. I should have to close.
 >b That’s dishonest.
-- And if anybody asks, it is broken. I have broken it myself, every evening, since the spring.
+- Yes. What time do you make it?
 >h Do you ever win an argument?
 - Once. I was early for it.
 ? That’s not why the clocks disagree. [heard:ambrose.why_do_the_clocks_all_disagree,mood:1] #night_clocks
@@ -310,32 +310,33 @@ again The answer was correct twice, that day.
 - One. To Oswin Tape. He brought it back. He said it was right, and that it upset him.
 
 @orla likes=cheeky hates=blunt
-hi Ahoy! Permission granted! Wipe your feet, that’s the poop deck!
-hi You’ve found your sea legs! There’s no sea! That’s why they’re so good!
-hi[died] Dead! I’ve been dead! Twice! The second time there was a buffet!
-hi[lvl:fishing:20] I hear you haul eels! I had a bosun who married one! It didn’t last! She was slippery!
-hi[done:cell] Did you feel that? She CREAKED. When that cell opened, she creaked, like somebody getting up off a chair.
+hi Come aboard, wipe your feet, that’s the poop deck, and yes, everybody laughs, so get it over with and I’ll pour.
+hi You’ve got lovely sea legs, considering, and I’ve seen men with a whole sea under them walk a great deal worse.
+hi[died] I’ve been dead twice, and the first time it rained, but the second time there was a buffet, so don’t lose heart.
+hi[lvl:fishing:20] I had a bosun married an eel once, a quiet girl, good family, and it ended the way you’d think, on the stairs.
+hi[done:cell] Did you feel that? When that cell opened she creaked, all down one side, like somebody getting up off a chair.
 hi[night] Late watch, is it? Sit where I can see you. I like to see everybody. I like to count.
-bye Fair winds! Any winds!
-bye Mind the anchor!
-again You’ve had that yarn! They only get taller!
-again Ask me with a drink in your hand and it’ll be a different answer!
+bye Fair winds to you, or any winds, we’re not proud.
+bye Mind the anchor, and mind the coats, and if it’s raining there’s something gone very wrong.
+again You’ve had that yarn, and if I tell it again it’ll have a whale in it, and I’ve nowhere to put a whale.
+again Ask me with a drink in your hand and it’ll be a different answer, and a longer one.
 ? How does a ship end up in a street?
-- (happy) Sailed in on the Sunday! Thirty fathom under me! Dropped anchor, told a joke, went to bed! Woke up and there was a man underneath selling FLOWERS!
+- (happy) I came up on the Sunday with thirty fathom under me, dropped anchor, told a joke, and turned in.
+- And I woke with my cabin on a slope, and I looked over the side, and there was a man down there selling flowers.
 >h What was the joke?
-- (laugh) I’ve never dared tell it again!
+- (laugh) I’ve never dared tell it since.
 >c How did you get out?
-- Ladder! Somebody’s ladder! I’ll not go up another. I came down it with my boots in my teeth and a whole street clapping.
+- Down somebody’s ladder, with my boots in my teeth and a whole street clapping, and I’ve not been up one since.
 >k You must miss the sea.
-- (scared) I can still feel it in my knees. ...DRINK! Who’s for a drink!
+- (scared) I can still feel it in my knees, last thing at night, going up and... ...Now, who’s for a drink?
 ? Who was aboard that night? [heard:orla.how_does_a_ship_end_up_in_a_street]
 - (quiet) Crew of nine. Same nine I had in the morning.
 >c And the passengers?
-- Passengers? Who said passengers? (laugh) Have a biscuit!
+- Passengers? Who said passengers? (laugh) Have a biscuit.
 >h You counted on your fingers, just then.
-- I was counting BISCUITS! There’s a man in Southbank says I sold him somebody’s luggage! Don’t you listen to him either!
+- I was counting biscuits, and there’s a man in Southbank who’ll say I sold him somebody’s luggage, and don’t listen to him either.
 >b You’re hiding something.
-- I’m hiding a SHIP! In a STREET! I’m doing it very badly!
+- I’m hiding a ship, in a street, with washing on it, and you’ve found me out, well done, that’s two coins.
 ? How many got on, Captain? [heard:orla.who_was_aboard_that_night,mood:1] #gerald_passengers
 - * The big voice goes out of her, all at once, as if somebody had pulled a plug.
 - Twenty got on. Nine crew, and eleven who paid in advance and never took their hoods down. All they wanted was to be here by morning.
@@ -343,12 +344,12 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 >b You lost them?
 - (sad) I counted them aboard. You count them off again. That’s the job. It’s the ONLY job.
 ? What do you and Tansy fight about? [met:tansy]
-- She pours a quiet pint, I pour a loud one! She says I’m all sail! I say she’s all anchor! I’d burn this ship for her. Don’t you DARE say so.
+- She says I’m all sail and I say she’s all anchor, and I’d burn this ship to keep her warm. ...Don’t you dare say so.
 ? Tell me a true one.
 - True? Saw a tide in the Drownlands walk up a beach, stop at a man’s front door, and wait. He came out. He put his shoes in a neat row. He said “all right, then”. #lands_tide
 - That gets you a pie and some funny looks.
 ? What do sailors call us? #words_overboard
-- Overboards, we call you! Man overboard, only the wrong way up! Every sailor knows what you do then. You don’t ask who. You throw a rope.
+- Overboards, because it’s man overboard, only the wrong way up, and any sailor knows what you do then. You don’t ask who. You throw a rope.
 
 @magda likes=cheeky hates=curious
 hi DON’T TELL ME ANYTHING! I’ll only SAY it! ...PIE?
@@ -396,7 +397,7 @@ again You’ve had that, and it’s wilted.
 >c Go on.
 - (happy) Ambrose Tick sent himself a birthday card, and it came the day BEFORE he posted it. Oswin Tape cried in the hat shop. And Lady Vale curtsied to a coat stand.
 >k That’s a bit unkind.
-- (sad) It is, isn’t it? It’s only that if I stop, people buy a daffodil and go. ...Nobody stays for the daffodil.
+- (sad) Is it? ...Is it a BIT unkind, or is it unkind?
 >b Any gossip about you?
 - (scared) About me? No. What have you heard? They never have any on them. That’s what’s so dreadful.
 ? Who buys flowers for the graves? #page_fenwick
@@ -434,7 +435,7 @@ again Yes! Same! To three places!
 >c What happened to him?
 - (happy) He comes on Tuesdays. He pays in. He’s up to seventeen coins. It’s the best account I’ve got. #small_robber
 >b You should have called the Watch.
-- They were in the queue! Dobbs held the door for him!
+- I did. They were behind him. Dobbs said it was a very good queue.
 ? Why is it “smaller”?
 - Mother’s sign. She only had so many letters.
 - I think she ran out of letters, and Abacus thinks she meant it, and neither of us has ever asked the other which.
@@ -443,37 +444,37 @@ again Yes! Same! To three places!
 
 @brisk likes=blunt hates=cheeky
 hi You did not come past me last time. I have written “came past me”. Come past me. ...Thank you. Boots.
-hi HALT! No? No. As you were!
-hi[died] DEAD, were you? And back on your feet the same day! SPLENDID! Had a man take a week off for a splinter!
-hi[lvl:guard:15] Look at that STANCE! If they ever come, stand THERE! No. THERE!
-hi[kills:mossback] (happy) The green one! On the Downs! That was YOU? That’s my PICNIC spot!
-hi[night] HALT! ...Barley. HALT! ...Barley.
-bye PASS!
-bye BOOTS! Wipe ’em!
-again ASKED! ANSWERED! CARRY ON!
-again Answer unchanged! Been guarding it all day!
+hi Halt. ...You did. Nobody ever does. I had not planned for it.
+hi[died] Deceased, and back the same day. Commendable. I had a man take a week off for a splinter.
+hi[lvl:guard:15] That is a proper stance. If they ever come, stand there. No. There. I will chalk it.
+hi[kills:mossback] (happy) The green one, on the Downs. That was you? That is my picnic spot. I shall inform the blanket.
+hi[night] Halt. ...Barley. Halt. ...Barley. Halt. ...That one was a cat. I let it through on its own word.
+bye Pass.
+bye Boots. Wipe them. Both.
+again Asked. Answered. Filed.
+again The answer is unchanged. I have been guarding it all day.
 ? What are you guarding against?
-- EVERYTHING!
+- Everything. It is on the sheet. It is a one-word sheet.
 >b What has actually come?
-- Barley! A cow! My mother! Gentleman with some brushes!
+- To date? Barley. One cow. My mother. A gentleman with some brushes.
 >c What do you expect to come?
-- No idea! Look at it, though! Two hundred years old! You don’t build a wall THAT thick for a cow! Somebody was frightened of something, and they never wrote down WHAT!
+- Nobody wrote it down. But you do not build a wall that thick for a cow. Somebody was frightened. I would like to know what of.
 >h The brush man might be back.
-- (cross) I bought SIX! For a MOUSTACHE!
+- (cross) I bought six. For one moustache. We do not discuss it.
 ? Was the gate shut on the Still Night? #night_gate
-- (loud) SHUT! Barred! Barred it MYSELF! Next question!
+- (loud) SHUT. Barred it myself. NEXT QUESTION.
 >b Tell me the truth.
-- * He looks left. He looks right. He bends down. For the first time since you met him, he does not shout.
+- * It is the only time you have heard him shout. A pigeon leaves. He looks left, and right, and bends down.
 - Open. At dawn. Bar leaning on the wall, tidy as an umbrella. Four men’s work. And it was done from in HERE.
 >c Did something get in?
-- (scared) I don’t think anything got IN. ...CARRY ON!
+- (scared) I do not think that anything got in. ...Carry on. Please.
 ? What did your mother say when you stopped her? [heard:brisk.what_are_you_guarding_against]
-- She said “It’s me, Brian!” I said “That’s what they’d SAY!” Asked for her pass! She’d MADE one! With a little drawing of me on it!
-- (happy) Still got it! Excellent likeness!
+- She said “It’s me, Brian.” I said that is what they would say. I asked for her pass. She had made one. It had a drawing of me on it.
+- (happy) I have it here. It is an excellent likeness. She has given me more chin.
 ? Why’s the Warden’s window dark at four? [met:ilse]
-- Best officer in the city! Sleeps now! Good! I do the four o’clock round past her window, and there used to be a light!
+- Best officer in the city. She sleeps now. Good. I do the four o’clock round past her window, and there used to be a light.
 ? Did we really come over your wall?
-- You lot came OVER my WALL! Two hundred years of wall! OVER it! I’ve had it made slightly taller!
+- Four thousand of you. Over the top. Not one stopped at the desk. I have had it made slightly taller.
 
 @dobbs likes=cheeky hates=blunt
 hi Oh, hello. Is it you? It’s often you. I like that.
@@ -490,7 +491,7 @@ again Did I say? I think I said. I was looking at a bird.
 >h Has it ever tried to escape?
 - (laugh) Once! I dreamt it! It went “cheerio, Dobbs” and flew off! I got to the end of the dream and I’d been SACKED.
 >b That’s not a real job.
-- * He thinks about this without any sign of distress.
+- Isn’t it? They give me a sandwich.
 - No. But it’s got a hat.
 ? Did the vane ever move? #ways_twitch
 - (scared) No! It’s bronze. It’s as big as a house. It’d need...
@@ -519,11 +520,11 @@ again You’ve been over that bit. It’s starting to show.
 ? What happened to the swan?
 - Got away from me. Had to square it off.
 >c Fenwick says it was beautiful.
-- Fenwick talks to tulips.
+- Does he.
 >k It must have been hard to cut it.
 - It’s a hedge. It grows back. ...That’s the trouble with it.
 >b You don’t make mistakes.
-- I made one once. I’m stood under it.
+- (quiet) Who told you that?
 ? It was a good swan, wasn’t it? [heard:hedley.what_happened_to_the_swan,mood:1] #small_swan2
 - I got the feathers. I stood there on the Thursday, and I thought, that’s it, that’s the one. And I thought: she’s been at hers since we were young.
 >k That was a kind thing.
@@ -568,7 +569,7 @@ again No. And no again, which I am not charging for.
 >k There’s a picture on your desk at the bank.
 - It came with the frame.
 >c What did you want to be, when you were small?
-- Owed.
+- Taller. Next.
 >h I bet there’s a heart of gold in there.
 - If there is, somebody has failed to declare it.
 >b Is there really nothing?
@@ -661,7 +662,7 @@ again I measured that answer. It has not grown.
 >h Maybe you counted Garrick twice.
 - (cross) He is a BENCH! I have him down under BENCHES!
 >k Take your time, it’ll come.
-- That is what frightens me.
+- It has not come. I am going to have a sit down, and then I am going to measure the chair.
 ? Where is the extra street? [heard:oswin.what_are_you_measuring]
 - Between the bank and the bakery, or between the well and the wall. I have walked every inch. But some evenings my feet have done thirty more steps than I have.
 >c What was it like?

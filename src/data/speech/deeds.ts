@@ -100,17 +100,17 @@ hi[done:cell] You opened something, and nothing struck. I sat up for it. I had o
 - The time. They would all say the time. And then somebody will want to know where the rest of it went.
 @@orla
 hi[cold] You can stand at the bar. It’s the deck. It’s a public deck. That’s all I’ll say.
-hi[done:mill] Felt her MOVE last night! An inch! I was sick in a bucket! Best night’s sleep I’ve had in years!
-hi[done:clouds] Heard about your supper! A whole herring boat’s worth, and Tansy got asked before me? (laugh) I went anyway. I stood at the back in a hat.
+hi[done:mill] She moved last night, an inch, and I was sick in a bucket, and it was the best night’s sleep I’ve had since the river.
+hi[done:clouds] I hear Tansy was asked to your supper before I was, and I’m not a jealous woman, so I went anyway, at the back, in a hat.
 ? Why don’t you just talk to Tansy? [mood:2]
 - (laugh) And say what? “Nice dock”? I’ve got her down in my log as weather.
 - She threw a man out for calling my ship a shed. I heard it through the wall. Best thing anybody ever said about her.
 >h I’ll tell her you said hello.
-- (scared) You will NOT! ...What would she do, d’you think? With her face? What would it do?
+- (scared) You will not. ...What would she do, d’you think? With her face? What would it do?
 >k Send her a pie.
 - (happy) A pie. Ha. I’ll say it’s from the ship. She can’t be cross with a ship.
 ? You’ve got eleven tickets left over. [pocket:orla,heard:orla.how_many_got_on_captain]
-- (cross) You’ve had your hand in my COAT? I’ve thrown men off a pier for that! We haven’t even got a pier!
+- (cross) I’ve thrown men off a pier for going in that coat, and we haven’t got a pier, so you can imagine the walk.
 - (quiet) They paid for both ways. That’s what gets me. You don’t buy a return if you’re not coming back.
 >c What names were on them?
 - Ink ran. It didn’t rain, and the ink ran. I’ve still got the tickets because, legally, I still owe eleven people a boat home.
@@ -150,16 +150,16 @@ hi[done:stones] You sold star rock and did not come to US? That’s fine! 0.0 of
 >c Is the robber still paying in?
 - Every Tuesday. He brought his mother last week. She wanted to see where he works.
 @@brisk
-hi[path:blade] You are DANGEROUS! It says so on a form! I filled it in! I put “dangerous (friendly)”!
-hi[cold] HALT! Oh. It’s you. Carry on. I didn’t say it NICELY!
-hi[done:tatter] You apprehended a SCARECROW! Did it come quietly? Did it have PAPERS? I have so many questions, and all of them are on a form!
-hi[done:cell] The gate has been told to stop being shut! By you! I had to salute it! I did not know which end!
+hi[path:blade] You are dangerous. It says so on a form. I filled it in. I put “dangerous (friendly)”.
+hi[cold] Halt. Oh, it is you. Carry on. That was not said nicely, and I want that noted.
+hi[done:tatter] You apprehended a scarecrow. Name? Address? Next of kin? I have done what I can. I have put “field” three times.
+hi[done:cell] The gate is to stop being shut. By order. I had to salute it. Nobody could tell me which end.
 ? What if something really did come? [mood:2]
-- (happy) I would say “HALT!” And it would halt! Or it would NOT halt! I have a second sentence ready! I have never used it!
+- (happy) I would say “Halt.” It would halt, or it would not. I have a second sentence prepared. It has never been needed.
 >c What’s the second sentence?
 - (quiet) “Please.”
 >h What if it’s barley?
-- It’s ALWAYS barley! I’ve searched every sack since the spring! I know the farmers by their KNOTS! Still open ’em!
+- It is always barley. I have searched every sack since the spring. I know the farmers by their knots. I still open them.
 @@dobbs
 hi[cold] Oh. You said that thing, before. I thought about it all the way round. Twice.
 hi[done:mill] The vane moved! It did! I saw it, and I said “hello”, and then I came over all shy.
@@ -244,16 +244,16 @@ hi[done:tatter] You had straw all over you, after! You know what burns nice and 
 >b Hollis knows it’s you.
 - He never! ...Does he? Then why’s he keep putting up nicer fences?
 @@maggs
-hi[cold] Shift! You’re in my light! It’s ALL my light!
-hi[done:blade] That blue edge! On a floor-dry forge! With HIS hands! I went round and shook them, and he went red as a billet!
-hi[done:stones] Dorrit’s rocks gone quiet, have they? So’s my lump. It used to tick when they hummed. Now it just sits there being LISTENED at.
+hi[cold] Shift. You’re in my light. It’s all my light.
+hi[done:blade] That blue edge. Off his forge. With his hands. I went round and shook them. He went red. Redder than a billet.
+hi[done:stones] Dorrit’s rocks gone quiet, have they? So’s my lump. It used to tick when they hummed. Now it just sits. Listening.
 ? Is your lump still warm? [mood:2] #night_lump
-- WARM? It’s been in a furnace! Everything’s warm!
+- Warm? It’s been in a furnace. My sandwich is warm.
 - I took it out Sunday. I put it on the step. Monday there was a cat on it, and no frost for a yard round.
 >c Is it alive?
-- It’s IRON! (scared) ...It moved the blanket. It didn’t move the blanket. The CAT moved the blanket.
+- It’s iron. (scared) ...It moved the blanket. It didn’t move the blanket. The cat moved the blanket.
 >h You’ve knitted it a blanket.
-- (cross) I CROCHETED it!
+- (cross) Crocheted. It’s a different hook.
 @@willa
 hi[cold] You’ve come in brown. I mean the mood. Mind the clean ones.
 hi[done:clouds] There was a bit of green in people the day after your supper. Round the edges. I went down the street with a swatch.
@@ -366,7 +366,7 @@ hi[done:soup] Sorrel brought me a jar of it. The soup. It’s on the shelf. I tu
 >k Nothing. I must have dreamt it.
 - (happy) You’re a good one, you are. There’s a crusty loaf there with your name on it. Off you go.
 >c It had a number on it, like mine.
-- (quiet) Then you know. Fine. That’s two of you, and Nettie, who doesn’t know that I know she does. Shut the door, love. There’s a draught.
+- (quiet) Does it? They get in everywhere, numbers. Like flour. ...I should burn that. I’m only ever stood next to an oven.
 @@ivo
 hi[cold] There’s a lot of string about up here. I’d mind where I stood, if I’d a tongue like yours.
 hi[done:stones] The kites rustled when that humming stopped. All of them. Then they stopped too. It was like when somebody comes into a room.

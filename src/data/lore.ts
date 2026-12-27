@@ -23,7 +23,7 @@ fall_pear The Far Orchard | One pear tree leans toward the Cradle with its arms 
 fall_pear2 The Far Orchard | I tried to shake hands with it. It threw a pear at me.
 = living Who stayed?
 living_fitch Fitch | A year ago Fitch fell over Posy’s basket and decided to save the world tomorrow.
-living_una Una Crust | Una landed in the straw like me, and all she knew was how much salt. There are no aunties. She made me promise not to tell Nettie.
+living_una Behind Una’s flour | Landing boots like mine, cleaned every night, with one bit of straw left in. There are no aunties. She has not said so, and nor have I.
 living_roof Tamsin | One of us went through the mill roof and mended it with a door. The council’s cart came for her. She said she would send the rope back.
 living_reed Reed | Three of us have papers. A few more change the subject. Reed has not asked, because he is tired, not cruel.
 living_tansy Tansy | There is a table at the back of the Dry Dock where nobody asks you your number.
@@ -260,9 +260,10 @@ small_fence Ned | He is burning Hollis’s fence, one plank a month. He pays in 
 small_letter Osbert | He fried his mother’s letter before he had read it. “It’s time I told you about your”...
 small_willa Willa | One thimble of the old sky blue. It moved my hair.
 small_margaret Granny Thimble | Margaret the hen goes to the empty weather station each night. Somebody there brushes her.
-small_wilmot Wilmot | Thirty-six straight trees in front. Round the back, a small circle, because she liked them in a circle.
+small_wilmot Behind Wilmot’s orchard | Seven pear trees in a ring, and a bench for two. One end of the seat is worn. He says that it is nettles.
 small_gloves Corvin’s notes | The star he sold was warm. She had grey gloves, and thanked him as if it were a kitten.
 small_hms Smithy wall | Somebody has listened to Bram for most of a lifetime, and written down all nine of his “Hm”s.
+small_sleeve2 Under Perrin’s sheet | The court did answer. They sent him the other sleeve, and it is better than his. He says that they are busy.
 small_sleeve Perrin, not sent | He wrote down that the cloth is Osric’s, and the finest he ever cut. He will never post it.
 small_sketch Hedley’s sketch book | He has drawn Mabel’s hedge more carefully than any of his swans. He put in every lump.
 small_eggs Granny Thimble’s egg book | Margaret has never laid an egg. When she was shown one, she laughed.

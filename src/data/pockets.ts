@@ -12,7 +12,7 @@ export const POCKET: Record<string, string> = {
   wick: 'A letter that starts “Tilda, I am not cross”. The next nine words are crossed out.',
   jory: 'A button, black, the kind that you would use for an eye. He has another ready.',
   nettie: 'A bun. Another bun. A folded paper bag, in case she meets somebody without a bun.',
-  perrin: 'A ruler, a silk rose, and a reply from the Drownlands court. It is very short.',
+  perrin: 'A ruler, a silk rose, and the label off a small parcel from the Drownlands court. He has kept the string.',
   gunnel: 'A tiny velvet cloth, embroidered SUSAN.',
   quill: 'Exactly twenty of everything. You take one thing out, look at her face, and put it back.',
   lumen: 'Straw. A great deal of straw, sorted by length. A list headed: “Things I am sure of”. It is blank.',

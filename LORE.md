@@ -98,7 +98,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 **Wick Marrow**, cloud fisher. W to not talk about the river. H the station keeper on the Heath, Tilda, is his sister. She went to ask the Cradle and did not come back. + fish, − splashing. T whispers, fishing advice that is about life. X stops mid-sentence for a bite. ? thinks she is only cross with him.
 **Jory Stook**, farmer. W somebody to say goodnight to. H he misses the scarecrow. + Col, Bess, − crows. T gloomy, repeats the last bit. The last bit. X looks at the empty post. ? thinks he made a monster.
 **Nettie Crumb**, food seller. W everyone fed. H the bread is Una's. + Una, Fitch, − thin people. T orders you about lovingly. X puts food in your hand. ? thinks Una has not noticed.
-**Perrin Stitch**, tailor. W to be sent for by the Drownlands court. H buys cloth from Osric. + buttons, − beige. T tragic. Fashion as life and death. X straightens your collar. ? thinks taste is a law of nature.
+**Perrin Stitch**, tailor. W to be sent for by the Drownlands court. H buys cloth from Osric. They did answer, with a better sleeve: **he never says so**, it is under the sheet. + buttons, − beige. T tragic. Fashion as life and death. X straightens your collar. ? thinks taste is a law of nature.
 **Gunnel Tooke**, toolseller. W a tool nobody has named. H has never chopped down a tree. + Susan (a hammer), Tamsin, − borrowing. T dry, flat, introduces tools as people. X introduces you to the tools. ? thinks Susan likes some customers more.
 **Abacus Quill**, banker. W an even number. H opened the humming box once, a crack, and shut it. + Decimal, − Thursdays. T "we" for the bank. Everything counted twice. X counts you. ? thinks Decimal does not mind.
 **Brother Lumen**, star-worshipper. W to be told he is right. H he has never been sure. + all Fallen, − Hollis. T grand hymn, then a small practical worry. X collects straw. ? thinks page thirty will be nice.
@@ -134,11 +134,11 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 **Basil Knapp**, museum. W something that is not a spoon. H drank the tea. T thrilled by rubbish. − dusters. ? thinks the case is empty.
 **Dame Hilda Dent**, armourer. W to be hit by something interesting. H has no daughters. The cart rolls by itself. T parade ground. ? thinks everyone knows.
 **Ambrose Tick**, clockmaker. W for them all to strike at once. H every clock in the shop stopped at the same minute on the Still Night. He set them all differently so nobody would ask. T precise, unsettling. ? thinks eleven minutes is nothing.
-**Captain Orla Becalm**. W to float. H her ship had passengers that night. They were not there in the morning. T sea stories, big laugh, quick stop. + Tansy (rivals), − ladders. ? thinks Tansy hates her.
+**Captain Orla Becalm**. W to float. H her ship had passengers that night. They were not there in the morning. T one long rolling sentence, joined up with “and”; the big laugh, then the quick stop. + Tansy (rivals), − ladders. ? thinks Tansy hates her.
 **Magda Suet**, pies. W to know what is in them. H Hettie fills them. T shouts everything. ? thinks Almira comes for the pies.
 **Fenwick Bloom**, flowers. W to be remembered. H somebody anonymous buys the grave flowers: he knows who (Hollis) and has promised. T gossipy, sweet with a sting. ? thinks lilies hear him.
 **Decimal Quill**, smaller branch. W one day with more customers. H some days there are. T competitive, denies it, decimals. + the robber. ? thinks Abacus is ahead.
-**Sergeant Brisk**, Wall Watch. W something to come at the gate. H the gate was opened from inside on the Still Night. T challenges everything, including barley. + Ilse. ? thinks it is always barley.
+**Sergeant Brisk**, Wall Watch. W something to come at the gate. H the gate was opened from inside on the Still Night. T a form being filled in: short, level, full of full stops, no “don’t” or “can’t”. He has only ever shouted once: “SHUT.” + Ilse. ? thinks it is always barley.
 **Constable Dobbs**. W Friday. H saw the vane twitch. Once. T dreamy about a very dull walk. + Muddle. ? thinks he imagined it.
 **Hedley Moss-Bramwell**, gardener. W the fountain. H the swan was perfect and he cut it down out of kindness to Mabel. T fond of paths. ? thinks Mabel never saw it.
 **Lady Perpetua Vale**. W to be spoken to. H the money went years ago. T one simply. ? thinks people look because she is grand.
@@ -146,7 +146,7 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 **Salt Brannagh**, harbourmaster. W the tide. H chalks the tide mark every morning, at nothing. T rope-voiced, salty, kind to Gerald. ? "the tide is late".
 **Twyla Knot**, rope. W the two knots she cannot undo. H she tied the ladder the station keeper took up to the Cradle. T knots for everything. ? thinks it held.
 **Ned Brine**, smokes fish. W a new hat. H Hollis's fence. T coughs, boasts. ? thinks Hollis believes in fence worms.
-**Cinder Maggs**, foundry. W to melt the unmeltable: a lump that landed on the Still Night. H it is warm. T loud, few eyebrows. + Bram. ? thinks it is only iron.
+**Cinder Maggs**, foundry. W to melt the unmeltable: a lump that landed on the Still Night. H it is warm. T short and hot, two or three words at a time. No spare breath. Capitals only for the lump. + Bram. ? thinks it is only iron.
 **Willa Madder**, dyer. W sky blue, the old one. H she has one thimble of it. T colours for moods. ? thinks grey is catching.
 **Big Tansy**, the Dry Dock. W the old crowd. H pours Gerald's cup every night and drinks it herself so it is empty for Nan. T few words, all kind, none of it admitted. ? thinks nobody sees.
 **Dov Hawser**, docker. W to know what is in the box. H it is addressed to Warehouse Two. T philosopher of lifting. ? thinks the box likes him.
@@ -154,10 +154,10 @@ Every line of speech, sign and book must agree with this file, or disagree **on 
 **Osbert Sizzle**, fries things. W a turn on his own range. H the letter from his mother said something. He fried it before the end. T excited, oily. ? thinks he remembers the letter.
 **Minnow**, aged nine, dock pirate. W a sea. H has Gerald's whistle. Found it at the water's edge. T pirate, then nine. + Kip, Pell. ? thinks it is treasure.
 **Hob Plod**, stablehand. W the horse to write. H the horse did leave, on the Still Night, uphill, and looked back. T straight-faced nonsense. ? accountancy.
-**Una Crust**, baker. W a name nobody else has. H she is Fallen, and got the name off the Cradle's list. T dough advice, tired, tender. + Nettie. ? thinks Nettie does not know.
+**Una Crust**, baker. W a name nobody else has. H she is Fallen, and got the name off the Cradle's list. **She never says so**: you find the boots behind the flour. T dough advice, tired, tender. + Nettie. ? thinks Nettie does not know.
 **Ivo Loft**, kite maker. W wind, for the ones who are waiting. H forty-one kites in the loft with names on. T light, then not. + Thimble. ? thinks people hang kites to look at.
 **Granny Thimble**, chickens. W Margaret. H Margaret goes to the weather station every night and comes back smelling of candles. T short, rude, funny. ? thinks Margaret is a chicken.
-**Wilmot Harrowgate**, farmer. W straight lines. H one tree leans toward the Cradle, however he stakes it. T shouts, is let down, chats. ? thinks Jory is to blame.
+**Wilmot Harrowgate**, farmer. W straight lines. H one tree leans toward the Cradle, however he stakes it; and the ring of trees he keeps for his wife, which **he never owns up to** (“Nettles”). T shouts, is let down, chats. ? thinks Jory is to blame.
 
 ## 8. The people of the Cradle
 **Hobb** fluffs the straw, believes the leaflet, and once found a door missing and did not mention it. **Maud** is frightened of you and hides it as cheer. **Pim** gives out names and trousers from the same list. **Ash** talks to trees and trusts them more than the council. **Gritta** has sent four hundred swords south and seen none again. **Marl** came to cook for a week. **Brock** names every rat "no", and cries. **Tibb** is the other Tibb. **Wren** wove the walls and is sorry. The birds are her letters. They come back. **Dob, Una, Osk, Tansel, Birdie** wait to be worthy, or hide from it. **Mossop** is number 3,551.
