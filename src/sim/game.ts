@@ -92,8 +92,8 @@ export class Game {
   sortBag() { const s = this.s, rank = (id: string) => { const i = item(id); return i.tool ? 0 : i.eq ? 1 : i.food ? 2 : i.stack ? 3 : 4; }; const full = s.bag.filter(Boolean) as Stack[]; full.sort((a, b) => rank(a.id) - rank(b.id) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); s.bag.fill(null); full.forEach((b, i) => s.bag[i] = b); }
   /** moves something to another bag space, swapping if that space is taken */
   move(from: number, to: number) { const b = this.s.bag; if (from === to || to < 0 || to >= b.length || !b[from]) return; [b[from], b[to]] = [b[to], b[from]]; }
-  deposit(slot: number, n = 1e9) { const b = this.s.bag[slot]; if (!b) return; const id = b.id, k = Math.min(n, this.count(id)); this.take(id, k); this.toBank(id, k); this.sig('deposit'); this.emit('sound', {s: 'coin'}); }
-  depositAll() { let any = false; this.s.bag.forEach((b, i) => { if (b) { this.toBank(b.id, b.n); this.s.bag[i] = null; any = true; } }); if (any) this.sig('deposit'); }
+  deposit(slot: number, n = 1e9) { const b = this.s.bag[slot]; if (!b) return; const id = b.id, k = Math.min(n, this.count(id)); this.take(id, k); this.toBank(id, k); this.sig('bank:' + id); this.sig('deposit'); this.emit('sound', {s: 'coin'}); }
+  depositAll() { let any = false; this.s.bag.forEach((b, i) => { if (b) { this.toBank(b.id, b.n); this.sig('bank:' + b.id); this.s.bag[i] = null; any = true; } }); if (any) this.sig('deposit'); }
   /** everything you are wearing, straight into the bank */
   depositWorn() { const g = this.s.gear; let any = false; for (const k in g) { const b = g[k as Slot]; if (!b) continue; this.toBank(b.id, b.n); delete g[k as Slot]; any = true; } if (any) { this.emit('gear'); this.sig('deposit'); this.emit('sound', {s: 'coin'}); } }
   withdraw(id: string, n = 1) { const b = this.s.bank.find(b => b.id === id); if (!b) return; const k = Math.min(n, b.n), left = this.add(id, k); b.n -= k - left; if (left) this.say('Your bag is full.', 'warn'); if (!b.n) this.s.bank.splice(this.s.bank.indexOf(b), 1); }

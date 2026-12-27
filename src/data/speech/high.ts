@@ -351,7 +351,7 @@ again Ask me with a drink in your hand and it’ll be a different answer!
 - Overboards, we call you! Man overboard, only the wrong way up! Every sailor knows what you do then. You don’t ask who. You throw a rope.
 
 @magda likes=cheeky hates=curious
-hi PIES! Oh, it’s you! PIES!
+hi DON’T TELL ME ANYTHING! I’ll only SAY it! ...PIE?
 hi HAVE A PIE! I’m not shouting! This is my INSIDE voice!
 hi[died] DEAD? WERE YOU HUNGRY? THERE YOU ARE, THEN!
 hi[lvl:cooking:20] YOU cook! I can tell! You looked at my crust and you DIDN’T SAY ANYTHING!
@@ -382,7 +382,7 @@ again What? WHAT? Oh, that! Same as before! PIE!
 
 @fenwick likes=kind hates=cheeky
 hi Hello, petal. You’ve got the face of somebody who ought to be carrying something.
-hi Smell that. That’s hope, that is. That one’s Hedley’s compost.
+hi Smell that one. Hope. Now that one. That’s Hedley’s compost.
 hi[died] Oh, you poor lamb, you DIED, and I’d only just done you a wreath! It was half price! You can have it anyway!
 hi[has:sorrowlily] Is that a sorrow lily? Oh, she likes you. They don’t, usually. They’re terrible judges of character. No offence.
 hi[night] They shut up at night, the daisies. More than I can say for some. Did you hear about Perpetua?
@@ -442,7 +442,7 @@ again Yes! Same! To three places!
 - There’s a chest at the back that’s ours and hers. You put a thing in on this side and it comes out on that side. It’s only a cupboard with no back. But the cupboard’s half a mile long.
 
 @brisk likes=blunt hates=cheeky
-hi HALT! Who goes... oh. You. PASS! Boots!
+hi You did not come past me last time. I have written “came past me”. Come past me. ...Thank you. Boots.
 hi HALT! No? No. As you were!
 hi[died] DEAD, were you? And back on your feet the same day! SPLENDID! Had a man take a week off for a splinter!
 hi[lvl:guard:15] Look at that STANCE! If they ever come, stand THERE! No. THERE!
@@ -531,13 +531,13 @@ again You’ve been over that bit. It’s starting to show.
 >b You should have kept it.
 - (cross) What for? So I could be right?
 ? What’s wrong with the fountain?
-- Hundred years it ran. That Monday it coughed, and it stopped, and there was a thing in the bowl. A shell. A big one. We’re eighty miles from a shell. #night_shell
+- Hundred years it ran. That Monday it coughed, and it stopped, and there was a thing in the bowl. A shell. A big one. We’re sixty miles from a shell. #night_shell
 >c Do you still have it?
 - On my window sill. If you put it to your ear, you don’t hear the sea. You hear somebody else, listening.
 ? Do you miss the rain?
 - It’s the smell. That’s what I tell folk. It isn’t. It’s that when it rained I could stop. I’d stand in the shed and nobody could say a word to me.
 ? Did one of us really land in your flowers?
-- One of you came down in my dahlias. Got up, looked about, and said, “Oh, it’s all in rows.” And cried. I’ve kept them in rows.
+- One of you came down in my dahlias. Got up. Put every one back, by hand, in the dark, in the right order of height. I’d never told anybody the order.
 
 @stint likes=blunt hates=kind
 hi Speak. Standing here is not free.

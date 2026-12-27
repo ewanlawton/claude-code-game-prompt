@@ -148,7 +148,7 @@ cradle_names Una Crust | When you leave, your name goes back on the list. “It 
 cradle_post Una Crust | She wrote to the new Una, by straw cart. A letter came back. The new Una wants to know if it is nice out.
 cradle_post2 Una Crust | The first thing she bought when she got out was a door. She opened and shut it all night.
 cradle_names2 Pim | He picks our names off the list he uses for trousers. There have been nine Unas.
-cradle_beds Tansel | Thirty cottages, eleven people, and every bed turned down. There is always a hair on the pillow.
+cradle_beds Tansel | Thirty cottages, seven people, and every bed turned down. There is always a hair on the pillow.
 cradle_gap Birdie | She put her hand through a gap in the wall and waved. Something shook it. It was wearing a ring.
 cradle_walls Ash | The trees were asked to be a wall. They are holding their breath.
 cradle_weave Wren | She sang the walls up in ten days, and then she saw there was no door. They hold tighter now when she asks them to stop.
@@ -190,7 +190,7 @@ ways_hum Tobin | Two stones of the bridge hum at dusk: four tunes, then a gap as
 ways_motes Sable | A mote is a mouthful of real wind. There are two hundred bottles left, and no more being made.
 ways_vane Muddle | Behind the Great Vane there is a grating. It breathes in. All night. Never out.
 ways_twitch Dobbs | The vane twitched, on a Friday, like a dog’s ear. Then it went back quickly, as if it had been caught.
-ways_street Ada | It was sixty-one steps from the post office to the well. Now it is sixty-two.
+ways_street Ada | It was ninety-one steps from the post office to the well. Now it is ninety-two.
 ways_street2 Oswin | The city is one street bigger than all its streets. He has been down the extra one. He only remembers lamps, very steady.
 ways_midnight Ambrose | Stand by the Lantern Stone at midnight. If a clock strikes, count. There is no clock there.
 ways_sheep Hob Plod | The sheep count to eleven. Then they all look at the same bit of hedge.

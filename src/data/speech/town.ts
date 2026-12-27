@@ -486,7 +486,7 @@ again SAME ANSWER. Rocks don’t change their minds and neither do I.
 - (cross) SORRY. I think they were sorry. You asked. Now I’ve said it and it sounds daft.
 >b Did you know about it?
 - * She looks about, and drops her voice to what other people would call talking.
-- A brick fell out once. I was nineteen. I put my hand in the gap, and something in there breathed IN. All the way in. I put the brick back. I never told a soul.
+- A brick fell out once. I was nineteen. I put my hand in the gap, and something in there breathed IN. All the way in. I put the brick back. I’ve told three people. You’re all three.
 ? Why don’t you like curious people?
 - I’m curious. Look where it’s got me. HALF AN EAR AND A BRICK.
 ? You and Bram... [met:bram]

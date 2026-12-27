@@ -246,6 +246,12 @@ again No idea. Same as before.
 - They gave it me off a list. It’s got a crease in it, like it’s been somebody else’s. I don’t mind. It’s been worn in.
 >k It suits you.
 - (happy) I’ve been saying it to the fish. “Una.” They don’t argue.
+? What will you do with the boots?
+- Four boots. All left. I’m not being funny. Four people came through here and went off with one shoe on.
+>c Or they came out of the pond.
+- (quiet) I thought that. Then I thought, don’t think that, you’ve got to fish in it.
+>h Start a shop for left feet.
+- I’d have the one customer. He’d only hop off.
 
 @new3 likes=kind hates=blunt
 hi Sorry. Was I in the way? Sorry. I’ll be over there. Is that all right? Sorry.

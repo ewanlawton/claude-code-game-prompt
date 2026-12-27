@@ -124,7 +124,7 @@ again Do I look like I’ve got time to say it twice? I’ve got a thing on FIRE
 ? How long have you had it? #still_maggs
 - Ten years. TEN years I’ve been trying to melt that thing, and I’m nearly out of swearing.
 ? Do you and Bram ever talk shop? [met:bram]
-- He makes a sword like he’s writing a letter. I make an anchor like I’m having a row. He came and stood in my door once, for an hour. Said “Hm.” I’ve had it framed. In here.
+- He makes a sword like he’s writing a letter. I make an anchor like I’m having a row. He came and stood in my door once, for an hour. Said “Hm.” I’ve still got it. In here.
 ? What happened to your eyebrows?
 - Which ones?
 >h The most recent.

@@ -360,7 +360,7 @@ hi[done:soup] Sorrel brought me a jar of it. The soup. It’s on the shelf. I tu
 >h How are the other aunties?
 - Jealous.
 >k She’s looking after you.
-- I know she is, my love. I’ve never told her I know. You can’t go round thanking people. They’d stop.
+- I know she is. I’ve never told her I know. You can’t go round thanking people. They’d stop.
 ? I saw a bit of paper in your pocket. [pocket:una,mood:1]
 - (quiet) Did you. ...And what did it say, this bit of paper?
 >k Nothing. I must have dreamt it.
@@ -461,7 +461,7 @@ hi[done:tatter] They say you talked to Jory after. Not just the fighting. That�
 hi[path:blade] You have hit. A great many things. I have been counting. From up here. Your feet are. Better!
 hi[cold] You stand. Like a door. Good day.
 hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long. To be wrong!
-hi[done:tatter] It threw. A scythe? At what range? No. Don’t tell me. I’ll only want. To see it.
+hi[done:tatter] It threw. A rake? At what range? No. Don’t tell me. I’ll only want. To see it.
 ? Would you go up on the wall with me? [heard:nock.whos_that_up_on_the_range_being_you,mood:2] #small_nock
 - No. (quiet) ...I went last night. When nobody could. See me.
 - I counted the steps. I shut my eyes at nine. I sat down at the top. With my back to. All of it.
@@ -628,7 +628,7 @@ hi[flag:bladeNo] Wrestled it, didn’t you? I’d have paid to see who blinked. 
 hi[flag:bladeName,hold:nobody_blade] Edge is good. Name’s holding. ...I practised it first. On a spoon. Had to look up how you spell it.
 hi[flag:bladeRoom] Had a customer look at that blade of yours. Asked who the space was for. I said I didn’t know. He went a funny colour, and left.
 hi[done:mill] Heard the mill. Went out to look. Left the iron in. ...Burnt it. First in thirty years. Worth it.
-hi[done:tatter] You were hit with a scythe. I made that scythe. Good scythe. Sorry.
+hi[done:tatter] You were hit with a rake. I made that rake. Good rake. Sorry.
 ? You said that I wasn’t new any more. [path:hands] #small_hands
 - Did I. Hm. ...When they come out of the hay, their hands are soft. All of them. Doesn’t matter how old they are. Like nobody’s ever used them.
 - Yours were. I noticed. I notice hands. ...They’re not now. That’s all. That’s all I was going to say.
@@ -719,7 +719,7 @@ hi[done:mill] I went up to your mill, for the RACKET. I had a lovely sleep. They
 @@wick
 hi[flag:wickTold] (quiet) I’ve got it in a bucket. The trout. It swims round to the south side and stops there. Every time. I turn the bucket. It swims round again.
 hi[flag:wickLied] ...That weed you caught. It had scales, for weed. (quiet) You’re all right. I wouldn’t have told me either.
-hi[flag:wickKept] He’s in the trough. I’ve called him Neighbour. It’s been empty since the horses went. I think he likes the company.
+hi[flag:wickKept] He’s in the trough. I’ve called him Neighbour. It’s been empty since the horse went. I think he likes the company.
 hi[flag:muddleWick] ...That constable came down. Walked past me four times. Then she gave me half a letter. (quiet) “It does not matter about the bucket.” I’ve been sorry about that bucket for ten years.
 hi[cold] ...You’ve got a heavy tread. They can feel it down the line.
 hi[done:mill] There’s a pull on the line that isn’t a fish. Little tugs, from the side. I’d forgotten it did that. I’d forgotten it was company.

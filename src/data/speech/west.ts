@@ -31,7 +31,7 @@ again I’ve told you that one from the horse’s mouth.
 - She came in once and asked me what a mother’s kitchen smells like. I said, how should I know, I was brought up in here. She laughed till she had to sit down.
 
 @una likes=kind hates=curious
-hi Hello, my love. Mind, that’s hot, that’s hotter, and that’s just me.
+hi Hello, chick. Mind, that’s hot, that’s hotter, and that’s just me.
 hi You’re up early. Or I’m up late. It’s all one in here.
 hi[died] Oh, sweetheart. Knocked back, were you? That’s all right. Dough does better for a knock.
 hi[lvl:cooking:20] You smell of good crust. I could put you in the window.
@@ -39,7 +39,7 @@ hi[has:bread] Is that one of mine? ...It’s got my thumb in it. I always leave 
 hi[night] I like it now. Everybody’s asleep, and all the bread’s awake.
 bye Go warm.
 bye Take that end one. It’s only going to sit there feeling left out.
-again I said, my love. It’s proved already, leave it be.
+again I said, chick. It’s proved already, leave it be.
 again You’re kneading that one flat.
 ? What happened to the first oven?
 - She went up. (I say she.) Two in the morning, whoof, door through the roof. I was only out the back, looking at the stars.
@@ -47,7 +47,7 @@ again You’re kneading that one flat.
 >k That’s a strange thing to be good at.
 - Isn’t it just?
 >c What had you lost before?
-- (scared) Did I say before? I’m up at three, my love, I say all sorts. Mind that tray.
+- (scared) Did I say before? I’m up at three, chick, I say all sorts. Mind that tray.
 ? Who taught you to bake?
 - My auntie. Auntie... Pru.
 >h Nettie says you’ve got nine.

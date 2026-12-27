@@ -14,6 +14,8 @@ const RIVER: Pt[] = [[216, 107], [190, 101], [172, 102], [158, 99], [142, 99], [
 /** High Town stands this much higher than the rest */
 const RISE = 1.1;
 
+/** a place just off the edge with nothing but cloud beyond it: no rock face behind the fish, and room to cast */
+const openSky = (g: (x: number, z: number) => number, x: number, z: number) => { let a = 0, b = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (g(x + i, z + j)) { a -= i; b -= j; } const p = Math.sign(a), q = Math.sign(b); if (!p && !q) return false; for (let n = 1; n <= 4; n++) for (const s of [-1, 0, 1]) if (g(x + p * n - q * s, z + q * n + p * s)) return n > 1 && s !== 0 && n < 2; return true; };
 export function windreach(): MapPlan {
   const k = kit(W, H, 11), {oval, fill, set, g, put} = k;
   for (const p of PEOPLE) if (p.map === 'windreach') { for (const [, x, z] of p.day) k.take(x, z); for (const [x, z] of p.walk || []) k.take(x, z); } // nothing may grow where somebody stands or strolls
@@ -79,7 +81,7 @@ function oldTown(k: Local) {
   road([[66,36],[62,37]], 1.1, PATH); road([[42,55],[46,53]], .9, PATH); road([[37,28],[33,31]], .9, PATH); road([[71,53],[72,50]], .8, PATH); road([[32,45],[32,43]], .8, PATH);
   [[54,36],[59,42],[62,50],[38,40],[43,50],[52,56],[51,48],[51,56],[25,62],[45,37]].forEach(([x, z]) => set(x, z, g(x, z) === COB ? COB : PATH));
   // the market
-  put('lantern', 49, 43, {id: 'lantern'}, 3, 3); put('namebench', 46, 44, {id: 'namebench'}, 2, 1); put('noticeboard', 46, 38, {id: 'board'}); put('sign', 46, 54, {id: 'sign_town', rot: -.3}); put('stall', 54, 43, {}, 3, 1); put('stall_cloth', 54, 39, {}, 3, 1); put('stall_fish', 39, 45, {}, 3, 1); put('stall_veg', 45, 48, {}, 3, 1); put('stall_gem', 47, 39, {}, 3, 1); put('hearth', 47, 57); put('kitepole', 42, 44); put('feast', 41, 38, {}, 4, 1);
+  put('lantern', 49, 43, {id: 'lantern'}, 3, 3); put('namebench', 46, 44, {id: 'namebench'}, 2, 1); put('noticeboard', 46, 38, {id: 'board'}); put('sign', 46, 54, {id: 'sign_town'}); put('stall', 54, 43, {}, 3, 1); put('stall_cloth', 54, 39, {}, 3, 1); put('stall_fish', 39, 45, {}, 3, 1); put('stall_veg', 45, 48, {}, 3, 1); put('stall_gem', 47, 39, {}, 3, 1); put('hearth', 47, 57); put('kitepole', 42, 44); put('feast', 41, 38, {}, 4, 1);
   // the inn
   put('hearth', 41, 30); put('range', 46, 30, {}, 2); deco('counterlong', 43, 32, 0, 1); for (const x of [42, 43, 44]) k.solid.push([x, 32]); deco('table', 47, 33, .3, 1, true); deco('barrel', 48, 32, 0, 1, true); against('inn', 'n', 3, 'shelf'); against('inn', 'n', 4, 'clock'); deco('chair', 47, 34, Math.PI, 1); against('inn', 'w', 5, 'barrel'); deco('rug', 45, 34.6, 0, .8, false, '#8a3a2c'); against('inn', 'e', 5, 'pots');
   // the shops
@@ -108,14 +110,14 @@ function oldTown(k: Local) {
   // mill hill
   put('windarm', 74, 17, {id: 'windmill'}, 5, 5); put('vice', 72, 21); put('millstone', 80, 20); deco('sack', 80, 22, .3, 1, true); deco('sack', 79, 23, 1, 1, true); deco('kitefly', 84, 16, 0, 1); deco('kitefly', 68, 14, 2, 1);
   // quarry
-  put('sign', 56, 22, {id: 'sign_quarry', rot: .2}); put('humstone', 60, 21, {id: 'hum1'}); put('humstone', 47, 13, {id: 'hum2'}); put('humstone', 69, 9, {id: 'hum3'}); put('seam', 65, 6, {id: 'seam'}, 3);
+  put('sign', 56, 22, {id: 'sign_quarry'}); put('humstone', 60, 21, {id: 'hum1'}); put('humstone', 47, 13, {id: 'hum2'}); put('humstone', 69, 9, {id: 'hum3'}); put('seam', 65, 6, {id: 'seam'}, 3);
   const inQ = (x: number, z: number) => z < 17;
   const rocks: [string, number, number, number, number, number][] = [['ruddle_rock',7,50,12,18,6],['kite_rock',5,48,8,20,8],['grey_rock',4,52,4,14,7],['hum_rock',3,58,4,12,7],['salt_rock',3,46,6,10,9],['hush_rock',3,47,4,10,6],['sky_rock',1,56,4,8,4]];
   rocks.forEach(([d, n, x, z, a, b]) => scatter(n, x, z, a, b, [STONE], 1, (p, q) => put(d, p, q, {rot: R() * 6}), inQ));
   scatter(10, 44, 3, 30, 16, [STONE], 1, (x, z) => deco('boulder', x, z, R() * 6, .8 + R() * .5, true));
   k.mobs.push({id: 'stoneback', x: 48, z: 9}, {id: 'stoneback', x: 51, z: 6});
   // whisper woods
-  put('sign', 35, 36, {id: 'sign_woods', rot: .3}); put('swaybough', 15, 12); put('swaybough', 18, 10); put('swaybough', 13, 15);
+  put('sign', 35, 36, {id: 'sign_woods'}); put('swaybough', 15, 12); put('swaybough', 18, 10); put('swaybough', 13, 15);
   const wood = (d: string, n: number, x: number, z: number, a: number, b: number) => scatter(n, x, z, a, b, [GRASS], 1, (p, q) => put(d, p, q, {rot: R() * 6}));
   wood('whitebeam', 16, 25, 24, 14, 13); wood('galeash', 11, 20, 14, 20, 15); wood('hornbeam', 7, 8, 14, 14, 14); wood('copperleaf', 5, 24, 5, 14, 9); wood('thunderoak', 4, 6, 20, 12, 11); wood('skyroot', 2, 20, 4, 10, 6);
   scatter(16, 6, 6, 36, 28, [GRASS], 1, (x, z) => deco(R() < .5 ? 'bush' : 'boulder', x, z, R() * 6, .7 + R() * .5, true));
@@ -340,7 +342,7 @@ function southbank(k: Kit) {
     ['net_a', 'Netmender’s cottage', 160, 104, 7, 6, [163, 109], '#e8dcc0', '#4f7f8a', 'thatch', '#2f7f9a', 'home'], ['net_b', 'Tar cottage', 139, 126, 6, 5, [144, 128], '#dcd0b4', '#7a5a3a', 'thatch', '#3f5f78', 'home'], ['net_c', 'Barnacle cottage', 154, 127, 7, 6, [157, 127], '#f0e0c8', '#b0603a', 'plaster', '#4f7f86', 'home', TILE], ['net_d', 'The Lodgers', 164, 127, 6, 6, [167, 127], '#d8c0a0', '#6a7a8a', 'timber', '#6a4a2c', 'rich'], ['net_e', 'Low cottage', 173, 127, 7, 5, [176, 127], '#e4d8b8', '#a89050', 'thatch', '#7a8a4a', 'home'], ['cook2', 'The Fry House', 174, 106, 7, 6, [177, 111], '#f4e4c0', '#c0622f', 'plaster', '#d9793f', 'craft', TILE]]);
   // the harbour front: boats tied up to nothing much, a crane, and nets drying
   for (const [x, z, r, s] of [[110, 111.6, .1, 1], [116, 118.7, 3.1, 1], [112, 121.8, .05, .9], [117, 127.6, 3.2, 1]] as number[][]) { k.decor.push({m: 'skiff', x, z, rot: r, k: s, y: -.35}); } deco('crane', 121, 110, -.5, 1, true); for (const [x, z] of [[121, 119], [120, 121], [122, 108], [121, 128]] as Pt[]) if (g(x, z)) deco('coil', x, z, x, 1, true); for (const [x, z] of [[123, 108], [124, 112], [123, 126], [124, 124], [120, 113], [119, 123]] as Pt[]) if (g(x, z)) deco(z % 2 ? 'crate' : 'barrel', x, z, x, 1, true); for (const [x, z, r] of [[113, 109, 0], [118, 116, .6], [114, 124, -.3], [119, 130, .2], [111, 119, 0]] as number[][]) { const e = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, -1], [1, 1], [1, -1]].map(([a, b]) => [x + a, z + b] as Pt).find(([a, b]) => g(a, b) === PLANK && !k.used.has(a + ',' + b)); if (e) deco('moorpost', e[0], e[1], r, 1, true); } deco('nets', 123, 121, 1.57, 1, true); deco('nets', 122, 112.4, 0, 1, true);
-  const edge: Pt[] = []; for (let x = 104; x < 126; x++) for (let z = 106; z < 132; z++) if (!g(x, z) && [[1, 0], [0, 1], [0, -1], [-1, 0]].some(([a, b]) => g(x + a, z + b) === PLANK)) edge.push([x, z]); const spots = (d: string, n: number) => { for (let i = 0; i < n; i++) { const e = edge[Math.floor(k.R() * edge.length)]; k.objs.push({def: d, x: e[0], z: e[1], alts: edge}); } }; spots('minnow_f', 2); spots('herring_f', 2); spots('skate_f', 2); spots('eel_f', 1);
+  const edge: Pt[] = []; for (let x = 104; x < 126; x++) for (let z = 106; z < 132; z++) if (!g(x, z) && [[1, 0], [0, 1], [0, -1], [-1, 0]].some(([a, b]) => g(x + a, z + b) === PLANK) && openSky(g, x, z)) edge.push([x, z]); const spots = (d: string, n: number) => { for (let i = 0; i < n; i++) { let e = edge[0]; for (let t = 0; t < 60; t++) { e = edge[Math.floor(k.R() * edge.length)]; if (!k.objs.some(o => /_f$/.test(o.def) && Math.max(Math.abs(o.x - e[0]), Math.abs(o.z - e[1])) < 4)) break; } k.objs.push({def: d, x: e[0], z: e[1], alts: edge}); } }; spots('minnow_f', 2); spots('herring_f', 2); spots('skate_f', 2); spots('eel_f', 1);
   // Netmarket
   put('stall_smoke', 141, 110, {}, 3, 1); put('stall_rope', 147, 111, {}, 3, 1); put('noticeboard', 150, 116, {id: 'board3'}); deco('well', 145, 115, .2, 1, true); put('sign', 139, 105, {id: 'sign_south2'}); deco('bunting', 145, 112.4, .1, 1.2);
   put('furnace', 180, 119, {}, 2, 2); put('anvil', 178, 119, {id: 'anvil2'}); put('trough', 176, 118); put('range', 178, 107, {id: 'fry_range'}, 2); put('hearth', 155, 104, {id: 'dock_hearth'}); put('loom', 141, 122, {id: 'loom2'}, 2); put('bankbox', 176, 107, {id: 'bank_fry'});
@@ -384,7 +386,7 @@ function farms(k: Local) {
 function cliff(k: Local) {
   const {put, deco, fill, g, R} = k; fill(6, 45, 6, 3, PLANK); deco('kitefly', 8, 40, 1, 1);
   put('sign', 15, 43, {id: 'sign_cliff'}); const edge: Pt[] = [];
-  for (let x = 1; x < 24; x++) for (let z = 34; z < 58; z++) if (!g(x, z) && [[1,0],[0,1],[0,-1],[-1,0]].some(([a, b]) => g(x + a, z + b)) && (x < 14)) edge.push([x, z]);
+  for (let x = 1; x < 24; x++) for (let z = 34; z < 58; z++) if (!g(x, z) && [[1,0],[0,1],[0,-1],[-1,0]].some(([a, b]) => g(x + a, z + b)) && (x < 14) && openSky(g, x, z)) edge.push([x, z]);
   const spots = (d: string, n: number) => { for (let i = 0; i < n; i++) { let e = edge[0]; for (let t = 0; t < 60; t++) { e = edge[Math.floor(R() * edge.length)]; if (!k.objs.some(o => /_f$/.test(o.def) && Math.max(Math.abs(o.x - e[0]), Math.abs(o.z - e[1])) < 3)) break; } k.objs.push({def: d, x: e[0], z: e[1], alts: edge}); } };
   spots('minnow_f', 3); spots('herring_f', 3); spots('skate_f', 2); spots('eel_f', 2); spots('pike_f', 1); spots('moonfin_f', 1); deco('barrel', 12, 48, 0, 1, true); deco('crate', 13, 49, .4, 1, true); deco('bench', 15, 48, .2, 1, true);
 }
@@ -406,7 +408,7 @@ function wilds(k: Kit) {
   // the downs: sheep, stone and a great deal of sky. Nothing may grow on the chalk kite
   for (let x = 143; x < 168; x++) for (let z = 17; z < 34; z++) if (chalkKite(x, z) < 1.6) k.used.add(x + ',' + z);
   for (const [d, n] of [['grey_rock', 6], ['hum_rock', 5], ['salt_rock', 5], ['hush_rock', 5], ['sky_rock', 2], ['kite_rock', 3]] as [string, number][]) scatter(n, 104, 17, 29, 13, [STONE], 1, (x, z) => put(d, x, z, {rot: R() * 6})); scatter(30, 84, 12, 74, 24, [GRASS, STONE], 1, (x, z) => deco('boulder', x, z, R() * 6, .7 + R() * .8, true)); wood('galeash', 10, 84, 12, 72, 22); wood('hornbeam', 5, 130, 14, 28, 18); deco('kitefly', 128, 26, 1, 1.2); deco('kitefly', 144, 22, 2.4, 1);
-  k.mobs.push(...([['stoneback', 112, 28], ['stoneback', 122, 30], ['mossback', 118, 20], ['mossback', 126, 21], ['mossback', 109, 21], ['galecrow', 138, 24], ['galecrow', 146, 28], ['galecrow', 142, 20], ['galecrow', 150, 26], ['crowkite', 134, 34], ['crowkite', 128, 34]] as [string, number, number][]).map(([id, x, z]) => ({id, x, z}))); put('sign', 104, 35, {id: 'sign_downs'});
+  k.mobs.push(...([['stoneback', 112, 28], ['stoneback', 122, 30], ['mossback', 118, 20], ['mossback', 126, 21], ['mossback', 109, 21], ['galecrow', 138, 24], ['galecrow', 146, 28], ['galecrow', 142, 20], ['galecrow', 150, 26], ['crowkite', 134, 34], ['crowkite', 128, 34]] as [string, number, number][]).map(([id, x, z]) => ({id, x, z}))); put('sign', 103, 37, {id: 'sign_downs'});
   // the heath, and what is left of the old weather station: a wall with a window, a mast, a made bed and a desk
   for (let x = 20; x < 33; x++) for (let z = 117; z < 131; z++) k.used.add(x + ',' + z);
   deco('stationwall', 26, 119, 0, 1); for (let x = 24; x < 29; x++) k.solid.push([x, 119]); deco('stationmast', 29, 122, 0, 1, true); deco('stationbed', 23, 126, 0, 1, true); k.solid.push([23, 125], [23, 127]); deco('stationdesk', 28, 127, Math.PI, 1, true); k.solid.push([27, 127], [29, 127]); deco('stool', 28, 126, .4, 1);

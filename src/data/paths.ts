@@ -18,7 +18,7 @@ export const PATHS: Path[] = [
   {id: 'line', who: 'wick', name: 'Path of the Line', icon: 'fishing', blurb: 'For people who like sitting down.', goals: [
     {text: 'Catch 6 cloud fish', said: '(quiet) Six. Don’t shout about it. They talk to each other, and they count.', how: 'The best spots are off the cliff to the west. Yes, off it.', at: tally(/^gather:raw_(?!sprat)/, 6), coins: 30},
     {text: 'Cook 5 fish', said: '(quiet) You ate them? Good. It’s ruder not to.', how: 'The Last Landing has a hearth and a range.', at: tally(/^make:(sprat|minnow|herring|skate|eel|pike|moonfin)$/, 5), coins: 30},
-    {text: 'Put something in the bank', said: '(quiet) Never bank a fish. I did, once. They still open that drawer with a stick.', how: 'The Still Bank stands on the east side of the square.', at: tally('deposit', 1), coins: 25},
+    {text: 'Put a fish in the bank', said: '(quiet) Never bank a fish. I did, once. They still open that drawer with a stick.', how: 'Any fish will do. The Still Bank stands on the east side of the square.', at: tally(/^bank:(raw_|sprat|minnow|herring|skate|eel|pike|moonfin)/, 1), coins: 25},
     {text: 'Reach Fishing 5', said: '(quiet) You’ve got the wrist now. My sister had the wrist. She let the line think it was its own idea.', how: 'A kite rod from Gunnel Tooke reaches the better clouds.', at: level('fishing', 5), coins: 60, items: {dough: 15}},
     {text: 'Reach Cooking 8', said: '(quiet) That smelt like our kitchen. I stood outside till you’d finished. I wasn’t going to say.', how: 'You burn less as you learn. Mostly.', at: level('cooking', 8), coins: 120, items: {bread: 6}}]},
   {id: 'blade', who: 'hilda', name: 'Path of the Blade', icon: 'might', blurb: 'For people who like to be chased.', goals: [

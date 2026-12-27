@@ -241,7 +241,7 @@ svg.note{width:26px;height:26px;fill:#ffe2a0;stroke:#2a1c10;stroke-width:1.4;fil
 
 .fl.spk{width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}.spk svg{width:44px;height:44px;overflow:visible;filter:drop-shadow(0 0 5px #ffd24a)}.spk path{fill:#fffbe0;stroke:#c77a10;stroke-width:1.5;transform-origin:20px 20px;animation:spk .5s ease-in-out infinite alternate}.spk circle{fill:none;stroke:#fff;stroke-width:3.5;stroke-dasharray:107;transform-origin:20px 20px;transform:rotate(-90deg);animation:spkr 3.6s linear forwards}@keyframes spk{from{transform:scale(.72)}to{transform:scale(1.05) rotate(14deg)}}@keyframes spkr{to{stroke-dashoffset:107}}
 .fl.you{width:20px;margin:-14px 0 0 -10px;pointer-events:none}.you svg{width:20px;display:block;filter:drop-shadow(0 1px 2px #000);animation:youb .7s ease-in-out infinite alternate}.you path{fill:#fff;stroke:#0b1424;stroke-width:1.6;stroke-linejoin:round}@keyframes youb{to{transform:translateY(-4px)}}
-.foe:not(.winned) #toast.low{top:auto!important;bottom:calc(var(--B) + 4px)}.foe:not(.winned) #toast.low .rays{display:none}
+/* below you, so that the light of it is seen */ #hud:not(.winned) #toast.low{top:auto!important;bottom:calc(var(--B) + 4px)}.foe:not(.winned) #toast.low .rays{display:none}
 h3.near{margin:8px 2px 4px;font-size:17px}
 .card:has(>.seal) h2{padding:0 66px}.sided .banner.area{display:none}
 .row .gives{float:right;margin-left:6px;font:700 13px/1.3 inherit;font-style:normal;color:var(--gold,#e8c56a)}

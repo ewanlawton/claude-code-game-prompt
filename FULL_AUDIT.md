@@ -1,6 +1,6 @@
 # Full audit
 
-Everything in the playable test run, one line each: **1194 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
+Everything in the playable test run, one line each: **1202 things**. The brief is `full-game-audit-prompt.md`. The standard ("Theirs") is the best-loved old-school RPG, for how it plays. We never copy what is in it.
 
 **Scores:** 1 to 3 missing, broken or confusing. 4 to 5 prototype. 6 to 7 decent but behind. 8 close. 9 as good, one small thing left. 10 as good or better.
 **How each was judged:** the tutorial by finger taps in the real build from a new character; the seven quests by a robot player in the real build, photographed at every step; every item, creature, face, model, building, room, movement and menu from a picture taken for this audit; words quoted from the game. **Not proven:** sound and music (I cannot hear them, so those are judged from the notes and earlier sound pictures), and anything that needs a real iPhone.
@@ -12,17 +12,17 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | Movement and controls | 19 | 6.9 | 8.6 |
 | The rhythm | 5 | 7.0 | 8.7 |
 | Skills and levels | 26 | 6.6 | 8.6 |
-| Combat | 44 | 7.2 | 8.6 |
+| Combat | 44 | 7.2 | 8.7 |
 | Quests | 13 | 6.5 | 8.5 |
 | Items, drops and shops | 182 | 6.6 | 8.4 |
 | Speech and characters | 98 | 5.1 | 8.8 |
-| Lore and secrets | 38 | 5.6 | 8.8 |
-| The world | 484 | 6.4 | 8.7 |
+| Lore and secrets | 38 | 5.6 | 8.6 |
+| The world | 492 | 6.4 | 8.7 |
 | Graphics | 17 | 7.4 | 8.6 |
-| Characters and animation | 72 | 6.6 | 8.5 |
+| Characters and animation | 72 | 6.6 | 8.7 |
 | Interface | 30 | 7.0 | 8.8 |
 | Sound and music | 59 | 6.8 | 8.0 |
-| Reasons to keep playing | 91 | 6.8 | 8.7 |
+| Reasons to keep playing | 91 | 6.8 | 8.6 |
 | First ten minutes | 8 | 7.5 | 8.6 |
 | Technical | 8 | 6.9 | 7.6 |
 
@@ -202,19 +202,19 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| mob:cagerat | Cage rat | 7.5 | 8.5 | Good teachers, one lesson each | nothing named |
-| mob:paperbird | Paper bird | 8 | 8.5 | Good teachers, one lesson each | nothing named |
+| mob:cagerat | Cage rat | 7.5 | 8.5 | p7a_m1, p7a_b6: buck teeth, notched ear, shackle | fine |
+| mob:paperbird | Paper bird | 8 | 9 | p7a_m1: folded wings, little hat | nothing much |
 | mob:nibbler | Nibbler | 8 | 9 | Fat, eating, charming; killed in 14 beats at level 1 | nothing named |
-| mob:chaffling | Chaffling | 7.5 | 8.5 | Straw man, dies to Gust | nothing named |
+| mob:chaffling | Chaffling | 7.5 | 8.5 | p7a_m1, p7a_f3: scowling sheaf, red scarf; gold on gold in the barley | darker body or longer scarf |
 | mob:crowkite | Crowkite | 7.5 | 9 | Kite wings, dives in a line, open after | nothing named |
-| mob:gloamling | Gloamling | 7 | 8.5 | Shadow hands, hits from range | nothing named |
+| mob:gloamling | Gloamling | 7 | 9 | p7a_m1, p7a_a6: hood, white eyes, claws | nothing much |
 | mob:dripling | Dripling | 8 | 9 | Ghostly blue drop beside a stranded boat | nothing named |
 | mob:bramblehog | Bramble hog | 7.5 | 9 | Charges; killed me | nothing named |
 | mob:stoneback | Stoneback | 8 | 9 | A garden on legs; rears up | nothing named |
 | mob:wharfrat | Wharf rat | 7.5 | 9 | It has a hat | Dies in two arrows at level 9 |
-| mob:galecrow | Gale crow | 7 | 8 | Same move as the crowkite | A move of its own |
-| mob:thornback | Thornback hog | 6.5 | 8 | Same move as the bramble hog | As above |
-| mob:mossback | Mossback | 7.5 | 8.5 | 80 health, 49 beats, proper fight | Same ring as the stoneback |
+| mob:galecrow | Gale crow | 7 | 8.5 | p7a_m1, p7a_a4: patched kite wings | heavier in the air |
+| mob:thornback | Thornback hog | 6.5 | 9 | p7a_m1, p7a_w1: back is a hedge with berries | nothing much |
+| mob:mossback | Mossback | 7.5 | 9 | p7a_m1, p7a_or3: walking garden; best creature | nothing much |
 | mob:longshade | Long shadow | 7 | 9 | Crown, white eyes, 16 in one blow | nothing named |
 | mob:tatter | Old Tatter (boss) | 8 | 9 | Speaks, changes attack halfway, rakes twice | nothing named |
 | mob:doorkeeper | The Doorkeeper (boss) | 8 | 9 | r3_z_door2: a walking padlock, wonderful idea (art critic 3) | metal looks soft and out of focus beside the crisp hero |
@@ -571,11 +571,11 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| sign:sign_high | signpost: high | 7 | 8 | "wipe your feet, your boots, and any opinions about the weather" | Reads like a sign on a gift shop |
-| sign:sign_south2 | signpost: south2 | 7 | 8 | "wipe your feet, your boots, and any opinions about the weather" | Reads like a sign on a gift shop |
-| sign:sign_west | signpost: west | 7 | 8.5 | "closed for repairs. The repairs were also closed." | One joke, then done |
-| sign:sign_downs | signpost: downs | 7 | 8.5 | "closed for repairs. The repairs were also closed." | One joke, then done |
-| sign:sign_heath | signpost: heath | 7 | 8.5 | "closed for repairs. The repairs were also closed." | One joke, then done |
+| sign:sign_high | signpost: high | 7 | 7.5 | p7a_s10: clean wooden arrow; scribble for writing; arm points right as on every other post | one painted word or badge, arm turned to the place |
+| sign:sign_south2 | signpost: south2 | 7 | 7.5 | p7a_s10: clean wooden arrow; scribble for writing; arm points right as on every other post | one painted word or badge, arm turned to the place |
+| sign:sign_west | signpost: west | 7 | 7 | p7a_s10: same post, same arm, same scribble; the arrow does not point at the place named | turn each arm; a leaf, a flower, a thistle, a cottage painted on |
+| sign:sign_downs | signpost: downs | 7 | 6.5 | p7a_s10, p7a_sg4: tucked under the cut stone and lost in it | move it to the path, turn it |
+| sign:sign_heath | signpost: heath | 7 | 7 | p7a_s10: same post, same arm, same scribble; the arrow does not point at the place named | turn each arm; a leaf, a flower, a thistle, a cottage painted on |
 | sign:board2 | board2 | 7 | 9 | "LOST: Gerald. If found, tell him supper is ready. There are dozens of these, all the same handwriting." Later: "Gerald. There is herring now. N." | nothing named |
 | sign:board3 | board3 | 7.5 | 9 | "LOST: Gerald. If found, tell him supper is ready. There are dozens of these, all the same handwriting." Later: "Gerald. There is herring now. N." | nothing named |
 | sign:vane | vane | 7 | 9 | "WHEN IT TURNS, SO WILL WE." later "It has not moved. It has thought about it." | nothing named |
@@ -588,16 +588,16 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | sign:unfinished | unfinished | 8 | 9 | "Wind did not stop. Wind was STOPPED." "There is no Day 10." | nothing named |
 | sign:station | station | 8 | 9 | "Wind did not stop. Wind was STOPPED." "There is no Day 10." | nothing named |
 | sign:sign_town | signpost: town | 7 | 9 | "WE DID SINGING HERE." Below, a constable's: "without a permit." | nothing named |
-| sign:sign_woods | signpost: woods | 7 | 8.5 | "closed for repairs. The repairs were also closed." | One joke, then done |
+| sign:sign_woods | signpost: woods | 7 | 7 | p7a_s10: same post, same arm, same scribble; the arrow does not point at the place named | turn each arm; a leaf, a flower, a thistle, a cottage painted on |
 | sign:sign_quarry | signpost: quarry | 7 | 9 | "WE DID SINGING HERE." Below, a constable's: "without a permit." | nothing named |
 | sign:sign_cliff | signpost: cliff | 7 | 9 | "WE DID SINGING HERE." Below, a constable's: "without a permit." | nothing named |
-| sign:sign_meadow | signpost: meadow | 7 | 8.5 | "closed for repairs. The repairs were also closed." | One joke, then done |
+| sign:sign_meadow | signpost: meadow | 7 | 7 | p7a_s10: same post, same arm, same scribble; the arrow does not point at the place named | turn each arm; a leaf, a flower, a thistle, a cottage painted on |
 | sign:sign_field | signpost: field | 7 | 9 | "WE DID SINGING HERE." Below, a constable's: "without a permit." | nothing named |
 | sign:sign_south | signpost: south | 7 | 9 | "WE DID SINGING HERE." Below, a constable's: "without a permit." | nothing named |
 | sign:board | board | 7 | 9 | "LOST: Gerald. If found, tell him supper is ready. There are dozens of these, all the same handwriting." Later: "Gerald. There is herring now. N." | nothing named |
 | sign:grave1 | grave1 | 7 | 9 | "Here lies number 311. He saved a cat." / "Number 1. We are sorry." | nothing named |
 | sign:grave2 | grave2 | 8 | 9 | "Here lies number 311. He saved a cat." / "Number 1. We are sorry." | nothing named |
-| sign:sign_sink | signpost: sink | 7 | 8 | "up at everyone's relief" | The one flat pun |
+| sign:sign_sink | signpost: sink | 7 | 7 | p7a_s10: by the ladder; nothing warns of a hole | tilt it, point it down, a lantern |
 | sign:crater | crater | 8 | 9 | "one perfect bootprint, pointing up" | nothing named |
 
 ### The deep story
@@ -627,30 +627,30 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | area:The Vault | The Vault | 7 | 9 | Deposit walls, grilles, rope line (a6_c_vault) | One open box to peer into |
 | area:The Records House | The Records House | 7 | 9 | Wall of faces, books, globes (a6_c_records) | Busier desk |
 | area:The Landing House | The Landing House | 8 | 9 | Haystack, long table, banners (a6_c_landing) | Lands well already; a hole in the roof you can see |
-| area:The Bird Tower | The Bird Tower | 8 | 8.5 | Purple tower and paper birds in a pen (a6_c_tower) | Pen looks sparse |
+| area:The Bird Tower | The Bird Tower | 8 | 7.5 | p7a_b1, p7a_h1: purple bell roof is unmistakable, pretty grounds, but it is a squat square house, not a tower | make it twice as tall, with perches, nests and paper birds round the top |
 | area:Pond Camp | Pond Camp | 7 | 9 | Bright pond, fire, fellow newcomers (a6_c_camp) | Tents or packs, so it is a camp |
 | area:The Kitchen Garden | The Kitchen Garden | 7 | 9 | Big cook, red tiles, cabbage beds (a6_c_kitchen) | Steam |
-| area:The Council Circle | The Council Circle | 8 | 8 | Statue, banners, round dais (a6_c_circle) | Dark empty lawn on one side; add seats for the council |
+| area:The Council Circle | The Council Circle | 8 | 8.5 | p7a_b2: white dais, purple thrones, banners, statue, clipped trees | light from the dais when you come near |
 | area:Newcomers’ Green | Newcomers’ Green | 7 | 9 | Three cottages round a fountain (a6_c_green, a6_c_green2) | It stays day when set to night |
-| area:The Old Workings | The Old Workings | 7 | 8.5 | Ladder in a light shaft, cart, hot ore (a6_cu_1, a6_cu_3) | More props along the walls |
+| area:The Old Workings | The Old Workings | 7 | 7.5 | p7a_b3: torch light on violet rock is lovely; mid-floor is bare, walls end in flat navy nothing | props on the empty floor, a dark rock roof edge |
 | area:The Rat Pit | The Rat Pit | 7.5 | 9 | Straw pen, fat purple rats, two trainers (a6_cu_2) | Onlookers' benches |
-| area:The Whisper Woods | The Whisper Woods | 7.5 | 8 | Fine trees and hogs, but the middle is a bright lawn (a6_woods, a6_nt_woods) | Closer trunks, darker floor, mist or lights at night. The name promises it |
-| area:Cloud’s Edge | Cloud’s Edge | 8 | 8.5 | Jetty, kite, islands in the cloud (a6_cliff, a6_low_cliff) | A sky worth walking there for at sunset |
+| area:The Whisper Woods | The Whisper Woods | 7.5 | 8.5 | p7a_w1-w3, p7a_or1: willow, orange, blue and pine trees, glowing caps, boars half hidden; best mood of the wild areas | crowns hide the player and go to dots (p7a_low2); wind whispers you can see |
+| area:Cloud’s Edge | Cloud’s Edge | 8 | 8.5 | p7a_c1-c3, p7a_seam1: jetty over a sea of cloud, sunset superb | badge pile-up; sky seam looking west |
 | area:The West End | The West End | 6.5 | 9 | Kites, coloured doors, washing (a6_west) | More going on at the kite mast |
 | area:The Heath | The Heath | 6 | 9 | Purple heather, kite skeleton, ring stone, ruined station (a6_d_station, a6_d_kitebones) | One tall silhouette to steer by |
 | area:The Old Town | The Old Town | 8 | 9.5 | Market, lantern well, striped stalls, crowd (a6_town0, a6_far_town) | Nothing big: fewer people stacked round the well |
 | area:Sorrel’s Meadow | Sorrel’s Meadow | 7 | 9 | Swing oak, sheep, flowers (a6_meadow, a6_d_swingoak) | More bees and butterflies by day |
-| area:The Water Gate road | The Water Gate road | 6.5 | 8 | Superb blue gate with rings and gold straps, broken aqueduct (a6_low_gate) | The usual camera looks at its back with a hole faded in it (a6_gate): turn the camera or stage the approach |
-| area:Stillwind Quarry | Stillwind Quarry | 8 | 8.5 | Ores like jewels, crane, rails, mossy beasts (a6_quarry, a6_d_chalk) | Its walls from behind are huge flat black slabs (a6_low_quarry, a6_low_downs) |
-| area:The Downs | The Downs | 7.5 | 8.5 | Golden horn, chalk kite, open hills (a6_d_windhorn, a6_d_fountain) | A long empty walk between the horn and the chalk pit |
+| area:The Water Gate road | The Water Gate road | 6.5 | 8 | p7a_a5: big blue gate, broken wheels, orange cliffs; gate goes wholly see-through blue when you stand by it | fade only the part over the player |
+| area:Stillwind Quarry | Stillwind Quarry | 8 | 8 | p7a_q1-q3, p7a_or2: each ore has its own colour and shape, hoist, rails, glowing stone at night | ores sit like ornaments on a flat floor: ledges, dust, cart ruts, dug steps |
+| area:The Downs | The Downs | 7.5 | 7.5 | p7a_a2, p7a_or3: chalk kite on the hill, big sky; clouds bite through the floating island leaving its trees hanging | stop the clouds cutting the island; more to find on the bare green |
 | area:Mill Hill | Mill Hill | 8 | 9 | Twin mills over the town (a6_mill, a6_dawn_mill) | Sails cut off by the camera at the quest spot |
 | area:The Harbour | The Harbour | 7 | 9.5 | Boats floating on cloud off tall stilts (a6_far_harb) | Boats could bob and creak more visibly |
 | area:High Town | High Town | 8 | 9 | Weather vane plaza, gold dome, wind rose, first dent (a6_nt_high, a6_far_high) | The vane's letter boards cover the hero from the usual camera (a6_high) |
-| area:Southbank | Southbank | 6.5 | 8.5 | Boat on trestles, stalls, well, notice board (a6_south, a6_d_mend) | One landmark you can see from far off |
+| area:Southbank | Southbank | 6.5 | 8.5 | p7a_a3, p7a_ho4: boat on trestles, rope walk, lamps | fine |
 | area:The Barley Fields | The Barley Fields | 7.5 | 9 | Gold rows, mice, straw men, town wall behind (a6_barley, a6_dusk_barley) | Barley that parts as you walk |
-| area:The Far Orchard | The Far Orchard | 5 | 8.5 | Whitewashed trunks, pears, press, hives (a6_d_press, a6_d_beehive) | Trees hide you; a clear walk down the middle |
+| area:The Far Orchard | The Far Orchard | 5 | 8 | p7a_a4: neat rows, pears, kite crows | rows too even; ladders, baskets, a gap or two |
 | area:The Walled Patch | The Walled Patch | 7.5 | 9 | Scarecrow boss, pumpkins, crows on a rail (a6_d_scare, a6_d_boss) | Darker mood as you step in |
-| area:The Sinkhole | The Sinkhole | 7.5 | 8 | Painted wall, blue blobs, light shaft (a6_u_1, a6_u_3) | Large plain gravel floor and black surround |
+| area:The Sinkhole | The Sinkhole | 7.5 | 7.5 | p7a_u1, p7a_u2, p7a_or4: sun shaft on the ladder is a joy, blue blobs, mural; pillars stop in black discs, left half of the picture can be plain navy | join pillars to a roof edge, faint far rock in the void |
 
 ### Buildings and rooms (68)
 **Theirs:** Few, but each one is for something, and small oddities reward nosing about.
@@ -661,7 +661,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | house:c_kitchen | Marl’s kitchen | 7 | 9 | See the areas above (a6_Sc1) | Small moving things: steam, a cat, a ticking clock |
 | house:c_records | The Records House | 7 | 9 | See the areas above (a6_Sc1) | Small moving things: steam, a cat, a ticking clock |
 | house:c_vault | The Vault | 7.5 | 9 | See the areas above (a6_Sc1) | Small moving things: steam, a cat, a ticking clock |
-| house:c_tower | The Bird Tower | 8 | 8.5 | Seen outside only; strong shape (a6_c_tower) | nothing named |
+| house:c_tower | The Bird Tower | 8 | 7.5 | p7a_h1, p7a_b1: great roof, wrong height | see the area |
 | house:c_cot1 | Newcomers’ cottage | 5.5 | 9 | Bunks with quilts, armchair and stove (a6_c_green2) | nothing named |
 | house:c_cot2 | Newcomers’ cottage | 5.5 | 9 | Bunks with quilts, armchair and stove (a6_c_green2) | nothing named |
 | house:c_cot3 | The Second Pillow | 6 | 9 | Bunks with quilts, armchair and stove (a6_c_green2) | nothing named |
@@ -689,7 +689,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | house:w_towere | East Weather Tower | 5.5 | 9 | Barometer and sheeted shape; telescope and bed (a6_Sr2) | nothing named |
 | house:w_library | The Unfinished Library | 7 | 9 | Bookcases, ladders, reading table (a6_r_library) | Wide empty floor at the front |
 | house:w_museum | The House of Fallen Things | 7.5 | 9 | Glass cases, armour (a6_r_museum) | Exhibits too small to read from the usual camera |
-| house:w_trades | The Trades Hall | 7.5 | 8.5 | Banners, loom, long table (a6_r_trades) | Big bare floor |
+| house:w_trades | The Trades Hall | 7.5 | 8.5 | p7a_ho1, p7a_h1: loom, table, rug, tools, flags within | outside is one more brown house: hang trade signs |
 | house:w_becalmed | The Becalmed Ship | 5 | 9.5 | Ship's wheel, hammock, figurehead (a6_r_becalmed) | nothing named |
 | house:w_armoury | Dent and Daughters | 6 | 9 | Row of suits, dent chart; wall of clocks and gears (a6_Sr3) | nothing named |
 | house:w_bank2 | Stillwind Bank, Smaller Branch | 7 | 9 | Round vault door; lock-box walls and rope line (a6_r_bank, a6_r_bank2) | nothing named |
@@ -703,10 +703,10 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | house:w_barracks | The Wall Watch | 5.5 | 9 | Spears and tunics; bunks and a card game (a6_r_guard, a6_r_barracks) | nothing named |
 | house:w_candle | Wax and Wane | 5 | 9 | Candle table; giant marrow on show (a6_Sr4) | nothing named |
 | house:w_gardener | The Gardener’s Lodge | 5.5 | 9 | Candle table; giant marrow on show (a6_Sr4) | nothing named |
-| house:w_wares | Warehouse One | 6 | 8 | Chained giant crate and sheeted shape are good (a6_Sr4) | Otherwise crates on a bare floor; stack them high, make aisles |
-| house:w_wares2 | Warehouse Three (There Is No Two) | 6 | 8 | Chained giant crate and sheeted shape are good (a6_Sr4) | Otherwise crates on a bare floor; stack them high, make aisles |
+| house:w_wares | Warehouse One | 6 | 8 | p7a_ho2: plank walls, blue door, hoist by it | a wide loading door |
+| house:w_wares2 | Warehouse Three (There Is No Two) | 6 | 8.5 | p7a_ho3: racks, strongbox, joke sign on the gap next door | fine |
 | house:w_drydock | The Dry Dock | 4.5 | 9 | Mounted fish, kegs; pink and green vats (a6_Sr5) | nothing named |
-| house:w_ropes | The Loose End | 7.5 | 8.5 | The rope walk itself (a6_r_ropes) | Half the shed is empty |
+| house:w_ropes | The Loose End | 7.5 | 9 | p7a_ho4: long low shape, rope walk down the middle | nothing much |
 | house:w_foundry | Cinder Yard | 7 | 9 | Bottle kiln, anvil, armour, ingots (a6_r_smithy, a6_r_foundry) | Glow and smoke from the kiln mouth |
 | house:w_dyer | Madder and Woad | 7.5 | 9 | Mounted fish, kegs; pink and green vats (a6_Sr5) | nothing named |
 | house:w_net_a | Netmender’s cottage | 5.5 | 9 | Net loom, boat for a bed, bath with duck, chalk line dividing one room, pig in a basket (a6_Sr5, a6_Sr6) | w_net_b's front is half hidden by a tree |
@@ -720,7 +720,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | house:w_west_c | The Kite Loft | 4.5 | 9 | Hens on shelves, coat of pockets, kite rack, steamers, skittles (a6_Sr6) | nothing named |
 | house:w_west_d | Dumpling cottage | 5.5 | 9 | Hens on shelves, coat of pockets, kite rack, steamers, skittles (a6_Sr6) | nothing named |
 | house:w_west_e | Long cottage | 5.5 | 9 | Hens on shelves, coat of pockets, kite rack, steamers, skittles (a6_Sr6) | nothing named |
-| house:w_stables | Plod’s Stables | 5.5 | 8.5 | Straw, manger, saddles (a6_r_stables) | No animal in it |
+| house:w_stables | Plod’s Stables | 5.5 | 8 | p7a_ho5: hay, tack, stall; walled like a cottage | open half-doors, a horse or donkey you can see |
 | house:w_tannery | Hyde and Seeker | 5 | 9 | Stretched hides and tan vats (a6_r_tannery) | nothing named |
 | house:w_bakery | The Second Oven | 6.5 | 9 | Bread racks, dough, clay oven (a6_r_cottage, a6_r_bakery) | nothing named |
 | house:w_barn | Stook’s barn | 7 | 9 | Hay loft and ladder; big quilt bed and boots in a row (a6_Sr7) | nothing named |
@@ -738,38 +738,38 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:toyfleet | Toy boats | 0 | 9 | A river that left, told in objects (a6_d_buoy, a6_d_depthpost, a6_d_mend) | They stand far apart on bare shingle: group them |
 | decor:armour | armour | 5.5 | 9 | Shops readable from the door (a6_Sr0, a6_Sr3) | nothing named |
 | decor:banner | banner | 5.5 | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
-| decor:barrel | barrel | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
-| decor:basket | basket | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:barrel | barrel | 5.5 | 8.5 | p7a_d1/d2: bulging staves and iron bands, braced crate with a paper label, stitched and patched sack; all read at once | rounder outline on the sack and barrel (corners show close up) |
+| decor:basket | basket | 5.5 | 7.5 | p7a_d1: nice handle, but the body is a smooth orange tub with one carved diamond; no weave | woven bands and a wicker rim |
 | decor:bed | bed | 5.5 | 9 | Bright quilts, four true shapes (a6_Sr4, a6_Sr6) | nothing named |
 | decor:bench | bench | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:bigtree | bigtree | 7 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
-| decor:bones | bones | 5 | 8 | Fine but small in a big dark room (a6_u_3); the woven edge round the Cradle was only half seen | Bigger mural, closer light |
+| decor:bones | bones | 5 | 8.5 | p7a_d1: horned skull, ribs and stacked long bones, good outline | a little earth or moss so they look left there |
 | decor:bookcase | bookcase | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:bookpile | bookpile | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
-| decor:boulder | boulder | 5.5 | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
+| decor:boulder | boulder | 5.5 | 8 | p7a_d1: faceted rock with a leaf tuft and little stones | moss that hugs the rock; the leaf tuft sits on it like a hat |
 | decor:bridge | bridge | 5.5 | 9 | Ruined waterworks with deck chairs under it (a6_low_gate, a6_d_gatecamp) | Bridge in the dry river is plain |
-| decor:broom | broom | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:broom | broom | 5.5 | 8 | p7a_d1: bristles, red binding, thin shaft | thicker shaft: nearly vanishes at normal zoom |
 | decor:bunting | bunting | 6.5 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
 | decor:bush | bush | 5.5 | 9 | Maze garden, High Town pots (a6_d_fountain, a6_d_rose) | Topiary balls are very plain |
 | decor:candles | candles | 5.5 | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
 | decor:cart | cart | 5.5 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
 | decor:chair | chair | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:clock | clock | 6 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
-| decor:coil | coil | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:coil | coil | 5.5 | 8.5 | p7a_d1/d2: twisted strands show, whipped red end | less even layers |
 | decor:column | column | 5.5 | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
 | decor:counterlong | counterlong | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:crane | crane | 7 | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
-| decor:crate | crate | 5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:crate | crate | 5 | 8.5 | p7a_d1/d2: bulging staves and iron bands, braced crate with a paper label, stitched and patched sack; all read at once | rounder outline on the sack and barrel (corners show close up) |
 | decor:crystalball | crystalball | 7 | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
 | decor:crystals | crystals | 6.5 | 9 | They light the caves (a6_Sc2) | nothing named |
 | decor:deadlog | deadlog | 5.5 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
 | decor:desk | desk | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:dresser | dresser | 5.5 | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
-| decor:fireplace | fireplace | 5.5 | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:fireplace | fireplace | 5.5 | 8 | p7a_d1: brick chimney, stone surround, wooden shelf | fire is three flat orange shards; make it soft and layered |
 | decor:flower | flower | 5 | 9 | Maze garden, High Town pots (a6_d_fountain, a6_d_rose) | Topiary balls are very plain |
 | decor:fountain | fountain | 6 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
-| decor:fpost | fpost | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
-| decor:gatehouse | gatehouse | 7 | 8.5 | City wall and blue-capped towers (a6_dusk_barley) | Large smooth faces; more ivy, stains, patched stone |
+| decor:fpost | fpost | 5.5 | 6 | p7a_d1: one bare brown log with nothing on it | chamfered top, wire or rope marks, moss at the foot |
+| decor:gatehouse | gatehouse | 7 | 8.5 | p7a_d1: twin blue spires, banners, portcullis teeth, gold crest; proper landmark | some age: ivy, darker foot, worn stones |
 | decor:globe | globe | 7 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:handloom | handloom | 5.5 | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
 | decor:hanging | hanging | 5.5 | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
@@ -777,63 +777,63 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:hay | hay | 5.5 | 9 | (a6_barley, a6_r_stables) | nothing named |
 | decor:haystack | haystack | 5.5 | 9 | (a6_barley, a6_r_stables) | nothing named |
 | decor:hedge | hedge | 5 | 9 | Maze garden, High Town pots (a6_d_fountain, a6_d_rose) | Topiary balls are very plain |
-| decor:hurdle | hurdle | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:hurdle | hurdle | 5.5 | 8 | p7a_d1: uneven woven rails | brush weave between the rails |
 | decor:kitefly | kitefly | 7 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
 | decor:ladderlean | ladderlean | 5.5 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
 | decor:lamp | lamp | 5.5 | 9 | Own bent-pole shape, good light pools (a6_nt_high) | Pole often stands across the hero |
 | decor:longtable | longtable | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:minecart | minecart | 5.5 | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
 | decor:mushrooms | mushrooms | 6.5 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
-| decor:glowcaps | lampcaps in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:cavepillar | stone pillar underground | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:highseat | council seat | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:lamprack | rack of ship’s lamps | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:palletrack | warehouse racking | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:hoist | hoist | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:chalkring | chalk line round a crate | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:oldstump | old stump in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
-| decor:nets | nets | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:glowcaps | lampcaps in the woods | 5 | 7 | p7a_d1: turquoise caps are pretty, but the fern beside them is a flat card cut off in a straight line at the ground | round the fern off, add gills and a soft light pool |
+| decor:cavepillar | stone pillar underground | 5 | 7.5 | p7a_d1: waisted stone column with a foot pool; top ends in a flat dark disc | blend the top into the roof, wet streaks |
+| decor:highseat | council seat | - | 8.5 | p7a_d1: purple back with key emblem, brass knobs, stone step | fine |
+| decor:lamprack | rack of ship’s lamps | - | 9 | p7a_d1: twelve lamps, some lit, all tagged; tells a story | glow from the lit ones on the shelf |
+| decor:palletrack | warehouse racking | - | 8.5 | p7a_d1: sacks, barrels, tagged crates on two levels | break the exact repeat between the two shelves |
+| decor:hoist | hoist | - | 8.5 | p7a_d1: pulley, rope tied off, hung crate | sway |
+| decor:chalkring | chalk line round a crate | - | 7.5 | p7a_d1: broken chalk line, does its joke | smudges; too neat |
+| decor:oldstump | old stump in the woods | 5 | 9 | p7a_d1: roots, shelf fungus, moss, hollow | nothing much |
+| decor:nets | nets | 5.5 | 8 | p7a_d1: sagging net with red and white floats | thicker cord so it does not shimmer |
 | decor:orrery | orrery | 7 | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
 | decor:papers | papers | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:pew | pew | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
-| decor:plantpot | plantpot | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
-| decor:post | post | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
-| decor:moorpost | Mooring post | - | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:plantpot | plantpot | 5.5 | 7.5 | p7a_d1: clear, but sharp dark blades like an agave made of paper | curved leaves, soil |
+| decor:post | post | 5.5 | 6.5 | p7a_d1: bare lashed cross on a flat striped ring; reads like a grave | see obj:oldpost |
+| decor:moorpost | Mooring post | - | 8.5 | p7a_d1: water marks, iron band, rope | wet green foot |
 | decor:depositwall | Deposit boxes | - | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
 | decor:grille | Iron bars | - | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
 | decor:pillowcup | Pillow cupboard | - | 9 | Cradle rooms (a6_c_records, a6_c_kitchen, a6_c_green2) | nothing named |
-| decor:welcome | Welcome table | - | 7 | new in round 4; seen in its room, no fresh reviewer yet | a fresh reviewer |
+| decor:welcome | Welcome table | - | 8.5 | p7a_d1: books, bun, note, flowers, runner | fine |
 | decor:homedrawing | A drawing of home | - | 9 | Cradle rooms (a6_c_records, a6_c_kitchen, a6_c_green2) | nothing named |
-| decor:rootbench | Sorrel’s bench | - | 7 | new in round 4; seen in its room, no fresh reviewer yet | a fresh reviewer |
+| decor:rootbench | Sorrel’s bench | - | 9 | p7a_d2: bottles, roots, mortar, drawers, dropped leaves | nothing much |
 | decor:hayloft | Hay loft | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:growthpost | Fenn doorframe | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:barometer | Barometer | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:tinycounter | Very small counter | - | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:queuerope | Rope for the queue | - | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
-| decor:pots | pots | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
-| decor:prop | prop | 5.5 | 7.5 | decor1 to 3: do the job | flower stems are bare green rods with no leaves |
+| decor:pots | pots | 5.5 | 8.5 | p7a_d2: painted amphorae with dots | one chipped |
+| decor:prop | prop | 5.5 | 7 | p7a_d2: three plain beams | wedges, lashings, a hung lamp |
 | decor:rack | rack | 5.5 | 9 | Shops readable from the door (a6_Sr0, a6_Sr3) | nothing named |
-| decor:rail | rail | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:rail | rail | 5.5 | 6.5 | p7a_d2: two bent planks, clean cut, all one brown | knots, split ends, nails |
 | decor:rails | rails | 5.5 | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
-| decor:rampart | rampart | 5.5 | 8.5 | City wall and blue-capped towers (a6_dusk_barley) | Large smooth faces; more ivy, stains, patched stone |
+| decor:rampart | rampart | 5.5 | 7.5 | p7a_d2: ivy leaves are separate green blobs stuck on | trailing ivy with stems |
 | decor:reeds | reeds | 5.5 | 9 | Maze garden, High Town pots (a6_d_fountain, a6_d_rose) | Topiary balls are very plain |
-| decor:ropecoil | ropecoil | 5.5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:ropecoil | ropecoil | 5.5 | 8.5 | p7a_d1/d2: twisted strands show, whipped red end | less even layers |
 | decor:ropewalk | ropewalk | 5.5 | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
 | decor:ropewall | ropewall | 5.5 | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
-| decor:rowboat | rowboat | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:rowboat | rowboat | 5.5 | 6.5 | p7a_d2: brown trough with square ends, no planking, oar crosses it like a stick; next to the skiff it looks like another game | planks, ribs, curved bow, painted rim, bench |
 | decor:rug | rug | 5.5 | 9 | Own woven pattern, colour fits each home (a6_Sr0-Sr5) | The diamond pattern repeats in nearly every house |
 | decor:runner | runner | 5.5 | 9 | Own woven pattern, colour fits each home (a6_Sr0-Sr5) | The diamond pattern repeats in nearly every house |
-| decor:sack | sack | 5 | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
-| decor:sawhorse | sawhorse | 5.5 | 7.5 | decor1 to 3: do the job | flower stems are bare green rods with no leaves |
+| decor:sack | sack | 5 | 8.5 | p7a_d1/d2: bulging staves and iron bands, braced crate with a paper label, stitched and patched sack; all read at once | rounder outline on the sack and barrel (corners show close up) |
+| decor:sawhorse | sawhorse | 5.5 | 7 | p7a_d2: red handle stands apart from the saw blade; saw floats on edge | join handle and blade, sit it in a half-cut plank |
 | decor:scarecrow | scarecrow | 5.5 | 9 | (a6_barley, a6_r_stables) | nothing named |
 | decor:scope | scope | 5.5 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
 | decor:scrolls | scrolls | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:shelf | shelf | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:sidetable | sidetable | 5.5 | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
 | decor:sink | sink | 5.5 | 9 | Cradle rooms (a6_c_records, a6_c_kitchen, a6_c_green2) | nothing named |
-| decor:skiff | skiff | 7 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
+| decor:skiff | skiff | 7 | 9 | p7a_d2: curved hull, painted strakes, furled sail, rigging | nothing much |
 | decor:skymap | skymap | 7 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
-| decor:stalagmite | stalagmite | 5 | 8 | Fine but small in a big dark room (a6_u_3); the woven edge round the Cradle was only half seen | Bigger mural, closer light |
+| decor:stalagmite | stalagmite | 5 | 7.5 | p7a_d2: ringed cones with bead drips and a flat puddle | banding, wet shine |
 | decor:statue | statue | 6 | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
 | decor:stool | stool | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:strawbits | strawbits | 5.5 | 9 | (a6_barley, a6_r_stables) | nothing named |
@@ -845,14 +845,14 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:vaultdoor | vaultdoor | 7 | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
 | decor:veg | veg | 5.5 | 9 | Maze garden, High Town pots (a6_d_fountain, a6_d_rose) | Topiary balls are very plain |
 | decor:wagon | wagon | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
-| decor:wall | wall | 5.5 | 8.5 | City wall and blue-capped towers (a6_dusk_barley) | Large smooth faces; more ivy, stains, patched stone |
-| decor:walltower | walltower | 5.5 | 8.5 | City wall and blue-capped towers (a6_dusk_barley) | Large smooth faces; more ivy, stains, patched stone |
+| decor:wall | wall | 5.5 | 7 | p7a_d2: rough grey blocks, no accent or life | capstones, moss, a missing stone here and there |
+| decor:walltower | walltower | 5.5 | 8.5 | p7a_d2: blue spire, battlement, banner | age |
 | decor:washing | washing | 5.5 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
 | decor:washstand | washstand | 5.5 | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
-| decor:weave | weave | 5.5 | 8 | Fine but small in a big dark room (a6_u_3); the woven edge round the Cradle was only half seen | Bigger mural, closer light |
+| decor:weave | weave | 5.5 | 9 | p7a_d2: layered leaves, twisted roots, hollow; the best tree card work | trunk to leaf join is abrupt |
 | decor:well | well | 5.5 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
 | decor:woodpile | woodpile | 5.5 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
-| decor:workbench | workbench | 5.5 | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
+| decor:workbench | workbench | 5.5 | 8.5 | p7a_d2: vice, saw, shavings, tool shelf | fine |
 
 ### Other models (44)
 **Theirs:** Each thing has an outline you know at once.
@@ -860,36 +860,36 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | decor:stump | stump | 7 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
-| decor:rockout | rockout | 7 | 6.5 | decor2 to 4: a few flecks, six blades, one thin line, a grey lump | chalkline should run up the wall as the words say; tuft blades look like spilled knives |
+| decor:rockout | rockout | 7 | 7.5 | p7a_d2: smooth lumps with moss | layers and a crack |
 | decor:trough | trough | 7 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
-| decor:hearth | hearth | 7 | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:hearth | hearth | 7 | 8 | p7a_d2/o1: great pot, ring of stones; flames are three hard orange shards | softer, layered flame with embers |
 | decor:mirror | mirror | 7 | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
 | decor:loom | loom | 7 | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
-| decor:millstone | millstone | 7 | 8 | decor3, 2: solid; "SO IS THE OTHER SIDE" is a real laugh | the planks’ hinge from the words is not there |
+| decor:millstone | millstone | 7 | 8.5 | p7a_d2/o1: grooved stones, flour, handle, tub | the flour dollops look like cream |
 | decor:chest | chest | 7 | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
 | decor:counter | counter | 7 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:lantern | lantern | 7 | 9 | Own bent-pole shape, good light pools (a6_nt_high) | Pole often stands across the hero |
 | decor:board | board | 7 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
-| decor:vice | vice | 7 | 7.5 | decor1 to 3: do the job | flower stems are bare green rods with no leaves |
-| decor:humstone | humstone | 7 | 8 | decor3: clear icons | mirror glass has a painted tick mark for a shine |
-| decor:orderbook | orderbook | 7 | 7.5 | decor1 to 3: readable boxes | the plain counter is a crate with a lid |
+| decor:vice | vice | 7 | 8.5 | p7a_d2: screw, handle, stump | fine |
+| decor:humstone | humstone | 7 | 8 | p7a_d2/o1: purple slab with glowing ring; the ring is a flat sticker | carve the ring in, let light spill on the stone |
+| decor:orderbook | orderbook | 7 | 9 | p7a_d2: turned stand, open pages, ribbon, quill | nothing much |
 | decor:cauldron | cauldron | 7 | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
-| decor:feast | feast | 7 | 7 | decor3 | the home’s roof is a stack of white wedding-cake slabs; the feast table shows no feast; the stone is "no bigger than a loaf" in words and headstone-shaped in the picture |
-| decor:tally | tally | 7 | 5 | decor3: a plain board with pegs stuck on in rows; the crossing stroke is beside each group, not over it | scratch the marks into stone, diagonal through the four |
-| decor:olddoor | olddoor | 7 | 6 | decor3: a floor hatch with a yellow tile | in rooms1 "guard" it reads as a mat; iron rings, a keyhole, wear |
+| decor:feast | feast | 7 | 7 | p7a_d2/o1: long table with two vases and one small plate; no feast on it | pies, jugs, bread, stools: it is called a feast |
+| decor:tally | tally | 7 | 9 | p7a_d2/o2: board of bones and sticks in fives; original and clear | nothing much |
+| decor:olddoor | olddoor | 7 | 7.5 | p7a_d2: iron-strapped trapdoor; from the side, a tray | stone frame, more height contrast |
 | decor:watergate | watergate | 7 | 9 | Ruined waterworks with deck chairs under it (a6_low_gate, a6_d_gatecamp) | Bridge in the dry river is plain |
-| decor:barricade | barricade | 7 | 8 | decor3, 2: solid; "SO IS THE OTHER SIDE" is a real laugh | the planks’ hinge from the words is not there |
-| decor:grave | grave | 5 | 7 | decor3 | the home’s roof is a stack of white wedding-cake slabs; the feast table shows no feast; the stone is "no bigger than a loaf" in words and headstone-shaped in the picture |
+| decor:barricade | barricade | 7 | 8.5 | p7a_d3: CLOSED sign readable | fine |
+| decor:grave | grave | 5 | 9 | p7a_d3/o2: carved wheel, moss, flowers; quiet and good | nothing much |
 | decor:kitepole | kitepole | 7 | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
-| decor:dummy | dummy | 7 | 6.5 | decor3: a straw ball on a jar; words say one button eye, model shows no face | button eye, stitched mouth, scars from sticks |
-| decor:spread | spread | 7 | 8 | decor3: striped awnings and goods read well | goods on both stalls are small and brown |
-| decor:tuft | tuft | 5 | 6.5 | decor2 to 4: a few flecks, six blades, one thin line, a grey lump | chalkline should run up the wall as the words say; tuft blades look like spilled knives |
-| decor:cellhome | cellhome | 5 | 7 | decor3 | the home’s roof is a stack of white wedding-cake slabs; the feast table shows no feast; the stone is "no bigger than a loaf" in words and headstone-shaped in the picture |
-| decor:ladderdown | ladderdown | 5 | 7.5 | decor1, 3: plain but true | kite is flat card; bow the cloth |
-| decor:ladderup | ladderup | 7 | 8 | Fine but small in a big dark room (a6_u_3); the woven edge round the Cradle was only half seen | Bigger mural, closer light |
-| decor:hoard | hoard | 7 | 8 | decor3, 2: solid; "SO IS THE OTHER SIDE" is a real laugh | the planks’ hinge from the words is not there |
-| decor:hoardopen | hoardopen | 7 | 5 | decor3: the lid is a whole purple barrel floating over the box, two yellow nuggets on a black sheet | half-barrel hollow lid on hinges, heaped coins, a glow; this is the reward moment |
-| decor:mural | mural | 7 | 8 | Fine but small in a big dark room (a6_u_3); the woven edge round the Cradle was only half seen | Bigger mural, closer light |
+| decor:dummy | dummy | 7 | 9 | p7a_d3/o2: cross eyes, scowl, target, straw; funny | nothing much |
+| decor:spread | spread | 7 | 8.5 | p7a_d3: patchwork rug with wares | fine |
+| decor:tuft | tuft | 5 | 6.5 | p7a_d3: fat faceted blades, like a cut leek | thinner curved blades, colour fade at the tips |
+| decor:cellhome | cellhome | 5 | 8.5 | p7a_d3: white shingles, window box, doormat, lit window | fine |
+| decor:ladderdown | ladderdown | 5 | 8 | p7a_d3/o2: stone kerb and dark hole read well | hole is a flat navy square; fade it |
+| decor:ladderup | ladderup | 7 | 6.5 | p7a_d3/o2: a thin plain ladder and nothing else | something to lean on, daylight from above, frayed lashings |
+| decor:hoard | hoard | 7 | 8 | p7a_d3: purple chest, brass straps, big lock | studs, scratches; brass is flat yellow |
+| decor:hoardopen | hoardopen | 7 | 9 | p7a_d3: heaped coin, goblet, gems; feels like a win | sparkle |
+| decor:mural | mural | 7 | 8 | p7a_d3/o2: falling people, red one on a ladder, SORRY scratched below; strong idea, but the sky is loose blue rectangles | paint strokes in place of rectangles |
 | decor:stall | stall | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
 | decor:stallveg | stallveg | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
 | decor:stallcloth | stallcloth | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
@@ -899,8 +899,8 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:stallflower | stallflower | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
 | decor:stallrope | stallrope | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
 | decor:stallsmoke | stallsmoke | 7 | 9 | Striped awnings make the squares (a6_town0, a6_nt_high) | nothing named |
-| decor:stores | stores | 7 | 8 | decor3: striped awnings and goods read well | goods on both stalls are small and brown |
-| decor:circle | circle | 7 | 8 | decor3: striped awnings and goods read well | goods on both stalls are small and brown |
+| decor:stores | stores | 7 | 8.5 | p7a_d3: striped awning, cloth, goods | fuller table |
+| decor:circle | circle | 7 | 8 | p7a_d3/o2: white and gold dais with glowing disc | markings too thin to read; carve them bigger |
 | decor:greatvane | greatvane | 7 | 9 | High Town plaza (a6_d_rose, a6_d_dent) | nothing named |
 | decor:exhibit | exhibit | 7 | 9 | (a6_Sr0, a6_Sr2) | nothing named |
 | decor:windsock | Windsock | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
@@ -912,7 +912,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:dentrow | Dented helmets | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:scales | Scales | - | 9 | Both banks (a6_r_bank, a6_c_vault) | nothing named |
 | decor:clockwall | Clocks | - | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
-| decor:gears | Gears | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
+| decor:gears | Gears | - | 7 | p7a_d3: flat plates in plain orange and yellow, toy-like | metal shine, spokes, bevels |
 | decor:umbrellas | Umbrella stand | - | 9 | (a6_Sr0, a6_Sr2) | nothing named |
 | decor:marbles | Marbles | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:scarf | Scarf | - | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
@@ -929,11 +929,11 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:sheeted | Something under a sheet | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:kegs | Kegs | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
 | decor:bigfish | A very big fish | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
-| decor:ingots | Bars | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
+| decor:ingots | Bars | - | 8 | p7a_d3: clean stack of two metals | stamps, shine |
 | decor:dyelines | Dyed cloth | - | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
 | decor:netloom | Net | - | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
 | decor:boatbed | Boat bed | - | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
-| decor:shells | Shells | - | 8.5 | decor4: words and model match to the peg; "It is called Dinner, so that nobody gets attached" | coats are the same coat four times |
+| decor:shells | Shells | - | 8.5 | p7a_d3: many kinds of shell | fine |
 | decor:lobsterpot | Lobster pot | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
 | decor:chalkline | Chalk line | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:pigbasket | Pig | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
@@ -952,7 +952,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:beehive | Beehive | - | 9 | (a6_d_press, a6_d_beehive) | Bees |
 | decor:maptable | Table of maps | - | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:bridgemodel | Model bridge | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
-| decor:parcels | Parcels | - | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:parcels | Parcels | - | 8 | p7a_d3: tied boxes; all plain card | string bows, labels, one squashed |
 | decor:easel | Painting | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:faces | Vegetables on cushions | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:bootrow | Boots | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
@@ -962,28 +962,28 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:stationdesk | The keeper’s desk | 0 | 9 | Ring stone; a bed and desk with no house (a6_d_singstone, a6_d_station) | nothing named |
 | decor:tavtable | Tavern table | - | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:settle | Settle | - | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
-| decor:bellows | Bellows | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
-| decor:coalheap | Coal heap | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
-| decor:quench | Quenching trough | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
+| decor:bellows | Bellows | - | 8.5 | p7a_d3: folds, nozzle, frame | fine |
+| decor:coalheap | Coal heap | - | 8 | p7a_d3: faceted lumps with a shovel handle; the blade is hidden so it reads as a stick | show the blade |
+| decor:quench | Quenching trough | - | 8 | p7a_d3: sword in a barrel | visible water and steam |
 | decor:manger | Manger | - | 9 | (a6_barley, a6_r_stables) | nothing named |
 | decor:cardtable | Card table | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
 | decor:footlocker | Footlocker | - | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
-| decor:cargo | Cargo | - | 8.5 | Good shapes, used everywhere | Single crates left on grass look dropped (a6_town0, a6_r_general) |
+| decor:cargo | Cargo | - | 8.5 | p7a_d3: arrow marks, one upside down: good joke | fine |
 | decor:bladewall | Wall of blades | - | 9 | Shops readable from the door (a6_Sr0, a6_Sr3) | nothing named |
-| decor:cookery | Worktop | - | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:cookery | Worktop | - | 9 | p7a_d3: hung pans, bowl, jar, carrot on board | the pan rail floats with nothing holding it |
 | decor:larder | Onions and herbs | - | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
-| decor:chopblock | Chopping block | - | 8.5 | decor5: kettle glows, cloth drapes, garlic reads | the pumpkin is called half; what we see is whole |
+| decor:chopblock | Chopping block | - | 9 | p7a_d3: pumpkin, cleaver, hams | nothing much |
 | decor:piebench | Pies, cooling | - | 9 | Cradle rooms (a6_c_records, a6_c_kitchen, a6_c_green2) | nothing named |
 | decor:facewall | Faces | - | 9 | Cradle rooms (a6_c_records, a6_c_kitchen, a6_c_green2) | nothing named |
 | decor:cardindex | Little drawers | - | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:lectern | The big book | - | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
 | decor:spears | Spears | - | 9 | Shops readable from the door (a6_Sr0, a6_Sr3) | nothing named |
 | decor:cot | Iron bed | - | 9 | Bright quilts, four true shapes (a6_Sr4, a6_Sr6) | nothing named |
-| decor:stove | Stove | - | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:stove | Stove | - | 8.5 | p7a_d3: kettle, pipe, grate glow | fine |
 | decor:supper | Table for two | - | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:windrose | The Wind Garden | - | 9 | High Town plaza (a6_d_rose, a6_d_dent) | nothing named |
 | decor:firstdent | The First Dent | - | 9 | High Town plaza (a6_d_rose, a6_d_dent) | nothing named |
-| decor:handles | Barrel of handles | - | 8.5 | Forge furniture (a6_r_smithy, a6_r_foundry) | Coal is flat black balls |
+| decor:handles | Barrel of handles | - | 8 | p7a_d4: clear | show one finished tool among them |
 | decor:kitemast | The Mast | - | 9 | Lively, all about wind (a6_west, a6_d_mend) | More sway |
 | decor:trunk | Trunk | - | 9 | Crisp and useful looking (a6_Sr3-Sr6) | nothing named |
 | decor:boxbed | Box bed | - | 9 | Bright quilts, four true shapes (a6_Sr4, a6_Sr6) | nothing named |
@@ -1002,10 +1002,10 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:candletable | Lit candles | - | 9 | Chapel and weather house (a6_r_chapel, a6_r_weather) | Statue is a plain grey figure |
 | decor:marrow | Prize marrow | - | 9 | Read at a glance in their rooms (a6_Sr1-Sr7) | A few could move or react when tapped |
 | decor:menuboard | Menu | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
-| decor:fryers | Fryers | - | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:fryers | Fryers | - | 8.5 | p7a_d4: hood, baskets, chips in oil | steam |
 | decor:tanframe | Stretched hide | - | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
 | decor:tanvat | Tanning vat | - | 9 | Every trade has its own machine (a6_Sr5, a6_Sr7) | nothing named |
-| decor:oven | The second oven | - | 8.5 | Solid shapes, warm mouths (a6_r_inn, a6_r_bakery) | Flames are small still wedges; bigger, livelier fire |
+| decor:oven | The second oven | - | 7.5 | p7a_d4: lovely brick dome, but the black mouth hangs below the arch as a spike | trim the mouth to the arch |
 | decor:dough | Rising dough | - | 9 | Seen in place (a6_Sr1, a6_Sr4, a6_Sr5) | Shop boards are scribble when near |
 | decor:aqueduct | Old waterway | - | 9 | Ruined waterworks with deck chairs under it (a6_low_gate, a6_d_gatecamp) | Bridge in the dry river is plain |
 | decor:deadwheel | Water wheel | - | 9 | Ruined waterworks with deck chairs under it (a6_low_gate, a6_d_gatecamp) | Bridge in the dry river is plain |
@@ -1018,15 +1018,15 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:singstone | Singing stone | - | 9 | Ring stone; a bed and desk with no house (a6_d_singstone, a6_d_station) | nothing named |
 | decor:windtree | Leaning tree | - | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
 | decor:wagonway | Wagon way | - | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
-| decor:puddle | Puddle | - | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
-| decor:rubble | Rubble | - | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
-| decor:chalkheap | Chalk | - | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
-| decor:flints | Flints | - | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
+| decor:puddle | Puddle | - | 7 | p7a_d4: hard rings of flat blue | sky shine, ripple |
+| decor:rubble | Rubble | - | 6.5 | p7a_d4: a few grey boxes | broken edges, dust, a plank |
+| decor:chalkheap | Chalk | - | 6.5 | p7a_d4: cream mound with knobs, looks like a pudding | sharp broken blocks, white dust ring |
+| decor:flints | Flints | - | 6.5 | p7a_d4: cream lumps with black spots, like eggs | glassy black broken faces, sharp edges |
 | decor:mendboat | The Nearly | - | 9 | A river that left, told in objects (a6_d_buoy, a6_d_depthpost, a6_d_mend) | They stand far apart on bare shingle: group them |
 | decor:strandbarge | The Patience | - | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
 | decor:swingoak | Sorrel’s oak | - | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
-| decor:cutface | Cut stone | - | 7.5 | From inside, planted ledges look good (a6_d_chalk); from outside, flat black slabs (a6_low_quarry) | Grass lip, cracks and lighter paint on the backs |
-| decor:spoil | Spoil heap | - | 7.5 | Do their job (a6_d_chalk, a6_d_seam); the flints read as a line of black crumbs and the chalk heap as a pale smudge | Real little shapes with a lit side |
+| decor:cutface | Cut stone | - | 8.5 | p7a_d4: ledges, tool grooves, hanging green | fine |
+| decor:spoil | Spoil heap | - | 7 | p7a_d4: the same mound as the chalk with round pebbles | show it as dug earth, with a barrow |
 | decor:blockstack | Dressed stone | - | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
 | decor:windhorn | The Ear | - | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
 
@@ -1049,51 +1049,51 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | obj:salt_rock | Cloudsalt rock | 7 | 9.5 | Hot lumps, gold shards, violet spikes, ink columns, a pale blue blade: best ore set I have seen at this size (a6_d_puddle, a6_d_skyrock) | nothing named |
 | obj:hush_rock | Hushmetal rock | 7 | 9.5 | Hot lumps, gold shards, violet spikes, ink columns, a pale blue blade: best ore set I have seen at this size (a6_d_puddle, a6_d_skyrock) | nothing named |
 | obj:sky_rock | Skyglass rock | 7 | 9.5 | Hot lumps, gold shards, violet spikes, ink columns, a pale blue blade: best ore set I have seen at this size (a6_d_puddle, a6_d_skyrock) | nothing named |
-| obj:bellmint_p | Bellmint | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
-| obj:nettle_p | Stoutnettle | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
+| obj:bellmint_p | Bellmint | 7 | 9 | p7a_o1: pink bells on arching stems | nothing much |
+| obj:nettle_p | Stoutnettle | 7 | 8 | p7a_o1: toothed leaves, buds; thin | denser at normal zoom |
 | obj:dream_p | Dream parsley | 7 | 9 | obj1: the same plant but for the spots, which is exactly the puzzle | spots must survive on a phone; a little larger |
 | obj:liar_p | Dream parsley? | 7 | 9 | obj1: the same plant but for the spots, which is exactly the puzzle | spots must survive on a phone; a little larger |
-| obj:honey_p | Honeybulb | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
-| obj:dusk_p | Duskberry bush | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
-| obj:wind_p | Windwort | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
-| obj:lily_p | Sorrow lily | 7 | 8.5 | Blue bells, pink spikes, gold tufts in the meadow (a6_meadow, a6_d_swingoak) | Easily lost among the plain flowers; a small sparkle or more height |
-| obj:moss_p | Starmoss | 7 | 8 | obj1: right ideas; "There is one berry fewer, and a pip on the path" | vine is a nest with a stick, not a bow; nettle is thin and lost against grass; starmoss stars are pins |
-| obj:vine_p | Creeping vine | 7 | 8 | obj1: right ideas; "There is one berry fewer, and a pip on the path" | vine is a nest with a stick, not a bow; nettle is thin and lost against grass; starmoss stars are pins |
-| obj:sprat_f | Pond sprats | 7 | 8.5 | words only (picture is a stand-in): "It has seen you. It has already forgotten", "There are two lights. There is one eel" | the bait hint could come first |
-| obj:minnow_f | Wisp minnows | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
-| obj:herring_f | Drift herring | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
-| obj:skate_f | Cloud skate | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
-| obj:eel_f | Lantern eels | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
-| obj:pike_f | Gale pike | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
-| obj:moonfin_f | Moonfin | 7 | 8 | White rings with a round badge and level (a6_cliff, a6_harb) | Without the badge every spot is the same ring; show the fish's shadow |
+| obj:honey_p | Honeybulb | 7 | 9 | p7a_o1: golden bulbs with bees; unique | nothing much |
+| obj:dusk_p | Duskberry bush | 7 | 8.5 | p7a_o1: big leaves, shiny berries | more berries |
+| obj:wind_p | Windwort | 7 | 8 | p7a_o1: bent by wind; good idea, thin | thicker heads |
+| obj:lily_p | Sorrow lily | 7 | 9 | p7a_o1: drooping bells dropping tears | nothing much |
+| obj:moss_p | Starmoss | 7 | 7.5 | p7a_o1: blue pebbles with pins; not moss | soft fuzzy cushions, glow |
+| obj:vine_p | Creeping vine | 7 | 7 | p7a_o1: a scribble of stem with one loose tendril | leaves, a curl that reads |
+| obj:sprat_f | Pond sprats | 7 | 7.5 | p7a_b5: rings and glints on a lovely pond; fish hard to see | show two or three fish turning just under the surface |
+| obj:minnow_f | Wisp minnows | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
+| obj:herring_f | Drift herring | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
+| obj:skate_f | Cloud skate | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
+| obj:eel_f | Lantern eels | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
+| obj:pike_f | Gale pike | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
+| obj:moonfin_f | Moonfin | 7 | 6.5 | p7a_fs1-3, p7a_sky5: every kind is the same white disc with a pale smudge; only the round badge tells them apart; badges and names pile up at the jetty (p7a_c1); from low down the discs hang in mid-air against the cliff | own look per spot: skate shadow, glowing eel, leaping pike, silver moonfin; hide all but the nearest names; seat the discs in the cloud |
 | obj:furnace | Furnace | 6.5 | 9 | (a6_r_smithy) | Furnace mouth is dull by day |
 | obj:anvil | Anvil | 6.5 | 9 | (a6_r_smithy) | Furnace mouth is dull by day |
 | obj:trough | Quenching trough | 6.5 | 9 | (a6_r_smithy) | Furnace mouth is dull by day |
-| obj:hearth | Hearth | 6.5 | 8.5 | (a6_r_inn, a6_r_hut) | Livelier flame and steam |
+| obj:hearth | Hearth | 6.5 | 8 | p7a_d2/o1: great pot, ring of stones; flames are three hard orange shards | softer, layered flame with embers |
 | obj:loom | Binding loom | 6.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
-| obj:millstone | Millstone | 6.5 | 8 | obj1: true to their jobs | the frog in the trough is only in the words; show his eyes |
+| obj:millstone | Millstone | 6.5 | 8.5 | p7a_d2/o1: grooved stones, flour, handle, tub | the flour dollops look like cream |
 | obj:bankbox | Bank chest | 6.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
 | obj:counter | Counter | 6.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
-| obj:lantern | Lantern Stone | 7.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
+| obj:lantern | Lantern Stone | 7.5 | 8.5 | p7a_o1: roofed shrine with lamp and ivy | brighter lamp by day |
 | obj:mirror | Tall mirror | 6.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
-| obj:sign | Signpost | 6.5 | 8.5 | Useful, clear shape (a6_south, a6_Sd0) | Sign writing is two rows of scratches |
+| obj:sign | Signpost | 6.5 | 8.5 | p7a_o1: arrow board, stones at foot | fine |
 | obj:windarm | Windmill arm | 6.5 | 9 | (a6_mill) | nothing named |
 | obj:vice | Bending post | 6.5 | 9 | (a6_r_smithy) | Furnace mouth is dull by day |
-| obj:humstone | Humming stone | 6.5 | 8.5 | Glyph stone; glowing cracks (a6_d_humstone, a6_d_seam) | The seam is three plain pink lines on a slab |
-| obj:seam | Sealed seam | 6.5 | 8.5 | Glyph stone; glowing cracks (a6_d_humstone, a6_d_seam) | The seam is three plain pink lines on a slab |
+| obj:humstone | Humming stone | 6.5 | 8 | p7a_d2/o1: purple slab with glowing ring; the ring is a flat sticker | carve the ring in, let light spill on the stone |
+| obj:seam | Sealed seam | 6.5 | 7.5 | p7a_o1: wall with three purple lines; lines look drawn on | light leaking from real cracks |
 | obj:orderbook | Order book | 5.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
-| obj:cauldron | Sorrel’s cauldron | 6.5 | 8.5 | (a6_r_inn, a6_r_hut) | Livelier flame and steam |
-| obj:feast | Feast table | 6.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
-| obj:noticeboard | Noticeboard | 6.5 | 8.5 | Useful, clear shape (a6_south, a6_Sd0) | Sign writing is two rows of scratches |
-| obj:tally | Tally wall | 5.5 | 8.5 | Useful, clear shape (a6_south, a6_Sd0) | Sign writing is two rows of scratches |
+| obj:cauldron | Sorrel’s cauldron | 6.5 | 9 | p7a_o1: green soup, ladle, rings, fire | nothing much |
+| obj:feast | Feast table | 6.5 | 7 | p7a_d2/o1: long table with two vases and one small plate; no feast on it | pies, jugs, bread, stools: it is called a feast |
+| obj:noticeboard | Noticeboard | 6.5 | 9 | p7a_o1: roofed board, pinned papers with seals | nothing much |
+| obj:tally | Tally wall | 5.5 | 9 | p7a_d2/o2: board of bones and sticks in fives; original and clear | nothing much |
 | obj:celldoor | The old cell door | 7.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:watergate | The Water Gate | 6.5 | 9 | Blue planks, gold straps, ring seal (a6_low_gate) | Let us meet it from the front |
 | obj:barricade | Road barricade | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
 | obj:arrivals | Book of arrivals | 5.5 | 9 | Second and third looks are clues (story critic 3) | - |
-| obj:grave | Small stone | 6.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
-| obj:kitepole | Kite pole | 6.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
+| obj:grave | Small stone | 6.5 | 9 | p7a_d3/o2: carved wheel, moss, flowers; quiet and good | nothing much |
+| obj:kitepole | Kite pole | 6.5 | 8.5 | p7a_o2: red and white kite with bow tail | flutter |
 | obj:scratches | Scratched names | 5.5 | 9 | Second and third looks are clues (story critic 3) | - |
-| obj:portal | Council circle | 6.5 | 8.5 | obj2: clear, and the short words are sharp ("Nobody has ever been sent in") | gate latch worn on one side, as told |
+| obj:portal | Council circle | 6.5 | 8 | p7a_d3/o2: white and gold dais with glowing disc | markings too thin to read; carve them bigger |
 | obj:stall_veg | Vegetable stall | 6.5 | 9 | Tell goods by colour from far off (a6_far_town, a6_far_high) | nothing named |
 | obj:stall | Bread stall | 6.5 | 9 | Tell goods by colour from far off (a6_far_town, a6_far_high) | nothing named |
 | obj:stall_cloth | Cloth stall | 6.5 | 9 | Tell goods by colour from far off (a6_far_town, a6_far_high) | nothing named |
@@ -1104,21 +1104,21 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | obj:stall_rope | Rope stall | 6.5 | 9 | Tell goods by colour from far off (a6_far_town, a6_far_high) | nothing named |
 | obj:stall_smoke | Smoked fish stall | 6.5 | 9 | Tell goods by colour from far off (a6_far_town, a6_far_high) | nothing named |
 | obj:vane | The Great Vane | 7.5 | 9 | The town's best landmark (a6_high) | See-through when it hides you |
-| obj:exhibit | Glass case | 6.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
+| obj:exhibit | Glass case | 6.5 | 8 | p7a_o2: spoons on green cloth; no sign of glass | a glass sheen |
 | obj:ledger | Open book | 5.5 | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
 | obj:stores | Pim’s stores | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
-| obj:altar | Altar | 6.5 | 8.5 | (a6_r_chapel, a6_r_museum, a6_town0) | Museum pieces larger |
-| obj:mural | Old painting | 6.5 | 8 | (a6_u_1, a6_u_3) | Up-ladder sinks into its light shaft |
+| obj:altar | Altar | 6.5 | 8.5 | p7a_o2: star cloth, gold cup, candles | candle flames are solid cones |
+| obj:mural | Old painting | 6.5 | 8 | p7a_d3/o2: falling people, red one on a ladder, SORRY scratched below; strong idea, but the sky is loose blue rectangles | paint strokes in place of rectangles |
 | obj:hoard | River chest | 6.5 | 9 | Second and third looks are clues (story critic 3) | - |
-| obj:gate | Gate | 6.5 | 8.5 | obj2: clear, and the short words are sharp ("Nobody has ever been sent in") | gate latch worn on one side, as told |
-| obj:ladder_down | Ladder | 6.5 | 7.5 | obj1, 2: plain; "like a stamp" is a lovely line | sign has two dark dashes for writing |
-| obj:ladder_up | Ladder | 6.5 | 8 | (a6_u_1, a6_u_3) | Up-ladder sinks into its light shaft |
-| obj:range | Kitchen range | 6.5 | 8.5 | (a6_r_inn, a6_r_hut) | Livelier flame and steam |
-| obj:dummy | Straw dummy | 6.5 | 6.5 | obj2: faceless straw ball; words describe a button eye | the button |
+| obj:gate | Gate | 6.5 | 8.5 | p7a_o2: braced gate, hinges, caps | fine |
+| obj:ladder_down | Ladder | 6.5 | 8 | p7a_d3/o2: stone kerb and dark hole read well | hole is a flat navy square; fade it |
+| obj:ladder_up | Ladder | 6.5 | 6.5 | p7a_d3/o2: a thin plain ladder and nothing else | something to lean on, daylight from above, frayed lashings |
+| obj:range | Kitchen range | 6.5 | 8 | p7a_o2: stepped brick range with pan; embers are balls | real coals and flame |
+| obj:dummy | Straw dummy | 6.5 | 9 | p7a_d3/o2: cross eyes, scowl, target, straw; funny | nothing much |
 | obj:pear_tree | Pear tree | - | 9 | White trunk, yellow pears (a6_d_press) | nothing named |
-| obj:oldpost | The empty post | - | 8.5 | Glyph stone; glowing cracks (a6_d_humstone, a6_d_seam) | The seam is three plain pink lines on a slab |
+| obj:oldpost | The empty post | - | 6.5 | p7a_o2: bare cross of wood on a flat ring; reads as a grave, not a missing scarecrow | straw at the foot, a dropped hat, a coat peg |
 | obj:book | Something to read | - | 9 | (a6_r_clothes, a6_r_bank) | Books on the floor look like small coloured slabs |
-| obj:odd_grate | Iron grating | - | 8.5 | obj2: clear, and the short words are sharp ("Nobody has ever been sent in") | gate latch worn on one side, as told |
+| obj:odd_grate | Iron grating | - | 8 | p7a_o2: round stone kerb, bars | depth and drip below |
 | obj:odd_warmbench | Bench | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_two | Brass plate | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_lump | Lump under a blanket | - | 9 | obj2: tartan over something dark, the new candle, the leaning tree; each asks a question | the lump shows more metal than blanket |
@@ -1129,8 +1129,8 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | obj:odd_holechair | A chair | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_smalldoor | Very small door | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
 | obj:odd_fitchshoe | A shoe | - | 9 | "Then somebody else in there kicks it." (story critic 3) | - |
-| obj:odd_fieldman | Scarecrow | - | 7 | obj2: good scarecrow, but the words turn on a fist-sized hole in his chest and I see a smooth blue coat | cut the hole; the clue does not exist without it |
-| obj:namebench | The bench with your name on it | 0 | 8.5 | Useful, clear shape (a6_south, a6_Sd0) | Sign writing is two rows of scratches |
+| obj:odd_fieldman | Scarecrow | - | 8.5 | p7a_o2: straw hat, blue coat with a hole through the chest; odd in the right way | face is blank smudge |
+| obj:namebench | The bench with your name on it | 0 | 9 | p7a_o2: brass plate and red bow | nothing much |
 
 ### The world going about its business
 **Theirs:** The world does not need you. Things happen on their own.
@@ -1138,14 +1138,14 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | life:day | Day and night | 8 | 9 | At 20.6 fourteen people had come to the Inn, seven to the Dry Dock | nothing named |
-| life:star | Falling sparks | 7.5 | 8.5 | "A crowkite has stolen a hat! Get it back!" | nothing named |
-| life:cart | The travelling seller | 7.5 | 8 | Feat "Never Seen Before or Since"; did not meet the cart in play | nothing named |
-| life:events | Small events | 4 | 8.5 | "A crowkite has stolen a hat! Get it back!" | nothing named |
+| life:star | Falling sparks | 7.5 | 8.5 | p7a_star1-3: gold streak, embers, glowing find; people comment | a mark on the ground if you miss it |
+| life:cart | The travelling seller | 7.5 | 9 | p7a_mk2: striped wagon and rug of wares | nothing much |
+| life:events | Small events | 4 | 8.5 | p7a_ev1: raining buttons, "It’s raining COATS! Just the shut-y bits!" | buttons are hard to spot |
 | life:animals | Hens, cats, sheep | 6.5 | 9 | "Best stables in Stillwind. No horses. It keeps them ever so clean." and named hens with grudges | nothing named |
-| life:walk | People walking about | 7 | 8.5 | People meant to be somewhere | nothing named |
-| life:empty | Empty or pointless space | 6 | 8.5 | Every outskirt thing has its line | nothing named |
+| life:walk | People walking about | 7 | 8 | p7a_t1-t3: busy square with gestures; much standing at posts | more crossing the square with loads |
+| life:empty | Empty or pointless space | 6 | 7.5 | p7a_a2, p7a_a8, p7a_a6, p7a_a11: bare green at the Downs, behind the Walled Patch and below Southbank | one find in each |
 | life:landmark | Finding your way without the map | 7.5 | 9 | The Old Lady: "Nineteen people flew her. All nineteen let go at once." | nothing named |
-| life:map | Two maps joined for good | 7 | 6.5 | Judged as the join between the Cradle and the mainland: the pedestal goes one way, and nothing in play takes you back to Hobb, Una or the gap. Lore covers it (“the only ways in”) but the best comic cast is thrown away at the start | A way to send something back: a letter by the straw cart to Una, Osk or Hobb |
+| life:map | Two maps joined for good | 7 | 8.5 | p7a_map1, p7a_map2: parchment and cloud edge; cave drawn as well | thinner route line |
 
 
 ## Graphics
@@ -1158,20 +1158,20 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | gfx:style | One matching style | 8 | 9 | One hand made all of it: inked outline, painted light, rich colour, in every picture | Own-hair dot bug gone, so the hero is as clean as the world |
 | gfx:ground | Ground and grass | 8 | 9 | Paths, cobbles and grass meet in ragged, walked-on edges (a6_far_town, a6_d_mend) | Dry river and quarry floor are one texture over a wide area; break them up |
 | gfx:edge | The edge of the land | 5.5 | 9 | The cliff, stilts and cloud sea at the harbour (a6_far_harb) are the best view in the game | A little movement or detail on the bare rock faces |
-| gfx:water | Water | 6.5 | 8.5 | Pond with rings and glints, soft clouds as the sea (a6_c_camp, a6_harb) | Pond lines look like a drawn net; soften them and add an edge of depth |
-| gfx:sky | Sky and clouds | 7 | 7 | By day fine; at dusk it is one flat beige-grey sheet (a6_dusk_cliff), at the zenith the clouds stretch into hanging white spikes (a6_low_cliff, camera lower than a player can go) | A real sunset at 19:30 with orange, rose and lit clouds |
+| gfx:water | Water | 6.5 | 8.5 | p7a_b5, p7a_sg7: caustic lines, sparkle, reeds, sandy edge | soft reflection of the bank |
+| gfx:sky | Sky and clouds | 7 | 8 | p7a_seam1-3, p7a_c1: cloud sea and sunset are share-worthy; one hard vertical cut in the clouds due west; far clouds stretched into teeth | mend the join, flatten the far clouds |
 | gfx:light | Light and shadow | 8 | 9 | Dusk in town throws long warm light and cool shadow (a6_dusk_town) | Give the open country the same drama |
-| gfx:night | Night | 8 | 8.5 | Lit windows and lamp pools, plaza (a6_nt_high), still readable | Woods and harbour deck are flat green and blue: add moonlight edges or glowing plants |
-| gfx:cave | Caves | 7 | 8 | Violet rock, warm torches, crystals (a6_Sc2) | Walls look like folded cloth and half the screen is empty dark; add pillars, beams, drips, roots |
+| gfx:night | Night | 8 | 8 | p7a_t3, p7a_h3, p7a_f3 (fields): town lamps and lit windows excellent; away from lamps everything is one strong ultramarine and the cloud sea stays bright blue | darker, greyer blue, a moon side, more small lights in woods and fields |
+| gfx:cave | Caves | 7 | 7.5 | see The Sinkhole and Old Workings | see there |
 | gfx:trees | Trees | 8 | 9 | Each kind has its own shape and colour, thins out politely when in the way (a6_nt_woods, a6_orch) | Trunks and leaf clumps repeat in the same few turns |
 | gfx:rocks | Ore rocks | 8 | 9 | Seven ores told apart by shape alone (a6_d_puddle, a6_d_chalk) | Plain boulders are ordinary next to them |
 | gfx:plants | Herbs | 7.5 | 9 | Heather, barley, bluebells and flowers, all thick (a6_low_heath) | A few taller, rarer ones as finds |
 | gfx:houses | Houses from outside | 7.5 | 9 | Roof colour, timber and stone differ house to house (a6_Sr4, a6_far_high) | See the sawtooth floor behind open doors, below |
 | gfx:rooms | Rooms from above | 7.5 | 9.5 | 60 of 60 rooms say who lives there | Night light inside |
-| gfx:icons | Item pictures | 6.5 | 8.5 | Menu tiles and fish badges read at real size (a6_So1) | Bubbles over fishing spots crowd each other at Cloud's Edge |
-| gfx:low | Low graphics | 7 | 8.5 | Loses only shadows and crispness; still the same world (a6_low1, a6_low2) | A cheap blob shadow under houses and trees |
-| gfx:fx | Effects | 7.5 | 8.5 | Sparks, chips and swing arcs land on the blow (a6_A1, a6_A3) | Sword arc is a pale flat fan; give it a taper |
-| gfx:outline | Outlines | 7.5 | 8 | Keeps people clear in any crowd | The white "picked" outline is drawn over the hero while chopping (a6_W, bottom row) |
+| gfx:icons | Item pictures | 6.5 | 9 | p7a_icons2: white-rimmed, clear, each its own shape | star fragment looks like copper ore; honey cake is a muddle |
+| gfx:low | Low graphics | 7 | 8 | p7a_low1-3: still handsome; dots where things turn see-through are coarse | smoother fade |
+| gfx:fx | Effects | 7.5 | 8 | p7a_f2, p7a_f7, p7a_star2: swing arc, puff, hit stars, falling spark with embers; level-up burst is hidden behind its own card | move the card up or aside |
+| gfx:outline | Outlines | 7.5 | 8.5 | p7a_sg1, p7a_t1: thin dark line lifts people off the busy ground | a little heavy on small far figures (p7a_pit) |
 
 
 ## Characters and animation
@@ -1181,76 +1181,77 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| chr:choice | Character maker | 7.5 | 8.5 | Body, face, hair, top, legs, 12+ hairs, jumpers, shawls, dyes, a dice (a6_Smk) | The Boy and Girl pictures are almost the same figure with the same ponytail |
-| chr:face | Faces | 6 | 8 | Faces have bones and mood close up (a6_mk2) | Very bony and stern beside the soft world; at game distance only eyes and nose survive |
+| chr:choice | Character maker | 7.5 | 9 | p7a_n4-n9, p7a_v0-v2: floating rock at sunset, pictures of every choice, six pages | with a gown on, all ten Legs pictures are the same; heads cut off on the Legs page; adults are called Boy and Girl |
+| chr:face | Faces | 6 | 8 | p7a_f2, p7a_f3 in shots: painted eyes, scars, wrinkles, beards; real variety; but many women share a long nose and heavy jaw (Odda, Sorrel, Winna, Almira), and a smile hardly shows at rest | softer jaws and fuller lips for some, wider mouths, blinks and brows that move |
 | chr:skin | Dark skin in shade | 6 | 9 | Ten good tones (a6_mk1) | nothing named |
-| chr:hair | Hair | 7 | 7.5 | Shapes are good (a6_mk4), but in play your own hair fills with black dots when you look from above (a6_steep, a6_x2) | Leave the hero out of the see-through rule |
-| chr:gear | Gear showing on you | 8 | 8 | Knit, sleeves, sword on the shoulder, quiver on the back (a6_mk5, a6_W); I judged starter gear only | nothing named |
+| chr:hair | Hair | 7 | 9 | p7a_hair: 24 clear shapes on both bodies, strands and ties | curls read as brown stones |
+| chr:gear | Gear showing on you | 8 | 9 | p7a_gear2, p7a_fi0: seven sets with their own outline; the top metal looks frightening | the first metal set is plain next to the others |
 | chr:town | Telling townsfolk apart | 7.5 | 9.5 | Each person has a shape, a dress and a tool of their own (a6_town0, a6_far_town) | nothing named |
-| chr:kids | Children | 7 | 8.5 | Small, wild-haired, never still (a6_x9, a6_r_bows) | nothing named |
-| chr:rags | What you fall in | 7.5 | 8.5 | Newcomer's shirt and apron-shorts look poor but neat (a6_A1) | nothing named |
+| chr:kids | Children | 7 | 8.5 | p7a_newg: right proportions, patches, flower, eyepatch | faces a bit grown-up |
+| chr:rags | What you fall in | 7.5 | 8.5 | p7a_newg, p7a_n2: torn hems, rope belt, bare feet, own colour each | the waist flares like a skirt |
 
 ### Movements (56)
 **Theirs:** Stiff but honest: you can tell what anybody is doing from across the street, and the sound lands with the move.
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| clip:walk | walk | 7.5 | 8.5 | Feet land, no skating, sword on the shoulder (a6_W) | Knees very bent; it looks like a stalk, not a stroll |
-| clip:run | run | 7.5 | 8.5 | Longer stride, same shoulder carry (a6_W) | More lean and arm drive so it is clearly not the walk |
-| clip:idle | idle | 7 | 8 | Breathes, looks about (a6_A1) | A bigger fidget every so often |
+| clip:walk | walk | 7.5 | 8.5 | p7a_c1, c6: heel, swing, coat moves | more hip |
+| clip:run | run | 7.5 | 8 | p7a_c1, c6: knees and pumping arms | lean in more; upright |
+| clip:idle | idle | 7 | 8 | p7a_c1: slow breath and look | a shift of weight |
 | clip:chop | chop | 7.5 | 9 | Long wind-up over the shoulder, body drops into the blow, chips fly (a6_A1, a6_W) | The tool is not dotted away when you face the camera |
 | clip:mine | mine | 7.5 | 9 | Long wind-up over the shoulder, body drops into the blow, chips fly (a6_A1, a6_W) | The tool is not dotted away when you face the camera |
 | clip:smith | smith | 7 | 9 | Two-stage lift, sparks on the hit (a6_A1) | nothing named |
 | clip:fish | fish | 6.5 | 9 | Small tugs, a true cast, a full-body haul (a6_A1) | Line hard to see |
 | clip:castline | castline | 7.5 | 9 | Small tugs, a true cast, a full-body haul (a6_A1) | Line hard to see |
 | clip:reel | reel | 7.5 | 9 | Small tugs, a true cast, a full-body haul (a6_A1) | Line hard to see |
-| clip:pick | pick | 7 | 7.5 | One crouch with a small hand reach, nearly the same in all seven frames (a6_A2) | A pull, and the plant coming away in the hand |
-| clip:cook | cook | 6 | 8 | Stir and pan toss are there but the arms stay low and small (a6_A2) | Bigger toss; I saw no pan in my strip, so check it shows |
-| clip:fry | fry | 6 | 8 | Stir and pan toss are there but the arms stay low and small (a6_A2) | Bigger toss; I saw no pan in my strip, so check it shows |
-| clip:craft | craft | 6 | 8.5 | Pull the thread; tap, tap, hold it to the light (a6_A2) | nothing named |
+| clip:pick | pick | 7 | 8.5 | p7a_c1: kneels, gathers, lifts to look | fine |
+| clip:cook | cook | 6 | 8.5 | p7a_c6: stirs, leans in | fine |
+| clip:fry | fry | 6 | 8.5 | p7a_c1: toss and catch | fine |
+| clip:craft | craft | 6 | 8 | p7a_c6: hammer up, down, checks | sharper stop |
 | clip:talk | talk | 5 | 9 | Mood readable with the sound off (a6_A5) | Cross repeats one short jab |
 | clip:listen | listen | 2 | 9 | Three ways to hear you out (a6_A5, a6_A6) | nothing named |
 | clip:ready | ready | 7 | 9 | Four different blows with twist, step and recovery (a6_A3, a6_G2) | Blade dots out as it passes the camera (a6_A3, swing frames 1 and 4) |
-| clip:make | make | 6 | 8.5 | Pull the thread; tap, tap, hold it to the light (a6_A2) | nothing named |
-| clip:lift | lift | 7.5 | 8.5 | (a6_A9) | nothing named |
+| clip:make | make | 6 | 8 | p7a_c2: works with both hands, holds it up | small at normal zoom |
+| clip:lift | lift | 7.5 | 8.5 | p7a_c2: arms out, feet hang, looks up | fine |
 | clip:swing | swing | 7.5 | 9 | Four different blows with twist, step and recovery (a6_A3, a6_G2) | Blade dots out as it passes the camera (a6_A3, swing frames 1 and 4) |
 | clip:backhand | backhand | 7.5 | 9 | Four different blows with twist, step and recovery (a6_A3, a6_G2) | Blade dots out as it passes the camera (a6_A3, swing frames 1 and 4) |
 | clip:smash | smash | 7.5 | 9 | Four different blows with twist, step and recovery (a6_A3, a6_G2) | Blade dots out as it passes the camera (a6_A3, swing frames 1 and 4) |
 | clip:hew | hew | 7.5 | 9 | Four different blows with twist, step and recovery (a6_A3, a6_G2) | Blade dots out as it passes the camera (a6_A3, swing frames 1 and 4) |
 | clip:jab | jab | 7 | 9 | Hips turn, weight goes forward (a6_A3) | nothing named |
 | clip:cross | cross | 7 | 9 | Hips turn, weight goes forward (a6_A3) | nothing named |
-| clip:shoot | shoot | 7.5 | 8.5 | Good draw to the cheek (a6_A4) | Release is small; more snap in the string arm |
+| clip:shoot | shoot | 7.5 | 7.5 | p7a_c5: draws and lets go, then holds one pose for half the clip | follow-through and lower the bow |
 | clip:cast | cast | 7.5 | 9 | Staff goes back overhead, then thrusts (a6_A4) | nothing named |
-| clip:parry | parry | 7 | 5 | clip2: a man standing with his hammer down in all three frames; no guard to be seen | arm up across the body by a quarter second, held, with a step back |
-| clip:hit | hit | 7 | 5 | clip2: nothing between the frames says "hurt" (it may be over before the first picture) | throw the head and shoulder back and hold long enough to see |
-| clip:die | die | 7 | 8.5 | Knees, then all the way over (a6_A4) | Body vanishes in tall grass |
+| clip:parry | parry | 7 | 8.5 | p7a_c7: ducks behind the arm, recovers | fine |
+| clip:hit | hit | 7 | 8 | p7a_c7: chest back, arm flung | head snap; feet never move |
+| clip:die | die | 7 | 8.5 | p7a_c3: reel, knees, face down | a bounce at the end |
 | clip:steal | steal | 7 | 9.5 | Looks, tiptoes, leans in, hides it: funny without words (a6_A2) | nothing named |
-| clip:dazed | dazed | 8 | 8.5 | Hand to head, swaying; sat down hard (a6_A4) | nothing named |
-| clip:tumble | tumble | 8 | 8.5 | Hand to head, swaying; sat down hard (a6_A4) | nothing named |
-| clip:sit | sit | 7.5 | 8 | Leans on one arm; seat barely moves (a6_A6, a6_A9) | nothing named |
-| clip:wave | wave | 7.5 | 8 | Arm up, small rock (a6_A6) | Wider sweep |
+| clip:dazed | dazed | 8 | 8.5 | p7a_c3: hand to head, sways | fine |
+| clip:tumble | tumble | 8 | 8 | p7a_c3: down on the seat, stays there | straw and dust, a shake of the head |
+| clip:sit | sit | 7.5 | 8.5 | p7a_c3: leans on one hand, leg out | fine |
+| clip:pat | crouch and pat an animal | 6 | 8.5 | shots/pat: down on one knee, hand on the head, up again | the animal leans into it |
+| clip:wave | wave | 7.5 | 8.5 | p7a_c3: whole arm | fine |
 | clip:cheer | cheer | 8 | 9 | Crouch, leap, fist (a6_A6) | nothing named |
-| clip:eat | eat | 7 | 7.5 | Hand to mouth, quick, food too small to see (a6_A2) | A bite and a chew; food twice the size |
+| clip:eat | eat | 7 | 8.5 | p7a_c3: bite, chew | fine |
 | clip:climb | climb | 7.5 | 9 | (a6_A6, a6_A7) | nothing named |
 | clip:vanish | vanish | 8 | 9 | (a6_A6, a6_A7) | nothing named |
 | clip:float | float | 8 | 9 | (a6_A6, a6_A7) | nothing named |
-| clip:bow | bow | 7.5 | 8.5 | (a6_A7) | Bow is a nod and a dip |
-| clip:proud | proud | 6 | 8.5 | (a6_A7) | Bow is a nod and a dip |
-| clip:sip | sip | 6 | 8.5 | (a6_A7) | nothing named |
-| clip:write | write | 6 | 8.5 | (a6_A7) | nothing named |
+| clip:bow | bow | 7.5 | 8 | p7a_c4: hand to waist, bends | a foot back |
+| clip:proud | proud | 6 | 7 | p7a_c4: hands move to hips, then nothing; hardly differs from idle | chest up, chin up, one rock on the heels |
+| clip:sip | sip | 6 | 8.5 | p7a_c4, c7: lift, tip, lower | fine |
+| clip:write | write | 6 | 7 | p7a_c4, c7, p7a_mk3: huge white quill held upright like a knife | quill a third the size, tipped over, nib on the page |
 | clip:hoe | hoe | 7 | 9 | Whole-body farm work, fork over the head (a6_A7) | nothing named |
 | clip:pitch | pitch | 7 | 9 | Whole-body farm work, fork over the head (a6_A7) | nothing named |
 | clip:gaze | gaze | 5.5 | 9 | Townsfolk with habits (a6_A8) | nothing named |
 | clip:yawn | yawn | 6 | 9 | Townsfolk with habits (a6_A8) | nothing named |
 | clip:scratch | scratch | 5.5 | 9 | Townsfolk with habits (a6_A8) | nothing named |
 | clip:hawk | hawk | 5.5 | 9 | Townsfolk with habits (a6_A8) | nothing named |
-| clip:sort | sort | 6 | 8 | Hands shuffle at waist height (a6_A8) | nothing named |
+| clip:sort | sort | 6 | 8.5 | p7a_c4: takes from one side, sets on the other | fine |
 | clip:skip | skip | 7.5 | 9 | Townsfolk with habits (a6_A8) | nothing named |
 | clip:wring | wring | 6 | 9 | Townsfolk with habits (a6_A8) | nothing named |
-| clip:praise | praise | 6 | 8.5 | (a6_A9) | nothing named |
-| clip:peer | peer | 7 | 8.5 | (a6_A9) | nothing named |
-| clip:shrug | shrug | 7 | 8.5 | (a6_A9) | nothing named |
-| clip:thump | thump | 6 | 7.5 | Forearm goes up and down a little (a6_A9) | A real bang, with a bounce |
+| clip:praise | praise | 6 | 8.5 | p7a_c4: hands together, then wide to the sky | fine |
+| clip:peer | peer | 7 | 8.5 | p7a_c5: hands behind back, bends | fine |
+| clip:shrug | shrug | 7 | 8 | p7a_c5: open palms | shoulders up, head tilt |
+| clip:thump | thump | 6 | 8.5 | p7a_c5: three uneven blows | fine |
 | clip:talkHappy | Talking, happy | 1 | 9 | Mood readable with the sound off (a6_A5) | Cross repeats one short jab |
 | clip:talkCross | Talking, cross | 1 | 9 | Mood readable with the sound off (a6_A5) | Cross repeats one short jab |
 | clip:talkSad | Talking, sad | 1 | 9 | Mood readable with the sound off (a6_A5) | Cross repeats one short jab |
@@ -1258,7 +1259,7 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | clip:talkScared | Talking, scared | 1 | 9 | Mood readable with the sound off (a6_A5) | Cross repeats one short jab |
 | clip:listenFold | Listening, arms folded | 1 | 9 | Three ways to hear you out (a6_A5, a6_A6) | nothing named |
 | clip:listenChin | Listening, hand on chin | 1 | 9 | Three ways to hear you out (a6_A5, a6_A6) | nothing named |
-| clip:seat | Sitting at a table | - | 8 | Leans on one arm; seat barely moves (a6_A6, a6_A9) | nothing named |
+| clip:seat | Sitting at a table | - | 7.5 | p7a_c7: skirt sticks out like a board from hip to shin | bend the skirt at the knee |
 
 
 ## Interface
@@ -1467,13 +1468,13 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
-| pal:crumb | Crumb | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:stubble | Stubble | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:scrap | Scrap | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:puddle | Puddle | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:dusk | Dusk | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:thistle | Thistle | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
-| pal:pebble | Pebble | 8 | 8.5 | "It is one third river, two thirds feelings." "It is afraid of the dark. You have not said anything." | Three lines each; they will repeat fast. One line that depends on where you are |
+| pal:crumb | Crumb | 8 | 8.5 | p7a_s9: round ears peeping by your boot | pals keep hiding behind your legs: walk beside you |
+| pal:stubble | Stubble | 8 | 8.5 | p7a_s9: tiny angry sheaf | same |
+| pal:scrap | Scrap | 8 | 8 | p7a_s9: mostly one striped wing seen | fly at shoulder height |
+| pal:puddle | Puddle | 8 | 9 | p7a_s9: grumpy drop | same |
+| pal:dusk | Dusk | 8 | 8.5 | p7a_s9: small ghost | same |
+| pal:thistle | Thistle | 8 | 8.5 | p7a_s9: hedge piglet | same |
+| pal:pebble | Pebble | 8 | 8.5 | p7a_s9: little tortoise with trees | same |
 | pal:henrietta | Henrietta | 8 | 9 | "He sat on your map. That is where you are going now." | nothing named |
 | pal:bishop | Bishop | 8 | 9 | "He sat on your map. That is where you are going now." | nothing named |
 
@@ -1498,10 +1499,10 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | Key | What | Start | Now | Ours, with proof | To reach 10 |
 |---|---|---|---|---|---|
 | mark:villager | Villagers | 6.5 | 9 | See thieving | nothing named |
-| mark:farmhand | Farm and craft folk | 6.5 | 8.5 | Read; needed level shown in the menu | nothing named |
-| mark:trader | Shopkeepers and traders | 6.5 | 8.5 | Read; needed level shown in the menu | nothing named |
-| mark:scholar | Scholars and clerks | 6.5 | 8.5 | Read; needed level shown in the menu | nothing named |
-| mark:warden | The Watch | 6.5 | 8.5 | Read; needed level shown in the menu | nothing named |
+| mark:farmhand | Farm and craft folk | 6.5 | 8 | p7a_mk2, p7a_mk5, p7a_t1: gold name with a tiny picture of the ware; good, but the pictures are about 8 pixels | bigger picture |
+| mark:trader | Shopkeepers and traders | 6.5 | 8 | p7a_mk2, p7a_mk5, p7a_t1: gold name with a tiny picture of the ware; good, but the pictures are about 8 pixels | bigger picture |
+| mark:scholar | Scholars and clerks | 6.5 | 7.5 | p7a_mk1: dressed in blue and white robes, name plain white like anyone | a small book beside the name |
+| mark:warden | The Watch | 6.5 | 8.5 | p7a_t1, p7a_mk3: blue name, silver plate and spear | fine |
 
 
 ## First ten minutes
