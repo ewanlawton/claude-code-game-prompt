@@ -1,5 +1,13 @@
 # Changelog
 
+## stage1-h (audit rounds 1 to 6 so far)
+- Shops sell out for the day, and you can buy back what you sold. The creature book names the rare thing to hope for.
+- Two quests have a new choice in them, and people remember it. Followers talk about where they are.
+- About forty things rebuilt: rowboat, fences, dry stone walls, grass, campfires and ovens with soft flames, the feast laid for guests, ladders, chalk and flint, gears, ivy, moss, baskets.
+- The cave melts into the dark instead of ending in black shapes.
+- Women's faces are softer and more different from the men's.
+- The tutorial check taps the glass directly, so it works on a busy computer.
+
 ## Audit round 5
 - Each district now has something you can steer by: a chalk kite as big as a field cut into the Downs, a fallen giant kite and singing stones on the Heath, an old waterway on the Water Gate road, a half-mended river boat in Southbank, a barge that sat down when the river went, and Sorrel's oak with a swing in the meadow.
 - Heather on the Heath, chalk floor and wagon rails in the quarries, four sorts of tree in the Cradle woods, painted cloud along the skyline.

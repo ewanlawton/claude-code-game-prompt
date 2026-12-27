@@ -1,6 +1,6 @@
 # Progress and roadmap
 
-**Stage 1 is built (`stage1-g`) and waiting for the owner to play it.** Rounds 1 to 7 of the evolve brief and every point in the owner's playtest list are in it. No score has reached 8 from fresh eyes yet, so the rounds go on: start with the open boxes at the end of `EVOLVE.md`. Do not start Stage 2 until asked. See `CHANGELOG.md` for what changed.
+**The owner has `stage1-h` to play (27 December 2026): everything up to the middle of audit round 6.** The next build sent must be `stage1-i`. Rounds 1 to 7 of the evolve brief and every point in the owner's playtest list are in it. No score has reached 8 from fresh eyes yet, so the rounds go on: start with the open boxes at the end of `EVOLVE.md`. Do not start Stage 2 until asked. See `CHANGELOG.md` for what changed.
 
 This is a single-player game saved on the device. There is no server and no real multiplayer. Accounts exist on one phone only: they cannot be used on another phone, and a lost password cannot be reset. The other newcomers are computer characters.
 
@@ -13,9 +13,10 @@ The live brief is `full-game-audit-prompt.md`, with the speech and lore rules of
 - **Checked on the real build:** the tutorial by finger taps, an old save, load time and drawing cost against the build from before the audit (load 6.8 s against 8.3 s on this slow machine, about the same number of triangles).
 - **Round 3 done:** three fresh critics; their faults mended (see `CHANGELOG.md`, "Audit round 3").
 - **Round 4 done:** about sixty models rebuilt, rooms laid out again, sounds for a phone speaker, postcards. Three fresh critics scored it and their ten weakest things were worked through (see `CHANGELOG.md`, "Audit round 5").
-- **Round 5, under way.** New scenery carries a 7 in `FULL_AUDIT.md` until a fresh reviewer has seen it. Next: two fresh critics (story; old-school player who also judges pictures) play this build, their scores go in with `tools/audit.ts`, then mend their ten weakest things.
-- **After that:** round 6, or stop if two rounds bring no real gain. Then Step 5: whole game played from a new character, build `stage1-h`, the test page updated, the final report.
-- **Checks owed before `stage1-h`:** 809 by 335 pictures, low graphics in every district.
+- **Round 5 done:** new turns in two quests, warehouses rebuilt, followers with something to say about each place, shops that sell out for the day and let you buy back.
+- **Round 6, under way.** Done: the cave's edges, about forty weak models rebuilt, women's faces softened. An art critic has scored it (8.1 across 212 things; the ten weakest are signposts, fishing spots, cave edges, night away from lamps, the quill, things hidden when they matter, the Bird Tower, clouds through the island, women's faces, plain props). A story critic and an old-school player are still scoring. Next: work through all three lists, put scores in with `tools/audit.ts`.
+- **After that:** round 7, or stop if two rounds bring no real gain. Then Step 5: whole game played from a new character, build `stage1-i`, the test page updated, the final report.
+- **Checks owed before `stage1-i`:** 809 by 335 pictures, low graphics in every district.
 
 ## Not proven yet
 - This build has not been run on a real iPhone. Speed, the on-screen keyboard over the login boxes, and how the films feel need checking there.

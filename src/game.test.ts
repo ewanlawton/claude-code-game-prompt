@@ -299,4 +299,5 @@ describe('round five', () => {
     const c = g.s.coins; g.sell(id, 1, 'smith'); expect(g.back('smith')[0].id).toBe(id); g.buyBack('smith', id, 1); expect(g.s.coins).toBe(c); expect(g.count(id)).toBe(n); expect(g.back('smith').length).toBe(0);
     g.s.time += 2400; expect(g.left('smith', id)).toBe(n);
   });
+  it('no ground up here touches ground down there', () => { for (const m of ['windreach', 'cradle'] as const) { const g = new Game(newSave()); g.enter(m, m === 'cradle' ? [8, 46] : [94, 82]); const w = g.world; for (let x = 1; x < w.w - 1; x++) for (let z = 1; z < w.h - 1; z++) if (w.ground[w.i(x, z)] && !w.under(x, z)) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) expect(!!w.ground[w.i(x + a, z + b)] && w.under(x + a, z + b), `${m} ${x},${z}`).toBe(false); } });
 });
