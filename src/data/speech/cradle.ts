@@ -338,8 +338,8 @@ again It hasn’t got any truer.
 - (laugh) Best I ever had. I’ve got a cushion now.
 >b You were scared.
 - Terrified. Still am. But I’ve a lovely view of it.
-? Do you know Odda Fenn?
-- Her mother’s got me down in the doorframe. A mark, and no tick. They only tick you when you walk out. I expect I spoil the look of it.
+? Does anybody know that you stayed?
+- There’s an inn, down there. A Mrs Fenn writes us all up on her doorframe. I’ve a mark, and no tick. They only tick you when you walk out. I expect I spoil the look of it.
 ? What’s your advice?
 - Go before you’re ready. If you wait until you’re ready, there’s a chair.
 `;

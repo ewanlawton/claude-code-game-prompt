@@ -595,7 +595,7 @@ hi[done:cell] Locked from OUR side. Then you were not thrown, and you did not sl
 >>b You could have told somebody.
 - Told WHOM? The council? They would put a lid on it! There would be a FORM to fall!
 >c The cross was empty. Nobody came.
-- (cross) No. I know. I stood there for an hour. (quiet) I have never been wrong before. I do not at all like what that means.
+- (cross) No. I know. I stood there until my feet went. (quiet) I have never been wrong before. I do not at all like what that means.
 // ---------------------------------------------------------------- the old town, again
 @@odda
 hi[flag:toldOdda,done:cell] I went round to Mabel’s. I said I’d stop if she stopped with the swan. We looked at each other. So that’s that. We’re both of us carrying on.

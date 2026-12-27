@@ -460,7 +460,7 @@ again WHAT? I heard. I just like saying it, it makes me feel busy.
 - (happy) Only if you’re interesting with it! Una’s first oven was very interesting. We found the door in Wilmot’s orchard.
 ? How does it feel, having it turn? [done:mill]
 - (shout) LIKE HAVING YOUR EARS BACK! Sorry. Like having your ears back.
-- Hedley walked all the way up from High Town just to stand under it. He stood there for an hour. He said it was a lovely racket.
+- Hedley walked all the way up from High Town just to stand under it. He stood there till his tea went cold, up on top of the hill. He said it was a lovely racket.
 
 @dorrit likes=blunt hates=curious
 hi OTHER SIDE. That’s the bad ear. ...Better. GO ON.
@@ -505,7 +505,7 @@ again SAME ANSWER. Rocks don’t change their minds and neither do I.
 ? Did you see the carving properly? [done:stones] #fall_carving
 - I went back. ON MY OWN. There’s a row at the bottom, small. Little people with their arms up. Not falling. HOLDING THE OTHERS’ FEET.
 >c Holding them down?
-- (sad) Or going too. I looked for an hour. You can’t tell. Whoever cut it couldn’t tell either.
+- (sad) Or going too. I looked till the candle went. You can’t tell. Whoever cut it couldn’t tell either.
 ? Do rocks ever lie?
 - NEVER. Corvin’s do. But those aren’t rocks. Those are HOSTAGES.
 
