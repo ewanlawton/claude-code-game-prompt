@@ -4,7 +4,7 @@
 import {HOMES, WITHOUT} from './keepsakes';
 import {PEOPLE} from './people';
 import type {Building, Pt} from '../sim/world';
-import {CAVE, CHEQUER, COB, DIRT, FLAG, FLOOR, GRASS, GRAVEL, kit, MEADOW, PATH, PLANK, STONE, STRAW, TILE, V, WATER, WHEAT, type MapPlan, chalkKite} from './mapkit';
+import {CAVE, CHEQUER, COB, DIRT, FLAG, FLOOR, GRASS, GRAVEL, kit, MEADOW, PATH, PLANK, STONE, STRAW, TILE, V, WATER, WHEAT, type MapPlan, chalkKite, inWoods} from './mapkit';
 type Kit = ReturnType<typeof kit>; type Local = ReturnType<Kit['from']>;
 const W = 276, H = 176, UNDER = {x: 232, z: 4, w: 43, d: 48};
 /** where each part sits. The numbers inside a district count from here */
@@ -26,7 +26,7 @@ export function windreach(): MapPlan {
   grand(k); for (const [id, kind, c] of [['inn', 'tavern', '#8a3a2c'], ['general', 'store', '#3f7f86'], ['smithy', 'forge'], ['tools', 'shop', '#5f7a4a'], ['clothes', 'craft', '#4f7fa8'], ['guard', 'forge'], ['hut', 'home', '#6d8a4a'], ['cottage', 'home', '#d9793f'], ['cottage2', 'home', '#5f7a4a'], ['bows', 'shop', '#4a6a4a'], ['magic', 'books', '#7a5590'], ['rusk', 'home', '#6a8a9a'], ['verger', 'rich', '#7a4a6a'], ['moss', 'home', '#7a8a4a'], ['harrow', 'home', '#a8703a'], ['farmhouse', 'home', '#8a5a2c']] as [string, Kind, string?][]) if (k.buildings.some(b => b.id === id)) clutter(k, id, kind, c); dress(k); laid(k); pits(k);
   put('ladder_down', 82, 95, {id: 'sinkdown', to: [238, 42]}); put('ladder_up', 237, 40, {id: 'sinkup', to: [84, 95]});
   { const hard = new Set(k.solid.map(q => q.join())), ok = (x: number, z: number) => g(x, z) && !hard.has(x + ',' + z) && !k.objs.some(o => Math.abs(o.x - x) < 1.1 && Math.abs(o.z - z) < 1.1); for (const m of k.mobs) if (!ok(m.x, m.z)) { const q = [1, 2, 3].flatMap(r => [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, -r]]).find(([a, b]) => ok(m.x + a, m.z + b)); if (q) { m.x += q[0]; m.z += q[1]; } } } // no creature starts inside a tree
-  charms(k);
+  charms(k); thicket(k);
   const land = k.terrain(lie, 3), height = (x: number, z: number) => x >= UNDER.x - 1 ? -40 + .16 * Math.sin(x * .6) * Math.cos(z * .5) : land(x, z);
   return {w: W, h: H, ...k, start: [94, 82], extraStarts: [[94, 114], [238, 42]], wake: [94, 82], under: UNDER, height, area,
     labels: [['Whisper Woods', 58, 40], ['Quarry', 102, 42], ['The Downs', 122, 20], ['Mill Hill', 122, 53], ['Cloud’s Edge', 27, 71], ['West End', 48, 78], ['Meadow', 72, 102], ['Old Town', 92, 70], ['High Town', 155, 56], ['Southbank', 152, 119], ['Harbour', 116, 113], ['Barley Fields', 201, 64], ['Walled Patch', 205, 84], ['Far Orchard', 203, 121], ['The Heath', 44, 122], ['Dry River', 188, 104], ['Water Gate', 94, 122]],
@@ -422,9 +422,19 @@ function sinkhole(k: Local) {
   const {put, deco, fill, road, g, set} = k;
   k.oval(114, 42, 6, 5.5, CAVE, .06); k.oval(128, 38, 8, 6, CAVE, .06); k.oval(142, 28, 7.5, 8, CAVE, .05); k.oval(124, 18, 9, 7, CAVE, .05); fill(118, 38, 5, 4, CAVE); fill(133, 32, 5, 5, CAVE); fill(130, 20, 7, 4, CAVE); k.oval(112, 16, 5, 5, CAVE, .05); fill(114, 15, 4, 3, CAVE); road([[114, 42], [121, 40], [128, 38], [135, 34], [142, 29], [134, 22], [124, 18]], 1.2, CAVE); for (let x = 108; x < 152; x++) for (let z = 4; z < 52; z++) if (g(x, z) && Math.abs(Math.hypot(x - 128, (z - 38) * 1.4) - 5) < 1.4) set(x, z, GRAVEL); k.oval(143, 27, 3.2, 3.6, WATER, .06, true);
    for (const [x, z] of [[110, 40], [118, 44], [122, 41], [131, 34], [134, 37], [137, 24], [146, 33], [131, 17], [120, 22], [117, 14], [109, 13]] as Pt[]) if (g(x, z)) deco('torch', x, z, 0, 1, true); for (const [x, z, c] of [[124, 34, '#6fc0d8'], [139, 32, '#6fc0d8'], [147, 24, '#8f78d8'], [126, 13, '#6fc0d8'], [110, 19, '#8f78d8']] as [number, number, string][]) if (g(x, z)) deco('crystals', x, z, x, 1.2, true, c); for (const [x, z] of [[112, 45], [126, 42], [138, 21], [145, 21], [118, 20], [129, 23]] as Pt[]) if (g(x, z)) deco('stalagmite', x, z, x, 1.1, true); deco('rowboat', 130, 40, 1.2, 1); k.solid.push([130, 40], [130, 41]); deco('bones', 121, 16, 1, 1); deco('mushrooms', 140, 34, 0, 1.6); deco('mushrooms', 112, 38, 2, 1.4);
+  /* what the miners left, and what the water made: a hole forty paces down ought to be full of things */
+  const open = (x: number, z: number, r = 1) => { for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (!g(x + a, z + b) || k.used.has((x + a) + ',' + (z + b))) return false; return true; };
+  for (const [x, z] of [[115, 41], [125, 36], [130, 35], [138, 29], [146, 29], [121, 19], [127, 21], [130, 18], [113, 17]] as Pt[]) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, -1]]) if (open(x + a, z + b)) { deco('cavepillar', x + a, z + b, x * 1.7, .9 + (x % 4) * .08, true); break; }
+  for (let i = 0; i < 6; i++) if (g(113 + i, 43)) deco('rails', 113 + i, 43, 0, 1); if (open(119, 43, 0)) deco('minecart', 119, 43, 0, 1, true); for (const [x, z] of [[116, 39], [133, 35], [134, 22]] as Pt[]) if (g(x, z)) deco('prop', x, z, x > 130 ? 1.2 : 0, 1.15);
+  for (let i = 0, n = 0; i < 400 && n < 26; i++) { const x = 108 + (i * 17) % 42, z = 6 + (i * 29) % 44; if (!g(x, z) || !open(x, z, 0)) continue; const wall = !g(x + 1, z) || !g(x - 1, z) || !g(x, z + 1) || !g(x, z - 1); if (wall !== (n % 3 < 2)) continue; deco(wall ? 'glowcaps' : 'puddle', x + .2, z - .1, i, .9 + i % 4 * .14); n++; }
   put('mural', 124, 12, {id: 'mural'}); k.solid.push([123, 12], [125, 12]); put('hoard', 110, 15, {id: 'hoard'}); k.mobs.push(...[[128, 36], [125, 39], [140, 31], [138, 27], [125, 19], [121, 18], [128, 17]].map(([x, z]) => ({id: 'dripling', x, z})));
 }
 
+/** the Whisper Woods, closed in: more trunks than there is room for, and small lights that nobody put there */
+function thicket({put, deco, scatter, R}: Kit) {
+  for (const [d, n, x, z, a, b] of [['hornbeam', 13, 10, 8, 52, 46], ['galeash', 12, 8, 10, 56, 46], ['thunderoak', 6, 10, 12, 46, 40], ['copperleaf', 4, 14, 10, 46, 36]] as [string, number, number, number, number, number][]) scatter(n, x, z, a, b, [GRASS], 1, (p, q) => { if (inWoods(p, q) > .5) put(d, p, q, {rot: R() * 6}); });
+  scatter(46, 8, 8, 58, 48, [GRASS], 0, (x, z) => { if (inWoods(x, z) > .5) deco('glowcaps', x + R() * .4 - .2, z + R() * .4 - .2, R() * 6, .8 + R() * .7); }); scatter(16, 8, 8, 58, 48, [GRASS], 1, (x, z) => { if (inWoods(x, z) > .5) deco('oldstump', x, z, R() * 6, .9 + R() * .4, true); });
+}
 /** flowers, bushes and mushrooms, wherever nothing else is */
 function charms({deco, scatter, R}: Kit) {
   scatter(700, 8, 12, 212, 128, [GRASS, MEADOW], 0, (x, z) => deco(R() < .05 ? 'mushrooms' : 'flower', x + R() * .6 - .3, z + R() * .6 - .3, R() * 6, .8 + R() * .6));

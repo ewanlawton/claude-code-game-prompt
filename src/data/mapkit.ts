@@ -3,6 +3,8 @@ import type {Building, Decor, Pt} from '../sim/world';
 import {rng} from '../sim/rng';
 /** the kite somebody cut into the turf of the Downs, long ago: how far this spot is from its nearest chalk line. KITE_CUT in ground.ts does the same sum on the graphics chip */
 const CUT: [number, number, number, number][] = [[-5, 0, -1.6, 3.1], [-1.6, 3.1, 4.4, 0], [4.4, 0, -1.6, -3.1], [-1.6, -3.1, -5, 0], [-5, 0, 4.4, 0], [-1.6, 3.1, -1.6, -3.1]];
+/** how far into the Whisper Woods somewhere is, 0 to 1: the floor, the light and the mist all go by it */
+export const inWoods = (x: number, z: number) => { const s = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }; return s(78, 64, x) * s(66, 52, z); };
 export const chalkKite = (x: number, z: number) => { const a = x - 154, b = z - 25.6, u = a * .94 + b * .34, v = b * .94 - a * .34; if (Math.abs(u - 2) > 11 || Math.abs(v) > 5) return 9; let d = 9; for (const [x0, y0, x1, y1] of CUT) { const X = x1 - x0, Y = y1 - y0, t = Math.max(0, Math.min(1, ((u - x0) * X + (v - y0) * Y) / (X * X + Y * Y))); d = Math.min(d, Math.hypot(u - x0 - X * t, v - y0 - Y * t)); } if (u > 4.2 && u < 11.4) d = Math.min(d, Math.abs(v - Math.sin((u - 4.4) * 1.05) * .85) * .75); return d; };
 export const V = 0, GRASS = 1, PATH = 2, COB = 3, FLOOR = 4, WHEAT = 5, STONE = 6, DIRT = 7, MEADOW = 8, WATER = 9, STRAW = 10, PLANK = 11, GRAVEL = 12, CHEQUER = 13, TILE = 14, FLAG = 15, CAVE = 16;
 export interface PlacedObj { def: string; x: number; z: number; id?: string; rot?: number; alts?: Pt[]; to?: Pt; need?: number }

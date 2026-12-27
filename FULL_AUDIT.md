@@ -784,6 +784,9 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:longtable | longtable | 5.5 | 9 | Chunky, laid with real meals (a6_r_inn, a6_Sr5) | The round stool is everywhere: one more stool shape |
 | decor:minecart | minecart | 5.5 | 9 | Quarry line and crane (a6_d_puddle, a6_quarry) | nothing named |
 | decor:mushrooms | mushrooms | 6.5 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
+| decor:glowcaps | lampcaps in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:cavepillar | stone pillar underground | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:oldstump | old stump in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
 | decor:nets | nets | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
 | decor:orrery | orrery | 7 | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |
 | decor:papers | papers | 5.5 | 9 | Library, records, weather house (a6_Sr2, a6_c_records) | nothing named |
