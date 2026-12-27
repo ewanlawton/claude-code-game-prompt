@@ -14,8 +14,9 @@ The live brief is `full-game-audit-prompt.md`, with the speech and lore rules of
 - **Round 3 done:** three fresh critics; their faults mended (see `CHANGELOG.md`, "Audit round 3").
 - **Round 4 done:** about sixty models rebuilt, rooms laid out again, sounds for a phone speaker, postcards. Three fresh critics scored it and their ten weakest things were worked through (see `CHANGELOG.md`, "Audit round 5").
 - **Round 5 done:** new turns in two quests, warehouses rebuilt, followers with something to say about each place, shops that sell out for the day and let you buy back.
-- **Round 6, nearly done.** Art critic (8.1 across 212 things) and story critic (282 things): scores are in, and all ten weakest things of each have been worked on. Not yet scored again: the rebuilt props, signposts and fishing spots still show their old marks in `FULL_AUDIT.md`. The old-school player critic is still playing; its notes are being fixed as they come.
-- **Next:** put in the player critic's scores, full tests, then round 7 with fresh reviewers (everything under 9 in `FULL_AUDIT.md` first), or stop if two rounds bring no real gain. Then Step 5: whole game played from a new character, build `stage1-i`, the test page updated, the final report.
+- **Round 6, done.** Art critic 8.1 across 212 things, story critic 282 things, old-school player critic 8.2 (quests 9.5, goals and first ten minutes 9, shops and making screens lowest). All scores are in, and the ten weakest things from each are fixed.
+- **Round 7, under way.** Two fresh reviewers are playing (art: everything visual still under 9; player: everything about playing still under 9). Their reports land in the scratch folder as `critic_art8.md` and `critic_player8.md`. Done meanwhile: five new things to find in the empty parts of the map, 70 item descriptions tied to people here, new Guard and Vigour rewards, a new tune for the West End, clean edges on cave walls.
+- **Next:** put their scores in, work each ten weakest, one fresh story reader for `r7keys_T` (items, people, paths), full tests, then Step 5 as build `stage1-i`. If this round brings no real gain, stop and say so.
 - **Checks owed before `stage1-i`:** 809 by 335 pictures, low graphics in every district.
 
 ## Not proven yet
