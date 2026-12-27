@@ -1,5 +1,16 @@
 # Changelog
 
+## Since stage1-h (audit round 6, second half)
+- **The Doorframe:** one long goal that starts and ends in Stillwind. Odda's mark for you by her door slowly turns into something else.
+- The Ringing Stones starts better: Dorrit hands you her own pick, Griselda. Rocks and herbs you gather for a quest answer back. Gunnel lends you an axe for the mill.
+- Creatures have something to say when a fight starts, turns or ends.
+- New knacks for Smithing, Binding and Guard.
+- Brisk, Orla and Maggs each have a way of talking you would know with the name hidden. Three people no longer tell you their secret: you have to find it. About forty replies are now short, dull or wrong, so the good ones stand out.
+- Recipes are easier to read: level on the picture, name and XP on one line, what is missing in red. Tap one you cannot make and it shakes its head. "All" counts what you can really make.
+- A search box in the bank. Tapping a dropped thing's name picks it up. A quest says what it pays before you start. The quest box gives its tip again when you reach the place.
+- Warehouses have loading doors, the stables have stable doors. Skirts fold at the knee when somebody sits. Caves are cut out of real rock.
+- When you talk in a crowd the picture finds a side where nobody hides the speaker.
+
 ## stage1-h (audit rounds 1 to 6 so far)
 - Shops sell out for the day, and you can buy back what you sold. The creature book names the rare thing to hope for.
 - Two quests have a new choice in them, and people remember it. Followers talk about where they are.

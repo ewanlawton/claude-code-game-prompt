@@ -113,3 +113,11 @@ Three ways for creatures: more balls and tubes; ready-made model files; **clay (
 - **People only know what they could know.** A line about what you told somebody needs that telling to have happened (`echo:` for a greeting, `heard:` for a topic).
 - **Sound is judged on a phone's speaker,** which plays almost nothing below 450 Hz. Every low thud carries two short notes above it. Check with `tools/hear.cjs`.
 - **A blow is two sounds:** what you hit with, and what you hit (`strike` in `audio.ts`, `STUFF` in `noises.ts`).
+
+## Added in audit round 6
+- **Some secrets are never said.** Una, Wilmot and Perrin will not own up, however much they like you. The proof is in the world (`SECRETS`: `boots`, `ring`, `sleeve`), and once you have seen it they know that you know.
+- **One answer in five is allowed to be dull.** Too many perfect last lines sound like one clever writer.
+- **Capitals belong to Dorrit and Magda.** One is deaf and one cannot be quiet. Anybody else shouting has to have a reason that day.
+- **A long goal lives in one place.** The Doorframe is five hard things, and what changes is a mark on a piece of wood you walk past every day.
+- **Lend, do not send shopping.** If a quest needs a tool, the person who wants the job done hands you theirs, and it has a name.
+- **A card never covers a clock.** No reward card while something is cooling or a fight is starting.

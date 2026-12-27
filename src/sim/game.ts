@@ -362,7 +362,7 @@ export class Game {
     this.sig('use:' + o.def.id); this.sig('use:@' + o.id); if (this.goalMet(q, g) || this.stepOf(q) !== st) this.done();
   }
   /** Crafting: makes up to n, one every few beats. */
-  make(id: string, n = 1) { const r = RECIPES.find(r => r.id === id)!; this.making = {r, n, next: this.s.ticks + 2}; this.me.act = r.skill === 'smithing' ? 'smith' : 'cook'; }
+  make(id: string, n = 1) { const r = RECIPES.find(r => r.id === id)!; /* “All” means as many as you have the makings of */ n = Math.max(1, Math.min(n, ...r.use.map(([i, k]) => Math.floor(this.hasFor(i) / k)))); this.making = {r, n, next: this.s.ticks + 2}; this.me.act = r.skill === 'smithing' ? 'smith' : 'cook'; }
   making: {r: Recipe; n: number; next: number; /** the next one is your best work */ fine?: boolean} | null = null;
   /** arrows in the quiver count as something to work with */
   hasFor(id: string) { const q = this.s.gear.quiver; return this.count(id) + (q?.id === id ? q.n : 0); }
