@@ -116,7 +116,7 @@ M({id:'paperbird',name:'Paper bird',level:1,hp:3,style:'melee',weak:'magic',max:
 M({id:'dripling',name:'Dripling',level:5,hp:16,style:'magic',weak:'ranged',max:3,acc:3,def:3,speed:5,range:4,respawn:30,look:'A bit of the river that stayed behind. It misses the rest. Weak to ranged.',coins:[3,12],drops:[['mote',4,10,'always'],['raw_minnow',1,1,'common'],['kitestone',1,1,'uncommon'],['hum_quartz',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'nibbler',name:'Nibbler',level:2,hp:8,style:'melee',weak:'melee',max:2,acc:1,def:1,speed:5,range:1,respawn:22,look:'Half mouse, half appetite. Weak to melee.',coins:[1,5],drops:[['barley',1,2,'always'],['twine',1,2,'common'],['kite_ribbon',1,1,'rare']]});
 M({id:'chaffling',name:'Chaffling',level:4,hp:15,style:'melee',weak:'magic',max:3,acc:3,def:3,speed:5,range:1,respawn:26,look:'Straw that got ideas. Weak to magic.',coins:[3,10],drops:[['straw',1,2,'always'],['barley',2,5,'common'],['mote',5,12,'common'],['ruddle_helm',1,1,'uncommon'],['ruddle_mace',1,1,'uncommon'],['straw_heart',1,1,'very rare']]});
-M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. Weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
+M({id:'crowkite',name:'Crowkite',level:7,hp:18,style:'ranged',weak:'melee',max:4,acc:6,def:4,speed:4,range:5,respawn:28,look:'A kite that ate a crow, or the reverse. It has to come down to peck you, and that is when it is weak to melee.',coins:[4,14],drops:[['feather',1,4,'always'],['ruddle_arrow',4,12,'common'],['ash_bow',1,1,'uncommon'],['kite_ribbon',1,1,'uncommon'],['strider_boots',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'gloamling',name:'Gloamling',level:9,hp:20,style:'magic',weak:'ranged',max:4,acc:7,def:4,speed:5,range:5,respawn:28,look:'A shadow with nobody attached. Weak to ranged.',coins:[5,18],drops:[['gloam',1,1,'always'],['mote',8,24,'common'],['ember_mote',5,14,'uncommon'],['wind_staff',1,1,'uncommon'],['duskweave_head',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'bramblehog',name:'Bramble hog',level:13,hp:34,style:'melee',weak:'magic',max:6,acc:10,def:9,speed:5,range:1,aggro:3,respawn:34,look:'Eighty kilos of hedge. Weak to magic.',coins:[8,26],drops:[['hide',1,2,'always'],['honeybulb',1,2,'common'],['greyvane_bar',1,1,'uncommon'],['greyvane_mace',1,1,'rare'],['harrier_head',1,1,'rare'],['starglass',1,1,'very rare']]});
 M({id:'stoneback',name:'Stoneback',level:18,hp:48,style:'melee',weak:'melee',max:8,acc:15,def:15,speed:6,range:1,respawn:40,look:'You nearly sat on it. Weak to melee.',coins:[14,44],drops:[['greyvane_ore',1,3,'common'],['hum_quartz',1,1,'uncommon'],['cloudsalt',1,2,'uncommon'],['hush_ore',1,2,'uncommon'],['hush_sword',1,1,'rare'],['skyglass',1,1,'rare'],['starglass',1,1,'very rare']]});
@@ -181,9 +181,9 @@ export const SPELLS: Spell[] = [
 /** `art` is the picture on the map and over the door; `sells` is the one-line answer to "what is in there?" */
 export const SHOPS: Record<string, {name: string; art: string; sells: string; stock: string[]}> = {
   general:{name:'Hask’s Honest Goods',art:'bag',sells:'A bit of everything',stock:['twine','dough','mote','landing_boots','wool_cape','twig_charm','line_rod','bread','star_fragment','wind_staff']},
-  tools:{name:'Tooke’s Tools',art:'axe',sells:'Axes, pickaxes and rods',stock:['worn_axe','worn_pick','ruddle_axe','ruddle_pick','kite_rod','greyvane_axe','greyvane_pick','twine','dough']},
+  tools:{name:'Tooke’s Tools',art:'axe',sells:'Axes, pickaxes and rods',stock:['worn_axe','worn_pick','ruddle_axe','ruddle_pick','kite_rod','greyvane_axe','greyvane_pick','twine']},
   smith:{name:'Tuck’s Smithy',art:'sword',sells:'Swords, maces and metal armour',stock:['ruddle_ore','ruddle_bar','ruddle_sword','ruddle_mace','ruddle_helm','ruddle_plate','ruddle_greaves','ruddle_shield','greyvane_sword','greyvane_mace','greyvane_shield']},
-  food:{name:'Crumb’s Stall',art:'bread',sells:'Hot food',stock:['bread','minnow','herring','broth','flour','dough','raw_minnow']},
+  food:{name:'Crumb’s Stall',art:'bread',sells:'Hot food',stock:['bread','minnow','herring','broth','flour','raw_minnow']},
   clothes:{name:'Stitch and Sons (no Sons)',art:'shirt',sells:'Light armour, robes and boots',stock:['larkhide_head','larkhide_body','larkhide_legs','kiteweave_head','kiteweave_body','kiteweave_legs','landing_boots','strider_boots','wool_cape','harrier_body','duskweave_body']},
   bows:{name:'The Long Shot',art:'bow',sells:'Bows, arrows and hide',stock:['ash_bow','horn_bow','ruddle_arrow','greyvane_arrow','larkhide_head','larkhide_body','larkhide_legs','harrier_head','harrier_legs']},
   magic:{name:'Mote and Candle',art:'star',sells:'Staffs, motes and robes',stock:['mote','ember_mote','wind_staff','kite_staff','kiteweave_head','kiteweave_body','kiteweave_legs','duskweave_head','duskweave_legs']},
@@ -195,10 +195,10 @@ export const SHOPS: Record<string, {name: string; art: string; sells: string; st
   ship:{name:'The Becalmed Ship',art:'mug',sells:'Supper, stories and duskwine',stock:['hardtack','duskwine','broth','honeycake','skate','bread','eel']},
   pie:{name:'Suet’s Pies',art:'pie',sells:'Pies, hot or thereabouts',stock:['daypie','skypie','honeycake','bread','flour','raw_skate']},
   flower:{name:'Bloom’s Blooms',art:'flower',sells:'Herbs, flowers, one wasp',stock:['bellmint','nettle','windwort','sorrowlily','honeybulb','duskberry']},
-  rope:{name:'The Loose End',art:'rope',sells:'Twine, rods, bait and feathers',stock:['twine','line_rod','kite_rod','dough','feather','cloth_bolt','straw']},
-  smoke:{name:'Brine’s Smokery',art:'fish',sells:'Smoked and raw fish',stock:['smokecheese','herring','skate','raw_minnow','raw_herring','raw_skate','dough']},
+  rope:{name:'The Loose End',art:'rope',sells:'Twine, rods and feathers',stock:['twine','line_rod','kite_rod','feather','cloth_bolt','straw']},
+  smoke:{name:'Brine’s Smokery',art:'fish',sells:'Smoked and raw fish',stock:['smokecheese','herring','skate','raw_minnow','raw_herring','raw_skate']},
   foundry:{name:'Cinder Yard',art:'bar',sells:'Ore, bars and maces',stock:['ruddle_ore','ruddle_bar','greyvane_ore','greyvane_bar','greyvane_mace','hush_ore']},
-  bakery:{name:'The Second Oven',art:'bread',sells:'Bread, cakes and flour',stock:['starbun','bread','honeycake','flour','dough','barley']},
+  bakery:{name:'The Second Oven',art:'bread',sells:'Bread, cakes and flour',stock:['starbun','bread','honeycake','flour','barley']},
   gems:{name:'The Bright Tray',art:'gem',sells:'Stones and charms',stock:['kitestone','hum_quartz','twig_charm','nettle_charm','kitestone_charm','honey_charm']},
 };
 // ------------------------------------------------------------------ pockets
