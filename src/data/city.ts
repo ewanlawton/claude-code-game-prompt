@@ -179,7 +179,7 @@ function dress(k: Kit) {
   add('smithy', 'bladewall', 6, 4, 0, 0, -Q, undefined, -.42); add('smithy', 'bellows', 5, 3, 1, 1, -Q); add('smithy', 'coalheap', 5, 4); add('smithy', 'quench', 4, 5); add('smithy', 'crate', 5, 5);
   lose('stables', 'hay', true); add('stables', 'stall', 3, 3, 1, 2, 0, 'Dobbin', -.1); add('stables', 'manger', 1, 3, 1, 1, Q, undefined, -.1); add('stables', 'hay', 2, 3); add('stables', 'manger', 6, 4, 1, 1, -Q, undefined, .1); add('stables', 'hay', 5, 5);
   add('barracks', 'bunk', 6, 2, 1, 2, -Q, '#2f5f8f'); add('barracks', 'cardtable', 3, 3); k.deco('stool', B('barracks').x + 2.1, B('barracks').z + 2.9, 0, 1); k.deco('stool', B('barracks').x + 3.9, B('barracks').z + 3.3, 1, 1); add('barracks', 'footlocker', 1, 2);
-  add('wares', 'cargo', 1, 1, 2, 2); add('wares', 'cargo', 6, 1, 2, 2); add('wares', 'cargo', 6, 5, 2, 2); add('wares2', 'cargo', 2, 4, 2, 2); add('wares2', 'cargo', 6, 5, 2, 2); add('wares2', 'cargo', 7, 1, 2, 2);
+ 
   add('guard', 'cardtable', 4, 2); add('foundry', 'quench', 3, 3); add('foundry', 'coalheap', 7, 2); add('foundry', 'bladewall', 5, 0, 0, 0, 0, undefined, 1.5, .58);
 }
 /** the two quarries: faces where the hill was cut, a crane, and everything that was left lying about */
@@ -253,6 +253,10 @@ const LAID: Record<string, string> = {
   trades: 'hanging n2~ #a8483a, handloom 1.5,1+2, basket n3~, bellows n6, bookcase n7, ingots e2, hanging e3~ #3f4a58, dipping w5+2, hanging w4~ #c99a3a, workbench 6.5,6+2 3.1416, sawhorse e5, hanging e4~ #5a7a4a, longtable 3,4+3, stool 3,4.9~ 0, stool 5,4.9~ 1, stool 4,3.1~ 2, stool 2.8,3.1~ 0, rug 4,4~ #7a4a34, ropecoil s4~',
   // somebody sleeps up here in case one falls, and has worn out the floor by the glass
   towere: 'cot 1,1x2 #2f3f7a, scope 3,1, scrolls e3, papers w3~, stool 2,1.4~ 0, rug 2,2.6~ #2f3f7a',
+  // a fleet's worth of lamps, and no fleet
+  wares: 'lamprack n1+2, lamprack n3+2, lamprack n6+2, bigcrate 1.5,3.5+2x2, hoist 6,3, lectern e5, papers 6,5.5~, sack e6, ropecoil s2~, broom e4~, ladderlean w5~',
+  // the racks argue. The crate by the wall does not, and has been given room
+  wares2: 'crate n2, chalkring 2,1.2~, palletrack n5+2, palletrack n7+2, palletrack 2,4+2, palletrack 5,4+2, barrel s1, sack s3, bigcrate 6.5,6+2, basket s4~, stool 8,5~ 0, papers 8,4.4~, ladderlean w3~, ropecoil w5~',
   // everything in its place, except whatever Gunnel lent to Fitch
   tools: 'toolwall n1+2, shelf n3 tools, shelf n4 tools, handles 1,4, bookpile 2,4, sawhorse 4,4, broom w2~, ropecoil w3~',
   // the stars are fakes, and they are what everybody comes in for

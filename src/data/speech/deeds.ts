@@ -622,6 +622,9 @@ hi[flag:cellHammer] You took Bertha to my hinges. ...Hm. Good hinges, those. She
 hi[flag:cellKey] That key. Never seen metal lean before. I put it down pointing at the door, and I went and had my tea in the yard.
 hi[path:hands] Show me your hands. ...Hm. That’s a blister. That’s a burn. THAT’S a proper one. You can stop calling yourself new.
 hi[cold] Hm. ...That was the seventh one.
+hi[flag:bladeWarm] How’s the hand? Hm. Mine went like that when I was twenty. No. It didn’t. I never let it. That’s the point.
+hi[flag:bladeFed] I’ve put a crust by the bellows. In case any of the OTHERS want something. ...It’s good bread. It’s a waste. Hm.
+hi[flag:bladeNo] Wrestled it, didn’t you? I’d have paid to see who blinked. It’s metal. It can’t blink. Still.
 hi[flag:bladeName,hold:nobody_blade] Edge is good. Name’s holding. ...I practised it first. On a spoon. Had to look up how you spell it.
 hi[flag:bladeRoom] Had a customer look at that blade of yours. Asked who the space was for. I said I didn’t know. He went a funny colour, and left.
 hi[done:mill] Heard the mill. Went out to look. Left the iron in. ...Burnt it. First in thirty years. Worth it.
@@ -698,6 +701,9 @@ hi[done:mill] There’s wind on the wall walk. An inch of it. I took my helmet o
 hi[done:tatter] Clean job in that field. Jory’s sleeping. I walked past at three to check. I was up anyway.
 @@tamsin
 hi[cold] MIND THE SACK. That was the sack. You were the... never mind.
+hi[flag:armTug] I tried it! I tugged the arm! TWICE! And then I ran and hid behind the flour before it could do the other one!
+hi[flag:armHeld] I’ve been leaving it a bun. On the sill, up top. (quiet) They’re gone in the morning. Could be crowkites. I haven’t asked them.
+hi[flag:armLet] I haven’t painted over the new marks. Seems rude, now we’ve sort of met. I’ve just gone round them.
 hi[flag:clatter,night] Listen to her GO! Four complaints and a cake! The cake was from Dorrit!
 hi[flag:brake,night] Hear that? No. That’s the brake. I sit up here with my hand on it, telling her “morning, love, morning”.
 hi[done:clouds] I did the ROLLS for that supper! Did you see? With the MILL! The one you... (laugh) Oh, you know which mill!

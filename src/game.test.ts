@@ -2,7 +2,7 @@ import {WISH} from './data/wishes';
 import {PATTER} from './data/patter';
 import {LAST} from './data/fallen';
 import {VISIONS} from './data/lore'; import {CRIES} from './data/cries';
-import {FEATS, INBOOK, PALS} from './data/finds';
+import {FEATS, INBOOK, PALAT, PALS} from './data/finds';
 import {describe, expect, it} from 'vitest';
 import {SAVE_VERSION} from './config';
 import {BEARDS, BOOTS, BOTTOMS, CUTS, HAIRDOS, HAIRS, LEGS, SHOES, SLEEVES, TOPS, randomLook} from './data/wardrobe';
@@ -278,10 +278,19 @@ describe('second looks and charms', () => {
   });
 });
 import {PITCH} from './data/people'; import {whence} from './data/finds';
+import {HENS} from './data/pets';
 describe('round five', () => {
   it('Juno can stand, and be reached, at every one of her pitches', () => { const g = ready(3); g.enter('windreach'); for (const [x, z] of PITCH) { expect(g.world.free(x, z), `${x},${z}`).toBe(true); expect(g.world.path(x, z, (a, b) => Math.hypot(a - g.me.x, b - g.me.z) < 2), `${x},${z}`).toBeTruthy(); } });
   it('everything a recipe needs says where it comes from', () => { for (const r of RECIPES) for (const [i] of r.use) expect(whence(i), i).not.toMatch(/Nobody will say/); });
   it('feats notice how a creature was beaten, not only how many', () => { const g = ready(4), at = (id: string) => FEATS.find(f => f.id === id)!.at(g)[0], kill = (id: string, style: string) => { const m = g.mobs.find(m => m.def.id === id && !m.dead)!; m.met = g.s.ticks; (g as any).kill(m, style); m.dead = 0; }; for (const s of ['melee', 'ranged', 'magic', 'magic']) kill('bramblehog', s); expect(at('hog')).toBe(3); kill('crowkite', 'melee'); expect(at('crow')).toBe(0); kill('crowkite', 'ranged'); expect(at('crow')).toBe(1); g.s.ticks += 5; kill('dripling', 'melee'); expect(at('drip')).toBe(1); const m = g.mobs.find(m => m.def.id === 'dripling' && !m.dead)!; m.met = g.s.ticks; g.s.ticks += 2; (g as any).hurt(1, 'A test'); (g as any).kill(m, 'melee'); expect(at('drip')).toBe(1); });
   it('a book is always read from the room it is in', () => { const g = ready(3); g.enter('windreach'); const w = g.world; for (const o of w.objs) if (o.def.id === 'book') { const b = w.buildingAt(o.x, o.z); if (b) expect(w.around(o, 1).some(([x, z]) => w.free(x, z) && w.buildingAt(x, z) === b), o.id).toBe(true); } });
   it('a finished quest remembers what you chose', () => { for (const q of QUESTS) for (const s of q.steps) if (s.pick) for (const p of s.pick) { expect(p.flag, q.id).toBeTruthy(); expect(p.t.length, q.id).toBeGreaterThan(3); } });
+  it('a hen will pay for a burnt dinner, and a cat will not', () => {
+    const g = new Game(newSave()); g.enter('windreach', [94, 82]); const hen = PETS.findIndex(p => p[0] === 'Nugget'), cat = PETS.findIndex(p => p[0] === 'Biscuit'); g.give('burnt'); const c = g.s.coins; g.pat(cat); expect(g.count('burnt')).toBe(1); expect(g.s.coins).toBe(c); g.pat(hen); expect(g.count('burnt')).toBe(0); expect(g.s.coins).toBeGreaterThan(c); for (const h of HENS) expect(PETS.some(p => p[0] === h), h).toBe(true);
+  });
+  it('every follower has something to say about at least five places', () => {
+    const w = new Game(newSave()); w.enter('windreach', [94, 82]); const ids = new Set<string>(); for (let x = 0; x < w.world.plan.w; x += 2) for (let z = 0; z < w.world.plan.h; z += 2) ids.add(w.world.plan.area(x, z).id);
+    for (const p of PALS) { const l = PALAT[p.id]; expect(Object.keys(l || {}).length, p.id).toBeGreaterThanOrEqual(5); for (const k in l) { expect(ids.has(k), p.id + ' ' + k).toBe(true); expect(l[k].length, k).toBeLessThan(118); } }
+    w.s.pals.push('dusk'); w.s.pal = 'dusk'; for (let i = 0; i < 25; i++) { w.dlg = null; w.tick(); } expect(w.s.heard['palat:dusk:town']).toBe(1);
+  });
 });

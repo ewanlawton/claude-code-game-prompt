@@ -167,6 +167,8 @@ The last step of each quest asks one question. The answer is kept as a flag, and
 | Quest | You decide | Flags |
 |---|---|---|
 | The Mill That Stopped | Let the mill clatter all night, or put the brake on | `clatter`, `brake` |
+| The Mill That Stopped, halfway | Something tugs the new arm from the other end. Tug back (it always does one more), let go (four warm dents), or hold on (it pats the wood) | `armTug`, `armLet`, `armHeld` |
+| A Blade for Nobody, halfway | The blade will not leave the tongs until it is given something warm. Bram was asked forty years ago and said no; that is why it was never finished. Your hand's warmth (costs health), bread, or a refusal | `bladeWarm`, `bladeFed`, `bladeNo` |
 | Ringing Stones | Leave the hollow open (with a lamp), or brick it up again | `holeOpen`, `holeShut` |
 | A Blade for Nobody | What is cut in the blade | `bladeNobody`, `bladeName`, `bladeRoom` |
 | Fishing the Clouds | Who the town drinks to | `toastRiver`, `toastWind`, `toastMe` |

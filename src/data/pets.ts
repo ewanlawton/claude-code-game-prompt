@@ -1,3 +1,7 @@
+/** what becomes of burnt dinners. A hen is not proud, and will pay in whatever she has just scratched up; everybody else has standards. */
+export const HENS = new Set(['Lettie’s hen', 'Nugget', 'Bridge hen', 'Barley', 'Oats', 'Chaff', 'Margaret', 'The other Margaret', 'Eggbert', 'Pip', 'Core']);
+export const PECKED = ['Gone in one. She scratches about, and turns up a coin.', 'She eats the black part first. That IS all of it.', 'Down it goes. She pays. Hens always pay.', 'She carries it off to show the others, and comes back with your change.', 'She looks at you as if you can cook.'];
+export const SNIFFED = ['looks at what you burnt, and then at you, and moves away.', 'has a sniff of your dinner, and sneezes.', 'would rather not. Try a hen.'];
 /** The animals about the place, in the same order as `pets` in city.ts. Each has a name and a few things it does when you pat it. */
 export const PETS: [name: string, ...does: string[]][] = [
   ['Lettie’s hen', 'She has been washed. She has opinions about it.', 'Very clean. Slightly blue.', 'She shakes herself, and it smells of soap.'],

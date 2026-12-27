@@ -11,9 +11,9 @@ import {COMBAT, fightingLevel, gatherChance, levelForXp, stealChance, unitXp, SK
 import {cheb, DIRS, World, type Obj, type Pt} from './world';
 import {CRIES} from '../data/cries'; import {BADGE_IDS, NUDGE} from '../data/badges';
 import {PATHS} from '../data/paths';
-import {AGAIN} from '../data/looks'; import {FEATS, INBOOK, PAL, PALS, type Pal} from '../data/finds';
+import {AGAIN} from '../data/looks'; import {FEATS, INBOOK, PAL, PALAT, PALS, type Pal} from '../data/finds';
 import {newSave, type Save, type Stack} from './state';
-import {BOOK, BOOK_AGAIN, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {PETS} from '../data/pets'; import {EVENING} from '../data/evening'; import {treats} from './treats'; import {BENCH} from '../data/treats'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
+import {BOOK, BOOK_AGAIN, KINDS} from '../data/books'; import {SECRET} from '../data/secrets'; import {count, orchardWork, watchWork} from './watch'; import {knack, KNACKS, type Kind} from '../data/knacks'; import {HENS, PECKED, PETS, SNIFFED} from '../data/pets'; import {EVENING} from '../data/evening'; import {treats} from './treats'; import {BENCH} from '../data/treats'; import {approach, called, grab, happen, lostFor, tickHappen, type Happening} from './happenings'; import {seatOf, tickSupper} from './supper'; import {choices, greet, holds, learn, tickChat, type Chat} from './talker';
 
 export type GEvent = {t: string; [k: string]: any};
 export interface Mover { x: number; z: number; trail: Pt[]; face: number }
@@ -137,7 +137,7 @@ export class Game {
   buy(shop: string, id: string, n = 1) { if (!this.stock(shop).includes(id)) return; const c = this.price(shop, id); let k = Math.min(n, c ? Math.floor(this.s.coins / c) : n); if (!k) return this.say('You cannot afford that.', 'warn'); const left = this.add(id, k); k -= left; if (!k) return this.say('Your bag is full.', 'warn'); this.s.coins -= k * c; this.sig('buy:' + id); if (shop === 'cart') this.s.flags.carted = true; this.emit('sound', {s: 'coin'}); this.say(`You buy ${k > 1 ? k + ' × ' : ''}${item(id).name}.`, 'item'); }
   sell(id: string, n = 1, shop = 'general') {
     const k = Math.min(n, this.count(id)); if (!k || item(id).key) return; if (!wants(shop, id)) { const b = SHOPS[buyerOf(id)].name; this.emit('sound', {s: 'miss'}); return this.say(shop === 'cart' ? 'The traveller only sells. The cart is full enough.' : `They have no use for that here. ${b} would buy it.`, 'warn'); }
-    this.take(id, k); this.s.coins += k * this.sellPrice(id, shop); this.emit('sound', {s: 'coin'}); }
+    this.take(id, k); this.s.coins += k * this.sellPrice(id, shop); this.emit('sound', {s: 'coin'}); if (id === 'star_fragment') this.say(shop === 'general' ? 'Corvin bites it. “Paint! Who SOLD you this? ...I’ll give you one coin, for the shame of it.”' : 'They turn it over. There is a thumbprint in the paint. It is Corvin’s.', 'look'); }
 
   // ---------------------------------------------------------------- what the player is trying to do
   /** A tap. `queue` adds it to the to-do list instead of replacing what you are doing. */
@@ -460,7 +460,7 @@ export class Game {
       const dist = cheb(b.x, b.z, m.x, m.z), far = cheb(m.x, m.z, b.home[0], b.home[1]) > (d.boss ? 9 : 12);
       if (b.stun > 0) { b.stun--; b.act = 'stun'; continue; }
       if (b.tele) { b.act = 'windup'; if (s.ticks >= b.tele.at) { const hit = b.tele.tiles.some(([x, z]) => x === m.x && z === m.z); b.act = 'slam'; this.emit('slam', {tiles: b.tele.tiles, hit}); this.emit('sound', {s: 'slam'}); const more = b.tele.more, own = b.tele.own; b.tele = undefined; if (hit) this.hurt(Math.round((d.boss ? d.max * 2.2 + this.rnd() * 4 : d.max * 1.3 + this.rnd() * 2) * (this.wears('salt_charm') ? .67 : 1)), d.name); else { this.sig('dodge'); this.emit('dodge', {uid: b.uid}); } if (more) { this.windup(b, more, undefined, own?.then ? {...own, tip: own.then} : undefined); continue; } if (!hit) { b.stun = d.boss ? 6 : 4; this.say(`${d.name} is wide open! Hit it now!`, 'good'); } b.cd = d.speed; } continue; }
-      if (!b.on && d.aggro && !this.dlg && s.ticks > this.safe && dist <= d.aggro && this.fighting() < d.level * 2) b.on = true;
+      if (!b.on && d.aggro && !this.dlg && s.ticks > this.safe && dist <= d.aggro && this.fighting() < d.level * 2) { b.on = true; const o = this.mobs.find(m => m.uid === this.me.fight && !m.dead); if (o && o !== b) this.emit('joins', {uid: b.uid, x: b.x, z: b.z}); }
       if (b.on && (far || s.ticks < this.safe)) { b.on = false; b.hp = d.hp; b.swings = 0; b.stage = 0; }
       if (b.cd > 0) b.cd--;
       if (b.on && !this.dlg) {
@@ -588,7 +588,7 @@ export class Game {
   checkSteps() { if (this.checking) return; this.checking = true; for (let n = 0; n < 20; n++) { const q = this.active().find(q => q.id !== this.asking && this.stepOf(q).goals.every(g => this.goalMet(q, g))); if (!q) break; this.finishStep(q); } this.checking = false; }
   private finishStep(q: Quest) {
     const S = this.s, qs = S.quests[q.id], st = this.stepOf(q); if (st.take) for (const i in st.take) this.take(i, st.take[i]);
-    if (st.say) { if (st.pick) { /* a real choice: what you decide is kept, and people bring it up */ const done = (p: Pick) => { if (st.pick!.some(x => S.flags[x.flag])) return false; S.flags[p.flag] = true; S.manner[p.as] = (S.manner[p.as] || 0) + 1; for (const i in p.give || {}) this.give(i, p.give![i]); this.emit('flags', {}); this.asking = ''; return true; }; this.asking = q.id; this.openLines(st.say, () => { done(st.pick![0]); }, st.pick.map(p => ({label: this.fill(p.t), as: p.as as any, go: () => { if (done(p)) this.openLines(p.say); }}))); } else this.openLines(st.say); } if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
+    if (st.say) { if (st.pick) { /* a real choice: what you decide is kept, and people bring it up */ const done = (p: Pick) => { if (st.pick!.some(x => S.flags[x.flag])) return false; S.flags[p.flag] = true; S.manner[p.as] = (S.manner[p.as] || 0) + 1; for (const i in p.give || {}) this.give(i, p.give![i]); if (p.hurt) { S.hp = Math.max(1, S.hp - p.hurt); this.emit('sound', {s: 'hiss'}); } this.emit('flags', {}); this.asking = ''; return true; }; this.asking = q.id; this.openLines(st.say, () => { done(st.pick![0]); }, st.pick.map(p => ({label: this.fill(p.t), as: p.as as any, go: () => { if (done(p)) this.openLines(p.say); }}))); } else this.openLines(st.say); } if (st.give) { for (const i in st.give) this.give(i, st.give[i]); this.emit('parcel', {title: 'You are given something', items: st.give}); }
     qs.s++; qs.c = {}; qs.t = S.ticks; if (qs.s >= q.steps.length) qs.done = true;
     if (st.badge && !S.badges.includes(st.badge)) { S.badges.push(st.badge); this.emit('badge', {id: st.badge}); }
     if (st.flag) { S.flags[st.flag] = true; this.applyFlags(); }
@@ -620,11 +620,13 @@ export class Game {
   private petted = 0;
   /** a word about the small creature at your heels */
   /** a pat for one of the animals about the place */
-  pat(i: number) { const p = PETS[i]; if (!p) return; const k = 'pat:' + i, n = this.s.heard[k] || 0; this.s.heard[k] = n + 1; const t = p[1 + n % (p.length - 1)]; this.me.act = 'pick'; this.say(`${p[0]}: ${t}`, 'look'); this.emit('patted', {id: i, text: t}); }
-  petPal() { const p = PAL[this.s.pal]; if (!p) return; const t = p.look[this.petted++ % p.look.length]; this.say(`${p.name}: ${t}`, 'look'); this.emit('petted', {id: p.id, text: t}); }
+  pat(i: number) { const p = PETS[i]; if (!p) return; const k = 'pat:' + i, n = this.s.heard[k] || 0; this.s.heard[k] = n + 1; const black = this.count('burnt') > 0, hen = HENS.has(p[0]), fed = this.s.heard.hens || 0; let t = p[1 + n % (p.length - 1)]; if (black && hen) { this.take('burnt', 1); this.s.heard.hens = fed + 1; t = PECKED[fed % PECKED.length]; const c = 2 + (fed + i) % 4; this.s.coins += c; this.emit('sound', {s: 'coin'}); } else if (black && !(n % 3)) t = SNIFFED[(n + i) % SNIFFED.length].replace(/^./, c => c.toUpperCase()); this.say(`${p[0]}: ${t}`, 'look'); this.emit('patted', {id: i, text: t}); }
+  petPal() { const p = PAL[this.s.pal]; if (!p) return; const here = PALAT[p.id]?.[this.world.plan.area(this.me.x, this.me.z).id], n = this.petted++, t = here && n % 2 === 0 ? here : p.look[(n >> (here ? 1 : 0)) % p.look.length]; this.say(`${p.name}: ${t}`, 'look'); this.emit('petted', {id: p.id, text: t}); }
+  /** a follower has something to say about most places, once */
+  private palHere() { const s = this.s, p = PAL[s.pal]; if (!p || this.dlg || this.me.fight) return; const a = this.world.plan.area(this.me.x, this.me.z).id, t = PALAT[p.id]?.[a], k = `palat:${p.id}:${a}`; if (!t || s.heard[k]) return; s.heard[k] = 1; this.say(`${p.name}: ${t}`, 'look'); this.emit('petted', {id: p.id, text: t, alone: true}); }
   private booked = false;
   private tickBook() {
-    const s = this.s; if (s.map !== 'windreach' || s.ticks % 5 !== 2) return; if (cheb(this.me.x, this.me.z, 94, 79) <= 3 && (this.hour() >= 23.8 || this.hour() < .4)) s.flags.midnight = true;
+    const s = this.s; if (s.map !== 'windreach' || s.ticks % 5 !== 2) return; if (s.ticks % 10 === 7) this.palHere(); if (cheb(this.me.x, this.me.z, 94, 79) <= 3 && (this.hour() >= 23.8 || this.hour() < .4)) s.flags.midnight = true;
     if (PATHS.every(p => (s.paths[p.id] || 0) >= p.goals.length)) this.join(PAL.henrietta); if (s.feats.length >= 20) this.join(PAL.bishop);
     const won = FEATS.filter(f => { if (s.feats.includes(f.id)) return false; const [a, b] = f.at(this); return a >= b; }); if (!won.length) { this.booked = true; return; } for (const f of won) s.feats.push(f.id);
     if (!this.booked && won.length > 2) this.say(`Your Book of Finds counts ${won.length} feats you had already managed.`, 'good'); else for (const f of won) { this.say(`Feat: ${f.name}.`, 'good'); this.emit('feat', {id: f.id}); } this.booked = true;

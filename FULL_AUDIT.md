@@ -786,6 +786,11 @@ Everything in the playable test run, one line each: **1194 things**. The brief i
 | decor:mushrooms | mushrooms | 6.5 | 9 | Bench round the oak, lanterns in the swing tree (a6_r_cottage, a6_d_swingoak, a6_d_windtree) | nothing named |
 | decor:glowcaps | lampcaps in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
 | decor:cavepillar | stone pillar underground | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:highseat | council seat | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:lamprack | rack of ship’s lamps | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:palletrack | warehouse racking | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:hoist | hoist | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
+| decor:chalkring | chalk line round a crate | - | 8 | New in round 5 | a fresh reviewer has not seen it yet |
 | decor:oldstump | old stump in the woods | 5 | 8 | New in round 5 | a fresh reviewer has not seen it yet |
 | decor:nets | nets | 5.5 | 8.5 | Neat and consistent (a6_harb, a6_d_crane) | Skiff cloud-floats are plain white balls |
 | decor:orrery | orrery | 7 | 9.5 | Each is a small story you want to walk up to (a6_Sr3, a6_Sr6, a6_d_strand, a6_d_windhorn, a6_d_kitebones) | nothing named |

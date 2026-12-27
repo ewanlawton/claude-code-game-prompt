@@ -135,7 +135,7 @@ fish('eel','Lantern eel','#e8b53a #fff3c0',34,15,'Lights up when it is embarrass
 fish('pike','Gale pike','#7f97a8 #dbe8ee',52,18,'Bites kites in half.','It is your turn to bite.');
 fish('moonfin','Moonfin','#aab4e8 #ffffff',85,22,'Only seen when the moon looks away.','Eat it quietly. It feels like getting away with something.');
 eaten('eel', {text: 'You notice twice as many glints for three minutes.', luck: true, ticks: 300}); eaten('pike', {text: 'Hit harder for two minutes.', pow: 4, ticks: 200}); eaten('moonfin', {text: 'Hit straighter for two minutes, and notice more glints.', acc: 5, luck: true, ticks: 200});
-I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on.');
+I('burnt','Burnt offering','cooked','#3a302a #5a4a40',0,'It was food. It has moved on. There are hens who are not proud.');
 I('bread','Flatbread','bread','#d6934a #ffe0a3',7,'Flat on purpose. Heals 5.',{food:5});
 I('stillpear','Stillpear','bulb','#e6c84a #8fae3f',4,'A pear that never fell. It is a little proud of it. Heals 3.',{...st,food:3});
 // one thing that only one shop sells
