@@ -311,7 +311,7 @@ vec2 q = d.xz / (d.y + .3) * 60.; c += stars * step(.988, h21(floor(q))) * smoot
   private trail!: T.InstancedMesh; /** the quickest way on foot to your next step, tile by tile */ way: Pt[] = []; private wayKey = '';
   private route() {
     const g = this.g, mk = g.marker(); if (!mk) { this.way = []; this.wayKey = ''; return null; } const k = `${g.me.x},${g.me.z},${Math.round(mk[0])},${Math.round(mk[1])},${g.world.id}`;
-    if (k !== this.wayKey) { this.wayKey = k; const X = Math.round(mk[0]), Z = Math.round(mk[1]), close = (x: number, z: number) => Math.max(Math.abs(x - X), Math.abs(z - Z)) <= 1; this.way = close(g.me.x, g.me.z) ? [] : g.world.path(g.me.x, g.me.z, close, [X, Z]) || []; } return mk;
+    if (k !== this.wayKey) { this.wayKey = k; const X = Math.round(mk[0]), Z = Math.round(mk[1]), close = (x: number, z: number) => Math.max(Math.abs(x - X), Math.abs(z - Z)) <= 1; this.way = close(g.me.x, g.me.z) || /* a rat to be shot from out here: no trail into its cage */ g.s.map === 'cradle' && g.lesson() === 21 && !g.penned() && g.penned(X, Z) ? [] : g.world.path(g.me.x, g.me.z, close, [X, Z]) || []; } return mk;
   }
   private lead() {
     const g = this.g, mk = this.route(), T0 = this.trail, C = new T.Color(); if (!mk || !this.guide || this.show || this.hidden || this.studio || g.dlg || g.me.fight) { T0.count = 0; return; }

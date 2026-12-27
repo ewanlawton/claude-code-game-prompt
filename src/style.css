@@ -304,3 +304,7 @@ h3.near{margin:8px 2px 4px;font-size:17px}
 /* a shop's shelf: what has run out today, and what you sold and may have back */
 .wares .cell.gone{filter:saturate(.25) brightness(.72)}.wares .cell.gone b{font-size:12.5px;color:#5a1d10}.wares .cell.mine{background:#6b4fa0a0}.wares .cell.mine:after{content:'yours';position:absolute;left:2px;top:2px;padding:0 5px;border-radius:7px;background:#7a55c2;color:#fff;font:700 11.5px/14px 'Alegreya Sans'}
 .drops .rare{border-radius:6px;box-shadow:0 0 0 1.5px #d9a21e,0 0 7px #ffcf5a}.paper .hope,.hope{margin:3px 0 0;font-size:14.5px;line-height:1.15}
+
+/* what you tapped stays in sight however far down the shelf you are */
+.counter .ware{position:sticky;top:0;z-index:4;background:#142340f5}
+.counter .ware.none{position:static;background:#0a1322a8}

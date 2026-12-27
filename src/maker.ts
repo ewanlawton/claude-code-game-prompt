@@ -16,7 +16,7 @@ export const PAGES: Record<string, Page> = {
   top: {n: 'Top', icon: 'mk-top', aim: [1.52, 3.5], rows: [{k: 'fit', n: 'Top', list: CUTS, shot: 'top'}, {k: 'arms', n: 'Sleeves', list: SLEEVES, shot: 'top'}], tint: [['top', 'Cloth', c(TOPS)], ['trim', 'Edging', c(TRIMS)]]},
   low: {n: 'Legs', icon: 'mk-low', aim: [.46, 2.66], rows: [{k: 'low', n: 'Legs', list: BOTTOMS, shot: 'low'}, {k: 'shoes', n: 'Boots', list: SHOES, shot: 'feet'}], tint: [['leg', 'Legs', c(LEGS)], ['boot', 'Boots', c(BOOTS)]]},
 };
-const NAMES = ['Wick', 'Tansy', 'Bracken', 'Orrin', 'Perl', 'Moss', 'Juniper', 'Fennick', 'Linnet', 'Rook', 'Sorrow', 'Thimble', 'Bramwell', 'Isolt', 'Cobb', 'Marrow', 'Teasel', 'Wren'];
+const NAMES = /* nobody here may share a name with somebody you will meet */ ['Bracken', 'Orrin', 'Perl', 'Juniper', 'Fennick', 'Linnet', 'Rook', 'Sorrow', 'Isolt', 'Cobb', 'Teasel', 'Quince', 'Larkin', 'Pip', 'Damson', 'Merrow', 'Tully', 'Yarrow'];
 /** `again`: an old hand changing how they look. They keep their name, and may walk away. */
 export function openMaker(o: {hud: Hud; view: Scene; game: Game; sound: Sound; root: HTMLElement; again?: boolean; note?: string; done(kept: boolean): void}) {
   const {hud, view, game, sound, root} = o, S = game.s, before = {...S.look}, L = S.look = {...PLAIN, ...S.look, k: 1} as Style, pick = <T,>(a: T[]) => a[Math.random() * a.length | 0]; let page = 'body', name = '', sub: Record<string, number> = {}, jobs: (() => void)[] = [], run = 0, dead = false;
