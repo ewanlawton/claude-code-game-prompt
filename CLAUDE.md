@@ -36,5 +36,5 @@ At the start of every session and every round, re-read `PROGRESS.md`, `FULL_AUDI
 - Street cries are in `src/data/cries.ts` (under 47 letters). A new person needs some. `barks.ts` what creatures shout in a fight, `patter.ts` what shopkeepers say as you buy and sell.
 - A quest `Step` may have `tells`: one line over your head for each thing gathered. A `Path` with `long: true` is a big goal (`PathGoal.flag`, `DOORFRAME` in `paths.ts`). `axeLoan` in `watch.ts` is Gunnel's loan.
 - Never change the number or order of a quest's steps: saves hold a step number. Quest gifts go to the bank when the bag is full, so a step that needs one must have a `have` goal.
-- Voices: capitals only for Dorrit and Magda. Brisk is a form being filled in, Orla one long sentence, Maggs three hot words. Una, Wilmot and Perrin never admit their secrets (see `secrets.ts`).
+- Voices: capitals only for Dorrit, Magda, Hilda and the children. Brisk is a form being filled in, Orla one long sentence, Maggs three hot words. Una, Wilmot and Perrin never admit their secrets (see `secrets.ts`).
 - `node tools/hear.cjs fx1|fx2|hits|beasts|tunes` measures sounds as a phone would play them (dev server running, Playwright on `NODE_PATH`).

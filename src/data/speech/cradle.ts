@@ -252,6 +252,13 @@ again No idea. Same as before.
 - (quiet) I thought that. Then I thought, don’t think that, you’ve got to fish in it.
 >h Start a shop for left feet.
 - I’d have the one customer. He’d only hop off.
+? Do you ever catch a fish?
+- One. Yesterday. It looked at me like I’d walked in on it.
+- So I said sorry, and we both sort of... backed away.
+>h Did you wave?
+- (sad) It waved first.
+>c What sort was it?
+- The sort that lives in a boot. I’d already got the boot out. I put it back after. It’s his house.
 
 @new3 likes=kind hates=blunt
 hi Sorry. Was I in the way? Sorry. I’ll be over there. Is that all right? Sorry.

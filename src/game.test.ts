@@ -109,6 +109,7 @@ describe('quests', () => {
   it('knacks that do more than save a bar: quick pieces, best work by itself, and a hit that goes home', () => {
     const g = ready(9), make = (lv: number) => { g.s.xp.smithing = xpForLevel(lv); g.s.bag.fill(null); g.add('ruddle_ore', 24); g.making = {r: RECIPES.find(r => r.out === 'ruddle_bar')!, n: 12, next: 0} as any; g.events.length = 0; let t = 0; while (g.making && t < 200) { g.s.ticks++; (g as any).tickMake(); t++; } return t; };
     let slow = 0, quick = 0; for (let i = 0; i < 12; i++) { slow += make(15); quick += make(30); } expect(quick).toBeLessThan(slow * .9);
+    { const s = ready(9), lose = (lv: number) => { s.s.xp.guard = xpForLevel(lv); return (s as any).knack('guard', 'thick'); }; expect(lose(10)).toBe(0); expect(lose(17)).toBe(1); s.s.xp.guard = xpForLevel(68); expect((s as any).knack('guard', 'clear')).toBe(4); }
     for (const [k, l] of Object.entries(KNACKS)) expect(new Set(l.map(q => q.kind)).size, k + ' has more than one kind of power').toBeGreaterThan(1);
   });
   it('every creature has something to shout, short enough not to cover the fight', () => {

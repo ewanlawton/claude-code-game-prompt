@@ -192,6 +192,14 @@ again I only answer things once, and then you have to dare me.
 - (laugh) Yeah! You’re all really good at it!
 >b That’s rude.
 - You’re just cross ’cause you’re it.
+? What are you thinking about?
+- Where does the dark go when you light a candle? Lumen said it goes home. Where’s home? He went and had a sit down.
+>k Maybe it waits outside.
+- (scared) ...It’s got to come back in past ME.
+>b It doesn’t go anywhere.
+- So it’s still IN there. With the candle ON.
+>h Under your bed.
+- That’s full. I looked. It’s all socks and one of Pell’s.
 ? Can you teach me the skipping rhyme? #ways_rhyme
 - “One fell up and one fell down, one fell on a chimney in our town.”
 - “One shut the door and one had the key, how many knocks till they let out me?” Then you count. If you get past three you have to stop.
@@ -340,6 +348,13 @@ again Ooh. Twice. Now you’re only fishing.
 - (sly) Oh, is that what he’s been looking in windows for? All these years? The poor silly...
 - * She touches something on a cord at her neck, under the collar, where you cannot see it.
 - No idea.
+? Would you show me a knot? [met:isolde]
+- Hands. No, the other... yes. Twine over the stone, under, and then you sort of... let it decide.
+- Everyone pulls. If you pull, it’s string. If you wait, it’s a charm. That’s all of Binding, really. The rest is...
+>c The rest is what?
+- (laugh) Knots! It’s knots. I was building up to that.
+>h Mine’s eaten my thumb.
+- (happy) Oh, that’s good! It likes you. Give it a minute, and it’ll want paying.
 ? How do you hear all the gossip?
 - You sit still and look at a tray, and people think you’re furniture. Lady Vale paid me with a button last week. She said it was the change that was wrong. I said yes.
 ? Is the hum in the stones all the same?

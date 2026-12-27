@@ -264,6 +264,14 @@ again DO I LOOK LIKE AN ECHO? ...LIKE AN ECHO?
 - WHAT’S HITTING YOU? If it’s teeth or clubs, wear metal. If it’s arrows, wear metal and move. Magic goes through metal like a rumour. Wear cloth and look sorry.
 ? Has Bram ever said more than “Hm”? [met:bram]
 - Finest smith in the city. I’ve told him so. He said “Hm.” I said “Is that a yes?” He said “Hm.” We’ve been in talks since the spring.
+? Will you teach me to take a hit?
+- (happy) I THOUGHT NOBODY WOULD EVER ASK. Feet apart. Chin down. Now, what do we do when the floor lights up?
+>k Stand firm?
+- NO, dear. We GET OFF IT. You can’t block a rake with your character. Pauline tried.
+>c Get off the floor?
+- Off THAT bit. Then in you go, while it’s stood there feeling silly. That’s when they’re soft.
+>h Panic, in armour.
+- (laugh) That’s the first week. In the second week it’s called Guard.
 ? Were you a soldier?
 - Thirty years on the wall. Every night I shouted “WHO GOES THERE?” ...Nobody ever did.
 >k You kept everybody safe.
@@ -535,6 +543,10 @@ again You’ve been over that bit. It’s starting to show.
 - Hundred years it ran. That Monday it coughed, and it stopped, and there was a thing in the bowl. A shell. A big one. We’re sixty miles from a shell. #night_shell
 >c Do you still have it?
 - On my window sill. If you put it to your ear, you don’t hear the sea. You hear somebody else, listening.
+? What’s Fenwick like, next door? [met:fenwick]
+- He talks to his tulips. I’ve no quarrel with that. He tells them about me. I’ve had looks off a tulip.
+>h What sort of look?
+- The sort you’d get from a tulip that had heard about the swan.
 ? Do you miss the rain?
 - It’s the smell. That’s what I tell folk. It isn’t. It’s that when it rained I could stop. I’d stand in the shed and nobody could say a word to me.
 ? Did one of us really land in your flowers?
