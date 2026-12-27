@@ -348,45 +348,45 @@ again Ooh. Twice. Now you’re only fishing.
 
 @nock likes=blunt hates=cheeky
 hi Breathe in. Hold it. ...What do you need?
-hi Quietly. I’m halfway through. A breath.
-hi[lvl:aim:15] You release. On the out-breath now. Good. I’d stopped looking for it.
-hi[lvl:aim:30] There’s nothing left I can say to you. That I wouldn’t rather watch.
-hi[died] Somebody closed the distance. Didn’t they. It’s always distance.
-hi[wear:ash_bow] That bow’s one of mine. She pulls left. When she’s sulking.
+hi Quietly. I’m halfway through a breath.
+hi[lvl:aim:15] You release on the out-breath now. Good. I’d stopped looking for it.
+hi[lvl:aim:30] There’s nothing left I can say to you that I wouldn’t rather watch.
+hi[died] Somebody closed the distance, didn’t they? It’s always distance.
+hi[wear:ash_bow] That bow’s one of mine. She pulls left when she’s sulking.
 bye Loose.
 bye Watch your. Elbow.
 again Same target. Same arrow.
-again You’ve. Heard it.
+again You’ve heard it. You were looking at the target.
 ? How do I shoot better?
 - You’re trying to hit it. Don’t. Look at it until. There’s nothing else. Then let it be hit.
 >b That’s nonsense.
 - * She looks at you, not at the target. Behind her the arrow has already arrived.
 - Yes.
 >h What if I miss?
-- Then it’s a very. Expensive stick. Go and fetch it.
+- Then it’s a very expensive stick. Go and fetch it.
 >c Why do you stop halfway?
 - I hold my breath to shoot. Twenty years of it. Now I do it when I. Buy fish.
 ? Is there anything you’re afraid of?
-- No. Who’s been. Talking?
+- No. Who’s been talking?
 >b Nobody. You’ve gone white.
 - That’s flour.
 >k There’s no shame in it.
-- (cross) In what? I didn’t say. There was an it.
+- (cross) In what? I didn’t say there was an it.
 >h Is it spiders?
-- I LIKE. Spiders.
+- I LIKE spiders.
 ? Who’s that up on the range, being you? [heard:nock.is_there_anything_youre_afraid_of,mood:1] #small_nock
-- (cross) A boy. I pay him. To stand up there. And say he’s me. That’s called. Delegation.
-- (quiet) I can hit a moth. At night. It’s ladders. I can’t do. Ladders.
+- (cross) A boy. I pay him to stand up there and say he’s me. That’s called delegation.
+- (quiet) I can hit a moth, at night. It’s ladders. I can’t. Do. Ladders.
 >k That’s nothing to be ashamed of.
-- My mother was wall guard. My grandmother was wall guard. I’ve been on that wall. Once. On my hands and knees.
+- My mother was wall guard. My grandmother was wall guard. I’ve been on that wall once, on my hands and knees.
 >b Then don’t go up.
-- (happy) That’s the first sensible thing. Anyone’s said about it.
+- (happy) That’s the first sensible thing anyone’s said about it.
 ? What are you waiting for?
-- One shot. Something quick. That knows I’m here. The straw man’s very good but. His heart’s not in it.
+- One shot. Something quick, that knows I’m here. The straw man’s very good, but his heart’s not in it.
 ? Who’s the best shot you ever saw?
-- Brannagh. Threw a boathook at a rat. Thirty paces. From a chair. I took a day off. To think about it.
+- Brannagh. Threw a boathook at a rat. Thirty paces. From a chair. I took a day off to think about it.
 ? Could you hit somebody falling?
-- (cross) I’ve worked it out. That’s not the same. As wanting to. ...Two arrow lengths ahead. And you’d have to not be looking at their face.
+- (cross) I’ve worked it out. That’s not the same as wanting to. ...Two arrow lengths ahead. And you’d have to not be looking at their face.
 
 @sable likes=curious hates=blunt
 hi One moment. ...Yes, I see them. They’ve only just come in. Sorry. Hello.

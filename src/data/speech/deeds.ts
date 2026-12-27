@@ -460,8 +460,8 @@ hi[done:tatter] They say you talked to Jory after. Not just the fighting. That�
 @@nock
 hi[path:blade] You have hit. A great many things. I have been counting. From up here. Your feet are. Better!
 hi[cold] You stand. Like a door. Good day.
-hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long. To be wrong!
-hi[done:tatter] It threw. A rake? At what range? No. Don’t tell me. I’ll only want. To see it.
+hi[done:mill] The flags are. Moving. I shall have to aim. Differently! I have waited so long to be wrong!
+hi[done:tatter] It threw. A rake? At what range? No. Don’t tell me. I’ll only want to see it.
 ? Would you go up on the wall with me? [heard:nock.whos_that_up_on_the_range_being_you,mood:2] #small_nock
 - No. (quiet) ...I went last night. When nobody could. See me.
 - I counted the steps. I shut my eyes at nine. I sat down at the top. With my back to. All of it.
