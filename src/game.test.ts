@@ -293,4 +293,10 @@ describe('round five', () => {
     for (const p of PALS) { const l = PALAT[p.id]; expect(Object.keys(l || {}).length, p.id).toBeGreaterThanOrEqual(5); for (const k in l) { expect(ids.has(k), p.id + ' ' + k).toBe(true); expect(l[k].length, k).toBeLessThan(118); } }
     w.s.pals.push('dusk'); w.s.pal = 'dusk'; for (let i = 0; i < 25; i++) { w.dlg = null; w.tick(); } expect(w.s.heard['palat:dusk:town']).toBe(1);
   });
+  it('a shop can run out for the day, and gives back what you sold it for what it paid', () => {
+    const g = ready(); g.s.bag.fill(null); g.s.coins = 90000; const id = 'ruddle_sword', n = g.left('smith', id); expect(n).toBeGreaterThan(0); expect(g.left('smith', 'ruddle_ore')).toBe(Infinity);
+    for (let i = 0; i < n + 2; i++) g.buy('smith', id, 1); expect(g.count(id)).toBe(n); expect(g.left('smith', id)).toBe(0);
+    const c = g.s.coins; g.sell(id, 1, 'smith'); expect(g.back('smith')[0].id).toBe(id); g.buyBack('smith', id, 1); expect(g.s.coins).toBe(c); expect(g.count(id)).toBe(n); expect(g.back('smith').length).toBe(0);
+    g.s.time += 2400; expect(g.left('smith', id)).toBe(n);
+  });
 });
